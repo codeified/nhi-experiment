@@ -1,0 +1,7 @@
+rank,dimension,primaryRuns,categorySensitiveRuns,sensitivityRate,averageCategoryRangeWidth,maximumCategoryRangeWidth,possibleDownwardShiftRuns,possibleUpwardShiftRuns,affectedScenarios
+"1","D6_POTENTIAL_IMPACT_BLAST_RADIUS","58","47","81.0%","1.05","2","19","36","S01; S03; S04; S05; S06; S07; S08; S09; S10; S11; S12; S13; S14; S15; S16; S17; S18; S19; S20; S21; S22; S23; S24; S25; S26; S27; S28; S29; S30"
+"2","D4_EFFECTIVE_ACCESS_CAPABILITY","29","19","65.5%","1.07","2","11","14","S01; S03; S09; S11; S12; S13; S14; S16; S17; S20; S25; S26; S27; S28; S29; S30"
+"3","D1_AUTHENTICATION_CREDENTIAL","18","11","61.1%","0.72","2","1","10","S01; S03; S04; S07; S09; S13; S22; S23"
+"4","D5_EXPOSURE_UNAUTHORIZED_USE_PATH","13","9","69.2%","1.00","2","4","7","S01; S03; S05; S15; S19; S22; S23"
+"5","D2_CONFIGURATION_LIFECYCLE","7","5","71.4%","0.86","2","3","2","S01; S06; S08; S09; S10"
+"6","D3_BEHAVIOR_SECURITY_FINDINGS","5","3","60.0%","0.80","2","0","3","S11; S13"

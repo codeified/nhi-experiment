@@ -1,0 +1,7 @@
+dimension,primaryRuns,stableRuns,categorySensitiveRuns,possibleUpwardShiftRuns,possibleDownwardShiftRuns,assumedNormalRuns,assumedNormalSensitiveRuns,averageCategoryRangeWidth,maximumCategoryRangeWidth,affectedScenarios
+"D1_AUTHENTICATION_CREDENTIAL","18","7","11","10","1","69","35","0.72","2","S01; S03; S04; S07; S09; S13; S22; S23"
+"D2_CONFIGURATION_LIFECYCLE","7","2","5","2","3","97","52","0.86","2","S01; S06; S08; S09; S10"
+"D3_BEHAVIOR_SECURITY_FINDINGS","5","2","3","3","0","83","42","0.80","2","S11; S13"
+"D4_EFFECTIVE_ACCESS_CAPABILITY","29","10","19","14","11","29","16","1.07","2","S01; S03; S09; S11; S12; S13; S14; S16; S17; S20; S25; S26; S27; S28; S29; S30"
+"D5_EXPOSURE_UNAUTHORIZED_USE_PATH","13","4","9","7","4","74","38","1.00","2","S01; S03; S05; S15; S19; S22; S23"
+"D6_POTENTIAL_IMPACT_BLAST_RADIUS","58","11","47","36","19","0","0","1.05","2","S01; S03; S04; S05; S06; S07; S08; S09; S10; S11; S12; S13; S14; S15; S16; S17; S18; S19; S20; S21; S22; S23; S24; S25; S26; S27; S28; S29; S30"

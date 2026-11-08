@@ -1,0 +1,15 @@
+NHI5 INCORRECT-EVIDENCE EXPERIMENT SUMMARY
+Treatment: one-at-a-time substitution of one adjacent 25-point anchor.
+Interpretation: wrong values are marked INCORRECT_UNDETECTED and consumed as numeric point estimates.
+Under-reporting runs: 117
+Over-reporting runs: 118
+Total incorrect-evidence perturbation runs: 235
+Runs with a changed matrix category: 51 (21.7%)
+False-reassurance outcomes (under-reporting produced a lower category): 27
+Unnecessary-escalation outcomes (over-reporting produced a higher category): 24
+No-category-change runs: 184
+Most decision-sensitive signal: D6.1 (23/55, 41.8%)
+Most decision-sensitive parent dimension: D6_POTENTIAL_IMPACT_BLAST_RADIUS (28/110, 25.5%)
+All perturbations are one-signal-at-a-time; all other signals remain at baseline values.
+The one-anchor corruption magnitude is a researcher-defined controlled treatment, not an empirical error distribution.
+These results model an error not detected by the consuming decision system. If incorrect evidence is detected and flagged, the current INCORRECT status remains uncertain and routes to INVESTIGATE — EVIDENCE_GAP.

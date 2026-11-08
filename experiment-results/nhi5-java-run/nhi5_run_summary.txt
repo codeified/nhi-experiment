@@ -1,0 +1,38 @@
+NHI5 JAVA EXPERIMENT RUN SUMMARY
+Dataset scenarios: 30
+Numeric complete-evidence scenarios: 29
+Pre-existing evidence-gap scenarios: 1
+Numeric matrix matches: 29
+Numeric matrix mismatches: 0
+Primary SCENARIO_SUPPORTED leave-one-out runs: 130
+Primary category-sensitive runs: 94
+Primary category-stable runs: 36
+Primary category-sensitive rate: 72.3%
+ASSUMED_NORMAL sensitivity runs: 352
+ASSUMED_NORMAL category-sensitive runs: 183
+Simultaneous ASSUMED_NORMAL stress stable scenarios: 14/29
+Priority-floor MSE average retained scenario-supported signals (evidence-only): 1.90
+Priority-floor evidence-only MSE not achievable scenarios: 0/29
+Exact-category MSE average retained scenario-supported signals (evidence-only): 2.50
+Exact-category evidence-only MSE not achievable scenarios: 15/29
+Assumption-inclusive priority-floor MSE average retained inputs: 1.90
+Assumption-inclusive exact-category MSE average retained inputs: 9.66
+Most category-sensitive signal by one-at-a-time missing-evidence test: D6.1 (25/29, 86.2%)
+Most category-sensitive dimension by one-at-a-time missing-evidence test: D6_POTENTIAL_IMPACT_BLAST_RADIUS (47/58, 81.0%)
+One-at-a-time DEGRADED evidence runs: 130
+DEGRADED category-sensitive runs: 51 (39.2%)
+Most category-sensitive signal by one-anchor degradation test: D6.1
+Most category-sensitive dimension by one-anchor degradation test: D6_POTENTIAL_IMPACT_BLAST_RADIUS
+S02: D5.2=MISSING; final action INVESTIGATE — EVIDENCE_GAP; excluded from numeric cohort.
+Interpretation: post-adjudication baseline consistency is not independent model validation.
+MISSING remains fully unknown (0..100); DEGRADED uses an explicit one-anchor interval around the nominal score.
+Category sensitivity is a counterfactual category-envelope measure, not proof of real-world causation.
+Evidence-only MSE treats ASSUMED_NORMAL signals as unknown; assumption-inclusive MSE may retain them but does not make them verified evidence.
+One-at-a-time INCORRECT_UNDETECTED perturbations: 235
+Incorrect under-reporting runs: 117
+Incorrect over-reporting runs: 118
+Incorrect-evidence category changes: 51
+Incorrect-evidence false-reassurance outcomes: 27
+Incorrect-evidence unnecessary-escalation outcomes: 24
+Most decision-sensitive incorrect-evidence signal: D6.1
+Most decision-sensitive incorrect-evidence dimension: D6_POTENTIAL_IMPACT_BLAST_RADIUS

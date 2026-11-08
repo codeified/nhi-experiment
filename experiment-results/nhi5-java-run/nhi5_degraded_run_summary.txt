@@ -1,0 +1,15 @@
+NHI5 DEGRADED-EVIDENCE EXPERIMENT SUMMARY
+Treatment: one-at-a-time, one-anchor uncertainty (nominal score ±25; bounded to 0..100).
+Eligible SCENARIO_SUPPORTED signal degradations: 130
+Category-sensitive degradation runs: 51
+Category-stable degradation runs: 79
+Category-sensitive degradation rate: 39.2%
+Runs with a possible category downgrade: 27
+Runs with a possible category escalation: 24
+Average possible category range width: 0.39
+Maximum possible category range width: 1
+Most sensitive signal: D6.1 (23/29, 79.3%)
+Most sensitive parent dimension: D6_POTENTIAL_IMPACT_BLAST_RADIUS (28/58, 48.3%)
+S02 is excluded from this perturbation cohort because it already has a pre-existing missing-evidence gap.
+A DEGRADED input remains non-complete and retains the separate INVESTIGATE — EVIDENCE_GAP action.
+The ±25 interval is a controlled one-anchor sensitivity assumption, not an empirical error distribution.

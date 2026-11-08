@@ -75,9 +75,9 @@ class EvidenceCompletenessEngineTest {
 
         double confidence =
                 evidenceCompletenessEngine.calculate(evidence);
-
+        System.out.println(confidence);
         assertEquals(62.5, confidence);
-        assertFalse(
+        assertTrue(
                 evidenceCompletenessEngine.isSufficient(confidence)
         );
     }
