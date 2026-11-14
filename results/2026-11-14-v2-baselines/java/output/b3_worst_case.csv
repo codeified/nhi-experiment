@@ -1,0 +1,121 @@
+arm,variant,scenarioId,level,levelLabel,decision,actionText,r11Applied,equalsV3HighHalf
+arm1,B3,S01,1,Low,MONITOR_REMEDIATE,Fix in the normal backlog,false,true
+arm1,B3,S02,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm1,B3,S03,3,High,HIGH,"Fix now, with a named owner",false,true
+arm1,B3,S04,4,Very high,CRITICAL,"Contain now, then fix",true,true
+arm1,B3,S05,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm1,B3,S06,3,High,HIGH,"Fix now, with a named owner",false,true
+arm1,B3,S07,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm1,B3,S08,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm1,B3,S09,3,High,HIGH,"Fix now, with a named owner",false,true
+arm1,B3,S10,3,High,HIGH,"Fix now, with a named owner",false,true
+arm1,B3,S11,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm1,B3,S12,3,High,HIGH,"Fix now, with a named owner",false,true
+arm1,B3,S13,3,High,HIGH,"Fix now, with a named owner",false,true
+arm1,B3,S14,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm1,B3,S15,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm1,B3,S16,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm1,B3,S17,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm1,B3,S18,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm1,B3,S19,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm1,B3,S20,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm1,B3,S21,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm1,B3,S22,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm1,B3,S23,3,High,HIGH,"Fix now, with a named owner",false,true
+arm1,B3,S24,2,Moderate,INVESTIGATE,Investigate within days,false,true
+arm1,B3,S25,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm1,B3,S26,3,High,HIGH,"Review now, with a named owner: confirm the access is needed, scoped and monitored",false,true
+arm1,B3,S27,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm1,B3,S28,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm1,B3,S29,1,Low,MONITOR_REMEDIATE,Fix in the normal backlog,false,true
+arm1,B3,S30,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm2,B3,S01,2,Moderate,INVESTIGATE,Investigate within days,false,true
+arm2,B3,S02,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm2,B3,S03,3,High,HIGH,"Fix now, with a named owner",false,true
+arm2,B3,S04,4,Very high,CRITICAL,"Contain now, then fix",true,true
+arm2,B3,S05,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm2,B3,S06,3,High,HIGH,"Fix now, with a named owner",false,true
+arm2,B3,S07,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm2,B3,S08,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm2,B3,S09,3,High,HIGH,"Fix now, with a named owner",false,true
+arm2,B3,S10,3,High,HIGH,"Fix now, with a named owner",false,true
+arm2,B3,S11,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm2,B3,S12,3,High,HIGH,"Fix now, with a named owner",false,true
+arm2,B3,S13,3,High,HIGH,"Fix now, with a named owner",false,true
+arm2,B3,S14,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm2,B3,S15,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm2,B3,S16,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm2,B3,S17,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm2,B3,S18,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm2,B3,S19,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm2,B3,S20,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm2,B3,S21,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm2,B3,S22,4,Very high,CRITICAL,"Contain now, then fix",false,true
+arm2,B3,S23,3,High,HIGH,"Fix now, with a named owner",false,true
+arm2,B3,S24,2,Moderate,INVESTIGATE,Investigate within days,false,true
+arm2,B3,S25,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm2,B3,S26,3,High,HIGH,"Fix now, with a named owner",false,true
+arm2,B3,S27,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm2,B3,S28,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm2,B3,S29,1,Low,MONITOR_REMEDIATE,Fix in the normal backlog,false,true
+arm2,B3,S30,4,Very high,CRITICAL,"Fix now, as top priority",false,true
+arm1,B3-A,S01,3,High,HIGH,"Fix now, with a named owner",false,
+arm1,B3-A,S02,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S03,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S04,4,Very high,CRITICAL,"Contain now, then fix",true,
+arm1,B3-A,S05,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S06,3,High,HIGH,"Fix now, with a named owner",false,
+arm1,B3-A,S07,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S08,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S09,3,High,HIGH,"Fix now, with a named owner",false,
+arm1,B3-A,S10,3,High,HIGH,"Fix now, with a named owner",false,
+arm1,B3-A,S11,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S12,3,High,HIGH,"Fix now, with a named owner",false,
+arm1,B3-A,S13,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S14,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S15,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S16,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S17,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S18,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S19,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S20,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S21,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S22,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S23,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S24,3,High,HIGH,"Fix now, with a named owner",false,
+arm1,B3-A,S25,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S26,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S27,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S28,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm1,B3-A,S29,3,High,HIGH,"Fix now, with a named owner",false,
+arm1,B3-A,S30,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S01,3,High,HIGH,"Fix now, with a named owner",false,
+arm2,B3-A,S02,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S03,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S04,4,Very high,CRITICAL,"Contain now, then fix",true,
+arm2,B3-A,S05,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S06,3,High,HIGH,"Fix now, with a named owner",false,
+arm2,B3-A,S07,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S08,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S09,3,High,HIGH,"Fix now, with a named owner",false,
+arm2,B3-A,S10,3,High,HIGH,"Fix now, with a named owner",false,
+arm2,B3-A,S11,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S12,3,High,HIGH,"Fix now, with a named owner",false,
+arm2,B3-A,S13,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S14,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S15,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S16,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S17,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S18,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S19,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S20,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S21,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S22,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S23,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S24,3,High,HIGH,"Fix now, with a named owner",false,
+arm2,B3-A,S25,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S26,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S27,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S28,4,Very high,CRITICAL,"Contain now, then fix",false,
+arm2,B3-A,S29,3,High,HIGH,"Fix now, with a named owner",false,
+arm2,B3-A,S30,4,Very high,CRITICAL,"Contain now, then fix",false,

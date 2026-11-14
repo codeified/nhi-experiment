@@ -1,0 +1,40 @@
+{
+ "run": "2026-11-14-v2-before-after",
+ "date": "2026-11-14",
+ "status": "EXPLORATORY. Before/after comparison of saved folders for the coding-rule-v2 recode (inputs recoded after results existed). Verification of model behaviour, not validation. No model is run here.",
+ "command": "python3 -I results/2026-11-14-v2-before-after/scripts/before_after.py > results/2026-11-14-v2-before-after/before_after_stdout.txt",
+ "before_folders": [
+  "results/2026-11-11-three-model-first-pass/java/output",
+  "results/2026-11-13-coverage-completion/java/output",
+  "results/2026-11-13-unknown-rule-swap/run1-v3-unknown-rule-nhimg, run2-nhimg-unknown-rule-v3",
+  "results/2026-11-13-unknown-rule-swap-ns3-pairing/run3-v3-swap-vs-nhimg-NS3",
+  "results/2026-11-11-contract-reissue-s29/java/output (v3 detail)",
+  "results/2026-11-14-expert-agreement-v2/output (and results/2026-11-14-v2-expert-agreement/selfcheck_old_inputs for the researcher column)",
+  "results/2026-11-14-pattern-tables-and-graphs/tables",
+  "results/2026-11-14-v2-report5-protocol-all-models/java/output-old-data-before (same code, old inputs)",
+  "results/2026-11-14-v2-q67-rule-old-data/coverage (old inputs, Q67 rule; guide-based decomposition only)"
+ ],
+ "after_folders": ["results/2026-11-14-v2-baselines", "results/2026-11-14-v2-coverage-completion", "results/2026-11-14-v2-unknown-rule-swap",
+                   "results/2026-11-14-v2-v3-detail", "results/2026-11-14-v2-expert-agreement", "results/2026-11-14-v2-pattern-tables",
+                   "results/2026-11-14-v2-report5-protocol-all-models/java/output"],
+ "outputs": {
+  "before_after_counts.csv": "every count, input counts first",
+  "baseline_decisions_per_card.csv": "six models x two arms x 30 cards (guide-based has no arms and is listed under both)",
+  "baseline_decision_distribution.csv": "decision counts, gaps, cards changed (up, down)",
+  "change_rates_common_protocol.csv": "T-only decision-change and low-level-change rates per model, arm, family (unit ALL); guide-based decomposition column",
+  "mse_counts_before_after.csv": "generalised MSE counts per model, arm, target, rule",
+  "swap_cards_changed_before_after.csv": "cards whose levels / decision each swap run changed versus switch-off, before and after",
+  "expert_agreement_before_after.csv": "QWK and exact agreement with the Expert A + Expert B consensus (equal weight), plus the researcher in a separate column",
+  "pattern_classes_before_after.csv": "every pattern-class row, before and after",
+  "report5_table_before_after.csv": "Report 5 table cells (same code) on old and new inputs",
+  "note.md": "plain-language note (facts only), requested by the task"
+ },
+ "inputs_sha256": {
+  "docs/nhi-v3-reference/data/scenarios_v3_signals.json": "9bba3e7e4c154cac08d60979b78841ab2bbd824c7fb6be0d1ee0c5328a5632fd",
+  "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json": "cdf2f0087368e4b7bb7294a69007f3ec65738b4456a2830a325097a7802c1e33",
+  "scripts/before_after.py": "95082c6a098271c1e076877d749620093ec19f4cea99bb63ed05d4e0c43c3cd0"
+ },
+ "code_commit": "ddb3f10 / cd28814 (runs); data fac5b58",
+ "names": "Reviewers appear only as Expert A, Expert B and researcher.",
+ "working_tree": "dirty only in other agents' documents"
+}

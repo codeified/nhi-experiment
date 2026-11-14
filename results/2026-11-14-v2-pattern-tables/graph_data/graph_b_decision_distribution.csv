@@ -1,0 +1,12 @@
+model,arm,LOW,MONITOR_REMEDIATE,INVESTIGATE,HIGH,CRITICAL,high_or_critical,share_high_or_critical,evidence_gaps,cards,note
+v2,arm2,2,7,21,0,0,0,0.0,20,30,
+v2,arm1,3,10,17,0,0,0,0.0,16,30,
+v3,arm2,0,1,13,12,4,16,0.5333,18,30,
+weighted average,arm2,2,14,14,0,0,0,0.0,14,30,
+privilege only (reference),arm2,0,3,19,5,3,8,0.2667,18,30,
+worst case (reference),arm2,0,1,2,8,19,27,0.9,0,30,
+v3,arm1,0,2,12,12,4,16,0.5333,17,30,
+weighted average,arm1,2,14,14,0,0,0,0.0,14,30,
+privilege only (reference),arm1,1,4,17,5,3,8,0.2667,10,30,
+worst case (reference),arm1,0,2,1,8,19,27,0.9,0,30,
+guide-based,cards (first-pass),0,0,19,9,2,11,0.3667,27,30,arm-free card codes

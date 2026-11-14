@@ -1,0 +1,29 @@
+{
+ "run": "2026-11-14-v2-unknown-rule-swap",
+ "date": "2026-11-14",
+ "status": "EXPLORATORY. Inputs recoded after results existed (signal coding rule v2, docs/research/arm-coding-rule-v2.md; researcher rulings Q94-Q113). Verification of implementations and description of model behaviour on synthetic development cards S01-S30; not validation. The coder and the researcher are not blind to earlier outputs.",
+ "data_commit": "fac5b58 (new versioned input files and recode script)",
+ "code_commit": "ddb3f10 (Q67 guide-based shift rule; Report 5 table code); runner code used here is unchanged in cd28814",
+ "tests": "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -o -q clean test   # 326 tests, 0 failures, 0 errors, 0 skipped",
+ "environment": {
+  "java": "openjdk 27 (javac --release 21)",
+  "python": "Python 3.9.6"
+ },
+ "working_tree": "Code and data committed before the runs. The tree was dirty only in files owned by other agents (docs/context/STATE.md, SOURCES.md, OPEN_QUESTIONS.md, new research-modeler documents and handoffs, one docs/sources file); none is read by these runs except where listed under inputs.",
+ "absolute_paths": "Local absolute repository paths printed by the v3 runner were replaced by '<repo>' in saved stdout files.",
+ "purpose": "Unknown-rule swap runs 1-3 on the v2 inputs (appendix-only sensitivity; P-044 rulings A1-A3; run 3 pairing P-046 Proposed).",
+ "commands": [
+  "./run-three-model-java.sh results/2026-11-14-v2-unknown-rule-swap/run1-v3-unknown-rule-nhimg/java/output --data=docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json --nhimg=src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json --v3-unknown-floor=medium > .../run1-v3-unknown-rule-nhimg/java_stdout.txt",
+  "./run-three-model-java.sh results/2026-11-14-v2-unknown-rule-swap/run2-nhimg-unknown-rule-v3/java/output --data=docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json --nhimg=src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json --nhimg-unknown-factor-low=0 > .../run2-nhimg-unknown-rule-v3/java_stdout.txt",
+  "./run-three-model-java.sh results/2026-11-14-v2-unknown-rule-swap/run3-v3-swap-vs-nhimg-NS3/java/output --data=docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json --nhimg=src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json --v3-unknown-floor=medium --nhimg-variant=N-S3 > .../run3-v3-swap-vs-nhimg-NS3/java_stdout.txt"
+ ],
+ "configuration": {
+  "guide-based shift rule": "q67 (default)"
+ },
+ "before_folder": "results/2026-11-13-unknown-rule-swap (runs 1, 2) and results/2026-11-13-unknown-rule-swap-ns3-pairing (run 3)",
+ "not_done": "No separate Python cross-check of the swap runs on the v2 inputs (the earlier swap cross-check scripts read fixed input paths); the coverage cross-check covers the default configuration of every model.",
+ "inputs_sha256": {
+  "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json": "cdf2f0087368e4b7bb7294a69007f3ec65738b4456a2830a325097a7802c1e33",
+  "src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json": "7ab683d189aa4cf739da7f435316b20f10ceec8ef8192b52572ea3c8e2cbdec7"
+ }
+}

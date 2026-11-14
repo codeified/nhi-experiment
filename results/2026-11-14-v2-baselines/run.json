@@ -1,0 +1,29 @@
+{
+ "run": "2026-11-14-v2-baselines",
+ "date": "2026-11-14",
+ "status": "EXPLORATORY. Inputs recoded after results existed (signal coding rule v2, docs/research/arm-coding-rule-v2.md; researcher rulings Q94-Q113). Verification of implementations and description of model behaviour on synthetic development cards S01-S30; not validation. The coder and the researcher are not blind to earlier outputs.",
+ "data_commit": "fac5b58 (new versioned input files and recode script)",
+ "code_commit": "ddb3f10 (Q67 guide-based shift rule; Report 5 table code); runner code used here is unchanged in cd28814",
+ "tests": "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -o -q clean test   # 326 tests, 0 failures, 0 errors, 0 skipped",
+ "environment": {
+  "java": "openjdk 27 (javac --release 21)",
+  "python": "Python 3.9.6"
+ },
+ "working_tree": "Code and data committed before the runs. The tree was dirty only in files owned by other agents (docs/context/STATE.md, SOURCES.md, OPEN_QUESTIONS.md, new research-modeler documents and handoffs, one docs/sources file); none is read by these runs except where listed under inputs.",
+ "absolute_paths": "Local absolute repository paths printed by the v3 runner were replaced by '<repo>' in saved stdout files.",
+ "purpose": "Baselines on the v2 inputs: v3, weighted average (B2), guide-based (primary and pre-declared variants), privilege only (B1), worst case (B3, B3-A), plus the common perturbation protocol for v3, weighted average and guide-based (three-model runner, default options). The v2 model's baseline is in results/2026-11-14-v2-coverage-completion (v2_baseline.csv, decision_distribution_all_models.csv covers all six models).",
+ "command": "./run-three-model-java.sh results/2026-11-14-v2-baselines/java/output --data=docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json --nhimg=src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json > results/2026-11-14-v2-baselines/java_stdout.txt",
+ "configuration": {
+  "v3": "matrix=tailored cap=75 floor=on bound=on; unknown-rule floor none",
+  "guide-based": "primary, unknownFactorLow 3; shift rule q67 (default)",
+  "arms": [
+   "arm2",
+   "arm1"
+  ]
+ },
+ "before_folder": "results/2026-11-11-three-model-first-pass (old inputs, legacy guide shift rule)",
+ "inputs_sha256": {
+  "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json": "cdf2f0087368e4b7bb7294a69007f3ec65738b4456a2830a325097a7802c1e33",
+  "src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json": "7ab683d189aa4cf739da7f435316b20f10ceec8ef8192b52572ea3c8e2cbdec7"
+ }
+}

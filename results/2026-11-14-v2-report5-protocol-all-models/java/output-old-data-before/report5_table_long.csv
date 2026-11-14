@@ -1,0 +1,695 @@
+measure,model,configuration,arm,cardSet,k,n,rate,ciLow,ciHigh,up,down,status,note
+card set,report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),29,30,0.9667,,,,,,29 of 30 (S02 out)
+baseline: resolved (low level = high level),report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),29,29,1,,,,,,"29/29 match expected action (S02 unresolved); consistency, not validation"
+Missing: category-sensitive,report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),94,130,0.7231,,,,,,five-anchor envelope
+"Missing: decision changed (up, down)",report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),106,130,0.8154,,,9,97,,"own policy (any uncertainty -> INVESTIGATE - EVIDENCE_GAP, read as INVESTIGATE); not comparable"
+Degraded: category-sensitive,report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),51,130,0.3923,,,,,,
+"Degraded: decision changed (up, down)",report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),106,130,0.8154,,,9,97,,"own policy (any uncertainty -> INVESTIGATE - EVIDENCE_GAP, read as INVESTIGATE); not comparable"
+Incorrect: category changed,report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),51,235,0.217,,,,,,
+of which under-reporting: false reassurance,report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),27,117,0.2308,,,,,,
+of which over-reporting: unnecessary escalation,report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),24,118,0.2034,,,,,,
+opposite-direction shifts (review),report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),0,235,0,,,,,,
+"Incorrect: decision changed (up, down)",report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),51,235,0.217,,,24,27,,"own policy (any uncertainty -> INVESTIGATE - EVIDENCE_GAP, read as INVESTIGATE); not comparable"
+"MSE priority floor, evidence only",report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),29,29,1,,,,,,mean size over achievable incl. size 0 1.90
+"MSE exact category, evidence only",report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),14,29,0.4828,,,,,,mean size over achievable incl. size 0 2.50
+Missing: rows not in rates (NO / DG / skipped),report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),0,,,,,,,,none
+Degraded: rows not in rates (NO / DG / skipped),report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),0,,,,,,,,none
+Incorrect: rows not in rates (NO / DG / skipped),report5-reference,"Report 5 model (Arm 0), own data and policy; saved run experiment-results/nhi5-java-run",own data,own (29 complete cards),0,,,,,,,,none
+card set,v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,30,,,,,,,,complete 14 / gap 16
+baseline: resolved (low level = high level),v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,16,30,0.5333,,,,,,
+baseline: v3 equals expected outputs,v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,30,30,1,,,,,,verification against the reference code's outputs (docs/nhi-v3-reference/data/expected_outputs.json)
+Missing: category-sensitive,v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,84,114,0.7368,0.6212,0.8426,,,,
+of which the baseline was already a range (sensitive by construction),v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,37,114,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,35,114,0.307,0.181,0.4341,7,28,,
+Missing: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,0,114,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,66,114,0.5789,0.4524,0.7238,,,,
+of which the baseline was already a range (sensitive by construction),v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,37,114,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,24,114,0.2105,0.1154,0.3125,2,22,,
+Degraded: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,0,114,,,,,,,NO 0; DG 0
+Incorrect: category changed,v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,44,199,0.2211,0.1709,0.2718,,,,
+of which under-reporting: false reassurance,v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,30,99,0.303,0.1978,0.413,,,,
+of which over-reporting: unnecessary escalation,v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,14,100,0.14,0.0707,0.2211,,,,
+opposite-direction shifts (review),v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,0,199,,,,,,,
+point baseline became a range (listed),v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,2,199,,,,,,,S26 D4.2 -25; S27 D6.1 -25
+"Incorrect: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,36,199,0.1809,0.1274,0.2337,8,28,,
+Incorrect: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,0,199,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,16,16,1,,,,,,eligible (own no-gap cards) 16; achievable 16; mean size over achievable incl. size 0 2.3125; trivial 0; not achievable 0; mean selectable units 4.8125; not comparable across columns
+"MSE exact category, evidence only",v3,matrix=tailored cap=75 floor=on bound=on,arm1,all,7,16,0.4375,,,,,,eligible (own no-gap cards) 16; achievable 7; mean size over achievable incl. size 0 3.1429; trivial 0; not achievable 9; mean selectable units 4.8125; not comparable across columns
+card set,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,30,,,,,,,,complete 14 / gap 16; guide-based split by the signal-model inputs of this arm
+baseline: resolved (low level = high level),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,3,30,0.1,,,,,,
+Missing: category-sensitive,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,98,106,0.9245,,,,,,counts only
+of which the baseline was already a range (sensitive by construction),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,92,106,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,24,106,0.2264,,,3,21,,
+Missing: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,0,106,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,98,109,0.8991,,,,,,counts only
+of which the baseline was already a range (sensitive by construction),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,96,109,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,12,109,0.1101,,,0,12,,
+Degraded: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,0,109,,,,,,,NO 0; DG 0
+Incorrect: category changed,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,31,167,0.1856,,,,,,counts only
+of which under-reporting: false reassurance,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,22,93,0.2366,,,,,,
+of which over-reporting: unnecessary escalation,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,9,74,0.1216,,,,,,
+opposite-direction shifts (review),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,0,167,,,,,,,
+point baseline became a range (listed),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,2,167,,,,,,,S06 W -2; S06 C -2
+"Incorrect: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,16,167,0.0958,,,4,12,,
+Incorrect: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,51,218,,,,,,,"NO 0; DG 0; skipped (full 2-point step does not fit, Q67) 51"
+"MSE priority floor, evidence only",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,3,3,1,,,,,,"eligible (own no-gap cards) 3; achievable 3; mean size over achievable incl. size 0 1.3333; trivial 0; not achievable 0; mean selectable units 4.6667; not comparable across columns; companion N-S2 (unknown low 0): 3/3, mean 2"
+"MSE exact category, evidence only",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,all,3,3,1,,,,,,"eligible (own no-gap cards) 3; achievable 3; mean size over achievable incl. size 0 2.3333; trivial 0; not achievable 0; mean selectable units 4.6667; not comparable across columns; companion N-S2 (unknown low 0): 3/3, mean 2.6667"
+card set,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,30,,,,,,,,complete 14 / gap 16
+baseline: resolved (low level = high level),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,17,30,0.5667,,,,,,
+Missing: category-sensitive,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,77,114,0.6754,0.5496,0.8137,,,,
+of which the baseline was already a range (sensitive by construction),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,33,114,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,40,114,0.3509,0.2286,0.4783,40,0,,
+Missing: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,0,114,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,47,114,0.4123,0.2576,0.6061,,,,
+of which the baseline was already a range (sensitive by construction),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,33,114,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,14,114,0.1228,0.0412,0.2281,14,0,,
+Degraded: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,0,114,,,,,,,NO 0; DG 0
+Incorrect: category changed,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,18,199,0.0905,0.0396,0.1539,,,,
+of which under-reporting: false reassurance,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,8,99,0.0808,0.0097,0.1778,,,,
+of which over-reporting: unnecessary escalation,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,10,100,0.1,0.028,0.1978,,,,
+opposite-direction shifts (review),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,0,199,,,,,,,
+point baseline became a range (listed),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,8,199,,,,,,,S04 D1.3 +25; S04 D6.1 +25; S11 D3.1 -25; S11 D6.1 -25; S11 D6.2 -25; S26 D4.2 -25; S26 D6.1 -25; S26 D6.2 -25
+"Incorrect: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,18,199,0.0905,0.041,0.1534,13,5,,
+Incorrect: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,0,199,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,17,17,1,,,,,,eligible (own no-gap cards) 17; achievable 17; mean size over achievable incl. size 0 2.1765; trivial 4; not achievable 0; mean selectable units 4.7647; not comparable across columns
+"MSE exact category, evidence only",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,all,0,17,0,,,,,,eligible (own no-gap cards) 17; achievable 0; mean size over achievable incl. size 0 n/a; trivial 0; not achievable 17; mean selectable units 4.7647; not comparable across columns
+card set,weighted-average,B2 equal-dimension weights,arm1,all,30,,,,,,,,complete 14 / gap 16
+baseline: resolved (low level = high level),weighted-average,B2 equal-dimension weights,arm1,all,17,30,0.5667,,,,,,
+Missing: category-sensitive,weighted-average,B2 equal-dimension weights,arm1,all,59,114,0.5175,0.3707,0.6848,,,,
+of which the baseline was already a range (sensitive by construction),weighted-average,B2 equal-dimension weights,arm1,all,32,114,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm1,all,27,114,0.2368,0.1228,0.3645,27,0,,
+Missing: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm1,all,0,114,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,weighted-average,B2 equal-dimension weights,arm1,all,45,114,0.3947,0.24,0.5814,,,,
+of which the baseline was already a range (sensitive by construction),weighted-average,B2 equal-dimension weights,arm1,all,32,114,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm1,all,13,114,0.114,0.0096,0.2411,13,0,,
+Degraded: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm1,all,0,114,,,,,,,NO 0; DG 0
+Incorrect: category changed,weighted-average,B2 equal-dimension weights,arm1,all,16,199,0.0804,0.0206,0.1524,,,,
+of which under-reporting: false reassurance,weighted-average,B2 equal-dimension weights,arm1,all,7,99,0.0707,0,0.1829,,,,
+of which over-reporting: unnecessary escalation,weighted-average,B2 equal-dimension weights,arm1,all,9,100,0.09,0.0098,0.2105,,,,
+opposite-direction shifts (review),weighted-average,B2 equal-dimension weights,arm1,all,0,199,,,,,,,
+point baseline became a range (listed),weighted-average,B2 equal-dimension weights,arm1,all,3,199,,,,,,,S26 D4.2 -25; S26 D6.1 -25; S26 D6.2 -25
+"Incorrect: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm1,all,19,199,0.0955,0.0311,0.169,9,10,,
+Incorrect: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm1,all,0,199,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",weighted-average,B2 equal-dimension weights,arm1,all,17,17,1,,,,,,eligible (own no-gap cards) 17; achievable 17; mean size over achievable incl. size 0 2.2941; trivial 3; not achievable 0; mean selectable units 4.8824; not comparable across columns
+"MSE exact category, evidence only",weighted-average,B2 equal-dimension weights,arm1,all,0,17,0,,,,,,eligible (own no-gap cards) 17; achievable 0; mean size over achievable incl. size 0 n/a; trivial 0; not achievable 17; mean selectable units 4.8824; not comparable across columns
+card set,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,30,,,,,,,,complete 14 / gap 16
+baseline: resolved (low level = high level),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,22,30,0.7333,,,,,,
+Missing: category-sensitive,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,30,33,0.9091,0.8108,1,,,,
+of which the baseline was already a range (sensitive by construction),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,2,33,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,13,33,0.3939,0.2,0.5882,8,5,,
+Missing: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,81,114,,,,,,,NO 81; DG 0
+Degraded: category-sensitive,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,27,33,0.8182,0.7059,0.9333,,,,
+of which the baseline was already a range (sensitive by construction),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,2,33,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,11,33,0.3333,0.1724,0.5,6,5,,
+Degraded: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,81,114,,,,,,,NO 81; DG 0
+Incorrect: category changed,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,36,60,0.6,0.5217,0.6981,,,,
+of which under-reporting: false reassurance,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,12,30,0.4,0.2353,0.6071,,,,
+of which over-reporting: unnecessary escalation,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,24,30,0.8,0.6552,0.931,,,,
+opposite-direction shifts (review),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,0,60,,,,,,,
+point baseline became a range (listed),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,0,60,,,,,,,
+"Incorrect: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,34,60,0.5667,0.4833,0.661,23,11,,
+Incorrect: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,139,199,,,,,,,NO 139; DG 0
+"MSE priority floor, evidence only",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,22,22,1,,,,,,eligible (own no-gap cards) 22; achievable 22; mean size over achievable incl. size 0 0.8182; trivial 4; not achievable 0; mean selectable units 4.3636; not comparable across columns
+"MSE exact category, evidence only",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,all,4,22,0.1818,,,,,,eligible (own no-gap cards) 22; achievable 4; mean size over achievable incl. size 0 1.25; trivial 0; not achievable 18; mean selectable units 4.3636; not comparable across columns
+card set,worst-case,B3 (v3 high vector),arm1,all,30,,,,,,,,complete 14 / gap 16
+baseline: resolved (low level = high level),worst-case,B3 (v3 high vector),arm1,all,30,30,1,,,,,,single level by construction
+Missing: category-sensitive,worst-case,B3 (v3 high vector),arm1,all,,114,,,,,,NA,not applicable: worst case has a single level
+"Missing: decision changed (up, down)",worst-case,B3 (v3 high vector),arm1,all,29,114,0.2544,0.1154,0.4016,29,0,,
+Missing: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm1,all,0,114,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,worst-case,B3 (v3 high vector),arm1,all,,12,,,,,,NA,not applicable: worst case has a single level; T only where the capability rule can act (section 1a item 5)
+"Degraded: decision changed (up, down)",worst-case,B3 (v3 high vector),arm1,all,0,12,0,,,0,0,,fewer than 8 cards: counts only
+Degraded: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm1,all,102,114,,,,,,,NO 0; DG 102
+Incorrect: category changed,worst-case,B3 (v3 high vector),arm1,all,44,199,0.2211,0.1667,0.2788,,,,
+of which under-reporting: false reassurance,worst-case,B3 (v3 high vector),arm1,all,35,99,0.3535,0.25,0.4588,,,,
+of which over-reporting: unnecessary escalation,worst-case,B3 (v3 high vector),arm1,all,9,100,0.09,0.0283,0.1648,,,,
+opposite-direction shifts (review),worst-case,B3 (v3 high vector),arm1,all,0,199,,,,,,,
+point baseline became a range (listed),worst-case,B3 (v3 high vector),arm1,all,0,199,,,,,,,
+"Incorrect: decision changed (up, down)",worst-case,B3 (v3 high vector),arm1,all,44,199,0.2211,0.1667,0.2788,9,35,,
+Incorrect: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm1,all,0,199,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",worst-case,B3 (v3 high vector),arm1,all,30,30,1,,,,,,eligible (own no-gap cards) 30; achievable 30; mean size over achievable incl. size 0 0; trivial 30; not achievable 0; mean selectable units 3.9; not comparable across columns; trivial by construction where the card is eligible
+"MSE exact category, evidence only",worst-case,B3 (v3 high vector),arm1,all,17,30,0.5667,,,,,,eligible (own no-gap cards) 30; achievable 17; mean size over achievable incl. size 0 0.4706; trivial 13; not achievable 13; mean selectable units 3.9; not comparable across columns
+card set,v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,14,,,,,,,,complete 14 / gap 0
+baseline: resolved (low level = high level),v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,14,14,1,,,,,,
+baseline: v3 equals expected outputs,v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,14,14,1,,,,,,verification against the reference code's outputs (docs/nhi-v3-reference/data/expected_outputs.json)
+Missing: category-sensitive,v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,43,72,0.5972,0.4412,0.72,,,,
+of which the baseline was already a range (sensitive by construction),v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,0,72,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,30,72,0.4167,0.2533,0.5811,7,23,,
+Missing: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,0,72,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,26,72,0.3611,0.2558,0.4839,,,,
+of which the baseline was already a range (sensitive by construction),v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,0,72,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,20,72,0.2778,0.1486,0.4286,2,18,,
+Degraded: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,0,72,,,,,,,NO 0; DG 0
+Incorrect: category changed,v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,27,124,0.2177,0.1503,0.287,,,,
+of which under-reporting: false reassurance,v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,21,60,0.35,0.2063,0.5,,,,
+of which over-reporting: unnecessary escalation,v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,6,64,0.0938,0.0156,0.194,,,,
+opposite-direction shifts (review),v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,0,124,,,,,,,
+point baseline became a range (listed),v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,0,124,,,,,,,
+"Incorrect: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,27,124,0.2177,0.1503,0.287,6,21,,
+Incorrect: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,0,124,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,14,14,1,,,,,,eligible (own no-gap cards) 14; achievable 14; mean size over achievable incl. size 0 2.3571; trivial 0; not achievable 0; mean selectable units 5.1429; not comparable across columns
+"MSE exact category, evidence only",v3,matrix=tailored cap=75 floor=on bound=on,arm1,complete,7,14,0.5,,,,,,eligible (own no-gap cards) 14; achievable 7; mean size over achievable incl. size 0 3.1429; trivial 0; not achievable 7; mean selectable units 5.1429; not comparable across columns
+card set,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,14,,,,,,,,complete 14 / gap 0; guide-based split by the signal-model inputs of this arm
+baseline: resolved (low level = high level),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,1,14,0.0714,,,,,,
+Missing: category-sensitive,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,56,58,0.9655,,,,,,counts only
+of which the baseline was already a range (sensitive by construction),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,52,58,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,19,58,0.3276,,,2,17,,
+Missing: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,0,58,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,57,62,0.9194,,,,,,counts only
+of which the baseline was already a range (sensitive by construction),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,55,62,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,12,62,0.1935,,,0,12,,
+Degraded: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,0,62,,,,,,,NO 0; DG 0
+Incorrect: category changed,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,20,89,0.2247,,,,,,counts only
+of which under-reporting: false reassurance,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,15,48,0.3125,,,,,,
+of which over-reporting: unnecessary escalation,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,5,41,0.122,,,,,,
+opposite-direction shifts (review),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,0,89,,,,,,,
+point baseline became a range (listed),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,2,89,,,,,,,S06 W -2; S06 C -2
+"Incorrect: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,14,89,0.1573,,,2,12,,
+Incorrect: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,35,124,,,,,,,"NO 0; DG 0; skipped (full 2-point step does not fit, Q67) 35"
+"MSE priority floor, evidence only",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,1,1,1,,,,,,"eligible (own no-gap cards) 1; achievable 1; mean size over achievable incl. size 0 2; trivial 0; not achievable 0; mean selectable units 6; not comparable across columns; companion N-S2 (unknown low 0): 1/1, mean 4"
+"MSE exact category, evidence only",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,complete,1,1,1,,,,,,"eligible (own no-gap cards) 1; achievable 1; mean size over achievable incl. size 0 5; trivial 0; not achievable 0; mean selectable units 6; not comparable across columns; companion N-S2 (unknown low 0): 1/1, mean 6"
+card set,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,14,,,,,,,,complete 14 / gap 0
+baseline: resolved (low level = high level),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,14,14,1,,,,,,
+Missing: category-sensitive,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,35,72,0.4861,0.3521,0.6302,,,,
+of which the baseline was already a range (sensitive by construction),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,0,72,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,31,72,0.4306,0.2933,0.5821,31,0,,
+Missing: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,0,72,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,6,72,0.0833,0.013,0.194,,,,
+of which the baseline was already a range (sensitive by construction),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,0,72,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,6,72,0.0833,0.013,0.194,6,0,,
+Degraded: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,0,72,,,,,,,NO 0; DG 0
+Incorrect: category changed,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,6,124,0.0484,0.0075,0.114,,,,
+of which under-reporting: false reassurance,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,1,60,0.0167,0,0.0536,,,,
+of which over-reporting: unnecessary escalation,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,5,64,0.0781,0,0.2031,,,,
+opposite-direction shifts (review),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,0,124,,,,,,,
+point baseline became a range (listed),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,0,124,,,,,,,
+"Incorrect: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,6,124,0.0484,0.0075,0.114,5,1,,
+Incorrect: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,0,124,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,14,14,1,,,,,,eligible (own no-gap cards) 14; achievable 14; mean size over achievable incl. size 0 2.2143; trivial 3; not achievable 0; mean selectable units 5.1429; not comparable across columns
+"MSE exact category, evidence only",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,complete,0,14,0,,,,,,eligible (own no-gap cards) 14; achievable 0; mean size over achievable incl. size 0 n/a; trivial 0; not achievable 14; mean selectable units 5.1429; not comparable across columns
+card set,weighted-average,B2 equal-dimension weights,arm1,complete,14,,,,,,,,complete 14 / gap 0
+baseline: resolved (low level = high level),weighted-average,B2 equal-dimension weights,arm1,complete,14,14,1,,,,,,
+Missing: category-sensitive,weighted-average,B2 equal-dimension weights,arm1,complete,20,72,0.2778,0.1324,0.4516,,,,
+of which the baseline was already a range (sensitive by construction),weighted-average,B2 equal-dimension weights,arm1,complete,0,72,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm1,complete,20,72,0.2778,0.1324,0.4516,20,0,,
+Missing: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm1,complete,0,72,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,weighted-average,B2 equal-dimension weights,arm1,complete,10,72,0.1389,0,0.3108,,,,
+of which the baseline was already a range (sensitive by construction),weighted-average,B2 equal-dimension weights,arm1,complete,0,72,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm1,complete,10,72,0.1389,0,0.3108,10,0,,
+Degraded: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm1,complete,0,72,,,,,,,NO 0; DG 0
+Incorrect: category changed,weighted-average,B2 equal-dimension weights,arm1,complete,10,124,0.0806,0,0.178,,,,
+of which under-reporting: false reassurance,weighted-average,B2 equal-dimension weights,arm1,complete,4,60,0.0667,0,0.2182,,,,
+of which over-reporting: unnecessary escalation,weighted-average,B2 equal-dimension weights,arm1,complete,6,64,0.0938,0,0.2712,,,,
+opposite-direction shifts (review),weighted-average,B2 equal-dimension weights,arm1,complete,0,124,,,,,,,
+point baseline became a range (listed),weighted-average,B2 equal-dimension weights,arm1,complete,0,124,,,,,,,
+"Incorrect: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm1,complete,10,124,0.0806,0,0.178,6,4,,
+Incorrect: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm1,complete,0,124,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",weighted-average,B2 equal-dimension weights,arm1,complete,14,14,1,,,,,,eligible (own no-gap cards) 14; achievable 14; mean size over achievable incl. size 0 2.1429; trivial 3; not achievable 0; mean selectable units 5.1429; not comparable across columns
+"MSE exact category, evidence only",weighted-average,B2 equal-dimension weights,arm1,complete,0,14,0,,,,,,eligible (own no-gap cards) 14; achievable 0; mean size over achievable incl. size 0 n/a; trivial 0; not achievable 14; mean selectable units 5.1429; not comparable across columns
+card set,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,14,,,,,,,,complete 14 / gap 0
+baseline: resolved (low level = high level),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,14,14,1,,,,,,
+Missing: category-sensitive,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,23,25,0.92,0.8077,1,,,,
+of which the baseline was already a range (sensitive by construction),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,0,25,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,9,25,0.36,0.1429,0.5833,6,3,,
+Missing: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,47,72,,,,,,,NO 47; DG 0
+Degraded: category-sensitive,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,21,25,0.84,0.7083,0.96,,,,
+of which the baseline was already a range (sensitive by construction),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,0,25,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,8,25,0.32,0.125,0.52,5,3,,
+Degraded: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,47,72,,,,,,,NO 47; DG 0
+Incorrect: category changed,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,26,46,0.5652,0.4898,0.6667,,,,
+of which under-reporting: false reassurance,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,7,23,0.3043,0.12,0.5268,,,,
+of which over-reporting: unnecessary escalation,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,19,23,0.8261,0.65,0.9583,,,,
+opposite-direction shifts (review),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,0,46,,,,,,,
+point baseline became a range (listed),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,0,46,,,,,,,
+"Incorrect: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,26,46,0.5652,0.4898,0.6667,19,7,,
+Incorrect: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,78,124,,,,,,,NO 78; DG 0
+"MSE priority floor, evidence only",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,14,14,1,,,,,,eligible (own no-gap cards) 14; achievable 14; mean size over achievable incl. size 0 1; trivial 0; not achievable 0; mean selectable units 5.1429; not comparable across columns
+"MSE exact category, evidence only",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,complete,3,14,0.2143,,,,,,eligible (own no-gap cards) 14; achievable 3; mean size over achievable incl. size 0 1.3333; trivial 0; not achievable 11; mean selectable units 5.1429; not comparable across columns
+card set,worst-case,B3 (v3 high vector),arm1,complete,14,,,,,,,,complete 14 / gap 0
+baseline: resolved (low level = high level),worst-case,B3 (v3 high vector),arm1,complete,14,14,1,,,,,,single level by construction
+Missing: category-sensitive,worst-case,B3 (v3 high vector),arm1,complete,,72,,,,,,NA,not applicable: worst case has a single level
+"Missing: decision changed (up, down)",worst-case,B3 (v3 high vector),arm1,complete,21,72,0.2917,0.0952,0.481,21,0,,
+Missing: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm1,complete,0,72,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,worst-case,B3 (v3 high vector),arm1,complete,,0,,,,,,NA,not applicable: worst case has a single level; T only where the capability rule can act (section 1a item 5)
+"Degraded: decision changed (up, down)",worst-case,B3 (v3 high vector),arm1,complete,0,0,,,,0,0,no tested rows,
+Degraded: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm1,complete,72,72,,,,,,,NO 0; DG 72
+Incorrect: category changed,worst-case,B3 (v3 high vector),arm1,complete,27,124,0.2177,0.1503,0.287,,,,
+of which under-reporting: false reassurance,worst-case,B3 (v3 high vector),arm1,complete,21,60,0.35,0.2063,0.5,,,,
+of which over-reporting: unnecessary escalation,worst-case,B3 (v3 high vector),arm1,complete,6,64,0.0938,0.0156,0.194,,,,
+opposite-direction shifts (review),worst-case,B3 (v3 high vector),arm1,complete,0,124,,,,,,,
+point baseline became a range (listed),worst-case,B3 (v3 high vector),arm1,complete,0,124,,,,,,,
+"Incorrect: decision changed (up, down)",worst-case,B3 (v3 high vector),arm1,complete,27,124,0.2177,0.1503,0.287,6,21,,
+Incorrect: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm1,complete,0,124,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",worst-case,B3 (v3 high vector),arm1,complete,14,14,1,,,,,,eligible (own no-gap cards) 14; achievable 14; mean size over achievable incl. size 0 0; trivial 14; not achievable 0; mean selectable units 5.1429; not comparable across columns; trivial by construction where the card is eligible
+"MSE exact category, evidence only",worst-case,B3 (v3 high vector),arm1,complete,7,14,0.5,,,,,,eligible (own no-gap cards) 14; achievable 7; mean size over achievable incl. size 0 0.8571; trivial 4; not achievable 7; mean selectable units 5.1429; not comparable across columns
+card set,v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,16,,,,,,,,complete 0 / gap 16
+baseline: resolved (low level = high level),v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,2,16,0.125,,,,,,
+baseline: v3 equals expected outputs,v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,16,16,1,,,,,,verification against the reference code's outputs (docs/nhi-v3-reference/data/expected_outputs.json)
+Missing: category-sensitive,v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,41,42,0.9762,0.925,1,,,,
+of which the baseline was already a range (sensitive by construction),v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,37,42,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,5,42,0.119,0,0.2703,0,5,,
+Missing: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,0,42,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,40,42,0.9524,0.878,1,,,,
+of which the baseline was already a range (sensitive by construction),v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,37,42,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,4,42,0.0952,0,0.2174,0,4,,
+Degraded: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,0,42,,,,,,,NO 0; DG 0
+Incorrect: category changed,v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,17,75,0.2267,0.1571,0.3,,,,
+of which under-reporting: false reassurance,v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,9,39,0.2308,0.0952,0.3864,,,,
+of which over-reporting: unnecessary escalation,v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,8,36,0.2222,0.1025,0.3529,,,,
+opposite-direction shifts (review),v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,0,75,,,,,,,
+point baseline became a range (listed),v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,2,75,,,,,,,S26 D4.2 -25; S27 D6.1 -25
+"Incorrect: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,9,75,0.12,0.0441,0.1928,2,7,,
+Incorrect: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,0,75,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,2,2,1,,,,,,eligible (own no-gap cards) 2; achievable 2; mean size over achievable incl. size 0 2; trivial 0; not achievable 0; mean selectable units 2.5; not comparable across columns
+"MSE exact category, evidence only",v3,matrix=tailored cap=75 floor=on bound=on,arm1,gap,0,2,0,,,,,,eligible (own no-gap cards) 2; achievable 0; mean size over achievable incl. size 0 n/a; trivial 0; not achievable 2; mean selectable units 2.5; not comparable across columns
+card set,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,16,,,,,,,,complete 0 / gap 16; guide-based split by the signal-model inputs of this arm
+baseline: resolved (low level = high level),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,2,16,0.125,,,,,,
+Missing: category-sensitive,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,42,48,0.875,,,,,,counts only
+of which the baseline was already a range (sensitive by construction),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,40,48,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,5,48,0.1042,,,1,4,,
+Missing: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,0,48,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,41,47,0.8723,,,,,,counts only
+of which the baseline was already a range (sensitive by construction),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,41,47,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,0,47,0,,,0,0,,
+Degraded: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,0,47,,,,,,,NO 0; DG 0
+Incorrect: category changed,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,11,78,0.141,,,,,,counts only
+of which under-reporting: false reassurance,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,7,45,0.1556,,,,,,
+of which over-reporting: unnecessary escalation,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,4,33,0.1212,,,,,,
+opposite-direction shifts (review),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,0,78,,,,,,,
+point baseline became a range (listed),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,0,78,,,,,,,
+"Incorrect: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,2,78,0.0256,,,2,0,,
+Incorrect: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,16,94,,,,,,,"NO 0; DG 0; skipped (full 2-point step does not fit, Q67) 16"
+"MSE priority floor, evidence only",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,2,2,1,,,,,,"eligible (own no-gap cards) 2; achievable 2; mean size over achievable incl. size 0 1; trivial 0; not achievable 0; mean selectable units 4; not comparable across columns; companion N-S2 (unknown low 0): 2/2, mean 1"
+"MSE exact category, evidence only",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm1,gap,2,2,1,,,,,,"eligible (own no-gap cards) 2; achievable 2; mean size over achievable incl. size 0 1; trivial 0; not achievable 0; mean selectable units 4; not comparable across columns; companion N-S2 (unknown low 0): 2/2, mean 1"
+card set,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,16,,,,,,,,complete 0 / gap 16
+baseline: resolved (low level = high level),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,3,16,0.1875,,,,,,
+Missing: category-sensitive,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,42,42,1,1,1,,,,zero-width interval
+of which the baseline was already a range (sensitive by construction),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,33,42,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,9,42,0.2143,0,0.45,9,0,,
+Missing: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,0,42,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,41,42,0.9762,0.925,1,,,,
+of which the baseline was already a range (sensitive by construction),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,33,42,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,8,42,0.1905,0,0.4043,8,0,,
+Degraded: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,0,42,,,,,,,NO 0; DG 0
+Incorrect: category changed,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,12,75,0.16,0.0597,0.2674,,,,
+of which under-reporting: false reassurance,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,7,39,0.1795,0,0.3913,,,,
+of which over-reporting: unnecessary escalation,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,5,36,0.1389,0,0.2942,,,,
+opposite-direction shifts (review),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,0,75,,,,,,,
+point baseline became a range (listed),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,8,75,,,,,,,S04 D1.3 +25; S04 D6.1 +25; S11 D3.1 -25; S11 D6.1 -25; S11 D6.2 -25; S26 D4.2 -25; S26 D6.1 -25; S26 D6.2 -25
+"Incorrect: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,12,75,0.16,0.0588,0.2676,8,4,,
+Incorrect: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,0,75,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,3,3,1,,,,,,eligible (own no-gap cards) 3; achievable 3; mean size over achievable incl. size 0 2; trivial 1; not achievable 0; mean selectable units 3; not comparable across columns
+"MSE exact category, evidence only",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm1,gap,0,3,0,,,,,,eligible (own no-gap cards) 3; achievable 0; mean size over achievable incl. size 0 n/a; trivial 0; not achievable 3; mean selectable units 3; not comparable across columns
+card set,weighted-average,B2 equal-dimension weights,arm1,gap,16,,,,,,,,complete 0 / gap 16
+baseline: resolved (low level = high level),weighted-average,B2 equal-dimension weights,arm1,gap,3,16,0.1875,,,,,,
+Missing: category-sensitive,weighted-average,B2 equal-dimension weights,arm1,gap,39,42,0.9286,0.8285,1,,,,
+of which the baseline was already a range (sensitive by construction),weighted-average,B2 equal-dimension weights,arm1,gap,32,42,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm1,gap,7,42,0.1667,0,0.3421,7,0,,
+Missing: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm1,gap,0,42,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,weighted-average,B2 equal-dimension weights,arm1,gap,35,42,0.8333,0.6136,1,,,,
+of which the baseline was already a range (sensitive by construction),weighted-average,B2 equal-dimension weights,arm1,gap,32,42,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm1,gap,3,42,0.0714,0,0.225,3,0,,
+Degraded: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm1,gap,0,42,,,,,,,NO 0; DG 0
+Incorrect: category changed,weighted-average,B2 equal-dimension weights,arm1,gap,6,75,0.08,0,0.1707,,,,
+of which under-reporting: false reassurance,weighted-average,B2 equal-dimension weights,arm1,gap,3,39,0.0769,0,0.2432,,,,
+of which over-reporting: unnecessary escalation,weighted-average,B2 equal-dimension weights,arm1,gap,3,36,0.0833,0,0.2,,,,
+opposite-direction shifts (review),weighted-average,B2 equal-dimension weights,arm1,gap,0,75,,,,,,,
+point baseline became a range (listed),weighted-average,B2 equal-dimension weights,arm1,gap,3,75,,,,,,,S26 D4.2 -25; S26 D6.1 -25; S26 D6.2 -25
+"Incorrect: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm1,gap,9,75,0.12,0.0253,0.2247,3,6,,
+Incorrect: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm1,gap,0,75,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",weighted-average,B2 equal-dimension weights,arm1,gap,3,3,1,,,,,,eligible (own no-gap cards) 3; achievable 3; mean size over achievable incl. size 0 3; trivial 0; not achievable 0; mean selectable units 3.6667; not comparable across columns
+"MSE exact category, evidence only",weighted-average,B2 equal-dimension weights,arm1,gap,0,3,0,,,,,,eligible (own no-gap cards) 3; achievable 0; mean size over achievable incl. size 0 n/a; trivial 0; not achievable 3; mean selectable units 3.6667; not comparable across columns
+card set,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,16,,,,,,,,complete 0 / gap 16
+baseline: resolved (low level = high level),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,8,16,0.5,,,,,,
+Missing: category-sensitive,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,7,8,0.875,,,,,,fewer than 8 cards: counts only
+of which the baseline was already a range (sensitive by construction),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,2,8,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,4,8,0.5,,,2,2,,fewer than 8 cards: counts only
+Missing: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,34,42,,,,,,,NO 34; DG 0
+Degraded: category-sensitive,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,6,8,0.75,,,,,,fewer than 8 cards: counts only
+of which the baseline was already a range (sensitive by construction),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,2,8,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,3,8,0.375,,,1,2,,fewer than 8 cards: counts only
+Degraded: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,34,42,,,,,,,NO 34; DG 0
+Incorrect: category changed,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,10,14,0.7143,,,,,,fewer than 8 cards: counts only
+of which under-reporting: false reassurance,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,5,7,0.7143,,,,,,fewer than 8 cards: counts only
+of which over-reporting: unnecessary escalation,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,5,7,0.7143,,,,,,fewer than 8 cards: counts only
+opposite-direction shifts (review),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,0,14,,,,,,,
+point baseline became a range (listed),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,0,14,,,,,,,
+"Incorrect: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,8,14,0.5714,,,4,4,,fewer than 8 cards: counts only
+Incorrect: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,61,75,,,,,,,NO 61; DG 0
+"MSE priority floor, evidence only",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,8,8,1,,,,,,eligible (own no-gap cards) 8; achievable 8; mean size over achievable incl. size 0 0.5; trivial 4; not achievable 0; mean selectable units 3; not comparable across columns
+"MSE exact category, evidence only",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm1,gap,1,8,0.125,,,,,,eligible (own no-gap cards) 8; achievable 1; mean size over achievable incl. size 0 1; trivial 0; not achievable 7; mean selectable units 3; not comparable across columns
+card set,worst-case,B3 (v3 high vector),arm1,gap,16,,,,,,,,complete 0 / gap 16
+baseline: resolved (low level = high level),worst-case,B3 (v3 high vector),arm1,gap,16,16,1,,,,,,single level by construction
+Missing: category-sensitive,worst-case,B3 (v3 high vector),arm1,gap,,42,,,,,,NA,not applicable: worst case has a single level
+"Missing: decision changed (up, down)",worst-case,B3 (v3 high vector),arm1,gap,8,42,0.1905,0.0244,0.3953,8,0,,
+Missing: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm1,gap,0,42,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,worst-case,B3 (v3 high vector),arm1,gap,,12,,,,,,NA,not applicable: worst case has a single level; T only where the capability rule can act (section 1a item 5)
+"Degraded: decision changed (up, down)",worst-case,B3 (v3 high vector),arm1,gap,0,12,0,,,0,0,,fewer than 8 cards: counts only
+Degraded: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm1,gap,30,42,,,,,,,NO 0; DG 30
+Incorrect: category changed,worst-case,B3 (v3 high vector),arm1,gap,17,75,0.2267,0.1389,0.32,,,,
+of which under-reporting: false reassurance,worst-case,B3 (v3 high vector),arm1,gap,14,39,0.359,0.2326,0.5,,,,
+of which over-reporting: unnecessary escalation,worst-case,B3 (v3 high vector),arm1,gap,3,36,0.0833,0,0.1945,,,,
+opposite-direction shifts (review),worst-case,B3 (v3 high vector),arm1,gap,0,75,,,,,,,
+point baseline became a range (listed),worst-case,B3 (v3 high vector),arm1,gap,0,75,,,,,,,
+"Incorrect: decision changed (up, down)",worst-case,B3 (v3 high vector),arm1,gap,17,75,0.2267,0.1389,0.32,3,14,,
+Incorrect: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm1,gap,0,75,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",worst-case,B3 (v3 high vector),arm1,gap,16,16,1,,,,,,eligible (own no-gap cards) 16; achievable 16; mean size over achievable incl. size 0 0; trivial 16; not achievable 0; mean selectable units 2.8125; not comparable across columns; trivial by construction where the card is eligible
+"MSE exact category, evidence only",worst-case,B3 (v3 high vector),arm1,gap,10,16,0.625,,,,,,eligible (own no-gap cards) 16; achievable 10; mean size over achievable incl. size 0 0.2; trivial 9; not achievable 6; mean selectable units 2.8125; not comparable across columns
+card set,v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,30,,,,,,,,complete 9 / gap 21
+baseline: resolved (low level = high level),v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,14,30,0.4667,,,,,,
+baseline: v3 equals expected outputs,v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,30,30,1,,,,,,verification against the reference code's outputs (docs/nhi-v3-reference/data/expected_outputs.json)
+Missing: category-sensitive,v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,87,114,0.7632,0.6396,0.875,,,,
+of which the baseline was already a range (sensitive by construction),v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,48,114,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,28,114,0.2456,0.1406,0.3604,0,28,,
+Missing: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,0,114,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,74,114,0.6491,0.512,0.7913,,,,
+of which the baseline was already a range (sensitive by construction),v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,48,114,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,22,114,0.193,0.096,0.3019,0,22,,
+Degraded: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,0,114,,,,,,,NO 0; DG 0
+Incorrect: category changed,v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,44,199,0.2211,0.1709,0.2718,,,,
+of which under-reporting: false reassurance,v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,30,99,0.303,0.1978,0.413,,,,
+of which over-reporting: unnecessary escalation,v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,14,100,0.14,0.0707,0.2211,,,,
+opposite-direction shifts (review),v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,0,199,,,,,,,
+point baseline became a range (listed),v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,8,199,,,,,,,S03 D4.1 -25; S03 D6.1 -25; S18 D5.2 -25; S25 D6.1 +25; S25 D6.1 -25; S26 D4.2 -25; S26 D6.2 +25; S26 D6.2 -25
+"Incorrect: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,31,199,0.1558,0.1,0.2135,8,23,,
+Incorrect: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,0,199,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,14,14,1,,,,,,eligible (own no-gap cards) 14; achievable 14; mean size over achievable incl. size 0 2.3571; trivial 0; not achievable 0; mean selectable units 4.7143; not comparable across columns
+"MSE exact category, evidence only",v3,matrix=tailored cap=75 floor=on bound=on,arm2,all,7,14,0.5,,,,,,eligible (own no-gap cards) 14; achievable 7; mean size over achievable incl. size 0 3.1429; trivial 0; not achievable 7; mean selectable units 4.7143; not comparable across columns
+card set,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,30,,,,,,,,complete 9 / gap 21; guide-based split by the signal-model inputs of this arm
+baseline: resolved (low level = high level),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,3,30,0.1,,,,,,
+Missing: category-sensitive,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,98,106,0.9245,,,,,,counts only
+of which the baseline was already a range (sensitive by construction),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,92,106,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,24,106,0.2264,,,3,21,,
+Missing: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,0,106,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,98,109,0.8991,,,,,,counts only
+of which the baseline was already a range (sensitive by construction),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,96,109,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,12,109,0.1101,,,0,12,,
+Degraded: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,0,109,,,,,,,NO 0; DG 0
+Incorrect: category changed,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,31,167,0.1856,,,,,,counts only
+of which under-reporting: false reassurance,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,22,93,0.2366,,,,,,
+of which over-reporting: unnecessary escalation,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,9,74,0.1216,,,,,,
+opposite-direction shifts (review),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,0,167,,,,,,,
+point baseline became a range (listed),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,2,167,,,,,,,S06 W -2; S06 C -2
+"Incorrect: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,16,167,0.0958,,,4,12,,
+Incorrect: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,51,218,,,,,,,"NO 0; DG 0; skipped (full 2-point step does not fit, Q67) 51"
+"MSE priority floor, evidence only",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,3,3,1,,,,,,"eligible (own no-gap cards) 3; achievable 3; mean size over achievable incl. size 0 1.3333; trivial 0; not achievable 0; mean selectable units 4.6667; not comparable across columns; companion N-S2 (unknown low 0): 3/3, mean 2"
+"MSE exact category, evidence only",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,all,3,3,1,,,,,,"eligible (own no-gap cards) 3; achievable 3; mean size over achievable incl. size 0 2.3333; trivial 0; not achievable 0; mean selectable units 4.6667; not comparable across columns; companion N-S2 (unknown low 0): 3/3, mean 2.6667"
+card set,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,30,,,,,,,,complete 9 / gap 21
+baseline: resolved (low level = high level),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,13,30,0.4333,,,,,,
+Missing: category-sensitive,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,90,114,0.7895,0.669,0.906,,,,
+of which the baseline was already a range (sensitive by construction),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,51,114,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,34,114,0.2982,0.1524,0.4462,34,0,,
+Missing: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,0,114,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,66,114,0.5789,0.3984,0.7658,,,,
+of which the baseline was already a range (sensitive by construction),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,51,114,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,15,114,0.1316,0.0192,0.2695,15,0,,
+Degraded: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,0,114,,,,,,,NO 0; DG 0
+Incorrect: category changed,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,18,199,0.0905,0.0396,0.1539,,,,
+of which under-reporting: false reassurance,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,8,99,0.0808,0.0097,0.1778,,,,
+of which over-reporting: unnecessary escalation,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,10,100,0.1,0.028,0.1978,,,,
+opposite-direction shifts (review),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,0,199,,,,,,,
+point baseline became a range (listed),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,19,199,,,,,,,S01 D1.1 +25; S01 D1.3 +25; S01 D4.1 +25; S01 D4.2 +25; S01 D5.1 +25; S01 D6.1 +25; S01 D6.2 +25; S11 D3.1 +25; S11 D3.1 -25; S11 D6.1 +25; S11 D6.1 -25; S11 D6.2 +25; S11 D6.2 -25; S26 D4.2 +25; S26 D4.2 -25; S26 D6.1 +25; S26 D6.1 -25; S26 D6.2 +25; S26 D6.2 -25
+"Incorrect: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,33,199,0.1658,0.0657,0.2802,20,13,,
+Incorrect: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,0,199,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,13,13,1,,,,,,eligible (own no-gap cards) 13; achievable 13; mean size over achievable incl. size 0 2.6154; trivial 1; not achievable 0; mean selectable units 4.8462; not comparable across columns
+"MSE exact category, evidence only",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,all,0,13,0,,,,,,eligible (own no-gap cards) 13; achievable 0; mean size over achievable incl. size 0 n/a; trivial 0; not achievable 13; mean selectable units 4.8462; not comparable across columns
+card set,weighted-average,B2 equal-dimension weights,arm2,all,30,,,,,,,,complete 9 / gap 21
+baseline: resolved (low level = high level),weighted-average,B2 equal-dimension weights,arm2,all,16,30,0.5333,,,,,,
+Missing: category-sensitive,weighted-average,B2 equal-dimension weights,arm2,all,69,114,0.6053,0.4474,0.7731,,,,
+of which the baseline was already a range (sensitive by construction),weighted-average,B2 equal-dimension weights,arm2,all,35,114,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm2,all,34,114,0.2982,0.1386,0.4609,34,0,,
+Missing: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm2,all,0,114,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,weighted-average,B2 equal-dimension weights,arm2,all,50,114,0.4386,0.2847,0.6214,,,,
+of which the baseline was already a range (sensitive by construction),weighted-average,B2 equal-dimension weights,arm2,all,35,114,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm2,all,15,114,0.1316,0.0286,0.2542,15,0,,
+Degraded: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm2,all,0,114,,,,,,,NO 0; DG 0
+Incorrect: category changed,weighted-average,B2 equal-dimension weights,arm2,all,16,199,0.0804,0.0206,0.1524,,,,
+of which under-reporting: false reassurance,weighted-average,B2 equal-dimension weights,arm2,all,7,99,0.0707,0,0.1829,,,,
+of which over-reporting: unnecessary escalation,weighted-average,B2 equal-dimension weights,arm2,all,9,100,0.09,0.0098,0.2105,,,,
+opposite-direction shifts (review),weighted-average,B2 equal-dimension weights,arm2,all,0,199,,,,,,,
+point baseline became a range (listed),weighted-average,B2 equal-dimension weights,arm2,all,10,199,,,,,,,S01 D6.1 +25; S01 D6.2 +25; S21 D1.1 +25; S24 D4.1 -25; S24 D5.1 -25; S24 D5.2 -25; S24 D6.2 -25; S26 D4.2 -25; S26 D6.1 -25; S26 D6.2 -25
+"Incorrect: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm2,all,22,199,0.1106,0.0444,0.1823,15,7,,
+Incorrect: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm2,all,0,199,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",weighted-average,B2 equal-dimension weights,arm2,all,16,16,1,,,,,,eligible (own no-gap cards) 16; achievable 16; mean size over achievable incl. size 0 2.4375; trivial 2; not achievable 0; mean selectable units 5; not comparable across columns
+"MSE exact category, evidence only",weighted-average,B2 equal-dimension weights,arm2,all,0,16,0,,,,,,eligible (own no-gap cards) 16; achievable 0; mean size over achievable incl. size 0 n/a; trivial 0; not achievable 16; mean selectable units 5; not comparable across columns
+card set,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,30,,,,,,,,complete 9 / gap 21
+baseline: resolved (low level = high level),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,12,30,0.4,,,,,,
+Missing: category-sensitive,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,30,33,0.9091,0.8108,1,,,,
+of which the baseline was already a range (sensitive by construction),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,11,33,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,11,33,0.3333,0.1515,0.5161,6,5,,
+Missing: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,81,114,,,,,,,NO 81; DG 0
+Degraded: category-sensitive,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,29,33,0.8788,0.7778,0.9697,,,,
+of which the baseline was already a range (sensitive by construction),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,11,33,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,10,33,0.303,0.1379,0.4706,5,5,,
+Degraded: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,81,114,,,,,,,NO 81; DG 0
+Incorrect: category changed,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,36,60,0.6,0.5217,0.6981,,,,
+of which under-reporting: false reassurance,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,12,30,0.4,0.2353,0.6071,,,,
+of which over-reporting: unnecessary escalation,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,24,30,0.8,0.6552,0.931,,,,
+opposite-direction shifts (review),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,0,60,,,,,,,
+point baseline became a range (listed),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,0,60,,,,,,,
+"Incorrect: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,30,60,0.5,0.4098,0.5926,22,8,,
+Incorrect: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,139,199,,,,,,,NO 139; DG 0
+"MSE priority floor, evidence only",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,12,12,1,,,,,,eligible (own no-gap cards) 12; achievable 12; mean size over achievable incl. size 0 1; trivial 0; not achievable 0; mean selectable units 4.3333; not comparable across columns
+"MSE exact category, evidence only",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,all,4,12,0.3333,,,,,,eligible (own no-gap cards) 12; achievable 4; mean size over achievable incl. size 0 1.25; trivial 0; not achievable 8; mean selectable units 4.3333; not comparable across columns
+card set,worst-case,B3 (v3 high vector),arm2,all,30,,,,,,,,complete 9 / gap 21
+baseline: resolved (low level = high level),worst-case,B3 (v3 high vector),arm2,all,30,30,1,,,,,,single level by construction
+Missing: category-sensitive,worst-case,B3 (v3 high vector),arm2,all,,114,,,,,,NA,not applicable: worst case has a single level
+"Missing: decision changed (up, down)",worst-case,B3 (v3 high vector),arm2,all,30,114,0.2632,0.1275,0.4015,29,1,,
+Missing: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm2,all,0,114,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,worst-case,B3 (v3 high vector),arm2,all,,12,,,,,,NA,not applicable: worst case has a single level; T only where the capability rule can act (section 1a item 5)
+"Degraded: decision changed (up, down)",worst-case,B3 (v3 high vector),arm2,all,1,12,0.0833,,,0,1,,fewer than 8 cards: counts only
+Degraded: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm2,all,102,114,,,,,,,NO 0; DG 102
+Incorrect: category changed,worst-case,B3 (v3 high vector),arm2,all,35,199,0.1759,0.1232,0.2304,,,,
+of which under-reporting: false reassurance,worst-case,B3 (v3 high vector),arm2,all,25,99,0.2525,0.15,0.3636,,,,
+of which over-reporting: unnecessary escalation,worst-case,B3 (v3 high vector),arm2,all,10,100,0.1,0.0421,0.1649,,,,
+opposite-direction shifts (review),worst-case,B3 (v3 high vector),arm2,all,0,199,,,,,,,
+point baseline became a range (listed),worst-case,B3 (v3 high vector),arm2,all,0,199,,,,,,,
+"Incorrect: decision changed (up, down)",worst-case,B3 (v3 high vector),arm2,all,35,199,0.1759,0.1232,0.2304,10,25,,
+Incorrect: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm2,all,0,199,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",worst-case,B3 (v3 high vector),arm2,all,30,30,1,,,,,,eligible (own no-gap cards) 30; achievable 30; mean size over achievable incl. size 0 0; trivial 30; not achievable 0; mean selectable units 3.9; not comparable across columns; trivial by construction where the card is eligible
+"MSE exact category, evidence only",worst-case,B3 (v3 high vector),arm2,all,21,30,0.7,,,,,,eligible (own no-gap cards) 30; achievable 21; mean size over achievable incl. size 0 0.4762; trivial 16; not achievable 9; mean selectable units 3.9; not comparable across columns
+card set,v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,9,,,,,,,,complete 9 / gap 0
+baseline: resolved (low level = high level),v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,9,9,1,,,,,,
+baseline: v3 equals expected outputs,v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,9,9,1,,,,,,verification against the reference code's outputs (docs/nhi-v3-reference/data/expected_outputs.json)
+Missing: category-sensitive,v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,22,43,0.5116,0.3265,0.6667,,,,
+of which the baseline was already a range (sensitive by construction),v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,0,43,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,17,43,0.3953,0.2128,0.6053,0,17,,
+Missing: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,0,43,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,16,43,0.3721,0.2041,0.5641,,,,
+of which the baseline was already a range (sensitive by construction),v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,0,43,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,13,43,0.3023,0.1087,0.5264,0,13,,
+Degraded: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,0,43,,,,,,,NO 0; DG 0
+Incorrect: category changed,v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,16,77,0.2078,0.1136,0.3175,,,,
+of which under-reporting: false reassurance,v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,13,41,0.3171,0.1163,0.5385,,,,
+of which over-reporting: unnecessary escalation,v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,3,36,0.0833,0,0.1724,,,,
+opposite-direction shifts (review),v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,0,77,,,,,,,
+point baseline became a range (listed),v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,0,77,,,,,,,
+"Incorrect: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,16,77,0.2078,0.1136,0.3175,3,13,,
+Incorrect: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,0,77,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,9,9,1,,,,,,eligible (own no-gap cards) 9; achievable 9; mean size over achievable incl. size 0 2.4444; trivial 0; not achievable 0; mean selectable units 4.7778; not comparable across columns
+"MSE exact category, evidence only",v3,matrix=tailored cap=75 floor=on bound=on,arm2,complete,6,9,0.6667,,,,,,eligible (own no-gap cards) 9; achievable 6; mean size over achievable incl. size 0 3.1667; trivial 0; not achievable 3; mean selectable units 4.7778; not comparable across columns
+card set,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,9,,,,,,,,complete 9 / gap 0; guide-based split by the signal-model inputs of this arm
+baseline: resolved (low level = high level),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,1,9,0.1111,,,,,,
+Missing: category-sensitive,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,34,36,0.9444,,,,,,counts only
+of which the baseline was already a range (sensitive by construction),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,30,36,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,14,36,0.3889,,,0,14,,
+Missing: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,0,36,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,34,39,0.8718,,,,,,counts only
+of which the baseline was already a range (sensitive by construction),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,32,39,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,11,39,0.2821,,,0,11,,
+Degraded: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,0,39,,,,,,,NO 0; DG 0
+Incorrect: category changed,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,14,57,0.2456,,,,,,counts only
+of which under-reporting: false reassurance,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,14,32,0.4375,,,,,,
+of which over-reporting: unnecessary escalation,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,0,25,0,,,,,,
+opposite-direction shifts (review),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,0,57,,,,,,,
+point baseline became a range (listed),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,2,57,,,,,,,S06 W -2; S06 C -2
+"Incorrect: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,11,57,0.193,,,0,11,,
+Incorrect: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,21,78,,,,,,,"NO 0; DG 0; skipped (full 2-point step does not fit, Q67) 21"
+"MSE priority floor, evidence only",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,1,1,1,,,,,,"eligible (own no-gap cards) 1; achievable 1; mean size over achievable incl. size 0 2; trivial 0; not achievable 0; mean selectable units 6; not comparable across columns; companion N-S2 (unknown low 0): 1/1, mean 4"
+"MSE exact category, evidence only",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,complete,1,1,1,,,,,,"eligible (own no-gap cards) 1; achievable 1; mean size over achievable incl. size 0 5; trivial 0; not achievable 0; mean selectable units 6; not comparable across columns; companion N-S2 (unknown low 0): 1/1, mean 6"
+card set,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,9,,,,,,,,complete 9 / gap 0
+baseline: resolved (low level = high level),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,9,9,1,,,,,,
+Missing: category-sensitive,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,20,43,0.4651,0.3182,0.6316,,,,
+of which the baseline was already a range (sensitive by construction),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,0,43,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,20,43,0.4651,0.3182,0.6316,20,0,,
+Missing: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,0,43,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,2,43,0.0465,0,0.1163,,,,
+of which the baseline was already a range (sensitive by construction),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,0,43,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,2,43,0.0465,0,0.1163,2,0,,
+Degraded: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,0,43,,,,,,,NO 0; DG 0
+Incorrect: category changed,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,2,77,0.026,0,0.0656,,,,
+of which under-reporting: false reassurance,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,1,41,0.0244,0,0.0789,,,,
+of which over-reporting: unnecessary escalation,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,1,36,0.0278,0,0.1034,,,,
+opposite-direction shifts (review),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,0,77,,,,,,,
+point baseline became a range (listed),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,0,77,,,,,,,
+"Incorrect: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,2,77,0.026,0,0.0656,1,1,,
+Incorrect: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,0,77,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,9,9,1,,,,,,eligible (own no-gap cards) 9; achievable 9; mean size over achievable incl. size 0 2.6667; trivial 0; not achievable 0; mean selectable units 4.7778; not comparable across columns
+"MSE exact category, evidence only",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,complete,0,9,0,,,,,,eligible (own no-gap cards) 9; achievable 0; mean size over achievable incl. size 0 n/a; trivial 0; not achievable 9; mean selectable units 4.7778; not comparable across columns
+card set,weighted-average,B2 equal-dimension weights,arm2,complete,9,,,,,,,,complete 9 / gap 0
+baseline: resolved (low level = high level),weighted-average,B2 equal-dimension weights,arm2,complete,9,9,1,,,,,,
+Missing: category-sensitive,weighted-average,B2 equal-dimension weights,arm2,complete,12,43,0.2791,0.0732,0.5238,,,,
+of which the baseline was already a range (sensitive by construction),weighted-average,B2 equal-dimension weights,arm2,complete,0,43,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm2,complete,12,43,0.2791,0.0732,0.5238,12,0,,
+Missing: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm2,complete,0,43,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,weighted-average,B2 equal-dimension weights,arm2,complete,5,43,0.1163,0,0.3571,,,,
+of which the baseline was already a range (sensitive by construction),weighted-average,B2 equal-dimension weights,arm2,complete,0,43,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm2,complete,5,43,0.1163,0,0.3571,5,0,,
+Degraded: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm2,complete,0,43,,,,,,,NO 0; DG 0
+Incorrect: category changed,weighted-average,B2 equal-dimension weights,arm2,complete,5,77,0.0649,0,0.1974,,,,
+of which under-reporting: false reassurance,weighted-average,B2 equal-dimension weights,arm2,complete,0,41,0,0,0,,,,zero-width interval
+of which over-reporting: unnecessary escalation,weighted-average,B2 equal-dimension weights,arm2,complete,5,36,0.1389,0,0.4167,,,,
+opposite-direction shifts (review),weighted-average,B2 equal-dimension weights,arm2,complete,0,77,,,,,,,
+point baseline became a range (listed),weighted-average,B2 equal-dimension weights,arm2,complete,0,77,,,,,,,
+"Incorrect: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm2,complete,5,77,0.0649,0,0.1974,5,0,,
+Incorrect: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm2,complete,0,77,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",weighted-average,B2 equal-dimension weights,arm2,complete,9,9,1,,,,,,eligible (own no-gap cards) 9; achievable 9; mean size over achievable incl. size 0 2.3333; trivial 1; not achievable 0; mean selectable units 4.7778; not comparable across columns
+"MSE exact category, evidence only",weighted-average,B2 equal-dimension weights,arm2,complete,0,9,0,,,,,,eligible (own no-gap cards) 9; achievable 0; mean size over achievable incl. size 0 n/a; trivial 0; not achievable 9; mean selectable units 4.7778; not comparable across columns
+card set,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,9,,,,,,,,complete 9 / gap 0
+baseline: resolved (low level = high level),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,9,9,1,,,,,,
+Missing: category-sensitive,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,15,17,0.8824,0.7222,1,,,,
+of which the baseline was already a range (sensitive by construction),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,0,17,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,6,17,0.3529,0.0769,0.6254,4,2,,
+Missing: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,26,43,,,,,,,NO 26; DG 0
+Degraded: category-sensitive,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,15,17,0.8824,0.7222,1,,,,
+of which the baseline was already a range (sensitive by construction),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,0,17,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,6,17,0.3529,0.0769,0.6254,4,2,,
+Degraded: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,26,43,,,,,,,NO 26; DG 0
+Incorrect: category changed,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,16,32,0.5,0.4375,0.5862,,,,
+of which under-reporting: false reassurance,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,3,17,0.1765,0,0.375,,,,
+of which over-reporting: unnecessary escalation,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,13,15,0.8667,0.6154,1,,,,
+opposite-direction shifts (review),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,0,32,,,,,,,
+point baseline became a range (listed),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,0,32,,,,,,,
+"Incorrect: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,16,32,0.5,0.4375,0.5862,13,3,,
+Incorrect: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,45,77,,,,,,,NO 45; DG 0
+"MSE priority floor, evidence only",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,9,9,1,,,,,,eligible (own no-gap cards) 9; achievable 9; mean size over achievable incl. size 0 1; trivial 0; not achievable 0; mean selectable units 4.7778; not comparable across columns
+"MSE exact category, evidence only",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,complete,3,9,0.3333,,,,,,eligible (own no-gap cards) 9; achievable 3; mean size over achievable incl. size 0 1.3333; trivial 0; not achievable 6; mean selectable units 4.7778; not comparable across columns
+card set,worst-case,B3 (v3 high vector),arm2,complete,9,,,,,,,,complete 9 / gap 0
+baseline: resolved (low level = high level),worst-case,B3 (v3 high vector),arm2,complete,9,9,1,,,,,,single level by construction
+Missing: category-sensitive,worst-case,B3 (v3 high vector),arm2,complete,,43,,,,,,NA,not applicable: worst case has a single level
+"Missing: decision changed (up, down)",worst-case,B3 (v3 high vector),arm2,complete,6,43,0.1395,0,0.2791,6,0,,
+Missing: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm2,complete,0,43,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,worst-case,B3 (v3 high vector),arm2,complete,,0,,,,,,NA,not applicable: worst case has a single level; T only where the capability rule can act (section 1a item 5)
+"Degraded: decision changed (up, down)",worst-case,B3 (v3 high vector),arm2,complete,0,0,,,,0,0,no tested rows,
+Degraded: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm2,complete,43,43,,,,,,,NO 0; DG 43
+Incorrect: category changed,worst-case,B3 (v3 high vector),arm2,complete,16,77,0.2078,0.1136,0.3175,,,,
+of which under-reporting: false reassurance,worst-case,B3 (v3 high vector),arm2,complete,13,41,0.3171,0.1163,0.5385,,,,
+of which over-reporting: unnecessary escalation,worst-case,B3 (v3 high vector),arm2,complete,3,36,0.0833,0,0.1724,,,,
+opposite-direction shifts (review),worst-case,B3 (v3 high vector),arm2,complete,0,77,,,,,,,
+point baseline became a range (listed),worst-case,B3 (v3 high vector),arm2,complete,0,77,,,,,,,
+"Incorrect: decision changed (up, down)",worst-case,B3 (v3 high vector),arm2,complete,16,77,0.2078,0.1136,0.3175,3,13,,
+Incorrect: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm2,complete,0,77,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",worst-case,B3 (v3 high vector),arm2,complete,9,9,1,,,,,,eligible (own no-gap cards) 9; achievable 9; mean size over achievable incl. size 0 0; trivial 9; not achievable 0; mean selectable units 4.7778; not comparable across columns; trivial by construction where the card is eligible
+"MSE exact category, evidence only",worst-case,B3 (v3 high vector),arm2,complete,6,9,0.6667,,,,,,eligible (own no-gap cards) 9; achievable 6; mean size over achievable incl. size 0 1; trivial 3; not achievable 3; mean selectable units 4.7778; not comparable across columns
+card set,v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,21,,,,,,,,complete 0 / gap 21
+baseline: resolved (low level = high level),v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,5,21,0.2381,,,,,,
+baseline: v3 equals expected outputs,v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,21,21,1,,,,,,verification against the reference code's outputs (docs/nhi-v3-reference/data/expected_outputs.json)
+Missing: category-sensitive,v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,65,71,0.9155,0.8226,0.9853,,,,
+of which the baseline was already a range (sensitive by construction),v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,48,71,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,11,71,0.1549,0.0541,0.2794,0,11,,
+Missing: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,0,71,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,58,71,0.8169,0.6812,0.9508,,,,
+of which the baseline was already a range (sensitive by construction),v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,48,71,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,9,71,0.1268,0.0417,0.2286,0,9,,
+Degraded: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,0,71,,,,,,,NO 0; DG 0
+Incorrect: category changed,v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,28,122,0.2295,0.1783,0.283,,,,
+of which under-reporting: false reassurance,v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,17,58,0.2931,0.1786,0.4074,,,,
+of which over-reporting: unnecessary escalation,v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,11,64,0.1719,0.0704,0.2881,,,,
+opposite-direction shifts (review),v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,0,122,,,,,,,
+point baseline became a range (listed),v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,8,122,,,,,,,S03 D4.1 -25; S03 D6.1 -25; S18 D5.2 -25; S25 D6.1 +25; S25 D6.1 -25; S26 D4.2 -25; S26 D6.2 +25; S26 D6.2 -25
+"Incorrect: decision changed (up, down)",v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,15,122,0.123,0.0577,0.1884,5,10,,
+Incorrect: rows not in rates (NO / DG / skipped),v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,0,122,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,5,5,1,,,,,,eligible (own no-gap cards) 5; achievable 5; mean size over achievable incl. size 0 2.2; trivial 0; not achievable 0; mean selectable units 4.6; not comparable across columns
+"MSE exact category, evidence only",v3,matrix=tailored cap=75 floor=on bound=on,arm2,gap,1,5,0.2,,,,,,eligible (own no-gap cards) 5; achievable 1; mean size over achievable incl. size 0 3; trivial 0; not achievable 4; mean selectable units 4.6; not comparable across columns
+card set,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,21,,,,,,,,complete 0 / gap 21; guide-based split by the signal-model inputs of this arm
+baseline: resolved (low level = high level),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,2,21,0.0952,,,,,,
+Missing: category-sensitive,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,64,70,0.9143,,,,,,counts only
+of which the baseline was already a range (sensitive by construction),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,62,70,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,10,70,0.1429,,,3,7,,
+Missing: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,0,70,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,64,70,0.9143,,,,,,counts only
+of which the baseline was already a range (sensitive by construction),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,64,70,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,1,70,0.0143,,,0,1,,
+Degraded: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,0,70,,,,,,,NO 0; DG 0
+Incorrect: category changed,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,17,110,0.1545,,,,,,counts only
+of which under-reporting: false reassurance,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,8,61,0.1311,,,,,,
+of which over-reporting: unnecessary escalation,guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,9,49,0.1837,,,,,,
+opposite-direction shifts (review),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,0,110,,,,,,,
+point baseline became a range (listed),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,0,110,,,,,,,
+"Incorrect: decision changed (up, down)",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,5,110,0.0455,,,4,1,,
+Incorrect: rows not in rates (NO / DG / skipped),guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,30,140,,,,,,,"NO 0; DG 0; skipped (full 2-point step does not fit, Q67) 30"
+"MSE priority floor, evidence only",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,2,2,1,,,,,,"eligible (own no-gap cards) 2; achievable 2; mean size over achievable incl. size 0 1; trivial 0; not achievable 0; mean selectable units 4; not comparable across columns; companion N-S2 (unknown low 0): 2/2, mean 1"
+"MSE exact category, evidence only",guide-based,"primary (first-pass AI codes), flag rule (Q38), shift rule q67",arm2,gap,2,2,1,,,,,,"eligible (own no-gap cards) 2; achievable 2; mean size over achievable incl. size 0 1; trivial 0; not achievable 0; mean selectable units 4; not comparable across columns; companion N-S2 (unknown low 0): 2/2, mean 1"
+card set,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,21,,,,,,,,complete 0 / gap 21
+baseline: resolved (low level = high level),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,4,21,0.1905,,,,,,
+Missing: category-sensitive,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,70,71,0.9859,0.9615,1,,,,
+of which the baseline was already a range (sensitive by construction),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,51,71,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,14,71,0.1972,0,0.4058,14,0,,
+Missing: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,0,71,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,64,71,0.9014,0.7532,1,,,,
+of which the baseline was already a range (sensitive by construction),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,51,71,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,13,71,0.1831,0,0.3718,13,0,,
+Degraded: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,0,71,,,,,,,NO 0; DG 0
+Incorrect: category changed,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,16,122,0.1311,0.0561,0.2252,,,,
+of which under-reporting: false reassurance,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,7,58,0.1207,0,0.2759,,,,
+of which over-reporting: unnecessary escalation,v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,9,64,0.1406,0.0349,0.2807,,,,
+opposite-direction shifts (review),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,0,122,,,,,,,
+point baseline became a range (listed),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,19,122,,,,,,,S01 D1.1 +25; S01 D1.3 +25; S01 D4.1 +25; S01 D4.2 +25; S01 D5.1 +25; S01 D6.1 +25; S01 D6.2 +25; S11 D3.1 +25; S11 D3.1 -25; S11 D6.1 +25; S11 D6.1 -25; S11 D6.2 +25; S11 D6.2 -25; S26 D4.2 +25; S26 D4.2 -25; S26 D6.1 +25; S26 D6.1 -25; S26 D6.2 +25; S26 D6.2 -25
+"Incorrect: decision changed (up, down)",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,31,122,0.2541,0.1074,0.408,19,12,,
+Incorrect: rows not in rates (NO / DG / skipped),v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,0,122,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,4,4,1,,,,,,eligible (own no-gap cards) 4; achievable 4; mean size over achievable incl. size 0 2.5; trivial 1; not achievable 0; mean selectable units 5; not comparable across columns
+"MSE exact category, evidence only",v2,v2 crosswalk=X1 policy=SHARED(D-a),arm2,gap,0,4,0,,,,,,eligible (own no-gap cards) 4; achievable 0; mean size over achievable incl. size 0 n/a; trivial 0; not achievable 4; mean selectable units 5; not comparable across columns
+card set,weighted-average,B2 equal-dimension weights,arm2,gap,21,,,,,,,,complete 0 / gap 21
+baseline: resolved (low level = high level),weighted-average,B2 equal-dimension weights,arm2,gap,7,21,0.3333,,,,,,
+Missing: category-sensitive,weighted-average,B2 equal-dimension weights,arm2,gap,57,71,0.8028,0.6338,0.9615,,,,
+of which the baseline was already a range (sensitive by construction),weighted-average,B2 equal-dimension weights,arm2,gap,35,71,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm2,gap,22,71,0.3099,0.0926,0.52,22,0,,
+Missing: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm2,gap,0,71,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,weighted-average,B2 equal-dimension weights,arm2,gap,45,71,0.6338,0.45,0.8548,,,,
+of which the baseline was already a range (sensitive by construction),weighted-average,B2 equal-dimension weights,arm2,gap,35,71,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm2,gap,10,71,0.1408,0.0179,0.2683,10,0,,
+Degraded: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm2,gap,0,71,,,,,,,NO 0; DG 0
+Incorrect: category changed,weighted-average,B2 equal-dimension weights,arm2,gap,11,122,0.0902,0.0194,0.1704,,,,
+of which under-reporting: false reassurance,weighted-average,B2 equal-dimension weights,arm2,gap,7,58,0.1207,0,0.2951,,,,
+of which over-reporting: unnecessary escalation,weighted-average,B2 equal-dimension weights,arm2,gap,4,64,0.0625,0,0.1475,,,,
+opposite-direction shifts (review),weighted-average,B2 equal-dimension weights,arm2,gap,0,122,,,,,,,
+point baseline became a range (listed),weighted-average,B2 equal-dimension weights,arm2,gap,10,122,,,,,,,S01 D6.1 +25; S01 D6.2 +25; S21 D1.1 +25; S24 D4.1 -25; S24 D5.1 -25; S24 D5.2 -25; S24 D6.2 -25; S26 D4.2 -25; S26 D6.1 -25; S26 D6.2 -25
+"Incorrect: decision changed (up, down)",weighted-average,B2 equal-dimension weights,arm2,gap,17,122,0.1393,0.0602,0.2213,10,7,,
+Incorrect: rows not in rates (NO / DG / skipped),weighted-average,B2 equal-dimension weights,arm2,gap,0,122,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",weighted-average,B2 equal-dimension weights,arm2,gap,7,7,1,,,,,,eligible (own no-gap cards) 7; achievable 7; mean size over achievable incl. size 0 2.5714; trivial 1; not achievable 0; mean selectable units 5.2857; not comparable across columns
+"MSE exact category, evidence only",weighted-average,B2 equal-dimension weights,arm2,gap,0,7,0,,,,,,eligible (own no-gap cards) 7; achievable 0; mean size over achievable incl. size 0 n/a; trivial 0; not achievable 7; mean selectable units 5.2857; not comparable across columns
+card set,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,21,,,,,,,,complete 0 / gap 21
+baseline: resolved (low level = high level),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,3,21,0.1429,,,,,,
+Missing: category-sensitive,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,15,16,0.9375,0.8125,1,,,,
+of which the baseline was already a range (sensitive by construction),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,11,16,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Missing: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,5,16,0.3125,0.0714,0.5625,2,3,,
+Missing: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,55,71,,,,,,,NO 55; DG 0
+Degraded: category-sensitive,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,14,16,0.875,0.7222,1,,,,
+of which the baseline was already a range (sensitive by construction),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,11,16,,,,,,,"reading aid: on a card whose own baseline spans more than one level, a removal or widening cannot narrow the range, so the row counts as sensitive"
+"Degraded: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,4,16,0.25,0.0667,0.4288,1,3,,
+Degraded: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,55,71,,,,,,,NO 55; DG 0
+Incorrect: category changed,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,20,28,0.7143,0.5862,0.8696,,,,
+of which under-reporting: false reassurance,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,9,13,0.6923,0.4286,1,,,,
+of which over-reporting: unnecessary escalation,privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,11,15,0.7333,0.5625,0.9231,,,,
+opposite-direction shifts (review),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,0,28,,,,,,,
+point baseline became a range (listed),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,0,28,,,,,,,
+"Incorrect: decision changed (up, down)",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,14,28,0.5,0.3333,0.6667,9,5,,
+Incorrect: rows not in rates (NO / DG / skipped),privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,94,122,,,,,,,NO 94; DG 0
+"MSE priority floor, evidence only",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,3,3,1,,,,,,eligible (own no-gap cards) 3; achievable 3; mean size over achievable incl. size 0 1; trivial 0; not achievable 0; mean selectable units 3; not comparable across columns
+"MSE exact category, evidence only",privilege-only,"B1 MAX(D4.1,D4.2,D4.3)/25",arm2,gap,1,3,0.3333,,,,,,eligible (own no-gap cards) 3; achievable 1; mean size over achievable incl. size 0 1; trivial 0; not achievable 2; mean selectable units 3; not comparable across columns
+card set,worst-case,B3 (v3 high vector),arm2,gap,21,,,,,,,,complete 0 / gap 21
+baseline: resolved (low level = high level),worst-case,B3 (v3 high vector),arm2,gap,21,21,1,,,,,,single level by construction
+Missing: category-sensitive,worst-case,B3 (v3 high vector),arm2,gap,,71,,,,,,NA,not applicable: worst case has a single level
+"Missing: decision changed (up, down)",worst-case,B3 (v3 high vector),arm2,gap,24,71,0.338,0.1429,0.5075,23,1,,
+Missing: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm2,gap,0,71,,,,,,,NO 0; DG 0
+Degraded: category-sensitive,worst-case,B3 (v3 high vector),arm2,gap,,12,,,,,,NA,not applicable: worst case has a single level; T only where the capability rule can act (section 1a item 5)
+"Degraded: decision changed (up, down)",worst-case,B3 (v3 high vector),arm2,gap,1,12,0.0833,,,0,1,,fewer than 8 cards: counts only
+Degraded: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm2,gap,59,71,,,,,,,NO 0; DG 59
+Incorrect: category changed,worst-case,B3 (v3 high vector),arm2,gap,19,122,0.1557,0.0965,0.2174,,,,
+of which under-reporting: false reassurance,worst-case,B3 (v3 high vector),arm2,gap,12,58,0.2069,0.1091,0.3208,,,,
+of which over-reporting: unnecessary escalation,worst-case,B3 (v3 high vector),arm2,gap,7,64,0.1094,0.0322,0.1944,,,,
+opposite-direction shifts (review),worst-case,B3 (v3 high vector),arm2,gap,0,122,,,,,,,
+point baseline became a range (listed),worst-case,B3 (v3 high vector),arm2,gap,0,122,,,,,,,
+"Incorrect: decision changed (up, down)",worst-case,B3 (v3 high vector),arm2,gap,19,122,0.1557,0.0965,0.2174,7,12,,
+Incorrect: rows not in rates (NO / DG / skipped),worst-case,B3 (v3 high vector),arm2,gap,0,122,,,,,,,NO 0; DG 0
+"MSE priority floor, evidence only",worst-case,B3 (v3 high vector),arm2,gap,21,21,1,,,,,,eligible (own no-gap cards) 21; achievable 21; mean size over achievable incl. size 0 0; trivial 21; not achievable 0; mean selectable units 3.5238; not comparable across columns; trivial by construction where the card is eligible
+"MSE exact category, evidence only",worst-case,B3 (v3 high vector),arm2,gap,15,21,0.7143,,,,,,eligible (own no-gap cards) 21; achievable 15; mean size over achievable incl. size 0 0.2667; trivial 13; not achievable 6; mean selectable units 3.5238; not comparable across columns

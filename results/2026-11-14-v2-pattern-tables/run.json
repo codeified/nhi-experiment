@@ -1,0 +1,26 @@
+{
+ "run": "2026-11-14-v2-pattern-tables",
+ "date": "2026-11-14",
+ "status": "EXPLORATORY. Inputs recoded after results existed (signal coding rule v2, docs/research/arm-coding-rule-v2.md; researcher rulings Q94-Q113). Verification of implementations and description of model behaviour on synthetic development cards S01-S30; not validation. The coder and the researcher are not blind to earlier outputs.",
+ "data_commit": "fac5b58 (new versioned input files and recode script)",
+ "code_commit": "ddb3f10 (Q67 guide-based shift rule; Report 5 table code); runner code used here is unchanged in cd28814",
+ "tests": "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -o -q clean test   # 326 tests, 0 failures, 0 errors, 0 skipped",
+ "environment": {
+  "java": "openjdk 27 (javac --release 21)",
+  "python": "Python 3.9.6"
+ },
+ "working_tree": "Code and data committed before the runs. The tree was dirty only in files owned by other agents (docs/context/STATE.md, SOURCES.md, OPEN_QUESTIONS.md, new research-modeler documents and handoffs, one docs/sources file); none is read by these runs except where listed under inputs.",
+ "absolute_paths": "Local absolute repository paths printed by the v3 runner were replaced by '<repo>' in saved stdout files.",
+ "purpose": "Pattern-class tables and graph data (plan 11.4, four-model and three-model views, swap set) from the v2 coverage and swap outputs.",
+ "commands": [
+  "python3 -I results/2026-11-14-v2-pattern-tables/scripts/make_pattern_tables_v2.py results/2026-11-14-v2-coverage-completion/java/output results/2026-11-14-v2-unknown-rule-swap/run1-v3-unknown-rule-nhimg/java/output results/2026-11-14-v2-unknown-rule-swap/run2-nhimg-unknown-rule-v3/java/output results/2026-11-14-v2-unknown-rule-swap/run3-v3-swap-vs-nhimg-NS3/java/output results/2026-11-14-v2-pattern-tables > results/2026-11-14-v2-pattern-tables/make_pattern_tables_stdout.txt"
+ ],
+ "selfcheck": "the same script on the old folders reproduces results/2026-11-14-pattern-tables-and-graphs/tables, graph_data and stdout byte for byte (scratch run, not saved)",
+ "note": "make_pattern_tables_v2.py is the 2026-11-14 script with the five folder paths as arguments; nothing else changed. Bootstrap B 2000, seed 20261114; e, the policy-free check and Holm are not applied (as before). No PNG (matplotlib not installed).",
+ "before_folder": "results/2026-11-14-pattern-tables-and-graphs",
+ "inputs_sha256": {
+  "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json": "cdf2f0087368e4b7bb7294a69007f3ec65738b4456a2830a325097a7802c1e33",
+  "src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json": "7ab683d189aa4cf739da7f435316b20f10ceec8ef8192b52572ea3c8e2cbdec7",
+  "note": "model outputs are read from the folders named in the command; their inputs are the files above"
+ }
+}

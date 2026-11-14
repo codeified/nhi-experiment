@@ -1,0 +1,27 @@
+{
+ "run": "2026-11-14-v2-coverage-completion",
+ "date": "2026-11-14",
+ "status": "EXPLORATORY. Inputs recoded after results existed (signal coding rule v2, docs/research/arm-coding-rule-v2.md; researcher rulings Q94-Q113). Verification of implementations and description of model behaviour on synthetic development cards S01-S30; not validation. The coder and the researcher are not blind to earlier outputs.",
+ "data_commit": "fac5b58 (new versioned input files and recode script)",
+ "code_commit": "ddb3f10 (Q67 guide-based shift rule; Report 5 table code); runner code used here is unchanged in cd28814",
+ "tests": "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -o -q clean test   # 326 tests, 0 failures, 0 errors, 0 skipped",
+ "environment": {
+  "java": "openjdk 27 (javac --release 21)",
+  "python": "Python 3.9.6"
+ },
+ "working_tree": "Code and data committed before the runs. The tree was dirty only in files owned by other agents (docs/context/STATE.md, SOURCES.md, OPEN_QUESTIONS.md, new research-modeler documents and handoffs, one docs/sources file); none is read by these runs except where listed under inputs.",
+ "absolute_paths": "Local absolute repository paths printed by the v3 runner were replaced by '<repo>' in saved stdout files.",
+ "purpose": "Coverage completion on the v2 inputs: v2 baseline (X1/D-a, X2/D-a, X1/D-c), all stress families for all six models with row statuses (T/NO/NA/DG), T-only rates, guide-based flag rule, generalised MSE (P-054) with essential/appearance rates.",
+ "command": "./run-coverage-completion-java.sh results/2026-11-14-v2-coverage-completion/java/output --data=docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json --nhimg=src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json > results/2026-11-14-v2-coverage-completion/java_stdout.txt",
+ "crosscheck": "python3 -I results/2026-11-14-v2-coverage-completion/scripts/crosscheck_coverage_completion_v2.py \"$PWD\" results/2026-11-14-v2-coverage-completion/java/output docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json > results/2026-11-14-v2-coverage-completion/crosscheck_stdout.txt   # ALL MATCH: 21,444 perturbation rows with status, 180 v2 baseline rows, 872 summary groups, 1,440 MSE card results, 1,016 rate rows, 440 bootstrap intervals. Second implementation by the same agent (not independent); copy of the 2026-11-13 script with input paths as arguments and the Q67 shift rule",
+ "configuration": {
+  "guide-based shift rule": "q67 (default)",
+  "MSE bootstrap": "B 10,000, seed 20261113",
+  "mse_regression_line": "the stdout line comparing v3 Arm 1 MSE with V3MseAnalysis reports 0 mismatches on the v2 inputs"
+ },
+ "before_folder": "results/2026-11-13-coverage-completion",
+ "inputs_sha256": {
+  "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json": "cdf2f0087368e4b7bb7294a69007f3ec65738b4456a2830a325097a7802c1e33",
+  "src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json": "7ab683d189aa4cf739da7f435316b20f10ceec8ef8192b52572ea3c8e2cbdec7"
+ }
+}

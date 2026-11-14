@@ -1,0 +1,84 @@
+model,role,score_used,vs_consensus,kendall_tau_b,label
+v3 Arm 2,primary,risk level low end,risk level lowest end,0.91 [0.80 to 0.98],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+v3 Arm 2,primary,risk level high end,risk level upper end,0.67 [0.38 to 0.89],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+v3 Arm 2,primary,decision,decision,0.83 [0.65 to 0.96],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+v3 Arm 2,primary,priority-queue position (negated),risk level lowest end,0.31 [-0.04 to 0.59],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+v3 Arm 2,primary,priority-queue position (negated),decision,0.27 [-0.14 to 0.59],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+NHIMG-based (first-pass AI codes),primary,risk level low end,risk level lowest end,0.43 [0.16 to 0.68],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+NHIMG-based (first-pass AI codes),primary,risk level high end,risk level upper end,0.60 [0.35 to 0.79],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+NHIMG-based (first-pass AI codes),primary,decision,decision,0.29 [-0.05 to 0.61],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+NHIMG-based (first-pass AI codes),primary,priority-queue position (negated),risk level lowest end,0.30 [0.04 to 0.53],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+NHIMG-based (first-pass AI codes),primary,priority-queue position (negated),decision,0.27 [-0.04 to 0.55],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 2,primary,continuous total low vector,risk level lowest end,0.70 [0.56 to 0.81],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 2,primary,continuous total high vector,risk level upper end,0.52 [0.26 to 0.71],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 2,primary,continuous total low vector,decision,0.66 [0.50 to 0.78],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 2,primary,risk level low end,risk level lowest end,0.65 [0.44 to 0.80],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 2,primary,risk level high end,risk level upper end,0.39 [0.14 to 0.61],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 2,primary,decision,decision,-0.44 [-0.74 to -0.07],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 2,primary,priority-queue position (negated),risk level lowest end,0.30 [-0.00 to 0.57],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 2,primary,priority-queue position (negated),decision,0.31 [-0.02 to 0.60],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B1 privilege-only Arm 2,primary,continuous total low vector,risk level lowest end,0.61 [0.34 to 0.82],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B1 privilege-only Arm 2,primary,continuous total high vector,risk level upper end,0.17 [-0.17 to 0.51],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B1 privilege-only Arm 2,primary,continuous total low vector,decision,0.56 [0.31 to 0.78],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B1 privilege-only Arm 2,primary,risk level low end,risk level lowest end,0.61 [0.34 to 0.82],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B1 privilege-only Arm 2,primary,risk level high end,risk level upper end,0.17 [-0.17 to 0.51],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B1 privilege-only Arm 2,primary,decision,decision,0.35 [0.01 to 0.64],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B3 worst-case Arm 2,primary,risk level low end,risk level lowest end,-0.02 [-0.41 to 0.33],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B3 worst-case Arm 2,primary,risk level high end,risk level upper end,0.67 [0.38 to 0.89],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B3 worst-case Arm 2,primary,decision,decision,0.00 [-0.44 to 0.38],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+v2 X1/D-a Arm 2 (primary),primary,continuous total low vector,risk level lowest end,0.71 [0.55 to 0.83],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 2 (primary),primary,continuous total high vector,risk level upper end,0.54 [0.29 to 0.73],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 2 (primary),primary,continuous total low vector,decision,0.65 [0.48 to 0.78],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 2 (primary),primary,risk level low end,risk level lowest end,0.63 [0.40 to 0.82],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 2 (primary),primary,risk level high end,risk level upper end,0.47 [0.16 to 0.71],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 2 (primary),primary,decision,decision,-0.38 [-0.74 to 0.01],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 2 (primary),primary,priority-queue position (negated),risk level lowest end,-0.13 [-0.43 to 0.18],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 2 (primary),primary,priority-queue position (negated),decision,-0.11 [-0.47 to 0.23],anchored, v3-aggregated draft; exploratory; not validation
+v3 Arm 1,sensitivity,risk level low end,risk level lowest end,0.91 [0.80 to 0.98],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+v3 Arm 1,sensitivity,risk level high end,risk level upper end,0.64 [0.38 to 0.84],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+v3 Arm 1,sensitivity,decision,decision,0.85 [0.68 to 0.98],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+v3 Arm 1,sensitivity,priority-queue position (negated),risk level lowest end,0.38 [0.04 to 0.64],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+v3 Arm 1,sensitivity,priority-queue position (negated),decision,0.33 [-0.06 to 0.63],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 1,sensitivity,continuous total low vector,risk level lowest end,0.70 [0.56 to 0.81],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 1,sensitivity,continuous total high vector,risk level upper end,0.59 [0.36 to 0.76],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 1,sensitivity,continuous total low vector,decision,0.66 [0.50 to 0.78],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 1,sensitivity,risk level low end,risk level lowest end,0.65 [0.44 to 0.80],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 1,sensitivity,risk level high end,risk level upper end,0.23 [-0.20 to 0.57],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 1,sensitivity,decision,decision,-0.46 [-0.75 to -0.11],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 1,sensitivity,priority-queue position (negated),risk level lowest end,0.40 [0.12 to 0.65],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+Weighted-average Arm 1,sensitivity,priority-queue position (negated),decision,0.39 [0.06 to 0.68],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B1 privilege-only Arm 1,sensitivity,continuous total low vector,risk level lowest end,0.61 [0.34 to 0.82],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B1 privilege-only Arm 1,sensitivity,continuous total high vector,risk level upper end,0.28 [-0.06 to 0.60],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B1 privilege-only Arm 1,sensitivity,continuous total low vector,decision,0.56 [0.31 to 0.78],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B1 privilege-only Arm 1,sensitivity,risk level low end,risk level lowest end,0.61 [0.34 to 0.82],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B1 privilege-only Arm 1,sensitivity,risk level high end,risk level upper end,0.28 [-0.06 to 0.60],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B1 privilege-only Arm 1,sensitivity,decision,decision,0.40 [0.10 to 0.65],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B3 worst-case Arm 1,sensitivity,risk level low end,risk level lowest end,0.13 [-0.28 to 0.47],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B3 worst-case Arm 1,sensitivity,risk level high end,risk level upper end,0.64 [0.38 to 0.84],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+B3 worst-case Arm 1,sensitivity,decision,decision,0.11 [-0.34 to 0.48],existing model (as in results/2026-11-13-expert-agreement-analysis); anchored, v3-aggregated responses; not validation
+v2 X1/D-a Arm 1 (sensitivity),sensitivity,continuous total low vector,risk level lowest end,0.71 [0.55 to 0.83],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 1 (sensitivity),sensitivity,continuous total high vector,risk level upper end,0.57 [0.35 to 0.74],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 1 (sensitivity),sensitivity,continuous total low vector,decision,0.65 [0.48 to 0.78],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 1 (sensitivity),sensitivity,risk level low end,risk level lowest end,0.63 [0.40 to 0.82],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 1 (sensitivity),sensitivity,risk level high end,risk level upper end,0.49 [0.21 to 0.72],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 1 (sensitivity),sensitivity,decision,decision,-0.46 [-0.79 to -0.09],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 1 (sensitivity),sensitivity,priority-queue position (negated),risk level lowest end,0.12 [-0.19 to 0.42],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-a Arm 1 (sensitivity),sensitivity,priority-queue position (negated),decision,0.10 [-0.27 to 0.44],anchored, v3-aggregated draft; exploratory; not validation
+v2 X2/D-a Arm 2 (appendix),appendix,continuous total low vector,risk level lowest end,0.63 [0.42 to 0.78],anchored, v3-aggregated draft; exploratory; not validation
+v2 X2/D-a Arm 2 (appendix),appendix,continuous total high vector,risk level upper end,0.41 [0.12 to 0.65],anchored, v3-aggregated draft; exploratory; not validation
+v2 X2/D-a Arm 2 (appendix),appendix,continuous total low vector,decision,0.56 [0.36 to 0.71],anchored, v3-aggregated draft; exploratory; not validation
+v2 X2/D-a Arm 2 (appendix),appendix,risk level low end,risk level lowest end,0.50 [0.19 to 0.74],anchored, v3-aggregated draft; exploratory; not validation
+v2 X2/D-a Arm 2 (appendix),appendix,risk level high end,risk level upper end,0.48 [0.15 to 0.73],anchored, v3-aggregated draft; exploratory; not validation
+v2 X2/D-a Arm 2 (appendix),appendix,decision,decision,-0.28 [-0.71 to 0.13],anchored, v3-aggregated draft; exploratory; not validation
+v2 X2/D-a Arm 2 (appendix),appendix,priority-queue position (negated),risk level lowest end,-0.06 [-0.39 to 0.25],anchored, v3-aggregated draft; exploratory; not validation
+v2 X2/D-a Arm 2 (appendix),appendix,priority-queue position (negated),decision,-0.08 [-0.47 to 0.28],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-c Arm 2 (appendix),appendix,continuous total low vector,risk level lowest end,0.71 [0.55 to 0.83],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-c Arm 2 (appendix),appendix,continuous total high vector,risk level upper end,0.54 [0.29 to 0.73],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-c Arm 2 (appendix),appendix,continuous total low vector,decision,0.65 [0.48 to 0.78],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-c Arm 2 (appendix),appendix,risk level low end,risk level lowest end,0.63 [0.40 to 0.82],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-c Arm 2 (appendix),appendix,risk level high end,risk level upper end,0.47 [0.16 to 0.71],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-c Arm 2 (appendix),appendix,decision,decision,-0.38 [-0.74 to 0.01],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-c Arm 2 (appendix),appendix,priority-queue position (negated),risk level lowest end,-0.13 [-0.43 to 0.18],anchored, v3-aggregated draft; exploratory; not validation
+v2 X1/D-c Arm 2 (appendix),appendix,priority-queue position (negated),decision,-0.11 [-0.47 to 0.23],anchored, v3-aggregated draft; exploratory; not validation
+Expert A vs Expert B,reference,risk level lowest end,risk level lowest end,0.96 [0.90 to 1.00],expert reference (anchored)
+Expert A vs Expert B,reference,decision,decision,0.96 [0.86 to 1.00],expert reference (anchored)

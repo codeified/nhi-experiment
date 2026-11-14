@@ -1,0 +1,7 @@
+model,swapStatus,reason
+v3,"T (run 1, run 3)",results/2026-11-13-unknown-rule-swap/ and results/2026-11-13-unknown-rule-swap-ns3-pairing/
+nhimg-based,T (run 2 = N-S2; run 3 = N-S3),same folders
+weighted-average,not applied (ruling A3),the weighted-average model already uses v3's rule; unchanged in both swap runs; not 'robust'
+v2,NA,no likelihood level; an analogue would be a new v2 rule (not proposed)
+B1-privilege-only,NA,no likelihood
+B3-worst-case,NO,the v3 swap raises only the low vector; R11 reads the unraised level (ruling A2); B3 reads the high vector only

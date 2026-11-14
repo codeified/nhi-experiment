@@ -1,0 +1,79 @@
+Three-model run (verification and model behaviour on synthetic cards S01-S30; not validation)
+v3 configuration: matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+UNKNOWN-RULE SWAP RUN (P-044): APPENDIX-ONLY sensitivity run; verification of the implementation, not validation; never compared with Report 5 labels or expert ratings.
+NHIMG-based configuration: primary; weighted-average (B2), B1 and B3 unchanged (ruling A3).
+NHIMG inputs are FIRST-PASS AI codes (research-modeler, P-029); provisional; await the researcher's re-coding (R-3, Q21).
+Gap cards G01-G03: not coded (no v3 signals, no NHIMG factor codes exist); skipped.
+
+Decision distribution (model, configuration, arm: LOW/MONITOR_REMEDIATE/INVESTIGATE/HIGH/CRITICAL; gaps)
+  v3,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg,arm1,0,2,12,12,4,17,30
+  v3,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg,arm2,0,1,13,12,4,18,30
+  weighted-average,equal-dimension,arm1,2,14,14,0,0,14,30
+  weighted-average,equal-dimension,arm2,2,14,14,0,0,14,30
+  weighted-average (descriptive weight variant),variant-a-likelihood50-impact50,arm1,1,20,9,0,0,9,30
+  weighted-average (descriptive weight variant),variant-a-likelihood50-impact50,arm2,0,16,14,0,0,14,30
+  weighted-average (descriptive weight variant),variant-b-per-signal,arm1,2,13,15,0,0,15,30
+  weighted-average (descriptive weight variant),variant-b-per-signal,arm2,2,13,15,0,0,15,30
+  nhimg-based,primary,cards (first-pass),0,0,19,9,2,27,30
+  B1 privilege-only,"MAX(D4.1,D4.2,D4.3)/25",arm1,1,4,17,5,3,10,30
+  B1 privilege-only,"MAX(D4.1,D4.2,D4.3)/25",arm2,0,3,19,5,3,18,30
+  B3 worst-case,v3 high vector,arm1,0,2,1,8,19,0,30
+  B3 worst-case,v3 high vector,arm2,0,1,2,8,19,0,30
+  B3-A worst-case incl. A (Q11 open),v3 high vector,arm1,0,0,0,7,23,0,30
+  B3-A worst-case incl. A (Q11 open),v3 high vector,arm2,0,0,0,7,23,0,30
+
+B3 (and B3-A) count of scenarios at High or above (D-008 reference figure 27/30; Q11):
+  B3 arm1: 27/30
+  B3 arm2: 27/30
+  B3-A arm1: 30/30
+  B3-A arm2: 30/30
+
+Perturbation protocol: 7064 rows; 31 fleet runs; 54 NHIMG rows mark a perturbed override-flag premise (flags held fixed).
+Guide-based shift rule Q67 (researcher 2026-11-14): 2-point steps on each unit's own scale, control never shifted; wrong-value steps whose full step does not fit are skipped, not clipped: 77 skipped (F4-N-b 51, F4-dim-N 26).
+Dimension-level decision-change rates (unit ALL):
+  v3                arm2                 F1           tests  112  decisionChanged   32 (0.286)  up    3  down   29
+  v3                arm2                 F4a          tests  112  decisionChanged   24 (0.214)  up    1  down   23
+  v3                arm2                 F4b          tests  197  decisionChanged   34 (0.173)  up    9  down   25
+  v3                arm2                 F3a          tests  331  decisionChanged   12 (0.036)  up   12  down    0
+  v3                arm2                 F3b          tests   30  decisionChanged    1 (0.033)  up    1  down    0
+  v3                arm2                 F2           tests  180  decisionChanged   40 (0.222)  up    6  down   34
+  v3                arm2                 F3-dim       tests  151  decisionChanged    4 (0.026)  up    4  down    0
+  v3                arm2                 F4-dim       tests  135  decisionChanged   35 (0.259)  up    8  down   27
+  v3                arm2                 F2-fleet     tests  180  decisionChanged   40 (0.222)  up    6  down   34
+  weighted-average  arm2                 F1           tests  112  decisionChanged   32 (0.286)  up   32  down    0
+  weighted-average  arm2                 F4a          tests  112  decisionChanged   10 (0.089)  up   10  down    0
+  weighted-average  arm2                 F4b          tests  197  decisionChanged   22 (0.112)  up   10  down   12
+  weighted-average  arm2                 F3a          tests  331  decisionChanged   43 (0.130)  up   43  down    0
+  weighted-average  arm2                 F3b          tests   30  decisionChanged   16 (0.533)  up   16  down    0
+  weighted-average  arm2                 F2           tests  180  decisionChanged   75 (0.417)  up   75  down    0
+  weighted-average  arm2                 F3-dim       tests  151  decisionChanged   51 (0.338)  up   51  down    0
+  weighted-average  arm2                 F4-dim       tests  135  decisionChanged   19 (0.141)  up   10  down    9
+  weighted-average  arm2                 F2-fleet     tests  180  decisionChanged   75 (0.417)  up   75  down    0
+  v3                arm1                 F1           tests  112  decisionChanged   38 (0.339)  up    9  down   29
+  v3                arm1                 F4a          tests  112  decisionChanged   25 (0.223)  up    2  down   23
+  v3                arm1                 F4b          tests  197  decisionChanged   35 (0.178)  up    9  down   26
+  v3                arm1                 F3a          tests  348  decisionChanged   21 (0.060)  up   21  down    0
+  v3                arm1                 F3b          tests   30  decisionChanged    2 (0.067)  up    2  down    0
+  v3                arm1                 F2           tests  180  decisionChanged   46 (0.256)  up   12  down   34
+  v3                arm1                 F3-dim       tests  154  decisionChanged    9 (0.058)  up    9  down    0
+  v3                arm1                 F4-dim       tests  135  decisionChanged   37 (0.274)  up    8  down   29
+  v3                arm1                 F2-fleet     tests  180  decisionChanged   46 (0.256)  up   12  down   34
+  weighted-average  arm1                 F1           tests  112  decisionChanged   24 (0.214)  up   24  down    0
+  weighted-average  arm1                 F4a          tests  112  decisionChanged    7 (0.063)  up    7  down    0
+  weighted-average  arm1                 F4b          tests  197  decisionChanged   20 (0.102)  up    3  down   17
+  weighted-average  arm1                 F3a          tests  348  decisionChanged   24 (0.069)  up   24  down    0
+  weighted-average  arm1                 F3b          tests   30  decisionChanged   16 (0.533)  up   16  down    0
+  weighted-average  arm1                 F2           tests  180  decisionChanged   66 (0.367)  up   66  down    0
+  weighted-average  arm1                 F3-dim       tests  154  decisionChanged   42 (0.273)  up   42  down    0
+  weighted-average  arm1                 F4-dim       tests  135  decisionChanged   17 (0.126)  up    4  down   13
+  weighted-average  arm1                 F2-fleet     tests  180  decisionChanged   66 (0.367)  up   66  down    0
+  nhimg-based       cards                F1-N         tests  106  decisionChanged   20 (0.189)  up    3  down   17
+  nhimg-based       cards                F2-N         tests  180  decisionChanged   22 (0.122)  up    3  down   19
+  nhimg-based       cards                F2-N-all     tests  180  decisionChanged   20 (0.111)  up    3  down   17
+  nhimg-based       cards                F3-N-a       tests  110  decisionChanged   18 (0.164)  up    0  down   18
+  nhimg-based       cards                F3-dim-N     tests   90  decisionChanged   18 (0.200)  up    0  down   18
+  nhimg-based       cards                F3-N-b       tests   30  decisionChanged   15 (0.500)  up    0  down   15
+  nhimg-based       cards                F4-N-a       tests  109  decisionChanged   12 (0.110)  up    0  down   12
+  nhimg-based       cards                F4-N-b       tests  167  decisionChanged   16 (0.096)  up    4  down   12
+  nhimg-based       cards                F4-dim-N     tests  130  decisionChanged   13 (0.100)  up    4  down    9
+  nhimg-based       cards                F2-fleet-N   tests  210  decisionChanged   25 (0.119)  up    6  down   19

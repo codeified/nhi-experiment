@@ -1,0 +1,61 @@
+v3 Arm 2|risk level lowest end (primary)|vectorised 0.944762|pure-python 0.944762|ok
+v3 Arm 2|risk level upper end (sensitivity)|vectorised 0.798010|pure-python 0.798010|ok
+v3 Arm 2|decision (secondary)|vectorised 0.888031|pure-python 0.888031|ok
+v3 Arm 2|alternative reading|vectorised 0.960000|pure-python 0.960000|ok
+NHIMG-based (first-pass AI codes)|risk level lowest end (primary)|vectorised 0.486271|pure-python 0.486271|ok
+NHIMG-based (first-pass AI codes)|risk level upper end (sensitivity)|vectorised 0.658824|pure-python 0.658824|ok
+NHIMG-based (first-pass AI codes)|decision (secondary)|vectorised 0.219731|pure-python 0.219731|ok
+NHIMG-based (first-pass AI codes)|alternative reading|vectorised 0.437500|pure-python 0.437500|ok
+Weighted-average Arm 2|risk level lowest end (primary)|vectorised 0.154519|pure-python 0.154519|ok
+Weighted-average Arm 2|risk level upper end (sensitivity)|vectorised 0.047819|pure-python 0.047819|ok
+Weighted-average Arm 2|decision (secondary)|vectorised -0.029586|pure-python -0.029586|ok
+Weighted-average Arm 2|alternative reading|vectorised 0.090909|pure-python 0.090909|ok
+B1 privilege-only Arm 2|risk level lowest end (primary)|vectorised 0.502188|pure-python 0.502188|ok
+B1 privilege-only Arm 2|risk level upper end (sensitivity)|vectorised 0.288933|pure-python 0.288933|ok
+B1 privilege-only Arm 2|decision (secondary)|vectorised 0.469974|pure-python 0.469974|ok
+B1 privilege-only Arm 2|alternative reading|vectorised 0.418605|pure-python 0.418605|ok
+B3 worst-case Arm 2|risk level lowest end (primary)|vectorised 0.107038|pure-python 0.107038|ok
+B3 worst-case Arm 2|risk level upper end (sensitivity)|vectorised 0.798010|pure-python 0.798010|ok
+B3 worst-case Arm 2|decision (secondary)|vectorised 0.216216|pure-python 0.216216|ok
+B3 worst-case Arm 2|alternative reading|vectorised 0.833333|pure-python 0.833333|ok
+v2 X1/D-a Arm 2 (primary)|risk level lowest end (primary)|vectorised 0.180876|pure-python 0.180876|ok
+v2 X1/D-a Arm 2 (primary)|risk level upper end (sensitivity)|vectorised 0.116110|pure-python 0.116110|ok
+v2 X1/D-a Arm 2 (primary)|decision (secondary)|vectorised 0.086061|pure-python 0.086061|ok
+v2 X1/D-a Arm 2 (primary)|alternative reading|vectorised 0.125000|pure-python 0.125000|ok
+v3 Arm 1|risk level lowest end (primary)|vectorised 0.944762|pure-python 0.944762|ok
+v3 Arm 1|risk level upper end (sensitivity)|vectorised 0.844365|pure-python 0.844365|ok
+v3 Arm 1|decision (secondary)|vectorised 0.920837|pure-python 0.920837|ok
+v3 Arm 1|alternative reading|vectorised 0.960000|pure-python 0.960000|ok
+Weighted-average Arm 1|risk level lowest end (primary)|vectorised 0.154519|pure-python 0.154519|ok
+Weighted-average Arm 1|risk level upper end (sensitivity)|vectorised 0.047819|pure-python 0.047819|ok
+Weighted-average Arm 1|decision (secondary)|vectorised -0.029586|pure-python -0.029586|ok
+Weighted-average Arm 1|alternative reading|vectorised 0.090909|pure-python 0.090909|ok
+B1 privilege-only Arm 1|risk level lowest end (primary)|vectorised 0.502188|pure-python 0.502188|ok
+B1 privilege-only Arm 1|risk level upper end (sensitivity)|vectorised 0.407601|pure-python 0.407601|ok
+B1 privilege-only Arm 1|decision (secondary)|vectorised 0.418338|pure-python 0.418338|ok
+B1 privilege-only Arm 1|alternative reading|vectorised 0.418605|pure-python 0.418605|ok
+B3 worst-case Arm 1|risk level lowest end (primary)|vectorised 0.132613|pure-python 0.132613|ok
+B3 worst-case Arm 1|risk level upper end (sensitivity)|vectorised 0.844365|pure-python 0.844365|ok
+B3 worst-case Arm 1|decision (secondary)|vectorised 0.258836|pure-python 0.258836|ok
+B3 worst-case Arm 1|alternative reading|vectorised 0.888889|pure-python 0.888889|ok
+v2 X1/D-a Arm 1 (sensitivity)|risk level lowest end (primary)|vectorised 0.180876|pure-python 0.180876|ok
+v2 X1/D-a Arm 1 (sensitivity)|risk level upper end (sensitivity)|vectorised 0.092645|pure-python 0.092645|ok
+v2 X1/D-a Arm 1 (sensitivity)|decision (secondary)|vectorised 0.101142|pure-python 0.101142|ok
+v2 X1/D-a Arm 1 (sensitivity)|alternative reading|vectorised 0.125000|pure-python 0.125000|ok
+v2 X2/D-a Arm 2 (appendix)|risk level lowest end (primary)|vectorised 0.137626|pure-python 0.137626|ok
+v2 X2/D-a Arm 2 (appendix)|risk level upper end (sensitivity)|vectorised 0.098382|pure-python 0.098382|ok
+v2 X2/D-a Arm 2 (appendix)|decision (secondary)|vectorised 0.102744|pure-python 0.102744|ok
+v2 X2/D-a Arm 2 (appendix)|alternative reading|vectorised 0.088889|pure-python 0.088889|ok
+v2 X1/D-c Arm 2 (appendix)|risk level lowest end (primary)|vectorised 0.180876|pure-python 0.180876|ok
+v2 X1/D-c Arm 2 (appendix)|risk level upper end (sensitivity)|vectorised 0.116110|pure-python 0.116110|ok
+v2 X1/D-c Arm 2 (appendix)|decision (secondary)|vectorised 0.086061|pure-python 0.086061|ok
+v2 X1/D-c Arm 2 (appendix)|alternative reading|vectorised 0.125000|pure-python 0.125000|ok
+v2 X1/D-a Arm 2 (primary)|tau-b continuous total low vector vs risk lowest|0.701893|0.701893|ok
+v2 X1/D-a Arm 2 (primary)|tau-b queue position (negated) vs risk lowest|0.150510|0.150510|ok
+v2 X1/D-a Arm 1 (sensitivity)|tau-b continuous total low vector vs risk lowest|0.701893|0.701893|ok
+v2 X1/D-a Arm 1 (sensitivity)|tau-b queue position (negated) vs risk lowest|0.243132|0.243132|ok
+v2 X2/D-a Arm 2 (appendix)|tau-b continuous total low vector vs risk lowest|0.591924|0.591924|ok
+v2 X2/D-a Arm 2 (appendix)|tau-b queue position (negated) vs risk lowest|0.138933|0.138933|ok
+v2 X1/D-c Arm 2 (appendix)|tau-b continuous total low vector vs risk lowest|0.701893|0.701893|ok
+v2 X1/D-c Arm 2 (appendix)|tau-b queue position (negated) vs risk lowest|0.150510|0.150510|ok
+TOTAL mismatches: 0

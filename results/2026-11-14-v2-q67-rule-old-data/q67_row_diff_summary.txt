@@ -1,0 +1,21 @@
+v3default: 17 files byte-identical
+v3variant: 17 files byte-identical
+nhi5: 32 files byte-identical
+coverage/perturbation_before_after_relabelling.csv: 12 lines only in tag, 12 only in new; all guide-based shift lines or run totals
+coverage/perturbation_runs.csv: rows tag 21668, new 21619; differing rows by (family, change): F4-N-b removed 33, F4-dim-N added 12, F4-dim-N removed 28
+coverage/perturbation_summary.csv: 12 lines only in tag, 12 only in new; all guide-based shift lines or run totals
+coverage/perturbation_summary_before_relabelling.csv: 12 lines only in tag, 12 only in new; all guide-based shift lines or run totals
+coverage/perturbation_summary_by_cell.csv: 7 lines only in tag, 7 only in new; all guide-based shift lines or run totals
+coverage/run_summary.txt: 2 lines only in tag, 3 only in new; all guide-based shift lines or run totals
+threemodel/perturbation_runs.csv: rows tag 7163, new 7114; differing rows by (family, change): F4-N-b removed 33, F4-dim-N added 12, F4-dim-N removed 28
+threemodel/perturbation_summary.csv: 12 lines only in tag, 12 only in new; all guide-based shift lines or run totals
+threemodel/run_summary.txt: 3 lines only in tag, 4 only in new; all guide-based shift lines or run totals
+swap1/perturbation_runs.csv: rows tag 7163, new 7114; differing rows by (family, change): F4-N-b removed 33, F4-dim-N added 12, F4-dim-N removed 28
+swap1/perturbation_summary.csv: 12 lines only in tag, 12 only in new; all guide-based shift lines or run totals
+swap1/run_summary.txt: 3 lines only in tag, 4 only in new; all guide-based shift lines or run totals
+swap2/perturbation_runs.csv: rows tag 7163, new 7114; differing rows by (family, change): F4-N-b removed 33, F4-dim-N added 12, F4-dim-N removed 28
+swap2/perturbation_summary.csv: 12 lines only in tag, 12 only in new; all guide-based shift lines or run totals
+swap2/run_summary.txt: 3 lines only in tag, 4 only in new; all guide-based shift lines or run totals
+swap3/perturbation_runs.csv: rows tag 7163, new 7114; differing rows by (family, change): F4-N-b removed 33, F4-dim-N added 12, F4-dim-N removed 28
+swap3/perturbation_summary.csv: 12 lines only in tag, 12 only in new; all guide-based shift lines or run totals
+swap3/run_summary.txt: 3 lines only in tag, 4 only in new; all guide-based shift lines or run totals

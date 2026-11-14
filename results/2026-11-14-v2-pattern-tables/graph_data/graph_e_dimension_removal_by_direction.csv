@@ -1,0 +1,133 @@
+model,arm,card_set,cards_in_set,dimension_removed,n_tested,changed,rate,up_to_higher_decision,down_to_lower_decision,note
+v3,arm2,own-model card set (all six dimensions tested),27,D1,27,1,0.037,1,0,
+v3,arm2,own-model card set (all six dimensions tested),27,D2,27,3,0.1111,1,2,
+v3,arm2,own-model card set (all six dimensions tested),27,D3,27,3,0.1111,1,2,
+v3,arm2,own-model card set (all six dimensions tested),27,D4,27,12,0.4444,1,11,
+v3,arm2,own-model card set (all six dimensions tested),27,D5,27,4,0.1481,1,3,
+v3,arm2,own-model card set (all six dimensions tested),27,D6,27,17,0.6296,1,16,
+v3,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D1,27,1,0.037,1,0,
+v3,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D2,27,3,0.1111,1,2,
+v3,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D3,27,3,0.1111,1,2,
+v3,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D4,27,12,0.4444,1,11,
+v3,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D5,27,4,0.1481,1,3,
+v3,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D6,27,17,0.6296,1,16,
+weighted average,arm2,own-model card set (all six dimensions tested),27,D1,27,11,0.4074,11,0,
+weighted average,arm2,own-model card set (all six dimensions tested),27,D2,27,14,0.5185,14,0,
+weighted average,arm2,own-model card set (all six dimensions tested),27,D3,27,14,0.5185,14,0,
+weighted average,arm2,own-model card set (all six dimensions tested),27,D4,27,10,0.3704,10,0,
+weighted average,arm2,own-model card set (all six dimensions tested),27,D5,27,14,0.5185,14,0,
+weighted average,arm2,own-model card set (all six dimensions tested),27,D6,27,12,0.4444,12,0,
+weighted average,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D1,27,11,0.4074,11,0,
+weighted average,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D2,27,14,0.5185,14,0,
+weighted average,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D3,27,14,0.5185,14,0,
+weighted average,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D4,27,10,0.3704,10,0,
+weighted average,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D5,27,14,0.5185,14,0,
+weighted average,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D6,27,12,0.4444,12,0,
+v2,arm2,own-model card set (all six dimensions tested),27,D1,27,4,0.1481,4,0,
+v2,arm2,own-model card set (all six dimensions tested),27,D2,27,3,0.1111,3,0,
+v2,arm2,own-model card set (all six dimensions tested),27,D3,27,9,0.3333,9,0,
+v2,arm2,own-model card set (all six dimensions tested),27,D4,27,9,0.3333,9,0,
+v2,arm2,own-model card set (all six dimensions tested),27,D5,27,8,0.2963,8,0,
+v2,arm2,own-model card set (all six dimensions tested),27,D6,27,9,0.3333,9,0,
+v2,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D1,27,4,0.1481,4,0,
+v2,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D2,27,3,0.1111,3,0,
+v2,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D3,27,9,0.3333,9,0,
+v2,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D4,27,9,0.3333,9,0,
+v2,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D5,27,8,0.2963,8,0,
+v2,arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D6,27,9,0.3333,9,0,
+guide-based,cards (arm-free),own-model card set (all six dimensions tested),0,D1,0,0,,0,0,
+guide-based,cards (arm-free),own-model card set (all six dimensions tested),0,D2,0,0,,0,0,
+guide-based,cards (arm-free),own-model card set (all six dimensions tested),0,D3,0,0,,0,0,
+guide-based,cards (arm-free),own-model card set (all six dimensions tested),0,D4,0,0,,0,0,
+guide-based,cards (arm-free),own-model card set (all six dimensions tested),0,D5,0,0,,0,0,
+guide-based,cards (arm-free),own-model card set (all six dimensions tested),0,D6,0,0,,0,0,
+guide-based,cards (arm-free),"common card set (v3, weighted average and v2 all tested on every dimension)",27,D1,9,1,0.1111,0,1,
+guide-based,cards (arm-free),"common card set (v3, weighted average and v2 all tested on every dimension)",27,D2,16,5,0.3125,3,2,
+guide-based,cards (arm-free),"common card set (v3, weighted average and v2 all tested on every dimension)",27,D3,3,0,0.0,0,0,
+guide-based,cards (arm-free),"common card set (v3, weighted average and v2 all tested on every dimension)",27,D4,23,9,0.3913,0,9,
+guide-based,cards (arm-free),"common card set (v3, weighted average and v2 all tested on every dimension)",27,D5,8,3,0.375,0,3,
+guide-based,cards (arm-free),"common card set (v3, weighted average and v2 all tested on every dimension)",27,D6,20,8,0.4,0,8,
+privilege only (reference),arm2,own-model card set (all six dimensions tested),0,D1,0,0,,0,0,reference row
+privilege only (reference),arm2,own-model card set (all six dimensions tested),0,D2,0,0,,0,0,reference row
+privilege only (reference),arm2,own-model card set (all six dimensions tested),0,D3,0,0,,0,0,reference row
+privilege only (reference),arm2,own-model card set (all six dimensions tested),0,D4,0,0,,0,0,reference row
+privilege only (reference),arm2,own-model card set (all six dimensions tested),0,D5,0,0,,0,0,reference row
+privilege only (reference),arm2,own-model card set (all six dimensions tested),0,D6,0,0,,0,0,reference row
+privilege only (reference),arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D1,0,0,,0,0,reference row
+privilege only (reference),arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D2,0,0,,0,0,reference row
+privilege only (reference),arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D3,0,0,,0,0,reference row
+privilege only (reference),arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D4,27,11,0.4074,3,8,reference row
+privilege only (reference),arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D5,0,0,,0,0,reference row
+privilege only (reference),arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D6,0,0,,0,0,reference row
+worst case (reference),arm2,own-model card set (all six dimensions tested),27,D1,27,7,0.2593,6,1,reference row
+worst case (reference),arm2,own-model card set (all six dimensions tested),27,D2,27,6,0.2222,6,0,reference row
+worst case (reference),arm2,own-model card set (all six dimensions tested),27,D3,27,6,0.2222,6,0,reference row
+worst case (reference),arm2,own-model card set (all six dimensions tested),27,D4,27,1,0.037,1,0,reference row
+worst case (reference),arm2,own-model card set (all six dimensions tested),27,D5,27,6,0.2222,6,0,reference row
+worst case (reference),arm2,own-model card set (all six dimensions tested),27,D6,27,9,0.3333,9,0,reference row
+worst case (reference),arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D1,27,7,0.2593,6,1,reference row
+worst case (reference),arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D2,27,6,0.2222,6,0,reference row
+worst case (reference),arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D3,27,6,0.2222,6,0,reference row
+worst case (reference),arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D4,27,1,0.037,1,0,reference row
+worst case (reference),arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D5,27,6,0.2222,6,0,reference row
+worst case (reference),arm2,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D6,27,9,0.3333,9,0,reference row
+v3,arm1,own-model card set (all six dimensions tested),27,D1,27,2,0.0741,2,0,
+v3,arm1,own-model card set (all six dimensions tested),27,D2,27,4,0.1481,2,2,
+v3,arm1,own-model card set (all six dimensions tested),27,D3,27,4,0.1481,2,2,
+v3,arm1,own-model card set (all six dimensions tested),27,D4,27,13,0.4815,2,11,
+v3,arm1,own-model card set (all six dimensions tested),27,D5,27,5,0.1852,2,3,
+v3,arm1,own-model card set (all six dimensions tested),27,D6,27,18,0.6667,2,16,
+v3,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D1,27,2,0.0741,2,0,
+v3,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D2,27,4,0.1481,2,2,
+v3,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D3,27,4,0.1481,2,2,
+v3,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D4,27,13,0.4815,2,11,
+v3,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D5,27,5,0.1852,2,3,
+v3,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D6,27,18,0.6667,2,16,
+weighted average,arm1,own-model card set (all six dimensions tested),27,D1,27,9,0.3333,9,0,
+weighted average,arm1,own-model card set (all six dimensions tested),27,D2,27,12,0.4444,12,0,
+weighted average,arm1,own-model card set (all six dimensions tested),27,D3,27,12,0.4444,12,0,
+weighted average,arm1,own-model card set (all six dimensions tested),27,D4,27,10,0.3704,10,0,
+weighted average,arm1,own-model card set (all six dimensions tested),27,D5,27,12,0.4444,12,0,
+weighted average,arm1,own-model card set (all six dimensions tested),27,D6,27,11,0.4074,11,0,
+weighted average,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D1,27,9,0.3333,9,0,
+weighted average,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D2,27,12,0.4444,12,0,
+weighted average,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D3,27,12,0.4444,12,0,
+weighted average,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D4,27,10,0.3704,10,0,
+weighted average,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D5,27,12,0.4444,12,0,
+weighted average,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D6,27,11,0.4074,11,0,
+v2,arm1,own-model card set (all six dimensions tested),27,D1,27,4,0.1481,4,0,
+v2,arm1,own-model card set (all six dimensions tested),27,D2,27,7,0.2593,7,0,
+v2,arm1,own-model card set (all six dimensions tested),27,D3,27,13,0.4815,13,0,
+v2,arm1,own-model card set (all six dimensions tested),27,D4,27,13,0.4815,13,0,
+v2,arm1,own-model card set (all six dimensions tested),27,D5,27,9,0.3333,9,0,
+v2,arm1,own-model card set (all six dimensions tested),27,D6,27,13,0.4815,13,0,
+v2,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D1,27,4,0.1481,4,0,
+v2,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D2,27,7,0.2593,7,0,
+v2,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D3,27,13,0.4815,13,0,
+v2,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D4,27,13,0.4815,13,0,
+v2,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D5,27,9,0.3333,9,0,
+v2,arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D6,27,13,0.4815,13,0,
+privilege only (reference),arm1,own-model card set (all six dimensions tested),0,D1,0,0,,0,0,reference row
+privilege only (reference),arm1,own-model card set (all six dimensions tested),0,D2,0,0,,0,0,reference row
+privilege only (reference),arm1,own-model card set (all six dimensions tested),0,D3,0,0,,0,0,reference row
+privilege only (reference),arm1,own-model card set (all six dimensions tested),0,D4,0,0,,0,0,reference row
+privilege only (reference),arm1,own-model card set (all six dimensions tested),0,D5,0,0,,0,0,reference row
+privilege only (reference),arm1,own-model card set (all six dimensions tested),0,D6,0,0,,0,0,reference row
+privilege only (reference),arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D1,0,0,,0,0,reference row
+privilege only (reference),arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D2,0,0,,0,0,reference row
+privilege only (reference),arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D3,0,0,,0,0,reference row
+privilege only (reference),arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D4,27,13,0.4815,5,8,reference row
+privilege only (reference),arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D5,0,0,,0,0,reference row
+privilege only (reference),arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D6,0,0,,0,0,reference row
+worst case (reference),arm1,own-model card set (all six dimensions tested),27,D1,27,7,0.2593,6,1,reference row
+worst case (reference),arm1,own-model card set (all six dimensions tested),27,D2,27,6,0.2222,6,0,reference row
+worst case (reference),arm1,own-model card set (all six dimensions tested),27,D3,27,6,0.2222,6,0,reference row
+worst case (reference),arm1,own-model card set (all six dimensions tested),27,D4,27,2,0.0741,2,0,reference row
+worst case (reference),arm1,own-model card set (all six dimensions tested),27,D5,27,6,0.2222,6,0,reference row
+worst case (reference),arm1,own-model card set (all six dimensions tested),27,D6,27,8,0.2963,8,0,reference row
+worst case (reference),arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D1,27,7,0.2593,6,1,reference row
+worst case (reference),arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D2,27,6,0.2222,6,0,reference row
+worst case (reference),arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D3,27,6,0.2222,6,0,reference row
+worst case (reference),arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D4,27,2,0.0741,2,0,reference row
+worst case (reference),arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D5,27,6,0.2222,6,0,reference row
+worst case (reference),arm1,"common card set (v3, weighted average and v2 all tested on every dimension)",27,D6,27,8,0.2963,8,0,reference row

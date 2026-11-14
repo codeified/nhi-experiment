@@ -1,0 +1,25 @@
+NHI model v3 run (SPEC_v3.md)
+Configuration: matrix=tailored cap=75 floor=on bound=on
+Scenarios: 30
+Step 1 validation against expected_outputs.json: 60/60 match
+arm1 decisions: {LOW=0, MONITOR_REMEDIATE=2, INVESTIGATE=12, HIGH=12, CRITICAL=4}; evidence gaps: 17
+arm2 decisions: {LOW=0, MONITOR_REMEDIATE=1, INVESTIGATE=13, HIGH=12, CRITICAL=4}; evidence gaps: 18
+Step 2 leave one dimension out (Arm 1, 13 scenarios):
+  D1 range opened 4 of 5, decision changed 1, down 0, up 4
+  D2 range opened 3 of 3, decision changed 3, down 2, up 1
+  D3 range opened 2 of 2, decision changed 2, down 2, up 1
+  D4 range opened 8 of 12, decision changed 8, down 8, up 1
+  D5 range opened 4 of 4, decision changed 2, down 3, up 3
+  D6 range opened 13 of 13, decision changed 12, down 13, up 7
+Step 3 perturbation (Arm 1, eligible scenarios 13): S01,S03,S06,S10,S12,S13,S14,S17,S18,S24,S26,S29,S30
+  missing   affected 48 of 67 (71.6%), down 23, up 29, decision changed 29, widths {0=19, 1=32, 2=14, 3=2}
+  degraded  affected 28 of 67 (41.8%), down 20, up 9, decision changed 20, widths {0=39, 1=24, 2=4}
+  incorrect affected 26 of 116 (22.4%), down 20, up 6, decision changed 26, widths {}
+Step 4 minimum sufficient evidence:
+  Priority floor, evidence only          achievable 13 of 13, average 2.38, median 2.0, range 2-3
+  Priority floor, assumption inclusive   achievable 13 of 13, average 2.38, median 2.0, range 2-3
+  Exact category, evidence only          achievable 7 of 13, average 3.14, median 3.0, range 3-4
+  Exact category, assumption inclusive   achievable 13 of 13, average 8.46, median 4.0, range 3-15
+Most influential signals: D6.1 (21), D4.1 (15), D6.2 (10), D4.3 (10), D5.2 (4)
+Outputs: <repo>/results/2026-11-14-v2-v3-detail/java/output
+Report:  <repo>/results/2026-11-14-v2-v3-detail/java/output/v3_report.md

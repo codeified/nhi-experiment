@@ -1,0 +1,87 @@
+{
+ "experts": [
+  "Expert A",
+  "Expert B"
+ ],
+ "pseudonym_rule": "alphabetical order of the reviewer field; names are not written",
+ "scenarios_analysed": 29,
+ "scenarios_left_out": [
+  "S24"
+ ],
+ "alternative_reading": {
+  "cards_kept": 14,
+  "cards_resting_on_one_point_rating": 1,
+  "cards_undecidable_for_experts": 15,
+  "undecidable_cards": [
+   "S02",
+   "S05",
+   "S07",
+   "S08",
+   "S09",
+   "S11",
+   "S15",
+   "S19",
+   "S20",
+   "S21",
+   "S22",
+   "S23",
+   "S25",
+   "S26",
+   "S27"
+  ]
+ },
+ "partial_full_groups": {
+  "all": {
+   "partial": 20,
+   "full": 9
+  },
+  "excluding_ambiguous": {
+   "partial": 19,
+   "full": 5
+  }
+ },
+ "v2_decision_counts_29_cards_(LOW,MON,INV,HIGH,CRIT)": {
+  "v2 X1/D-a Arm 2 (primary)": [
+   2,
+   7,
+   20,
+   0,
+   0
+  ],
+  "v2 X1/D-a Arm 1 (sensitivity)": [
+   2,
+   10,
+   17,
+   0,
+   0
+  ],
+  "v2 X2/D-a Arm 2 (appendix)": [
+   2,
+   8,
+   19,
+   0,
+   0
+  ],
+  "v2 X1/D-c Arm 2 (appendix)": [
+   2,
+   7,
+   20,
+   0,
+   0
+  ]
+ },
+ "v2_gap_cards_29": {
+  "v2 X1/D-a Arm 2 (primary)": 19,
+  "v2 X1/D-a Arm 1 (sensitivity)": 16,
+  "v2 X2/D-a Arm 2 (appendix)": 18,
+  "v2 X1/D-c Arm 2 (appendix)": 19
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20261113,
+  "unit": "scenario (card)",
+  "interval": "percentile 95%",
+  "new_tag": "alt_range_undecidable"
+ },
+ "crosscheck_mismatches": 0
+}
