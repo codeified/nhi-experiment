@@ -68,14 +68,17 @@ amendment._
 4. **Gap cards reported separately.** Every cell of the table is given three times: all 30 cards, complete cards
    only, and gap cards only. A card is a gap card if it has any missing or partial-range input in the arm, so the
    split is defined from inputs and is shared by every signal model. Under the **final** recode list (researcher's
-   rulings of 2026-11-14 applied), the split is **6 complete and 24 gap in Arm 1 (complete: S01, S03, S06, S10,
-   S18, S24), and 2 complete and 28 gap in Arm 2 (complete: S06, S10)** [evidence-backed, from the final list in
-   `arm-coding-rule-v2.md` section 3.3, applied to the data file in memory]. _Updated 2026-11-14 (later); the
-   earlier figures, 4 and 26 in Arm 1 and 1 and 29 in Arm 2 from the first proposal, with a range of 3 to 7 under
-   the alternatives, are superseded._ The split is to be **verified from the recoded file** before any table runs.
+   rulings of 2026-11-14 applied, including the S01/S29, S16/S20 and asset-consequence rulings), the split is
+   **7 complete and 23 gap in Arm 1 (complete: S01, S03, S06, S10, S18, S24, S29), and 3 complete and 27 gap in
+   Arm 2 (complete: S06, S10, S29)** [evidence-backed, from the 38-cell final list in `arm-coding-rule-v2.md`
+   section 3.3, applied to the data file in memory with every old code checked; unchanged by the Q113 ruling on S23
+   D4.1, rechecked 2026-11-14]. _Updated 2026-11-14 (final); the
+   earlier figures (6 and 24 in Arm 1, 2 and 28 in Arm 2 for the 34-cell list; 4 and 26, and 1 and 29, from the
+   first proposal) are superseded. S29 is complete only because of the researcher's ruling on the S01/S29 sentence
+   pair, made with S29's label known._ The split is to be **verified from the recoded file** before any table runs.
 5. **The capability rule is now inside the card set** [evidence-backed]. Its precondition (D4.1 and D4.2 both
    assumed normal or not applicable) holds on S04, S21, S22 and S23 under the current coding, and on **S04 only**
-   under the recode (S21 and S22 become missing on D4.1, and S23 becomes a partial range). Consequences:
+   under the recode (S21 and S22 become missing on D4.1, and S23 becomes supported at 50, the Q113 ruling). Consequences:
    - Section 3.1 ("cannot act") and section 4.4 ("equals the five-anchor envelope on the primary set, capability
      rule inactive") are superseded. Wherever the precondition holds, the v3 range may not equal a five-anchor
      envelope.
@@ -87,8 +90,8 @@ amendment._
 6. **Tested-row counts are to be recomputed after the recode.** The figures in section 4.3 are superseded: 72
    missing, 72 degraded, 124 wrong-value directions per signal model, and 25 / 25 / 46 for privilege only, on 14
    cards (43 / 43 / 77 and 17 / 17 / 32 in Arm 2). One input fact can be checked now: under the final list the
-   recoded file would have **110 evidenced (S or S0) cells per arm**, against 114 today (the first proposal's 106 is
-   superseded). Row counts also depend on the 0..100 edge rule and
+   recoded file would have **112 evidenced (S or S0) cells per arm** (100 S, 12 S0), against 114 today (the earlier
+   111 before the Q113 ruling on S23 D4.1, 110, and the first proposal's 106 are superseded; updated 2026-11-14). Row counts also depend on the 0..100 edge rule and
    on row statuses, so they are not given here.
 7. **Guide-based column.** The guide model has no arms and no assumed-normal code, and every card has at least one
    unknown code. Proposal [opinion]:
@@ -333,8 +336,9 @@ Numbers already fixed by existing outputs are **reproduction targets**. Nothing 
 
 ## 7. Implementation request (java-implementer, only after Q65-Q67 are answered)
 _Amended (section 1a): run only after the recoded data file and the regenerated reference pack exist. Step 1 reads
-re-run rows on the recoded file, not the saved rows. Step 5 adds the input-count check (106 evidenced cells per arm,
-complete/gap split as recomputed) and the section 1a item 5 capability-rule checks._
+re-run rows on the recoded file, not the saved rows. Step 5 adds the input-count check (112 evidenced cells per arm;
+complete/gap split 7/23 in Arm 1 and 3/27 in Arm 2, as in section 1a item 4) and the section 1a item 5
+capability-rule checks._
 - No change to model code, rules, defaults or the reference pack, and no new model run for the signal models.
 - Aggregation code (Java in `threemodel` or a sibling package, or a recorded `python3 -I` script) writes to
   `results/<date>-report5-protocol-all-models/` with a `run.json` recording configuration, code commit or

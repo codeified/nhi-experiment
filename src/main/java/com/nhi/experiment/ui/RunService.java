@@ -2,7 +2,7 @@ package com.nhi.experiment.ui;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
-import com.nhi.experiment.model3.V3ModelConfig;
+import com.nhi.experiment.models.v3.V3ModelConfig;
 import jakarta.annotation.PreDestroy;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
@@ -378,9 +378,9 @@ class RunService {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
             for (Path f : files) {
                 String r = paths.rel(f);
-                if (r.contains("/model3/") || r.contains("/threemodel/")) md.update(Files.readAllBytes(f));
+                if (r.contains("/experiment/models/") || r.contains("/experiment/experiments/") || r.contains("/experiment/data/")) md.update(Files.readAllBytes(f));
             }
-            m.put("concatenation of src/main/java/com/nhi/experiment/model3/*.java and threemodel/*.java (sorted path order)", hex(md.digest()));
+            m.put("concatenation of src/main/java/com/nhi/experiment/models/**, experiments/** and data/** *.java (sorted path order)", hex(md.digest()));
         } catch (IOException | NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);
         }

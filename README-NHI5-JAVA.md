@@ -44,7 +44,7 @@ Or, after a Maven package build:
 
 ```bash
 mvn -DskipTests package
-java -cp target/classes:src/main/resources com.nhi.experiment.nhi5.Nhi5ExperimentRunner
+java -cp target/classes:src/main/resources com.nhi.experiment.models.report5.pipeline.Nhi5ExperimentRunner
 ```
 
 The runner writes CSV and text outputs to:

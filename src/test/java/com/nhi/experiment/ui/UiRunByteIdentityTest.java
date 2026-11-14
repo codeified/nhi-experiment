@@ -2,8 +2,8 @@ package com.nhi.experiment.ui;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.nhi.experiment.threemodel.CoverageCompletionRunner;
-import com.nhi.experiment.threemodel.ThreeModelRunner;
+import com.nhi.experiment.experiments.runners.CoverageCompletionRunner;
+import com.nhi.experiment.experiments.runners.ThreeModelRunner;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -139,7 +139,7 @@ class UiRunByteIdentityTest {
         JsonNode sha = record.get("sha256");
         assertEquals(RunService.sha256(DATA), sha.get("inputs").get(UiPaths.DEFAULT_DATA).asText());
         assertEquals(RunService.sha256(NHIMG), sha.get("inputs").get(UiPaths.DEFAULT_NHIMG).asText());
-        assertTrue(sha.get("code").has("src/main/java/com/nhi/experiment/threemodel/CoverageCompletionRunner.java"));
+        assertTrue(sha.get("code").has("src/main/java/com/nhi/experiment/experiments/runners/CoverageCompletionRunner.java"));
         // every output file of the folder (except run.json) is hashed, and every hash is right
         Set<String> onDisk = new TreeSet<>();
         try (Stream<Path> s = Files.walk(uiDir)) {

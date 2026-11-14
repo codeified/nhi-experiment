@@ -182,6 +182,24 @@ its own sections._
   evidenced cells 114 to 110; capability-rule precondition on S04 only. Updated the Report 5 amendment split and the
   register rows 1.24, 1.25 and 1.27. New question Q108 (basis of S16 D6.2 S:25). No data, Java, result or decision
   status changed; no model run.
+- **Update 2026-11-14 (final, apply-ready coding rule v2 after the rulings on Q108-Q112 and the critic's check):**
+  `arm-coding-rule-v2.md` now states the governing principle (an explicit-unknown phrase opens only the signal whose
+  subject it names; event wording is not an unknown), with tests derived from it; the "inventory" word test is
+  removed (S01 and S29 read alike: nothing further beyond the stated grant, supported at 25). Final list **38 cells
+  per arm**, identical in both arms, recounted by script with every old code asserted. Arm 1 A/S/S0/M/R/NA
+  348/99/12/43/5/3, Arm 2 331/99/12/60/5/3; evidenced 111 per arm. Complete cards: Arm 1 **7** (S01 S03 S06 S10 S18
+  S24 S29), Arm 2 **3** (S06 S10 S29); S29 (coded three times, final values chosen with its label known) is the one
+  gap-to-complete move. Capability-rule precondition on S04 only. Disclosure and label reconciliation corrected per
+  the critic; structured 17-row card format for new cards and the blind second-coder procedure added (section 7).
+  Report 5 amendment split, register rows 1.24-1.28 and Q94-Q112 (answered) updated. No data, Java, result or
+  decision status changed; no model run.
+- **Update 2026-11-14 (Q113 and critic fixes):** `arm-coding-rule-v2.md` updated for the researcher's Q113 ruling
+  (S23 D4.1 S:50, replacing R [50, 100]). Final counts (recount with old-code asserts): Arm 1 348/100/12/43/4/3,
+  Arm 2 331/100/12/60/4/3 (A/S/S0/M/R/NA); evidenced 112 per arm; R cells S05 D6.1, S09 D1.2, S13 D4.1, S13 D4.3;
+  complete cards unchanged (Arm 1 S01 S03 S06 S10 S18 S24 S29; Arm 2 S06 S10 S29); 25 raise / 8 lower a bound.
+  Critic items 2-5 applied (T4b 0-anchor clause; S19 D1.1 and S23 D4.1 added to the second-coding named cells;
+  disclosure wording; single reason for restoration/duration; S26 quote). Report 5 protocol figures and register
+  row 1.25 updated; Q113 answered. No data, Java or decision changed.
 
 ## Model (owner: research-modeler)
 - **Version:** v3, card-aligned (Report 6). Contract: `docs/nhi-v3-reference/SPEC_v3.md`.
@@ -270,6 +288,10 @@ its own sections._
 - **Update 2026-11-14 (later; final list):** still no model, rule, parameter or default change. The final list is 34
   cells per arm. Two input values change, not only codes: S06 ownership 0 to 50, and S20 asset consequence upper
   value 100 to 0. Capability-rule precondition: S04 only. Outputs not computed.
+- **Update 2026-11-14 (final, apply-ready list):** still no model, rule, parameter or default change. 38 cells per
+  arm; 33 change a value bound (25 raise, 8 lower). Capability-rule precondition: S04 only. Outputs not computed.
+- **Update 2026-11-14 (Q113):** no model change. S23 D4.1 input becomes S:50 (was R [50, 100] in the list); R 4,
+  S 100, evidenced 112 per arm; bound counts and capability-rule precondition (S04 only) unchanged.
 - Rules R1–R15 and limitations L1–L18 are in the Report 6 register (summarized in the spec).
 
 ## Implementation (owner: java-implementer)
@@ -390,6 +412,7 @@ its own sections._
   - Results: `results/2026-11-14-pattern-tables-and-graphs/`. Not committed (HEAD 229883b, dirty tree). Handoff:
     `docs/context/handoffs/2026-11-14-java-implementer-pattern-tables-and-graphs.md`.
 - **Update 2026-11-14 (local web UI, tooling only, no model change):** new package `com.nhi.experiment.ui` plus `run-ui.sh` (http://127.0.0.1:8770/, loopback only). It calls the unchanged `CoverageCompletionRunner` and `ThreeModelRunner` (swap runs 1 to 3) and records every UI run under `results/<date>-ui-<id>/` with a run.json. **300 tests pass** (278 + 22 new). These include: a UI run is byte-identical to the CLI `main` entry points and to the recorded coverage and swap folders; graph data a to e ported to Java is byte-identical to the pattern-tables `graph_data/`. No UI run is saved yet; nothing committed. Handoff: `docs/context/handoffs/2026-11-14-java-implementer-web-ui.md`.
+- **Update 2026-11-14 (package restructure into layers; moves and renames only, no logic change):** packages are now `models.*` (common, v3, guidebased, v2, v2.engine, weightedaverage, privilegeonly, worstcase, report5 legacy, report5.pipeline legacy), `experiments.*` (baseline, perturbation, report5protocol, mse, aggregation, runners), `data`, `azure` (empty, package-info only), `ui` (unchanged) and `legacy.*` (v1, v2app, v2experiment). The old `model3`, `threemodel`, `revised`, `nhi5`, `engine`, `model`, `service` and `experiment` packages are gone. The full map is in `docs/research/code-structure.md`. 103 files moved with `git mv`; some members were widened to public (listed there). **300 tests pass**, with the same count per test class as the tag. All 8 CLI runner invocations are byte-identical to a build of tag `pre-recode-2026-11-14`: coverage, three-model default, swap runs 1 to 3, v3 default and one variant, and Nhi5. That is 152 files including stdout; manifest SHA-256 `cb7cd230...beaaa`. The outputs also equal the saved folders. UI run records show new class names and paths. Staged, not committed. Handoff: `docs/context/handoffs/2026-11-14-java-implementer-package-restructure.md`.
 
 ## Latest critique (owner: independent-critic)
 - First critique (pre-agent) ranked C1–C13 and D1–D8. Top items: verification vs
@@ -436,6 +459,7 @@ its own sections._
     4. The section 0.4 claim that "two cells change a value" is wrong: 30 of 35 change a bound.
     5. The disclosure and reconciliation text are inaccurate in places (19 cells are not all credential/exposure; 5 supported cells change, not 2; S29 and S28 are missing from the label departures).
   - Resolved from the 2026-11-14 Arm 1 critique: items 3, 6, 7, the S19 and S21 parts of item 4, and pairs S06/S08, S16/S20, S21-S22. S29 D4.3 partly resolved. The blind second coder (P-066) is still open. Questions Q109-Q112 added.
+- **2026-11-14 (recheck): apply-ready rule v2, 38-cell list** (`docs/critique/2026-11-14-critique-coding-rule-v2-apply-ready.md`). **Ready to apply as listed**: all 38 old/new codes, 16 kept cells, counts (348/99/12/43/5/3 and 331/99/12/60/5/3; evidenced 111; complete 7 and 3; R11 S04 only), the disclosure numbers and the label cross-tab reproduce with the critic's own script. Top items: (1) S23 D4.1 R [50, 100] is the only R cell with no unknown phrase naming its signal, which rule (2) needs; researcher sentence or recode needed (Q113); (2) T4b needs a "0-anchor facts are not stated values" clause (S19 D1.1); (3)-(5) editorial (Arm 2 has 7 complete-to-gap cards, not 8; S01 quote; "restoration" given two reasons; S26 AG quote). All items of the previous critique are resolved except item 9 (ruled, reason opinion), P-066 and C5.
 
 ## Next priorities (agreed with the researcher)
 1. Baseline comparison: privilege-only ranking, weighted additive score, worst-case-on-unknowns.

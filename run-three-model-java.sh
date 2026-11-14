@@ -17,14 +17,11 @@ while IFS= read -r -d '' source_file; do
   esac
   SOURCES[${#SOURCES[@]}]="$source_file"
 done < <(
-  find src/main/java/com/nhi/experiment/revised src/main/java/com/nhi/experiment/nhi5 \
-    src/main/java/com/nhi/experiment/model3 src/main/java/com/nhi/experiment/threemodel -type f -name '*.java' -print0
+  find src/main/java/com/nhi/experiment/models src/main/java/com/nhi/experiment/data \
+    src/main/java/com/nhi/experiment/experiments -type f -name '*.java' -print0
 )
-# The unchanged v2 engine and model classes, needed to compile threemodel/V2CrosswalkModel (coverage completion, 2026-11-13).
-for f in engine/RiskCalculatorV2 engine/DecisionEngineV2 engine/EvidenceCompletenessEngine \
-         model/Evidence model/EvidenceQuality model/RiskCalculationV2; do
-  SOURCES[${#SOURCES[@]}]="src/main/java/com/nhi/experiment/$f.java"
-done
+# models/ includes models/v2/engine: the six unchanged v2 engine and model classes (formerly engine/ and model/) that
+# models/v2/V2CrosswalkModel imports. Package restructure 2026-11-14: same source files as before, new paths.
 
 javac --release 21 -d "$BUILD_DIR" "${SOURCES[@]}"
-java -cp "$BUILD_DIR" com.nhi.experiment.threemodel.ThreeModelRunner "$@"
+java -cp "$BUILD_DIR" com.nhi.experiment.experiments.runners.ThreeModelRunner "$@"
