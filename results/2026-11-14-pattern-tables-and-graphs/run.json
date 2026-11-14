@@ -1,0 +1,62 @@
+{
+ "run": "2026-11-14-pattern-tables-and-graphs",
+ "date": "2026-11-14",
+ "status": "EXPLORATORY description of saved model outputs on synthetic development cards S01-S30. Verification of behaviour, not validation. Derived only from saved runs; no model was run, no Java or scoring code changed, nothing tuned. Added after first results were seen (analysis-plan amendment 13 Nov 2026, change 7). The deferred minimum effect size e, the policy-free check and Holm adjustment of plan 11.4 are NOT applied.",
+ "blinding_note": "Contains model outputs. The researcher is no longer blind (see main-session summary, 2026-11-14).",
+ "authority": "Researcher decision 11 (four-model pattern classes; swap uses the three applicable models) and the graph/table brief of 2026-11-14; analysis-plan section 11.4 and amendment change 7. Formal status is the researcher's; no decision marked Accepted here.",
+ "command": "cd /Users/vinit.khera/nhi-experiment && python3 -I results/2026-11-14-pattern-tables-and-graphs/scripts/make_pattern_tables.py > results/2026-11-14-pattern-tables-and-graphs/make_pattern_tables_stdout.txt",
+ "method": {
+  "bootstrap": "scenario-cluster (card) bootstrap, B=2000, random.Random seed 20261114, same resample indices for every model and pattern, percentile 95% interval",
+  "rows": "status T only (NO, NA, DG excluded)",
+  "arms": "Arm 2 primary, Arm 1 sensitivity; guide-based codes are arm-free and appear once",
+  "class rule": "verdict per model: + or - when the interval excludes 0, 0 otherwise; generic = all models in the set same sign; partial = 2 to N-1 models same sign (named); model-specific = 1; contradicted = both signs present (plan 11.4); G3 capped at partial (plan 11.2a); also a direction-only variant (sign of the point estimate)",
+  "plotting": "matplotlib is not installed for python3 (also not for /usr/bin/python3): no PNG produced; CSVs behind each graph only"
+ },
+ "git": {
+  "head": "229883b28e9c73250abc00e2868bbfaa107f3b2d",
+  "working_tree": "DIRTY: model3, threemodel, docs, results, scripts untracked; .gitignore and Nhi5DatasetLoader.java modified. Code that produced the inputs is identified by SHA-256 in results/2026-11-13-coverage-completion/run.json. Nothing committed (instruction)."
+ },
+ "environment": {
+  "python": "python3 -I (system python3, standard library only)"
+ },
+ "input_sha256": {
+  "results/2026-11-13-coverage-completion/java/output/perturbation_runs.csv": "3bcb043136f1d649985f0e7f1535386a46ed6f73bf9845f420b84b66b7717703",
+  "results/2026-11-13-coverage-completion/java/output/perturbation_summary.csv": "d27f15281eb3499242a43ee915d5d51cb5bee3a52e0fdb0a11ba9bfa2406cc13",
+  "results/2026-11-13-coverage-completion/java/output/perturbation_fleet.csv": "9b5dc1fd970967233f251f9ef42be984d9d0c7c1795980c27bc15b9068593ad9",
+  "results/2026-11-13-coverage-completion/java/output/decision_distribution_all_models.csv": "86f10f857b4a8c4ad618368d44248cc28b81ba0f0fdeea4e29d74541c13ebb19",
+  "results/2026-11-13-coverage-completion/java/output/mse_counts.csv": "f66066b767031d0bfd4187f4ff2cf4845c7f4b6b17952e69c4b4726a8c05e695",
+  "results/2026-11-13-coverage-completion/java/output/mse_rates.csv": "7c5c9969825648ec02c668f81394a579ed0f8792804541cf2dbb7ccea4fe8bdc",
+  "results/2026-11-13-coverage-completion/java/output/swap_status.csv": "0010958387cafad1a1955e623b4f89b1880a05f020a0ebb210b5ca4614e106eb",
+  "results/2026-11-13-coverage-completion/java/output/perturbation_structural.csv": "73f4a2b6fd0b4e45de8f5d9abc5a40f1f3707655568f7927ca0dfc6e35172de0",
+  "results/2026-11-13-unknown-rule-swap/run1-v3-unknown-rule-nhimg/java/output/perturbation_runs.csv": "0f5f7dbb4038869d114a4562b739c2a3f7c7544c2ad0b4e1221cf6381d9b46f1",
+  "results/2026-11-13-unknown-rule-swap/run1-v3-unknown-rule-nhimg/java/output/perturbation_fleet.csv": "e4296812b1fbe3febb615a6270eeac3b259529c074321573e2b3e5b3209d8662",
+  "results/2026-11-13-unknown-rule-swap/run2-nhimg-unknown-rule-v3/java/output/perturbation_runs.csv": "8c9b10db4ff342c955eb60521c3367936b64eb5b24efa96edb99b608e5de92eb",
+  "results/2026-11-13-unknown-rule-swap/run2-nhimg-unknown-rule-v3/java/output/perturbation_fleet.csv": "e80a20d7ccc1a8383c12d89202086c1b216a7ce80ec2a9706d742e967c663a18",
+  "results/2026-11-13-unknown-rule-swap-ns3-pairing/run3-v3-swap-vs-nhimg-NS3/java/output/perturbation_runs.csv": "3cea76890d8dbf6ba1138eff0ab0e8eed7c73bd92101edcbc289434bc88754e4",
+  "results/2026-11-13-unknown-rule-swap-ns3-pairing/run3-v3-swap-vs-nhimg-NS3/java/output/perturbation_fleet.csv": "d468c35c986320116f2808995ecdf6db78275b0275a134a482d03e68bce6972e"
+ },
+ "script_sha256": {
+  "results/2026-11-14-pattern-tables-and-graphs/scripts/make_pattern_tables.py": "01a4616642693673bf54be6cc163d1913c4ffe80dc3a0ca8c6dc41bff08ecc16"
+ },
+ "output_sha256": {
+  "results/2026-11-14-pattern-tables-and-graphs/graph_data/graph_a_change_rate_by_perturbation.csv": "de54225585247fdf96917177021aa5848f46bab40644b12e1c81d52659441ee0",
+  "results/2026-11-14-pattern-tables-and-graphs/graph_data/graph_b_decision_distribution.csv": "11c07eacc53ef771b834c5d1a905f26969901842826dfb32cff47194ad7343c2",
+  "results/2026-11-14-pattern-tables-and-graphs/graph_data/graph_c_queue_stability_fleet.csv": "6a57b7875df1e76621bf8fdeedb4f7427c719a12e8ad6a8a4a43d32f2b804e86",
+  "results/2026-11-14-pattern-tables-and-graphs/graph_data/graph_c_rank_movement_by_perturbation.csv": "c60992db1b6d86c107dfe88ec1c8ad242a6f267195302dc4d4824fe49ebd93bd",
+  "results/2026-11-14-pattern-tables-and-graphs/graph_data/graph_d_eligible_counts.csv": "b947c8dc96357c6dc00a2801023a55082bf621327e77de0617f4f07a92748815",
+  "results/2026-11-14-pattern-tables-and-graphs/graph_data/graph_d_minimum_evidence_by_unit.csv": "072ffbbfffe301853709e4e438ddde9190122c1ed2e600585d180fc6e84cea22",
+  "results/2026-11-14-pattern-tables-and-graphs/graph_data/graph_e_dimension_removal_by_direction.csv": "5e808057c68ca8ba380f588b70960754fe9dc58469c13891300531ddab05bfd6",
+  "results/2026-11-14-pattern-tables-and-graphs/tables/class_counts.csv": "7701c38cb2ced83d16f096c50800cb5b50ced6d421cded466315e451a4d98b39",
+  "results/2026-11-14-pattern-tables-and-graphs/tables/class_table_primary_arm1_ci.csv": "6cd72fe966588fccf460af1842f32ff5c4c93a78ea9f73776da6ba052c121c48",
+  "results/2026-11-14-pattern-tables-and-graphs/tables/class_table_primary_arm1_dir.csv": "c3254b95ea928c5fcd54a42b08bd6c733c5014726383a1f2d74e6a3be28a232e",
+  "results/2026-11-14-pattern-tables-and-graphs/tables/class_table_primary_arm2_ci.csv": "61ac3c942a365419ef829ff452f5faf973018018a10cd9031aaf5f5662a4ef3b",
+  "results/2026-11-14-pattern-tables-and-graphs/tables/class_table_primary_arm2_dir.csv": "979b5596aeeb3dcfcc0b6fd67b3596b2da9805ec115ccfb0b92f50041d3fc6ba",
+  "results/2026-11-14-pattern-tables-and-graphs/tables/class_table_swap_arm1_ci.csv": "38820b389640940add8595b5fbd3076d2e225ce786b94d927dd90a5d133c3b3e",
+  "results/2026-11-14-pattern-tables-and-graphs/tables/class_table_swap_arm1_dir.csv": "7b7bf0843f92e8f99fa8acd8ccdedc8d1fe883f53794129e7b7670fefa3a9daa",
+  "results/2026-11-14-pattern-tables-and-graphs/tables/class_table_swap_arm2_ci.csv": "7d41385bc199c17708c0b08a5c3bc8798806e0d633ed457d486228a5b93d00a3",
+  "results/2026-11-14-pattern-tables-and-graphs/tables/class_table_swap_arm2_dir.csv": "f8b481929105615b599c78a638ddeed6710caa6eab2651974c0d9355e9897052",
+  "results/2026-11-14-pattern-tables-and-graphs/tables/pattern_G4_fleet_tau_detail.csv": "9030060dc3e3b2e320803b78b27393bf18c69cfea6b1967d231168453fb4358a",
+  "results/2026-11-14-pattern-tables-and-graphs/tables/pattern_classes_long.csv": "b59602e4aa577122b317d9af0ddcf25a9d82dbb8782091bb8a230e68deab292d",
+  "results/2026-11-14-pattern-tables-and-graphs/tables/pattern_effects_by_model.csv": "56cf244fda4120b6f26872662eb53b3f736325af27be8757f9becab0d349d47b"
+ }
+}

@@ -1,0 +1,62 @@
+{
+  "run": "2026-11-11-contract-reissue-s29",
+  "date": "2026-11-11",
+  "purpose": "Reissue the v3 contract data with S29 D4.3 = R [25, 100] in both arms (researcher approval recorded at the end of docs/context/DECISIONS.md, 2026-11-11, 'Contract reissue for S29'). Coding change only; no rule, parameter or model code change. Follows the variant run results/2026-11-11-s29-d43-partial-range/.",
+  "model_version": "v3 (SPEC_v3.md; not edited)",
+  "arms": ["arm1", "arm2"],
+  "configuration": {"matrix": "tailored", "d43_cap": 75, "damage_floor": "on", "bound_by_consequence": "on", "baselines": "none"},
+  "steps": [
+    "1. Copied the three prior contract files byte-identically to docs/nhi-v3-reference/data/previous/2026-11-11-pre-S29-reissue/ (hashes below and in its README).",
+    "2. Self-check: regenerate_contract.py run on the previous scenarios file reproduces the previous expected_outputs.json and perturbation_expected.json byte for byte (selfcheck_previous/). This confirms the definitions it adds for fields the reference scripts do not compute (d43, down, up, widths, dims).",
+    "3. recode_s29.py wrote the new scenarios file; regenerate_contract.py wrote the new expected files; installed into docs/nhi-v3-reference/data/.",
+    "4. Diff against previous: scenarios_v3_signals.json differs only in S29 arm1/arm2 D4.3; expected_outputs.json differs only in S29 arm1/arm2 (likelihood high, risk high, decision, evidence_gap, d43); perturbation_expected.json differs only in counts that S29 contributed (eligible 17->16 and the per-condition, per-signal, width and per-dimension counts).",
+    "5. Reissued files equal the earlier variant run: scenario content equal to results/2026-11-11-s29-d43-partial-range/inputs (formatting differs: indent 1 here vs 2 there); expected outputs minus d43 equal its Python results; perturbation core fields equal its perturbation results."
+  ],
+  "commands": [
+    "python3 results/2026-11-11-contract-reissue-s29/regenerate_contract.py docs/nhi-v3-reference/data/previous/2026-11-11-pre-S29-reissue/scenarios_v3_signals.json results/2026-11-11-contract-reissue-s29/selfcheck_previous",
+    "cmp (selfcheck_previous vs previous/) -> byte-identical for both files",
+    "python3 results/2026-11-11-contract-reissue-s29/recode_s29.py docs/nhi-v3-reference/data/previous/2026-11-11-pre-S29-reissue/scenarios_v3_signals.json <staged>/scenarios_v3_signals.json",
+    "python3 results/2026-11-11-contract-reissue-s29/regenerate_contract.py <staged>/scenarios_v3_signals.json <staged>   # then copied to docs/nhi-v3-reference/data/; staging folder removed (identical to installed files, hashes below)",
+    "python3 docs/nhi-v3-reference/reference/nhi_v3_reference.py --check   # 'all match'",
+    "(cd docs/nhi-v3-reference/reference && python3 perturbation_reference.py --check)   # 'matches expected', eligible 16",
+    "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -q clean test   # 149 tests, 0 failures, 0 errors (after the 3 test edits below)",
+    "./run-v3-java.sh results/2026-11-11-contract-reissue-s29/java/output   # step-1 validation 60/60"
+  ],
+  "d43_field_note": "expected_outputs.json 'd43' is informational (not compared by --check or by Java). The existing values follow the Arm 1 D4.3 cell: S -> value, A/M -> \"A\", NA -> \"NA\". No R precedent existed; S29 is written as [25, 100] (the cell value), the same rule as S. Flagged for review.",
+  "java_test_changes": [
+    "V3PipelineTest.step2RemovesOnlyEvidencedSignalsOfOneDimension: eligible 17 -> 16; D6 tests 17 -> 16.",
+    "V3PipelineTest.mseMinimumSizesMatchPythonCrossCheck: S29 entry (2, 2, -1, 15) removed; S29 is no longer eligible. The other 16 entries are unchanged (MSE is computed per scenario).",
+    "V3PerturbationHarnessTest.specTotalsAndRunnerOutputs: eligible 17 -> 16; totals 50/81/37, 30/81/24, 31/142/31 -> 47/77/34, 29/77/23, 30/134/30.",
+    "No main (model) code changed. The data-driven tests (60 expected outputs; full perturbation_expected.json) needed no edit."
+  ],
+  "git": {
+    "head": "229883b28e9c73250abc00e2868bbfaa107f3b2d",
+    "working_tree": "DIRTY. model3 code and tests, docs/ and results/ are untracked; nothing committed, per instruction (commit and tag left to the researcher). HEAD does not contain the code that produced this run.",
+    "model3_main_sources_sha256_of_sorted_sha256_list": "ca55e1a4c0f0347167e4363a3b9999a3ae4b54e32da9a5166213cb419e9c997b"
+  },
+  "sha256": {
+    "previous/scenarios_v3_signals.json": "bf1a5cbd544ea3b9c31ed0cdc166ac45defc75d67dfa532f2eec462ef856bf62",
+    "previous/expected_outputs.json": "c11fa9bf42adf5d23221728c0dabdbcd3ae7d21bd047ffdfc7c2dc10553d26f1",
+    "previous/perturbation_expected.json": "98797ded24db494e34b604752ab51b93802e7aff1039bc34064cc99d67d6a1a1",
+    "reissued data/scenarios_v3_signals.json": "9bba3e7e4c154cac08d60979b78841ab2bbd824c7fb6be0d1ee0c5328a5632fd",
+    "reissued data/expected_outputs.json": "f6d123396ad5e1fa9703c39e153b552edb1b0f3a7d1bfdc94f2a162547793f84",
+    "reissued data/perturbation_expected.json": "8cc3856f1bb8f9eb65ca97ff80eaeaf7e38493484f21e11eaa50ca161f964d11",
+    "reference/nhi_v3_reference.py (unchanged)": "fb64d0c5744b8da837da3f766b48226ddf5abec814017ed50997e7e30d79ad18",
+    "reference/perturbation_reference.py (unchanged)": "621c93c0c5b9cf2c2f50217a733c076a15dbfd7fcb2f42cb1a019b853a7b92f5",
+    "regenerate_contract.py": "09aeb3d52ec0e6436e2308a09910c156cf8109ebdd59a698359ffd45536c68e2",
+    "recode_s29.py": "a50e463297a15d88c45ee36b51592ead2255032e8528ec42de29b88f1697a869",
+    "src/test/.../V3PipelineTest.java": "bced193adb8cf577b09bbec153e61a07a33d98c27bebd3716ddc9f1a1323181d",
+    "src/test/.../V3PerturbationHarnessTest.java": "490942cbb61c711ceb9e0b5e4d7734ea3de96e10be6482766c5779d4391de96c"
+  },
+  "results": {
+    "python_check": "all match (60/60)",
+    "perturbation_check": "matches expected; eligible 16; missing 47/77 (61.0%) dec 34; degraded 29/77 (37.7%) dec 23; incorrect 30/134 (22.4%) dec 30",
+    "maven": "149 tests, 0 failures, 0 errors, 0 skipped",
+    "java_run": "step-1 validation 60/60; all other outputs byte-identical to results/2026-11-11-s29-d43-partial-range/java/output except v3_step1_validation.csv, v3_report.md and v3_run_summary.txt (validation status only)",
+    "agreement_with_report5_labels": "Arm 1 20 -> 21/30, Arm 2 19 -> 20/30: a coding change made after the S29 label was known, not a model improvement"
+  },
+  "deviations": [
+    "SPEC_v3.md section 8 still quotes the old totals (17 scenarios; 50/81, 30/81, 31/142; 37, 24, 31). Not edited, per instruction (research-modeler is editing the spec).",
+    "Working tree dirty; nothing committed."
+  ]
+}

@@ -1,0 +1,151 @@
+model,arm,scenarioId,position,rankKey
+v3,arm2,S14,1,4 4
+v3,arm2,S17,2,4 4
+v3,arm2,S18,3,4 4
+v3,arm2,S30,4,4 4
+v3,arm2,S05,5,4 3
+v3,arm2,S21,6,4 3
+v3,arm2,S27,7,4 3
+v3,arm2,S04,8,4 2
+v3,arm2,S08,9,4 2
+v3,arm2,S19,10,4 2
+v3,arm2,S02,11,4 1
+v3,arm2,S07,12,4 1
+v3,arm2,S15,13,4 1
+v3,arm2,S20,14,4 1
+v3,arm2,S22,15,4 1
+v3,arm2,S23,16,4 1
+v3,arm2,S03,17,3 3
+v3,arm2,S06,18,3 3
+v3,arm2,S10,19,3 3
+v3,arm2,S12,20,3 3
+v3,arm2,S13,21,3 3
+v3,arm2,S16,22,3 3
+v3,arm2,S25,23,3 3
+v3,arm2,S26,24,3 3
+v3,arm2,S28,25,3 3
+v3,arm2,S11,26,3 2
+v3,arm2,S29,27,3 2
+v3,arm2,S09,28,3 1
+v3,arm2,S24,29,2 2
+v3,arm2,S01,30,2 1
+weighted-average,arm2,S02,1,2 0 40.2778 6.9444
+weighted-average,arm2,S21,2,1 1 36.1111 15.9722
+weighted-average,arm2,S08,3,1 1 31.9444 15.2778
+weighted-average,arm2,S18,4,1 1 28.4722 22.9167
+weighted-average,arm2,S26,5,1 1 24.3056 13.1944
+weighted-average,arm2,S10,6,1 1 22.9167 22.9167
+weighted-average,arm2,S03,7,1 1 22.9167 17.3611
+weighted-average,arm2,S17,8,1 1 22.2222 22.2222
+weighted-average,arm2,S30,9,1 1 20.8333 20.8333
+weighted-average,arm2,S13,10,1 1 18.75 18.75
+weighted-average,arm2,S14,11,1 1 18.75 18.75
+weighted-average,arm2,S24,12,1 1 18.75 13.1944
+weighted-average,arm2,S16,13,1 1 18.0556 18.0556
+weighted-average,arm2,S06,14,1 1 15.9722 15.9722
+weighted-average,arm2,S28,15,1 1 15.9722 15.9722
+weighted-average,arm2,S05,16,1 0 36.1111 10.4167
+weighted-average,arm2,S07,17,1 0 31.9444 4.1667
+weighted-average,arm2,S23,18,1 0 30.5556 8.3333
+weighted-average,arm2,S15,19,1 0 29.1667 1.3889
+weighted-average,arm2,S20,20,1 0 26.3889 9.7222
+weighted-average,arm2,S22,21,1 0 25 2.7778
+weighted-average,arm2,S27,22,1 0 24.3056 10.4167
+weighted-average,arm2,S19,23,1 0 23.6111 6.9444
+weighted-average,arm2,S04,24,1 0 22.9167 9.0278
+weighted-average,arm2,S09,25,1 0 21.5278 10.4167
+weighted-average,arm2,S11,26,1 0 20.8333 9.7222
+weighted-average,arm2,S25,27,1 0 15.9722 10.4167
+weighted-average,arm2,S29,28,1 0 13.1944 9.0278
+weighted-average,arm2,S12,29,0 0 11.8056 11.8056
+weighted-average,arm2,S01,30,0 0 10.4167 4.8611
+v3,arm1,S14,1,4 4
+v3,arm1,S17,2,4 4
+v3,arm1,S18,3,4 4
+v3,arm1,S30,4,4 4
+v3,arm1,S05,5,4 3
+v3,arm1,S21,6,4 3
+v3,arm1,S04,7,4 2
+v3,arm1,S08,8,4 2
+v3,arm1,S19,9,4 2
+v3,arm1,S02,10,4 1
+v3,arm1,S07,11,4 1
+v3,arm1,S20,12,4 1
+v3,arm1,S23,13,4 1
+v3,arm1,S03,14,3 3
+v3,arm1,S06,15,3 3
+v3,arm1,S10,16,3 3
+v3,arm1,S12,17,3 3
+v3,arm1,S13,18,3 3
+v3,arm1,S16,19,3 3
+v3,arm1,S25,20,3 3
+v3,arm1,S26,21,3 3
+v3,arm1,S27,22,3 3
+v3,arm1,S28,23,3 3
+v3,arm1,S29,24,3 2
+v3,arm1,S11,25,3 1
+v3,arm1,S22,26,3 1
+v3,arm1,S15,27,3 0
+v3,arm1,S24,28,2 2
+v3,arm1,S09,29,2 1
+v3,arm1,S01,30,1 1
+weighted-average,arm1,S08,1,1 1 31.9444 15.2778
+weighted-average,arm1,S21,2,1 1 30.5556 15.9722
+weighted-average,arm1,S10,3,1 1 22.9167 22.9167
+weighted-average,arm1,S18,4,1 1 22.9167 22.9167
+weighted-average,arm1,S17,5,1 1 22.2222 22.2222
+weighted-average,arm1,S30,6,1 1 20.8333 20.8333
+weighted-average,arm1,S13,7,1 1 18.75 18.75
+weighted-average,arm1,S14,8,1 1 18.75 18.75
+weighted-average,arm1,S26,9,1 1 18.75 13.1944
+weighted-average,arm1,S16,10,1 1 18.0556 18.0556
+weighted-average,arm1,S03,11,1 1 17.3611 17.3611
+weighted-average,arm1,S06,12,1 1 15.9722 15.9722
+weighted-average,arm1,S28,13,1 1 15.9722 15.9722
+weighted-average,arm1,S24,14,1 1 13.1944 13.1944
+weighted-average,arm1,S02,15,1 0 34.7222 6.9444
+weighted-average,arm1,S05,16,1 0 30.5556 10.4167
+weighted-average,arm1,S20,17,1 0 26.3889 9.7222
+weighted-average,arm1,S07,18,1 0 26.3889 4.1667
+weighted-average,arm1,S23,19,1 0 25 8.3333
+weighted-average,arm1,S19,20,1 0 23.6111 6.9444
+weighted-average,arm1,S15,21,1 0 23.6111 1.3889
+weighted-average,arm1,S22,22,1 0 19.4444 2.7778
+weighted-average,arm1,S27,23,1 0 18.75 10.4167
+weighted-average,arm1,S04,24,1 0 17.3611 9.0278
+weighted-average,arm1,S09,25,1 0 15.9722 10.4167
+weighted-average,arm1,S11,26,1 0 15.2778 9.7222
+weighted-average,arm1,S29,27,1 0 13.1944 9.0278
+weighted-average,arm1,S12,28,0 0 11.8056 11.8056
+weighted-average,arm1,S25,29,0 0 10.4167 10.4167
+weighted-average,arm1,S01,30,0 0 4.8611 4.8611
+nhimg-based,cards (first-pass),S05,1,4 4 9 7
+nhimg-based,cards (first-pass),S21,2,4 4 9 7
+nhimg-based,cards (first-pass),S18,3,4 3 9 9
+nhimg-based,cards (first-pass),S25,4,4 3 9 8
+nhimg-based,cards (first-pass),S27,5,4 3 9 8
+nhimg-based,cards (first-pass),S03,6,4 3 8.5 7
+nhimg-based,cards (first-pass),S10,7,4 3 8 7
+nhimg-based,cards (first-pass),S16,8,4 3 7.75 9
+nhimg-based,cards (first-pass),S17,9,4 3 7.75 9
+nhimg-based,cards (first-pass),S30,10,4 3 7.75 9
+nhimg-based,cards (first-pass),S14,11,4 3 7.75 8
+nhimg-based,cards (first-pass),S08,12,4 3 7.75 7
+nhimg-based,cards (first-pass),S28,13,4 3 7.75 7
+nhimg-based,cards (first-pass),S09,14,4 1 9 9
+nhimg-based,cards (first-pass),S11,15,4 1 9 9
+nhimg-based,cards (first-pass),S22,16,4 1 9 9
+nhimg-based,cards (first-pass),S23,17,4 1 9 9
+nhimg-based,cards (first-pass),S19,18,4 1 9 7
+nhimg-based,cards (first-pass),S26,19,4 1 9 7
+nhimg-based,cards (first-pass),S04,20,4 1 8.5 7
+nhimg-based,cards (first-pass),S02,21,4 1 8.25 9
+nhimg-based,cards (first-pass),S15,22,4 1 8.25 9
+nhimg-based,cards (first-pass),S20,23,4 1 7.75 9
+nhimg-based,cards (first-pass),S07,24,4 1 7.25 9
+nhimg-based,cards (first-pass),S06,25,3 3 4 7
+nhimg-based,cards (first-pass),S12,26,3 2 8.75 3
+nhimg-based,cards (first-pass),S29,27,3 2 7.75 5
+nhimg-based,cards (first-pass),S24,28,2 1 7 1
+nhimg-based,cards (first-pass),S13,29,2 1 4.75 5
+nhimg-based,cards (first-pass),S01,30,1 1 5 1

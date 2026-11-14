@@ -1,0 +1,124 @@
+run,level,model,arm,item,tests_or_cards,touched_rows_or_inputs,touched_cards,decisionChanged_flag_differs,classification
+run1 v3-unknown-rule-nhimg,baseline,v3,arm2,cards,30,19,7,0,
+run1 v3-unknown-rule-nhimg,baseline,v3,arm1,cards,30,2,1,0,
+run1 v3-unknown-rule-nhimg,baseline,nhimg-based,cards,cards,30,0,0,0,
+run2 nhimg-unknown-rule-v3,baseline,v3,arm2,cards,30,0,0,0,
+run2 nhimg-unknown-rule-v3,baseline,v3,arm1,cards,30,0,0,0,
+run2 nhimg-unknown-rule-v3,baseline,nhimg-based,cards,cards,30,65,29,6,
+run3 v3-swap-vs-nhimg-NS3,baseline,v3,arm2,cards,30,19,7,0,
+run3 v3-swap-vs-nhimg-NS3,baseline,v3,arm1,cards,30,2,1,0,
+run3 v3-swap-vs-nhimg-NS3,baseline,nhimg-based,cards,cards,30,65,29,4,
+run1 v3-unknown-rule-nhimg,perturbation G1,v3,arm2,F2,180,43,24,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G1,v3,arm1,F2,180,37,24,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G1,weighted-average,arm2,F2,180,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G1,weighted-average,arm1,F2,180,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G1,nhimg-based,cards,F2-N+F2-N-all,360,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G2,v3,arm2,F2+F1,294,64,24,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G2,v3,arm1,F2+F1,294,49,24,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G2,weighted-average,arm2,F2+F1,294,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G2,weighted-average,arm1,F2+F1,294,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G2,nhimg-based,cards,F2-N+F1-N,286,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G3,v3,arm2,F3-dim+F3a+F3b,521,55,3,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G3,v3,arm1,F3-dim+F3a+F3b,542,55,3,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G3,weighted-average,arm2,F3-dim+F3a+F3b,521,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G3,weighted-average,arm1,F3-dim+F3a+F3b,542,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G3,nhimg-based,cards,F3-dim-N+F3-N-a+F3-N-b,230,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G4,v3,arm2,F2-fleet,180,43,24,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G4,v3,arm1,F2-fleet,180,37,24,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G4,weighted-average,arm2,F2-fleet,180,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G4,weighted-average,arm1,F2-fleet,180,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G4,nhimg-based,cards,F2-fleet-N,210,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G5,v3,arm2,F2+F4-dim,312,61,24,1,not classified
+run1 v3-unknown-rule-nhimg,perturbation G5,v3,arm1,F2+F4-dim,312,41,24,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G5,weighted-average,arm2,F2+F4-dim,312,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G5,weighted-average,arm1,F2+F4-dim,312,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G5,nhimg-based,cards,F2-N+F4-dim-N,326,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G6,v3,arm2,F4-dim,132,18,8,1,not classified
+run1 v3-unknown-rule-nhimg,perturbation G6,v3,arm1,F4-dim,132,4,1,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G6,weighted-average,arm2,F4-dim,132,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G6,weighted-average,arm1,F4-dim,132,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation G6,nhimg-based,cards,F4-dim-N,146,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,fleet G4,nhimg-based,cards,fleet runs,7,0,,,not classified
+run1 v3-unknown-rule-nhimg,fleet G4,v3,arm1,fleet runs,6,6,,,not classified
+run1 v3-unknown-rule-nhimg,fleet G4,v3,arm2,fleet runs,6,6,,,not classified
+run1 v3-unknown-rule-nhimg,fleet G4,weighted-average,arm1,fleet runs,6,0,,,not classified
+run1 v3-unknown-rule-nhimg,fleet G4,weighted-average,arm2,fleet runs,6,0,,,not classified
+run1 v3-unknown-rule-nhimg,perturbation all families,v3,all arms,all,2901,376,48,3,not classified
+run1 v3-unknown-rule-nhimg,perturbation all families,weighted-average,all arms,all,2901,0,0,0,not classified
+run1 v3-unknown-rule-nhimg,perturbation all families,nhimg-based,all arms,all,1361,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G1,v3,arm2,F2,180,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G1,v3,arm1,F2,180,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G1,weighted-average,arm2,F2,180,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G1,weighted-average,arm1,F2,180,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G1,nhimg-based,cards,F2-N+F2-N-all,360,222,25,34,not classified
+run2 nhimg-unknown-rule-v3,perturbation G2,v3,arm2,F2+F1,294,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G2,v3,arm1,F2+F1,294,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G2,weighted-average,arm2,F2+F1,294,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G2,weighted-average,arm1,F2+F1,294,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G2,nhimg-based,cards,F2-N+F1-N,286,183,26,38,not classified
+run2 nhimg-unknown-rule-v3,perturbation G3,v3,arm2,F3-dim+F3a+F3b,521,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G3,v3,arm1,F3-dim+F3a+F3b,542,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G3,weighted-average,arm2,F3-dim+F3a+F3b,521,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G3,weighted-average,arm1,F3-dim+F3a+F3b,542,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G3,nhimg-based,cards,F3-dim-N+F3-N-a+F3-N-b,230,132,17,40,not classified
+run2 nhimg-unknown-rule-v3,perturbation G4,v3,arm2,F2-fleet,180,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G4,v3,arm1,F2-fleet,180,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G4,weighted-average,arm2,F2-fleet,180,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G4,weighted-average,arm1,F2-fleet,180,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G4,nhimg-based,cards,F2-fleet-N,210,136,26,23,not classified
+run2 nhimg-unknown-rule-v3,perturbation G5,v3,arm2,F2+F4-dim,312,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G5,v3,arm1,F2+F4-dim,312,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G5,weighted-average,arm2,F2+F4-dim,312,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G5,weighted-average,arm1,F2+F4-dim,312,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G5,nhimg-based,cards,F2-N+F4-dim-N,326,193,25,29,not classified
+run2 nhimg-unknown-rule-v3,perturbation G6,v3,arm2,F4-dim,132,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G6,v3,arm1,F4-dim,132,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G6,weighted-average,arm2,F4-dim,132,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G6,weighted-average,arm1,F4-dim,132,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation G6,nhimg-based,cards,F4-dim-N,146,82,22,11,not classified
+run2 nhimg-unknown-rule-v3,fleet G4,nhimg-based,cards,fleet runs,7,7,,,not classified
+run2 nhimg-unknown-rule-v3,fleet G4,v3,arm1,fleet runs,6,0,,,not classified
+run2 nhimg-unknown-rule-v3,fleet G4,v3,arm2,fleet runs,6,0,,,not classified
+run2 nhimg-unknown-rule-v3,fleet G4,weighted-average,arm1,fleet runs,6,0,,,not classified
+run2 nhimg-unknown-rule-v3,fleet G4,weighted-average,arm2,fleet runs,6,0,,,not classified
+run2 nhimg-unknown-rule-v3,perturbation all families,v3,all arms,all,2901,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation all families,weighted-average,all arms,all,2901,0,0,0,not classified
+run2 nhimg-unknown-rule-v3,perturbation all families,nhimg-based,all arms,all,1361,822,26,148,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G1,v3,arm2,F2,180,43,24,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G1,v3,arm1,F2,180,37,24,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G1,weighted-average,arm2,F2,180,0,0,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G1,weighted-average,arm1,F2,180,0,0,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G1,nhimg-based,cards,F2-N+F2-N-all,360,91,16,28,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G2,v3,arm2,F2+F1,294,64,24,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G2,v3,arm1,F2+F1,294,49,24,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G2,weighted-average,arm2,F2+F1,294,0,0,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G2,weighted-average,arm1,F2+F1,294,0,0,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G2,nhimg-based,cards,F2-N+F1-N,286,75,16,29,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G3,v3,arm2,F3-dim+F3a+F3b,521,55,3,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G3,v3,arm1,F3-dim+F3a+F3b,542,55,3,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G3,weighted-average,arm2,F3-dim+F3a+F3b,521,0,0,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G3,weighted-average,arm1,F3-dim+F3a+F3b,542,0,0,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G3,nhimg-based,cards,F3-dim-N+F3-N-a+F3-N-b,230,92,13,36,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G4,v3,arm2,F2-fleet,180,43,24,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G4,v3,arm1,F2-fleet,180,37,24,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G4,weighted-average,arm2,F2-fleet,180,0,0,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G4,weighted-average,arm1,F2-fleet,180,0,0,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G4,nhimg-based,cards,F2-fleet-N,210,55,16,18,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G5,v3,arm2,F2+F4-dim,312,61,24,1,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G5,v3,arm1,F2+F4-dim,312,41,24,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G5,weighted-average,arm2,F2+F4-dim,312,0,0,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G5,weighted-average,arm1,F2+F4-dim,312,0,0,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G5,nhimg-based,cards,F2-N+F4-dim-N,326,86,23,24,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G6,v3,arm2,F4-dim,132,18,8,1,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G6,v3,arm1,F4-dim,132,4,1,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G6,weighted-average,arm2,F4-dim,132,0,0,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G6,weighted-average,arm1,F4-dim,132,0,0,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation G6,nhimg-based,cards,F4-dim-N,146,38,16,9,not classified
+run3 v3-swap-vs-nhimg-NS3,fleet G4,nhimg-based,cards,fleet runs,7,6,,,not classified
+run3 v3-swap-vs-nhimg-NS3,fleet G4,v3,arm1,fleet runs,6,6,,,not classified
+run3 v3-swap-vs-nhimg-NS3,fleet G4,v3,arm2,fleet runs,6,6,,,not classified
+run3 v3-swap-vs-nhimg-NS3,fleet G4,weighted-average,arm1,fleet runs,6,0,,,not classified
+run3 v3-swap-vs-nhimg-NS3,fleet G4,weighted-average,arm2,fleet runs,6,0,,,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation all families,v3,all arms,all,2901,376,48,3,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation all families,weighted-average,all arms,all,2901,0,0,0,not classified
+run3 v3-swap-vs-nhimg-NS3,perturbation all families,nhimg-based,all arms,all,1361,383,23,120,not classified

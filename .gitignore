@@ -37,3 +37,14 @@ build/
 
 ### Mac OS ###
 .DS_Store
+# Third-party page archives (study use only; public repo, do not redistribute)
+docs/sources/nhimg/*.html
+docs/sources/nhimg/*.txt
+
+# Participant names: keep out of git until pseudonymised (Q51)
+results/2026-11-13-expert-agreement-analysis/
+docs/context/handoffs/2026-11-13-java-implementer-expert-agreement-analysis.md
+
+# Third-party tooling, not study material
+.planning/
+.claude/hooks/

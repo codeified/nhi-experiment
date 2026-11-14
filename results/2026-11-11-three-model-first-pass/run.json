@@ -1,0 +1,88 @@
+{
+  "run": "2026-11-11-three-model-first-pass",
+  "date": "2026-11-11",
+  "kind": "VERIFICATION of the implementations and description of model behaviour on synthetic cards S01-S30. Not validation. No comparison with Report 5 labels or expert ratings was computed or used.",
+  "purpose": "First run of the three-model study (P-019, P-021 approved; P-030 accepted; P-041 accepted): v3 (unchanged), the weighted-average model (= B2), the NHIMG-based model, baselines B1 and B3, and the common perturbation protocol for v3, weighted-average and NHIMG-based.",
+  "nhimg_input_status": "FIRST-PASS AI CODES by the research-modeler (P-029). Provisional, for pipeline build and testing only. Await the researcher's re-coding and adjudication (R-3, Q21). Every NHIMG output in this folder is 'first-pass coding'.",
+  "models_and_configuration": {
+    "v3": {"spec": "docs/nhi-v3-reference/SPEC_v3.md", "configuration": "matrix=tailored cap=75 floor=on bound=on", "arms": ["arm2 (primary)", "arm1 (sensitivity)"], "code": "com.nhi.experiment.model3 (unchanged)"},
+    "weighted-average (B2)": {"spec": "docs/research/baselines.md B2", "weights": "equal-dimension (primary); variant-a likelihood50/impact50 and variant-b per-signal (descriptive, baseline only)", "R11": "not applied", "rank_key": "highLevel, lowLevel, T(high vector), T(low vector) desc; id asc (T vector order is an implementation reading, see handoff)"},
+    "nhimg-based": {"spec": "docs/research/nhimg-model.md revision 2 + nhimg-card-scores.md 2.1 (impact rule)", "configurations": ["primary", "N-S2", "N-S3", "N-S4", "N-S6", "V-G"], "perturbed": "primary only", "rubric_sha256": "1b22fd17570f52ddf6be60f68d8405530ed41e33cf9a2ae4843d173aa0b8bb6c (re-verified from the markdown)"},
+    "B1": {"spec": "baselines.md B1", "arms": ["arm1", "arm2"]},
+    "B3": {"spec": "baselines.md B3 primary (unknowns = M and R only); B3-A secondary (A also 100). Q11 open", "arms": ["arm1", "arm2"]},
+    "perturbation_protocol": "analysis-plan.md 11.2 (families F1, F2, F2-fleet, F3a, F3b, F3-dim, F4a, F4b, F4-dim) and 11.2a (F1-N, F2-N any/all, F2-fleet-N incl. no-activity-data, F3-N-a, F3-N-b, F3-dim-N, F4-N-a, F4-N-b, F4-dim-N); all 30 scenarios",
+    "not_built": ["unknown-rule swap (instructed not to build; its spec, P-044 / Q37, is not accepted)", "F4-N +/-1 band sensitivity (band points undefined; see OPEN_QUESTIONS Q40)", "gap cards G01-G03 (no v3 signal or NHIMG factor codes exist)"]
+  },
+  "commands": [
+    "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -q clean test   # 191 tests, 0 failures (maven_test_summary.txt)",
+    "./run-three-model-java.sh results/2026-11-11-three-model-first-pass/java/output > results/2026-11-11-three-model-first-pass/java_stdout.txt",
+    "python3 -I results/2026-11-11-three-model-first-pass/scripts/crosscheck_three_model.py \"$PWD\" results/2026-11-11-three-model-first-pass/java/output   # ALL MATCH (crosscheck_stdout.txt)",
+    "./run-v3-java.sh <scratch> ; diff -rq <scratch> results/2026-11-11-contract-reissue-s29/java/output   # byte-identical: v3 behaviour unchanged (v3_unchanged_check_stdout.txt)"
+  ],
+  "verification_results": {
+    "maven": "191 tests, 0 failures, 0 errors, 0 skipped (149 existing + 42 new in com.nhi.experiment.threemodel)",
+    "python_crosscheck": "second implementation by the same agent (not independent): B2 180 rows, B1 60, B3 120, v3 60 (reference-pack Python), NHIMG 180, perturbation rows 7163/7163 identical, 31 fleet runs (tau-b, top-10 overlap), 150 queue positions: ALL MATCH",
+    "reference_contract": "per-cell v3 families restricted to the SPEC_v3 section 8 eligible set reproduce perturbation_expected.json: missing 47/77 (34 changed), degraded 29/77 (23), incorrect 30/134 (30)",
+    "v3_unchanged": "run-v3-java.sh output byte-identical to results/2026-11-11-contract-reissue-s29/java/output; model3 sources not edited (mtimes 2026-11-08)",
+    "nhimg_transcription": "NhimgCardCodesTranscriptionTest re-parses nhimg-card-scores.md 3.1-3.3 and matches every code, deciding part and flag; the model's impact from the part codes equals the coder's Impact column on all 30 cards; section 4 counts reproduced"
+  },
+  "git": {
+    "head": "229883b28e9c73250abc00e2868bbfaa107f3b2d",
+    "working_tree": "DIRTY. Nothing committed, per instruction (the researcher will be asked first). HEAD does not contain the code that produced this run: model3, threemodel, tests, docs/ and results/ are untracked; .gitignore and nhi5/Nhi5DatasetLoader.java have uncommitted modifications made before this task. The source SHA-256 values below identify the code used."
+  },
+  "environment": {"java": "openjdk 27 (2026-09-15), compiled with --release 21", "python": "python3 (for the cross-check only)"},
+  "sha256": {
+    "inputs": {
+      "docs/nhi-v3-reference/data/scenarios_v3_signals.json (reissued pack)": "9bba3e7e4c154cac08d60979b78841ab2bbd824c7fb6be0d1ee0c5328a5632fd",
+      "docs/nhi-v3-reference/data/expected_outputs.json": "f6d123396ad5e1fa9703c39e153b552edb1b0f3a7d1bfdc94f2a162547793f84",
+      "docs/nhi-v3-reference/data/perturbation_expected.json": "8cc3856f1bb8f9eb65ca97ff80eaeaf7e38493484f21e11eaa50ca161f964d11",
+      "docs/nhi-v3-reference/reference/nhi_v3_reference.py": "fb64d0c5744b8da837da3f766b48226ddf5abec814017ed50997e7e30d79ad18",
+      "src/main/resources/threemodel/nhimg_card_codes_first_pass.json (transcription, first-pass)": "c3d08f2d5a44372009e7f92c273a919a635f83908c6be5728533d735dccec16e",
+      "docs/research/nhimg-card-scores.md (transcription source)": "0a2ea0c728e8c863849da204c5abdf75a973a85cbc659ad56ff4ca6fd1a29000"
+    },
+    "specifications": {
+      "docs/research/nhimg-model.md": "5eba4548f5e42f7fb09712ae21ee0ff97655b629e359f59cf0f7ca3529475d8a",
+      "docs/research/baselines.md": "7f7dc8b311f1db67f04246b1423234232c12aa739a7601985e39437d66325601",
+      "docs/research/analysis-plan.md": "bf50d4a2bb65088f6116b61e60d99ad0d31b69596860b4bc65843b954df642ed"
+    },
+    "code": {
+      "threemodel/ModelOutcome.java": "8200d3959787786bdfbffc64c6514cb5804cb3f2fe06ee138418208b5eb850fb",
+      "threemodel/NhimgCardLoader.java": "bf03b1481e85f71034585b5098516ce176ac4b60d30de35fc3fd4eba640278cf",
+      "threemodel/NhimgCodes.java": "8fa9143b638004dda4c87411275626a7a54060aa8ffff5369046027d75435120",
+      "threemodel/NhimgConfig.java": "c8843c797375e01a8ba5c81017b0139fa15cecb406250065e021d00bf5d2f7b5",
+      "threemodel/NhimgModel.java": "cf947a0ef0f52ee1261fe40cccd98d6fabe6df8407b68897318842d650e5f426",
+      "threemodel/PerturbationProtocol.java": "bda21847ffe2849fa29aa0eed476fcb24082686e3faea0f62012241c6541bd69",
+      "threemodel/PriorityQueueStats.java": "67801b1e854711b87900d58e0f86f2bacb8e4c0a5032f8270e84cccf45c2cbd4",
+      "threemodel/PrivilegeOnlyBaseline.java": "df5fa29cf330f22b0f37e354e801eb7efb0bf7c37b8abf16def85314f107b735",
+      "threemodel/RangeDecision.java": "c26fc27446663534358da8c0369c9cc439ee077d8987b742260cd2b1370af577",
+      "threemodel/ThreeModelRunner.java": "0607cc92449f43ef35b70d643b3070cb9275b66c48a41e2ca202f8ed53fa32a2",
+      "threemodel/WeightedAverageModel.java": "d532f00a58485687eef12315c787e3cf534191ec8d64677d9190afe23734ad1c",
+      "threemodel/WorstCaseBaseline.java": "65ddf6f955bf169a5e36855b21cfa29f61d3845f3edb1aaf80ac098534261ff1",
+      "test BaselinesTest.java": "8a984fc686fc72462305e6fbd3c6593f2f460899989c0d219b1ad62d3e6ee42d",
+      "test NhimgCardCodesTranscriptionTest.java": "055a94e655c7314f60069eb1a8f76f6a7dc62d229c411743a26142cffff57bc7",
+      "test NhimgModelTest.java": "59957562cab409dbd33cbee735e229a47474d69eed2966500a9a88dc1e9b8be3",
+      "test PerturbationProtocolTest.java": "31a205d130e0256695467be5f4a0f92bb0c578a361f0135d48138c5e303069a9",
+      "run-three-model-java.sh": "f8c6a75989c7eaebde96bb7dffade81703d1f2e5fb141a8532c816c2d884549e",
+      "scripts/crosscheck_three_model.py": "12c928f11a61067260aaaa1148517c0e61f0bce8fa048cda1178ee0e9a092d4a"
+    },
+    "outputs (java/output)": {
+      "b1_privilege_only.csv": "36745456459cd4aa87ad5fcab4e6cba5f5ed5c304a5fda9bc00e4e71a859ec7e",
+      "b3_worst_case.csv": "05f5ec25da48941e8fcc72015111f4310b7badb6fbb096276ecab16d52fe8fcf",
+      "baseline_queues.csv": "c3975e3f4c6a45685382015b0e71352271ac03d54c2419c1017c9b13c39557c0",
+      "decision_distribution.csv": "8ec3a5ec67146319360ce9f8b2d769b05e4957b7bbecba3de1127a93544aa063",
+      "nhimg_baseline.csv": "54c82fe4fb891d8834e75849145a5d0558ff3cc9078ef16e1fac5d0e9385c3d7",
+      "perturbation_fleet.csv": "5fed0f4d59b07d06ae1ce46da28c3f2768e7a1812f35cdf25850f276ce809ab6",
+      "perturbation_runs.csv": "2df12e47976fe4208582ca0021300dc5b56585e7d77848f5c188ddff60998694",
+      "perturbation_summary.csv": "2de41530ec7248e774b8dc85936aa28d9732c39976dc7138f6631d2cd788267e",
+      "run_summary.txt": "36c5c395483409e01b376fe87489c95c97d7552a5eb26517b87cd6b41ad42e5b",
+      "v3_baseline.csv": "c6cef28445db643412c1da34243be4c781685fb0504ac83eeb9fa79d25578e62",
+      "weighted_average_baseline.csv": "83618812ba609dc81ad838b1ee210aa0e298535ecf66295fb42ffc40e82abf6d"
+    }
+  },
+  "deviations_and_readings": [
+    "No commit; working tree dirty (see git).",
+    "The NHIMG input file is a mechanical transcription of nhimg-card-scores.md section 3 into JSON, placed in src/main/resources/threemodel/. nhimg-model.md section 9 says the input should be a researcher-approved data file of adjudicated codes; this file is NOT that (first-pass only, not approved as a data addition).",
+    "Implementation readings where the specs are silent are listed in the handoff note and in OPEN_QUESTIONS Q38-Q45 (override flags held fixed under perturbation; V-G mapping; no-op handling; S/S0 as 'supported'; B2 rank-key vector order; C linked to D6 only; F2-N no-op rows counted). None changes a primary baseline output; several change perturbation rates.",
+    "Report 5 label agreement not computed (not requested as a criterion; descriptive at most)."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "run": "2026-11-11-s29-d43-partial-range",
+  "date": "2026-11-11",
+  "purpose": "Rerun v3 for scenario S29 with D4.3 recoded from a supported point value 25 to a partial range under R15 (floor 25, ceiling open), as approved by the researcher in session 2026-11-11 (DECISIONS.md, 'Researcher response, 2026-11-11', entry P-004). Coding change only; no rule, parameter or code change.",
+  "model_version": "v3 (SPEC_v3.md)",
+  "arms": ["arm1", "arm2"],
+  "configuration": {"matrix": "tailored", "d43_cap": 75, "damage_floor": "on", "bound_by_consequence": "on", "baselines": "none"},
+  "input_change": {
+    "scenario": "S29",
+    "signal": "D4.3",
+    "arms": ["arm1", "arm2"],
+    "before": {"prov": "S", "value": 25},
+    "after": {"prov": "R", "value": [25, 100]},
+    "open_ceiling_representation": "hi = 100, the same convention as the existing R cells in the contract data (S05 and S21 D6.1 = [25, 100]). The reference code takes [lo, hi] verbatim from the data (bounds(): lo[k], hi[k] = val); it has no default ceiling. D4.3 then enters likelihood as MIN(D4.3, 75), so the effective high value is 75.",
+    "no_other_cell_changed": "verified by a sorted-key JSON diff: only the two S29 D4.3 cells differ"
+  },
+  "commands": [
+    "python3 docs/nhi-v3-reference/reference/nhi_v3_reference.py --check   # contract data, 'all match'",
+    "python3 results/2026-11-11-s29-d43-partial-range/run_reference_variant.py results/2026-11-11-s29-d43-partial-range/inputs/scenarios_v3_signals_S29_D43_R.json results/2026-11-11-s29-d43-partial-range/python/reference_variant_results.json",
+    "(cd docs/nhi-v3-reference/reference && python3 perturbation_reference.py --check)   # contract data, 'matches expected'",
+    "python3 results/2026-11-11-s29-d43-partial-range/run_perturbation_variant.py results/2026-11-11-s29-d43-partial-range/inputs/scenarios_v3_signals_S29_D43_R.json results/2026-11-11-s29-d43-partial-range/python/perturbation_variant_results.json",
+    "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -q clean test   # 149 tests, 0 failures, 0 errors",
+    "./run-v3-java.sh results/2026-11-11-s29-d43-partial-range/java/output --data=results/2026-11-11-s29-d43-partial-range/inputs/scenarios_v3_signals_S29_D43_R.json",
+    "./run-v3-java.sh <scratch>/v3-baseline   # contract data, for the before comparison (stdout kept as java/baseline_stdout_contract_data.txt)"
+  ],
+  "git": {
+    "head": "229883b28e9c73250abc00e2868bbfaa107f3b2d",
+    "working_tree": "DIRTY. The model3 Java package, its tests, run-v3-java.sh, docs/ and this results folder are untracked; .gitignore and nhi5/Nhi5DatasetLoader.java are modified. HEAD does not contain the code that produced this run. Not committed, per the task instruction (commit left to the researcher). Code identity is recorded by content hashes below.",
+    "model3_main_sources_sha256_of_sorted_sha256_list": "ca55e1a4c0f0347167e4363a3b9999a3ae4b54e32da9a5166213cb419e9c997b"
+  },
+  "inputs_sha256": {
+    "docs/nhi-v3-reference/data/scenarios_v3_signals.json (contract, unchanged)": "bf1a5cbd544ea3b9c31ed0cdc166ac45defc75d67dfa532f2eec462ef856bf62",
+    "inputs/scenarios_v3_signals_S29_D43_R.json (variant)": "5e1b8be3c425ce93d97d903f659d7671133568e25759aa6fe20184b530290dc0",
+    "docs/nhi-v3-reference/data/expected_outputs.json (contract, unchanged)": "c11fa9bf42adf5d23221728c0dabdbcd3ae7d21bd047ffdfc7c2dc10553d26f1",
+    "docs/nhi-v3-reference/data/perturbation_expected.json (contract, unchanged)": "98797ded24db494e34b604752ab51b93802e7aff1039bc34064cc99d67d6a1a1",
+    "docs/nhi-v3-reference/reference/nhi_v3_reference.py": "fb64d0c5744b8da837da3f766b48226ddf5abec814017ed50997e7e30d79ad18",
+    "docs/nhi-v3-reference/reference/perturbation_reference.py": "621c93c0c5b9cf2c2f50217a733c076a15dbfd7fcb2f42cb1a019b853a7b92f5",
+    "docs/nhi-v3-reference/SPEC_v3.md": "908d8363667245cc1ba0f415c2c4ab9109726633e38a5c13838f37e45f9eac5b",
+    "run_reference_variant.py": "2a0e91a975940e107a03ec9c8849a2df43c64597cc043408b99dd2e365f2a515",
+    "run_perturbation_variant.py": "fc49ff1b916173e9f58a69cf8d705fb9aa848815a33ff03a11b8ff6a1453995e",
+    "run-v3-java.sh": "24ab8054fc034d937e04c84c4fe42a520e458bbfe1bbc8c15d1d14316188143b"
+  },
+  "environment": {"java": "openjdk 27 (2026-09-15), javac --release 21", "python": "3.9.6"},
+  "results": {
+    "S29_arm1": {"before": {"likelihood": ["Low", "Low"], "inherent_impact": ["Moderate", "Moderate"], "risk": ["Low", "Low"], "decision": "MONITOR_REMEDIATE", "evidence_gap": false, "damage_floor_applied": false, "driver": "Privilege gap"},
+                 "after": {"likelihood": ["Low", "High"], "inherent_impact": ["Moderate", "Moderate"], "risk": ["Low", "High"], "decision": "INVESTIGATE", "evidence_gap": true, "damage_floor_applied": false, "driver": "Privilege gap", "action_text_java": "Investigate the missing fact", "r11_applied": false}},
+    "S29_arm2": {"before": {"likelihood": ["Low", "Low"], "inherent_impact": ["Moderate", "Moderate"], "risk": ["Low", "Low"], "decision": "MONITOR_REMEDIATE", "evidence_gap": false, "damage_floor_applied": false, "driver": "Privilege gap"},
+                 "after": {"likelihood": ["Low", "High"], "inherent_impact": ["Moderate", "Moderate"], "risk": ["Low", "High"], "decision": "INVESTIGATE", "evidence_gap": true, "damage_floor_applied": false, "driver": "Privilege gap", "action_text_java": "Investigate the missing fact", "r11_applied": false}},
+    "other_scenarios": "unchanged (Python: only S29 differs; Java: 58/60 rows match expected_outputs.json, the 2 mismatches are S29 arm1 and arm2)",
+    "agreement_with_report5_labels": {"arm1": {"before": 20, "after": 21}, "arm2": {"before": 19, "after": 20}, "S29_label": "INVESTIGATE"},
+    "evidence_gaps": {"arm1": {"before": 13, "after": 14}, "arm2": {"before": 15, "after": 16}},
+    "perturbation_arm1": {
+      "eligible_scenarios": {"before": 17, "after": 16},
+      "missing": {"before": "50/81, decision changed 37", "after": "47/77, decision changed 34"},
+      "degraded": {"before": "30/81, decision changed 24", "after": "29/77, decision changed 23"},
+      "incorrect": {"before": "31/142, decision changed 31", "after": "30/134, decision changed 30"}
+    },
+    "verification": "Java and Python agree on the variant: 60/60 baseline rows identical (likelihood, impact, risk, decision, gap, floor, driver) and identical perturbation totals. This is verification (implementation agreement), not validation."
+  },
+  "deviations": [
+    "Working tree dirty and code uncommitted (see git). Commit not made, per task instruction.",
+    "Java step-1 validation reports 58/60 against the unchanged contract expected_outputs.json; this is the intended effect of the recoding, not a defect.",
+    "Downstream Arm 1 analyses (dimension removal, perturbation, MSE, influence) shift because S29 is no longer a single-level baseline and so leaves the eligible set. The contract file perturbation_expected.json therefore no longer describes the recoded data."
+  ]
+}

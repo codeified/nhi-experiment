@@ -23,6 +23,14 @@ public final class Nhi5DatasetLoader {
         }
     }
 
+    /**
+     * Parse a JSON document with the same dependency-free parser used for the NHI5 dataset.
+     * Objects become {@code Map<String,Object>}, arrays {@code List<Object>}, numbers {@code Double}.
+     */
+    public static Object parseJson(String json) {
+        return new JsonParser(json).parse();
+    }
+
     private static Nhi5Scenario toScenario(Object raw) {
         Map<?, ?> map = object(raw, "scenario");
         List<Nhi5SignalInput> signals = array(map.get("signals"), "signals").stream()

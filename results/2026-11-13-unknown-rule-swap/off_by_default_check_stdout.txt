@@ -1,0 +1,12 @@
+Off-by-default check, 2026-11-13 (code as in this folder's run.json source hashes).
+1) ./run-v3-java.sh <scratch>/post/v3   vs results/2026-11-11-contract-reissue-s29/java/output
+   diff -r: no differences (byte-identical, 17 files)
+   stdout (excluding the two output-path lines) vs results/2026-11-11-contract-reissue-s29/java_stdout.txt:
+   identical
+2) ./run-three-model-java.sh <scratch>/post/three   vs results/2026-11-11-three-model-first-pass/java/output
+   diff -r: no differences (byte-identical, 11 files)
+   stdout identical to results/2026-11-11-three-model-first-pass/java_stdout.txt
+3) ./run-three-model-java.sh <scratch>/post/three-explicit-off --v3-unknown-floor=none --nhimg-unknown-factor-low=3
+   diff -r: no differences (byte-identical)
+4) Before the code change the same two pipelines were also run and were byte-identical to both recorded runs (baseline of the check).
+5) Maven tests with the switch off: V3UnknownRuleSwapTest.v10SwitchOffReproducesTheContract (60/60, SPEC section 8 totals 16; 47/77 (34); 29/77 (23); 30/134 (30)); existing V3ExpectedOutputsTest and V3PerturbationHarnessTest; NhimgUnknownRuleSwapTest.runnerWithSwapExplicitlyOffIsByteIdenticalToDefault.

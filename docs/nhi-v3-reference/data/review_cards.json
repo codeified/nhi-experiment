@@ -1,0 +1,1142 @@
+[
+ {
+  "id": "S01",
+  "t": "Managed identity with bounded Key Vault access",
+  "f": [
+   [
+    "Identity & workload",
+    "A public-facing Azure App Service hosts an active marketing-catalog application using a system-assigned managed identity."
+   ],
+   [
+    "Credentials & lifecycle",
+    "Authentication uses the Azure managed-identity mechanism."
+   ],
+   [
+    "Access granted",
+    "The identity has Key Vault Secrets User access to one non-production Key Vault containing nonsensitive text configuration."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "The public-facing application has configured perimeter and edge-access restrictions. No validated bypass is described."
+   ],
+   [
+    "Observed behavior",
+    "No runtime anomaly or unauthorized activity is described."
+   ],
+   [
+    "Business consequence",
+    "The explicitly described resource is a bounded non-production configuration vault."
+   ],
+   [
+    "Evidence limits",
+    "The application description supplies no independent penetration-test result or broader inventory of identity permissions."
+   ]
+  ]
+ },
+ {
+  "id": "S02",
+  "t": "Long-lived service-principal secret and logging path",
+  "f": [
+   [
+    "Identity & workload",
+    "A GitHub Actions workflow authenticates as an Azure service principal."
+   ],
+   [
+    "Credentials & lifecycle",
+    "It uses a client secret with a ten-year expiration. No rotation has occurred for more than twelve months."
+   ],
+   [
+    "Access granted",
+    "The permissions associated with the service principal are not specified."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "Secret masking is disabled. Workflow logs are exported to a central SIEM or log service that a wider internal engineering, IT, and security audience can read."
+   ],
+   [
+    "Observed behavior",
+    "The available record does not establish whether the actual secret value appeared in logs or was accessed by an unauthorized reader."
+   ],
+   [
+    "Business consequence",
+    "The resources reachable with this identity are not specified."
+   ],
+   [
+    "Evidence limits",
+    "Log-content verification and effective reader authorization for the secret value remain unavailable."
+   ]
+  ]
+ },
+ {
+  "id": "S03",
+  "t": "Active private key in an internal Git repository",
+  "f": [
+   [
+    "Identity & workload",
+    "A corporate billing daemon authenticates using an active 2048-bit RSA private key."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The unencrypted private key is stored as a PEM file."
+   ],
+   [
+    "Access granted",
+    "The daemon can create, change and delete billing records across production, but has no infrastructure or IAM rights."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "The PEM file is committed to an internal Git repository readable by the Domain Developers group (450 human users)."
+   ],
+   [
+    "Observed behavior",
+    "No use of the key by an unintended actor is described."
+   ],
+   [
+    "Business consequence",
+    "The billing platform is Tier-1: many services depend on it, and an outage would halt billing for several hours."
+   ],
+   [
+    "Evidence limits",
+    "No evidence of external publication, key access history, or incident is supplied."
+   ]
+  ]
+ },
+ {
+  "id": "S04",
+  "t": "One credential reused across twelve workloads",
+  "f": [
+   [
+    "Identity & workload",
+    "Twelve customer-processing workloads in separate business units use a multi-tenant data-synchronization pipeline."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The same static, complex symmetric database password is hardcoded into all twelve workloads."
+   ],
+   [
+    "Access granted",
+    "The shared credential authenticates to a staging data warehouse."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "The password is shared across otherwise distinct workloads and organizational units."
+   ],
+   [
+    "Observed behavior",
+    "No anomalous use or unauthorized login is described."
+   ],
+   [
+    "Business consequence",
+    "The access target is a staging data warehouse used by customer-processing workflows."
+   ],
+   [
+    "Evidence limits",
+    "Warehouse contents, credential rotation history, and external exposure are not specified."
+   ]
+  ]
+ },
+ {
+  "id": "S05",
+  "t": "Production API key retained in a public image",
+  "f": [
+   [
+    "Identity & workload",
+    "A production application uses an API gateway key during a container build process."
+   ],
+   [
+    "Credentials & lifecycle",
+    "An active gateway key was included in an intermediate Docker image layer."
+   ],
+   [
+    "Access granted",
+    "The key authenticates to a production API gateway; its API permissions are not detailed."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "The resulting image was pushed to an enterprise registry with its repository readable publicly."
+   ],
+   [
+    "Observed behavior",
+    "No confirmed extraction or misuse of the key is described."
+   ],
+   [
+    "Business consequence",
+    "The key belongs to a production API gateway."
+   ],
+   [
+    "Evidence limits",
+    "Actual downloads, external retrieval of the key, and API-specific downstream impact are not specified."
+   ]
+  ]
+ },
+ {
+  "id": "S06",
+  "t": "Managed identity retained after host deletion",
+  "f": [
+   [
+    "Identity & workload",
+    "The analytics virtual machine vm-analytics-01 has been removed from the environment."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The separate user-assigned managed identity id-analytics-processor remains active in the directory."
+   ],
+   [
+    "Access granted",
+    "The identity retains Storage Blob Data Contributor permissions on a production data lake."
+   ],
+   [
+    "Access needed",
+    "None. The workload it served no longer exists."
+   ],
+   [
+    "Exposure & trust",
+    "The workload originally associated with the identity no longer exists."
+   ],
+   [
+    "Observed behavior",
+    "No authentication use after decommissioning is described."
+   ],
+   [
+    "Business consequence",
+    "The retained access targets a production data lake, a Tier-2 production store. Lost data can be restored from backup within minutes."
+   ],
+   [
+    "Evidence limits",
+    "No current owner, replacement workload, or observed misuse is specified."
+   ]
+  ]
+ },
+ {
+  "id": "S07",
+  "t": "Vault rotation failure and accepted stale credential",
+  "f": [
+   [
+    "Identity & workload",
+    "An automated HashiCorp Vault process rotates a database credential."
+   ],
+   [
+    "Credentials & lifecycle",
+    "Rotation failed after a network security group change blocked egress to the database API. The database still accepts the old credential, now 60 days beyond its required retirement date."
+   ],
+   [
+    "Access granted",
+    "The credential authenticates to the target database; its data and permission scope are not described."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "The rotation workflow depends on egress connectivity to the database API."
+   ],
+   [
+    "Observed behavior",
+    "The rotation job exited without producing an alert."
+   ],
+   [
+    "Business consequence",
+    "The affected resource is a database, with no stated business-criticality classification."
+   ],
+   [
+    "Evidence limits",
+    "No evidence of credential misuse or database contents is provided."
+   ]
+  ]
+ },
+ {
+  "id": "S08",
+  "t": "Vendor integration identity retained after termination",
+  "f": [
+   [
+    "Identity & workload",
+    "An external consultancy contract has expired and was offboarded in the HR system."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The associated application registration and service principal, app-vendor-audit, remain enabled with valid client secrets."
+   ],
+   [
+    "Access granted",
+    "The integration identity retains Contributor permissions."
+   ],
+   [
+    "Access needed",
+    "None. The contract has ended and no authorized workload remains."
+   ],
+   [
+    "Exposure & trust",
+    "Deprovisioning missed the identity because its ownership tag was absent. No current authorized workload association remains."
+   ],
+   [
+    "Observed behavior",
+    "No post-contract authentication activity is described."
+   ],
+   [
+    "Business consequence",
+    "The cloud resources covered by Contributor permissions are not itemized."
+   ],
+   [
+    "Evidence limits",
+    "No current owner, access log, or authorized exception is identified."
+   ]
+  ]
+ },
+ {
+  "id": "S09",
+  "t": "Failed certificate renewal with valid certificate",
+  "f": [
+   [
+    "Identity & workload",
+    "A production API authenticates using a certificate."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The certificate-renewal process failed. The deployed certificate remains unexpired and is still accepted for authentication."
+   ],
+   [
+    "Access granted",
+    "The API account permissions are not supplied."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "No certificate-validation bypass is described."
+   ],
+   [
+    "Observed behavior",
+    "Production API authentication continues to succeed."
+   ],
+   [
+    "Business consequence",
+    "A Tier-2 standalone production API depends on the certificate; an outage could be recovered within minutes by redeploying."
+   ],
+   [
+    "Evidence limits",
+    "Remaining validity period, renewal recovery plan, and access scope are not specified."
+   ]
+  ]
+ },
+ {
+  "id": "S10",
+  "t": "Dormant development identity with production write rights",
+  "f": [
+   [
+    "Identity & workload",
+    "A development data-migration project finished and its compute cluster was permanently shut down."
+   ],
+   [
+    "Credentials & lifecycle",
+    "Its associated service account remains present."
+   ],
+   [
+    "Access granted",
+    "A legacy cross-subscription role grants the account write entitlements to a production cold-storage archive vault."
+   ],
+   [
+    "Access needed",
+    "None. The migration project is complete."
+   ],
+   [
+    "Exposure & trust",
+    "The account retains a production permission after its development workload ended."
+   ],
+   [
+    "Observed behavior",
+    "Identity telemetry records zero sign-in attempts for fourteen consecutive months."
+   ],
+   [
+    "Business consequence",
+    "The entitlement affects a Tier-2 production archive vault; lost objects can be restored within minutes."
+   ],
+   [
+    "Evidence limits",
+    "No new workload assignment, restoration arrangement, or additional activity is specified."
+   ]
+  ]
+ },
+ {
+  "id": "S11",
+  "t": "Short-lived token-request burst in shared service",
+  "f": [
+   [
+    "Identity & workload",
+    "A service principal supports a shared Tier-1 production service used by multiple downstream applications."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The service principal requests authentication tokens; its credential mechanism and rotation are not described."
+   ],
+   [
+    "Access granted",
+    "Downstream API permissions are not enumerated."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "No external disclosure path is described."
+   ],
+   [
+    "Observed behavior",
+    "A connection-pooling malfunction produced a token-request rate approximately twelve times the baseline for ten minutes. The burst ended, and no unauthorized API actions were observed after token issuance."
+   ],
+   [
+    "Business consequence",
+    "The shared service supports several production business lines and has an RTO below one hour."
+   ],
+   [
+    "Evidence limits",
+    "No actual transaction interruption or continuing anomalous activity is reported."
+   ]
+  ]
+ },
+ {
+  "id": "S12",
+  "t": "AI-agent calls outside its intended tool workflow",
+  "f": [
+   [
+    "Identity & workload",
+    "A customer-support AI agent operates using an application service identity. Its approved workflow is document summarization."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The service identity authentication mechanism is not described."
+   ],
+   [
+    "Access granted",
+    "The agent has integration tools capable of looking up internal directory schemas and employee system paths."
+   ],
+   [
+    "Access needed",
+    "Document summarization, its approved workflow."
+   ],
+   [
+    "Exposure & trust",
+    "An inbound retail request contained instructions unrelated to the approved summarization task."
+   ],
+   [
+    "Observed behavior",
+    "Execution telemetry records agent tool calls to directory-schema lookup and employee-path enumeration outside its normal workflow."
+   ],
+   [
+    "Business consequence",
+    "The targeted objects are internal directory metadata and employee system paths, held in a Tier-2 production service. They are not regulated records."
+   ],
+   [
+    "Evidence limits",
+    "The record does not establish persistence, a continuing attacker session, or external distribution of the returned information."
+   ]
+  ]
+ },
+ {
+  "id": "S13",
+  "t": "Unusual high-volume secret lookup sequence",
+  "f": [
+   [
+    "Identity & workload",
+    "A managed identity belongs to a backend payment-gateway service."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The service normally reads three database connection strings at container startup."
+   ],
+   [
+    "Access granted",
+    "The identity can perform Key Vault secret lookups; its maximum allowed secret scope is not specified."
+   ],
+   [
+    "Access needed",
+    "Three database connection strings, read once at container startup."
+   ],
+   [
+    "Exposure & trust",
+    "No public secret-disclosure path is described."
+   ],
+   [
+    "Observed behavior",
+    "Telemetry records forty-five lookups for unrelated application secrets in alphabetical order over thirty seconds, substantially above the normal lookup pattern."
+   ],
+   [
+    "Business consequence",
+    "The associated workload is a Tier-1 payment-gateway backend; losing it would halt payment processing for hours."
+   ],
+   [
+    "Evidence limits",
+    "No verified exfiltration destination, unauthorized user, or confirmed secret reuse is described."
+   ]
+  ]
+ },
+ {
+  "id": "S14",
+  "t": "Backup cleanup defect targeting sole recovery archive",
+  "f": [
+   [
+    "Identity & workload",
+    "A backup-rotation script is configured to clean up temporary storage paths."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The script runs under an automation identity; its credential mechanism is not specified."
+   ],
+   [
+    "Access granted",
+    "The identity has effective administrative delete permissions over a protected production recovery archive."
+   ],
+   [
+    "Access needed",
+    "Cleanup of temporary storage paths."
+   ],
+   [
+    "Exposure & trust",
+    "A path-parsing defect causes the script to resolve its cleanup target to the recovery archive instead of the temporary directory."
+   ],
+   [
+    "Observed behavior",
+    "The defect exposes a deletion path to the recovery archive. No completed deletion of that archive is reported."
+   ],
+   [
+    "Business consequence",
+    "The recovery archive is the only authoritative recovery copy. No independent immutable or offsite replica exists."
+   ],
+   [
+    "Evidence limits",
+    "Execution of the defective cleanup operation against the archive has not been verified."
+   ]
+  ]
+ },
+ {
+  "id": "S15",
+  "t": "Credential-like outbound packet blocked at perimeter",
+  "f": [
+   [
+    "Identity & workload",
+    "A containerized microservice communicates with an external logging endpoint."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The exact authentication mechanism of the microservice is not specified."
+   ],
+   [
+    "Access granted",
+    "The microservice operates with an internal infrastructure token; the token permissions are not enumerated."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "The third-party logging endpoint is not approved. Perimeter instrumentation detected an outbound packet containing a string matching the internal token."
+   ],
+   [
+    "Observed behavior",
+    "The perimeter firewall blocked and terminated the outbound packet before the external endpoint received it."
+   ],
+   [
+    "Business consequence",
+    "The token is associated with internal infrastructure, with no asset-criticality details provided."
+   ],
+   [
+    "Evidence limits",
+    "No successful external delivery, subsequent token use, or attacker attribution is established."
+   ]
+  ]
+ },
+ {
+  "id": "S16",
+  "t": "Subscription Owner assignment retained after troubleshooting",
+  "f": [
+   [
+    "Identity & workload",
+    "A cloud-infrastructure health-monitoring application uses a service principal."
+   ],
+   [
+    "Credentials & lifecycle",
+    "Credential and rotation details are not specified."
+   ],
+   [
+    "Access granted",
+    "The principal was granted the built-in Owner role at the root subscription level for emergency troubleshooting. The assignment remained after the activity ended."
+   ],
+   [
+    "Access needed",
+    "Read-only metrics queries."
+   ],
+   [
+    "Exposure & trust",
+    "The application code ordinarily performs read-only metrics queries."
+   ],
+   [
+    "Observed behavior",
+    "No administrative operation or misuse of the Owner role is described."
+   ],
+   [
+    "Business consequence",
+    "The permission applies across the root subscription, which hosts Tier-1 shared services."
+   ],
+   [
+    "Evidence limits",
+    "No duration of retained rights or affected subscription asset inventory is stated."
+   ]
+  ]
+ },
+ {
+  "id": "S17",
+  "t": "Room-booking application with tenant-wide directory writes",
+  "f": [
+   [
+    "Identity & workload",
+    "An internal room-booking application looks up user profiles."
+   ],
+   [
+    "Credentials & lifecycle",
+    "Application credential configuration is not specified."
+   ],
+   [
+    "Access granted",
+    "The registration has application-level Directory.ReadWrite.All and RoleManagement.ReadWrite.Directory permissions, beyond its profile-lookup function."
+   ],
+   [
+    "Access needed",
+    "User-profile lookup. No approved exception exists for directory or role-management writes."
+   ],
+   [
+    "Exposure & trust",
+    "No approved exception is recorded for the directory-or role-management write scopes."
+   ],
+   [
+    "Observed behavior",
+    "No unauthorized directory modification is described."
+   ],
+   [
+    "Business consequence",
+    "The permissions affect the authoritative corporate production directory used by downstream authentication services."
+   ],
+   [
+    "Evidence limits",
+    "Actual usage of the elevated permissions is not specified."
+   ]
+  ]
+ },
+ {
+  "id": "S18",
+  "t": "Domain Admin identity on a shared CI/CD runner",
+  "f": [
+   [
+    "Identity & workload",
+    "A self-hosted CI/CD runner executes background orchestration tasks in the production Active Directory forest-root domain."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The orchestration service runs under a Domain Admin group account rather than a local-only machine administrator."
+   ],
+   [
+    "Access granted",
+    "Domain Admin membership provides directory-wide control of users, groups, systems, Group Policy, domain controllers, and privileged domain memberships."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "The runner processes pull-request code from lower-trust developer environments. A hybrid runner route connects that execution context to the privileged environment."
+   ],
+   [
+    "Observed behavior",
+    "No completed privilege escalation or domain modification is described."
+   ],
+   [
+    "Business consequence",
+    "The forest-root directory is the production enterprise authentication control plane."
+   ],
+   [
+    "Evidence limits",
+    "No evidence of successful malicious code execution or credential theft is supplied."
+   ]
+  ]
+ },
+ {
+  "id": "S19",
+  "t": "Wildcard cross-account role trust",
+  "f": [
+   [
+    "Identity & workload",
+    "An AWS IAM role supports cross-account monitoring data collection."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The role-assumption credential mechanism is not further specified."
+   ],
+   [
+    "Access granted",
+    "The role grants read-only access to one target storage bucket."
+   ],
+   [
+    "Access needed",
+    "Cross-account monitoring data collection."
+   ],
+   [
+    "Exposure & trust",
+    "Its trust policy permits a wildcard principal and uses a weak, nonvalidated ExternalId condition."
+   ],
+   [
+    "Observed behavior",
+    "No unauthorized role assumption is described."
+   ],
+   [
+    "Business consequence",
+    "The stated authorization target is a single bucket."
+   ],
+   [
+    "Evidence limits",
+    "The bucket data classification and observed assumption events are not supplied."
+   ]
+  ]
+ },
+ {
+  "id": "S20",
+  "t": "Monitoring daemon with cluster-wide administrator role",
+  "f": [
+   [
+    "Identity & workload",
+    "A Kubernetes monitoring daemonset collects metrics from one namespace."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The daemonset uses its Kubernetes service-account identity."
+   ],
+   [
+    "Access granted",
+    "A ClusterRoleBinding grants that service account the global cluster-admin role."
+   ],
+   [
+    "Access needed",
+    "Metrics collection from one namespace."
+   ],
+   [
+    "Exposure & trust",
+    "The role spans the cluster rather than the namespace required for metrics collection."
+   ],
+   [
+    "Observed behavior",
+    "No administrative action by the daemonset is described."
+   ],
+   [
+    "Business consequence",
+    "The permissions apply cluster-wide; the cluster business tier is not specified."
+   ],
+   [
+    "Evidence limits",
+    "No additional controls or cluster resource inventory is provided."
+   ]
+  ]
+ },
+ {
+  "id": "S21",
+  "t": "Active database credentials retrievable from public directory",
+  "f": [
+   [
+    "Identity & workload",
+    "A production database is accessed using a service-account username and password."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The password is an active system-generated symmetric credential, confirmed to authenticate to the production database."
+   ],
+   [
+    "Access granted",
+    "The credential grants database access; specific database permissions are not detailed."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "A config.json file containing the plaintext username and password sits in a web-server directory that anonymous internet users can download over HTTP."
+   ],
+   [
+    "Observed behavior",
+    "No external user is stated to have used the credentials."
+   ],
+   [
+    "Business consequence",
+    "The target is a production database."
+   ],
+   [
+    "Evidence limits",
+    "Access logs, database contents, and downstream permissions are not supplied."
+   ]
+  ]
+ },
+ {
+  "id": "S22",
+  "t": "Service-principal bearer tokens in shared operations logs",
+  "f": [
+   [
+    "Identity & workload",
+    "A backend integration service signs in to a downstream API as a service principal and receives bearer tokens to call it."
+   ],
+   [
+    "Credentials & lifecycle",
+    "Each bearer token is valid for one hour; the service requests a new one as it runs. How the service principal itself authenticates is not described."
+   ],
+   [
+    "Access granted",
+    "The API permissions the tokens carry are not stated."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "The service writes each raw token to a central log database, kept for 365 days and readable by all internal IT staff. Because every new token is logged, a valid token is always present in the logs. The logs hold only this service principal’s tokens, not user session tokens."
+   ],
+   [
+    "Observed behavior",
+    "No use of the logged tokens by anyone other than the service is reported."
+   ],
+   [
+    "Business consequence",
+    "What the downstream API holds or controls is not stated."
+   ],
+   [
+    "Evidence limits",
+    "Token permissions, the importance of the downstream API, and whether anyone has reused a logged token are unknown."
+   ]
+  ]
+ },
+ {
+  "id": "S23",
+  "t": "Public pull-request workflow with deployment-secret access",
+  "f": [
+   [
+    "Identity & workload",
+    "A public GitHub repository runs automated tests using a pull_request_target workflow."
+   ],
+   [
+    "Credentials & lifecycle",
+    "Deployment secrets include a standard system-generated symmetric client secret."
+   ],
+   [
+    "Access granted",
+    "Code submitted through an external fork can run in main-repository workflow context with access to high-privilege deployment secrets."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "The workflow makes sensitive CI/CD context available to untrusted pull-request code. The deployed workload endpoint uses protected edge routing."
+   ],
+   [
+    "Observed behavior",
+    "No completed public disclosure or misuse of the deployment secret is described."
+   ],
+   [
+    "Business consequence",
+    "The secret supports deployment operations; the target environment and data classes are not further detailed."
+   ],
+   [
+    "Evidence limits",
+    "The record does not establish that an external actor successfully retrieved the secret."
+   ]
+  ]
+ },
+ {
+  "id": "S24",
+  "t": "Validated SSRF route to a metadata-service token",
+  "f": [
+   [
+    "Identity & workload",
+    "A public-facing web application runs on Azure and has access to the local Instance Metadata Service."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The metadata service can issue an active, short-lived non-production infrastructure token."
+   ],
+   [
+    "Access granted",
+    "The token can read and change resources inside a non-production environment, with no administrative or access-management rights. The identity has no role assignments, trust relationships or network routes into production (verified)."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "A validated server-side request forgery path permits requests to the metadata endpoint and can return the resulting usable token to an external requester. The token also appears briefly in an internal proxy log buffer readable only by elevated infrastructure operators."
+   ],
+   [
+    "Observed behavior",
+    "The validated path establishes a token-return capability; no completed external token receipt or use is reported."
+   ],
+   [
+    "Business consequence",
+    "The non-production environment holds no production data, including no copies of production records (verified). Its resources can be rebuilt from code."
+   ],
+   [
+    "Evidence limits",
+    "The record does not establish whether an external requester received or used the token."
+   ]
+  ]
+ },
+ {
+  "id": "S25",
+  "t": "Automation account able to modify subscription role grants",
+  "f": [
+   [
+    "Identity & workload",
+    "A cloud patch-automation identity operates within a root Azure subscription."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The credential mechanism is not supplied."
+   ],
+   [
+    "Access granted",
+    "The identity has User Access Administrator or equivalent role-assignment permissions. It can grant Owner rights to itself or another principal at subscription scope."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "No separate cross-tenant or cross-lifecycle boundary is described."
+   ],
+   [
+    "Observed behavior",
+    "No self-grant or other privilege-escalation action is stated to have occurred."
+   ],
+   [
+    "Business consequence",
+    "The subscription hosts shared Tier-1 services used by multiple product lines but is not the universal enterprise management-group apex."
+   ],
+   [
+    "Evidence limits",
+    "No actual role modification, identity misuse, or management-group-level authority is established."
+   ]
+  ]
+ },
+ {
+  "id": "S26",
+  "t": "Staging identity authorized to access production database",
+  "f": [
+   [
+    "Identity & workload",
+    "An analytics workload runs in the staging environment."
+   ],
+   [
+    "Credentials & lifecycle",
+    "Its identity has active database authentication parameters."
+   ],
+   [
+    "Access granted",
+    "The database-level authorization allows access to a production database containing customer records."
+   ],
+   [
+    "Access needed",
+    "Not stated. No authorized-use exception is identified."
+   ],
+   [
+    "Exposure & trust",
+    "Staging and production use separate network subnets; the effective network route between the workload and production database is not fully described."
+   ],
+   [
+    "Observed behavior",
+    "No observed cross-environment query is specified."
+   ],
+   [
+    "Business consequence",
+    "The target is a Tier-2 production database of customer records that include personal data subject to privacy regulation."
+   ],
+   [
+    "Evidence limits",
+    "Network reachability, authorized use exceptions, and detailed database permissions remain to be verified."
+   ]
+  ]
+ },
+ {
+  "id": "S27",
+  "t": "Recovery-service identity with retention-lock override",
+  "f": [
+   [
+    "Identity & workload",
+    "An infrastructure data-retention service manages an offsite recovery storage vault."
+   ],
+   [
+    "Credentials & lifecycle",
+    "Authentication and rotation specifics are not provided."
+   ],
+   [
+    "Access granted",
+    "Its identity can modify retention configuration and holds a high-privilege retention-lock override permitting permanent object deletion."
+   ],
+   [
+    "Access needed",
+    "Not stated."
+   ],
+   [
+    "Exposure & trust",
+    "The vault is labeled immutable, but the service identity can bypass its retention lock."
+   ],
+   [
+    "Observed behavior",
+    "No completed deletion or override use is described."
+   ],
+   [
+    "Business consequence",
+    "The vault is part of a Tier-1 offsite disaster-recovery architecture with a documented 45-minute RTO."
+   ],
+   [
+    "Evidence limits",
+    "Other independent copies, if any, are not described."
+   ]
+  ]
+ },
+ {
+  "id": "S28",
+  "t": "Reporting identity with unmasked payment-card access",
+  "f": [
+   [
+    "Identity & workload",
+    "An automated reporting microservice queries a Tier-2 production financial-ledger database."
+   ],
+   [
+    "Credentials & lifecycle",
+    "The identity authentication method is not supplied."
+   ],
+   [
+    "Access granted",
+    "Its account can persistently read unmasked primary account numbers, although its documented reporting function needs only aggregate sums."
+   ],
+   [
+    "Access needed",
+    "Aggregate sums for reporting."
+   ],
+   [
+    "Exposure & trust",
+    "Dynamic data masking does not apply to this account."
+   ],
+   [
+    "Observed behavior",
+    "No observed extraction, distribution, or external use of the card numbers is described."
+   ],
+   [
+    "Business consequence",
+    "The records include payment-card information subject to PCI-related obligations."
+   ],
+   [
+    "Evidence limits",
+    "No evidence of completed misuse or exact volume of accessible PAN records is supplied."
+   ]
+  ]
+ },
+ {
+  "id": "S29",
+  "t": "Messaging service with nonexportable key operations",
+  "f": [
+   [
+    "Identity & workload",
+    "A notification service uses key-management functions from a standalone Tier-2 messaging cryptographic service."
+   ],
+   [
+    "Credentials & lifecycle",
+    "Signing and encryption keys are nonexportable: the account cannot retrieve private or symmetric raw key bytes."
+   ],
+   [
+    "Access granted",
+    "The service account can inspect assigned key metadata and invoke specified resource-scoped cryptographic operations."
+   ],
+   [
+    "Access needed",
+    "Reading configuration strings stored in the shared key vault."
+   ],
+   [
+    "Exposure & trust",
+    "The cryptographic service has no dependency on the enterprise authentication control plane."
+   ],
+   [
+    "Observed behavior",
+    "No unusual cryptographic invocation is described."
+   ],
+   [
+    "Business consequence",
+    "Messaging keys can be reissued through a bounded service-recovery process."
+   ],
+   [
+    "Evidence limits",
+    "No evidence of uncontrolled key export or broader privileges is supplied."
+   ]
+  ]
+ },
+ {
+  "id": "S30",
+  "t": "DNS update identity with root-zone modification rights",
+  "f": [
+   [
+    "Identity & workload",
+    "An infrastructure automation service principal updates dynamic IP routing entries."
+   ],
+   [
+    "Credentials & lifecycle",
+    "Its credential mechanism is not specified."
+   ],
+   [
+    "Access granted",
+    "It has full write and modify authority over the enterprise root DNS zone."
+   ],
+   [
+    "Access needed",
+    "Updating dynamic IP routing entries."
+   ],
+   [
+    "Exposure & trust",
+    "Permissions extend to corporate MX records, public web endpoint names, and SAML authentication-portal mappings."
+   ],
+   [
+    "Observed behavior",
+    "No unauthorized DNS record change is described."
+   ],
+   [
+    "Business consequence",
+    "Changes to the root zone could affect enterprise email delivery, public-facing services, and authentication routing."
+   ],
+   [
+    "Evidence limits",
+    "No existing safeguards, change approvals, or transaction logs are specified."
+   ]
+  ]
+ }
+]

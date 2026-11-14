@@ -1,0 +1,446 @@
+# Project state
+
+_Last updated: 2026-11-08 (seeded from the research design sessions). Each agent updates only
+its own sections._
+
+## Research (owner: research-modeler)
+- **Question:** how does imperfect evidence (missing, degraded, incorrect) change NHI risk
+  prioritization, and which evidence is decision-critical?
+- **Claimed contribution:** a repeatable method: structured ground-truth scenarios → a
+  transparent ordinal model that reproduces them → evidence perturbation that identifies
+  the signals decisions depend on.
+- **Reference standard:** no observable ground truth exists. Planned: blinded expert
+  consensus (IAM and security practitioners) plus six public NHI incidents as known
+  positives (Microsoft 2024, Cloudflare 2024, Okta 2023, Internet Archive 2024,
+  GitHub advisory GHSA-mrrh-fwg8-r2c3 2025, Uber 2022).
+- **Status:** expert review not yet run. Analysis plan not yet committed (P-007 proposes its contents).
+- **Update 2026-11-11:** critique v3 reviewed (file at `docs/research-notes/critique-v3.md`); P-006 to P-014 proposed. No model behaviour changed. Spec wording fix on R11 pending (P-009).
+
+- **Update 2026-11-11 (analysis plan):** drafted `docs/research/analysis-plan.md` (P-016, P-017) and `docs/research/baselines.md` (P-015). Both proposed, not accepted; plan not committed or frozen. Needs researcher inputs Q10 before freezing.
+- **Update 2026-11-11 (unknown-signal ceilings):** re-verified that one Missing likelihood signal sets the upper bound's likelihood to Very high (12 of 13 signals; D4.3 reaches only High). Wrote `docs/research/unknown-signal-ceilings.md`: a single-signal significance table (OWASP NHI Top 10 2025 ratings; NHI Mgmt Group guide as PRAC), four options, and a recommendation. Proposed P-018 (ceiling arm, priority only). Descriptive finding: S01-S30 upper-bound saturation comes from impact unknowns and R11, not likelihood unknowns (Q12).
+- **Update 2026-11-11 (three-model study):** P-018 recorded as Rejected (researcher, 2026-11-11). On the researcher's new direction, the study becomes three models on identical inputs and the same decision policy:
+  - the NHIMG-based model (`docs/research/nhimg-model.md`, P-020);
+  - the weighted-average model, which is B2 as already defined (P-019);
+  - v3.
+
+  Added analysis-plan amendment A1 (section 11, P-021 to P-023):
+  - a common perturbation protocol on all 30 scenarios;
+  - pre-declared generic-pattern rules;
+  - expert data used for validation only, including a reduced-card perturbation test (H10);
+  - "triangulated" vs "fragile" decision reporting.
+
+  NHIMG publishes no 10 scored scenarios (Q15). A draft OWASP mapping of S01-S30 shows that NHI3, NHI4 and NHI10 have no primary scenario. Nothing is frozen yet; the NHIMG source copy is not yet archived (Q16).
+- **Update 2026-11-11 (NHIMG card coding; researcher decisions P-024 to P-028 recorded, awaiting sign-off):**
+  - nhimg.org material is not used for validation; S01-S30 are used for perturbation; experts judge.
+  - The NHIMG card-coding rubric is written and frozen (SHA-256 `1b22fd17...bb6c`). Impact is scored
+    from three parts: privilege, resource criticality and data sensitivity.
+  - All 30 cards have first-pass codes from an AI agent (`docs/research/nhimg-card-scores.md`). This
+    pass is provisional; independent re-coding is required (Q21).
+  - Unknowns in the first pass: exposure 14, age 22, ownership 27, usage 2. Impact: 13 single values,
+    9 ranges, 8 fully open.
+  - Breach coverage (`docs/research/nhimg-breach-coverage.md`): 6 of 10 NHIMG risks covered, 3 partly,
+    NHI10 not covered. Gap-card options are in P-031.
+  - Perturbation equivalents for the NHIMG model are in analysis plan 11.2a (P-030).
+  - The guide pages were verified verbatim from raw copies (Q22 on archiving them).
+  - No NHIMG levels have been computed and no comparison with labels has been made.
+
+- **Update 2026-11-11 (analysis plan amended; gap cards; freeze list):** researcher decisions R-1 to R-6,
+  P-030 as amended and P-031 as amended are reflected in `docs/research/analysis-plan.md` (change log in
+  its section 14). Experts rate cold, with no draft-shown arm. The dimension (v3) or factor (NHIMG-based)
+  is the cross-model unit. The unknown-rule swap is declared as an appendix-only sensitivity run. The
+  breach-analogue tag is hidden from experts and used for separate agreement reporting (22 tagged, 8
+  untagged, draft rule). Four test-only gap cards G01-G04 are in `docs/research/gap-cards.md`, each
+  checked against a primary page read on 2026-11-11. G04 is a human account (partial fit). Two leads were
+  dropped (a DOJ release my tools could not read; LastPass, where the key detail was not in the primary
+  text I could read). The decisions needed to freeze the plan are P-032 to P-043 (all Proposed), plus
+  the older P-004 and P-009. No model was run; no output exists for the gap cards.
+- **Update 2026-11-11 (researcher response applied to the plan):** `analysis-plan.md` and `gap-cards.md`
+  now reflect the researcher's responses recorded in `DECISIONS.md` (change logs: plan section 14,
+  gap cards section 6). Summary:
+  - pilot only, with the held-out route open;
+  - pilot coders are the AI first pass plus the researcher, with a 0.60 weighted-kappa cut-off applied
+    once expert scores are in;
+  - 3 experts per scenario; employer-affiliated raters from different teams, shared employer stated as
+    a limitation;
+  - deferred items (margin, reliability threshold, pattern size) are labelled "to be set before expert
+    ratings are seen; otherwise exploratory";
+  - the paired reduced-card test is replaced by the across-card full/partial-evidence comparison, with
+    the limited wording;
+  - mechanical tag rule primary; dimension definitions and unknown-rule swap as accepted;
+  - G04 dropped, so "machine credentials surviving offboarding" is uncovered; sanity check counts
+    out of 3.
+  - **Still blocking contact with raters:** the rating tool and the ethics sign-off (Q4).
+  - **Pre-tag tasks:** the S29 rerun has been done by the java-implementer but is not committed. The
+    critic has filed the S29 correction (Q30). Plan 5.1 cites the rerun output: agreement with
+    Report 5 labels rose from 20 to 21/30 (Arm 1) through a coding choice, not tuning.
+  - New questions Q31-Q33 must be settled before ratings are seen.
+- **Update 2026-11-11 (unknown-rule swap spec; open questions tidied):** wrote the spec proposal
+  `docs/research/unknown-rule-swap-spec.md` (P-044, Proposed). `OPEN_QUESTIONS.md` now has a status
+  column; the original text is kept.
+  - Closed: Q7, Q19, Q22, Q23, Q24, Q25 (rule), Q26, Q28, Q31, Q32, Q33, Q34.
+  - Partly closed: Q8, Q10, Q18, Q27, Q29, Q30.
+  - Still open: the rest, including Q4 (rating tool and ethics, blocking).
+  - New: Q36 (checks on the two sealed expert responses) and Q37 (swap-spec rulings A1-A3).
+  - No outputs computed; no status changed.
+- **Update 2026-11-13 (NHIMG "baseline floor" passage checked):** a passage quoted to the researcher
+  as from the NHIMG scoring guide (a Medium floor for unknown privilege/impact) is **not on the page**.
+  Checked against the archived copy (SHA-256 matches the README) and a live re-fetch (article text
+  identical). The guide's only floor is "Score unknown as at least Medium likelihood", so the current
+  model (likelihood-only floor, unknown impact as an open range) still matches the source. No decision
+  was proposed, and no model, spec, data or output was changed or opened.
+- **Update 2026-11-13 (late; coverage completion across six models):** wrote
+  `docs/research/coverage-completion-proposal.md` (P-051 to P-057, all Proposed; Q54 to Q59). It sets out
+  one stress-test programme for v3, NHIMG-based, weighted-average, v2, B1 and B3. It covers:
+  - baseline against the expert file;
+  - F1 to F4 and F2-fleet;
+  - the swap;
+  - a generalised MSE with a normalised "essential / appears" metric.
+
+  It also includes a status column that keeps structural no-ops out of any robustness claim, and a
+  recommendation to keep the v3-only deep runs as verification targets only. The whole programme is
+  declared as added **after first results were seen**. It is exploratory where it uses a deferred number,
+  and nothing in it is tuned. No model was run; no Java, data or output was changed.
+- **Update 2026-11-13 (late; plan amendment registered):** appended "Amendment, 13 November 2026, made
+  after first results were seen" to `docs/research/analysis-plan.md`. Earlier plan text is byte-identical.
+  It registers the researcher's responses to the coverage-completion proposals:
+  - v2 contract and crosswalk X1 (X2 sensitivity); policy D-a primary, D-c secondary;
+  - the full protocol for B1, B3 and v2 with T/NO/NA/DG statuses, T rows only in rates, and existing
+    no-op rows relabelled (before/after rates required in the paper and deck);
+  - v2 added to the generic-pattern set (researcher override), with the three-model classification
+    reported beside the four-model one;
+  - generalised MSE and its descriptive comparison measure; the NHIMG flag rule (premise removed, flag
+    unknown), with before/after NHIMG rates;
+  - v3 deep runs kept as verification, with their findings reported.
+
+  Exploratory: anything using the three deferred numbers and anything compared with the anchored expert
+  file. The proposal header records the responses; all statuses are still Proposed. New Q60 (how
+  "partial" is defined with four models). No model was run; no Java, data or output was changed.
+- **Update 2026-11-14 (Report 5 protocol on all six models; exploratory):** recorded the researcher's choice
+  ("go with recommendation B") in `DECISIONS.md`. It reverses the earlier v3-only decision; formal status is
+  pending. The choice was made after cross-model outputs existed and after summaries were shown to the
+  researcher, and the researcher has been unblinded since 2026-11-13, so all results are exploratory. The
+  protocol sits beside the common protocol; both are reported.
+  - Wrote the adaptation spec (P-062). The intended file is `docs/research/report5-protocol-all-models.md`,
+    but the write was blocked for this agent, so the text is in the handoff report to the main session.
+  - Recommended: the complete-evidence cards as a shared set (Arm 1 14, Arm 2 9; equal to the intersection of
+    the resolved sets of v3, weighted average, v2 and privilege only); Arm 1 primary; both outcomes reported
+    (category-sensitive and decision changed, with direction); guide-based on its own 3 resolved cards.
+  - Open questions Q65-Q72 (Q65-Q67 block the implementer).
+  - No model was run, and no summary for this protocol was computed. Only input counts and saved baseline
+    card lists were used. No Java, data or output was changed.
+- **Update 2026-11-14 (Azure lab protocol, Proposed P-063 and P-064; questions Q73-Q84):** proposed how the
+  researcher's personal Azure lab (10 identities, 8 applications, logs in one workspace) enters the study.
+  - Claims: an observability map of the 17 signals per identity type, verification of the evidence pipeline
+    against conditions true by construction, and model behaviour under real, correlated missingness. **No ground
+    truth for risk; no validation; not held out.**
+  - Minimal version: existing identities, one snapshot, free-tier logs, five signal models, degradation by
+    replay only. Order: independence check, design-intent register, predictions, frozen rules, snapshot.
+  - Lab cards are a separate test-only set, never pooled with S01-S30 or the gap cards.
+  - Microsoft documentation for each telemetry source was read 2026-11-14 and logged; licence points that could
+    not be confirmed are marked UNCONFIRMED (for example, whether exporting Entra logs needs a paid edition).
+  - Fact used: S01-S30 inputs are 71% assumed normal in Arm 1 (362/510) and 68% in Arm 2 (345/510).
+  - The intended file `docs/research/azure-lab-protocol.md` was not created (new research files were blocked
+    before); the full text is in the report to the main session. Nothing was extracted; no agent connected to
+    Azure; no Java, data or output changed.
+- **Update 2026-11-14 (assumptions register for the paper; compilation only):** filled
+  `docs/research/assumptions-register.md`. It lists every rule, prerequisite and assumption by data and coding,
+  by model (six), shared decision policy, by experiment run (twelve), expert reference, disclosures and open
+  items, each with status (Accepted / Yes, pending / Proposed / Open / Fact), date and source. Section 8 lists 17
+  rules stated inconsistently between documents (largest: the stated Arm 1 rule vs the data as coded; the
+  Report 5 card set after the all-30 ruling; pattern-table bootstrap 2000 vs 10,000). No rule proposed or
+  changed, no status marked, no model run, no output read. (The Report 5 and Azure files noted above as "not
+  created" now exist, saved by the main session.)
+
+- **Update 2026-11-14 (Azure preparation, no Azure connection):** filled `docs/research/azure-design-intent-register.md`:
+  register template (NHI01-NHI10, worked example with placeholders, NHI06 role-mismatch and NHI09 credential fields),
+  extraction rules per signal with sources, anchors where SPEC_v3 has them and "raw, not scored" elsewhere,
+  pseudonymisation and pre-snapshot checklist, researcher inputs in order. Questions Q88-Q93 added. No decision
+  proposed or marked; no model, data or Java changed.
+- **Update 2026-11-14 (coding rule v2 and recode list; Proposed P-067 to P-069):** filled
+  `docs/research/arm-coding-rule-v2.md`:
+  - the rule text for the paper and eight decision tests a second coder can apply;
+  - a census of all 510 cells per arm: 36 cells change, identically in both arms (list with quotes);
+  - fifteen edge cases, each with a ruling and an alternative;
+  - the effect on the guide-based codes (one recommended correction, S04 exposure 7 to 7p; two conditional
+    conflicts with rubric C5);
+  - a disclosure paragraph.
+
+  Proposed counts: complete cards Arm 1 14 to 4, Arm 2 9 to 1; evidenced cells 114 to 106 per arm. Other files:
+  - amended `report5-protocol-all-models.md` (section 1a: all 30 cards on recoded inputs, counts to be
+    recomputed);
+  - added assumptions-register rows 1.24-1.27, 2.2.13, 4.9.10, 6.11 and 8.18, and marked 1.9, 1.10, 4.9.9, 8.1,
+    8.2, 8.5 and 8.16;
+  - added questions Q94-Q107.
+
+  Recode made after results existed; the coder is not blind. No data, Java or result changed; no model run.
+- **Update 2026-11-14 (later; final coding rule v2 cell list after the researcher's rulings on Q94-Q107):**
+  `arm-coding-rule-v2.md` now holds the final list: **34 cells per arm**, identical in both arms. New written tests:
+  owner wording states the orphaned condition (S06 D2.2 to S:50; S08 stays S:50); inventory remarks are not unknowns
+  (S01 D4.1 and S16 D6.2 keep S:25; S20 D6.2 M to A, found by applying the test to every card); "no evidence of
+  [harmful event]" means none reported. Added the reconciliation with label clarification 2 (labels unchanged,
+  difference reported). Final complete cards: Arm 1 **6** (S01 S03 S06 S10 S18 S24), Arm 2 **2** (S06 S10);
+  evidenced cells 114 to 110; capability-rule precondition on S04 only. Updated the Report 5 amendment split and the
+  register rows 1.24, 1.25 and 1.27. New question Q108 (basis of S16 D6.2 S:25). No data, Java, result or decision
+  status changed; no model run.
+
+## Model (owner: research-modeler)
+- **Version:** v3, card-aligned (Report 6). Contract: `docs/nhi-v3-reference/SPEC_v3.md`.
+- 17 signals in six dimensions (D1 credentials, D2 lifecycle, D3 behavior, D4 capability
+  + D4.3 least-privilege gap, D5 exposure, D6 consequence).
+- Inherent impact = MIN(ceil((capability + consequence)/2), consequence).
+- Likelihood = worse of hygiene (D1, D2, MIN(D4.3, 75)) and exposure (D5, D3 escalated).
+- Risk = matrix tailored from NIST SP 800-30 Table I-2; damage floor (impact ≥ High → risk ≥ High).
+- Unknowns are ranges; evidence gap → at least INVESTIGATE; upper bound sets priority.
+- Arms: 0 = Report 5 model; 1 = D4.3 assumed 0 when need unstated; 2 = D4.3 missing.
+- **Update 2026-11-11:** three baselines (B1 privilege-only, B2 weighted additive, B3 worst-case on unknowns) defined for implementation; model v3 unchanged.
+- **Update 2026-11-11 (unknowns):** model v3 unchanged. Proposed (P-018) an optional per-signal `unknownCeiling` map giving a "plausible upper" for gap-queue priority only. **P-018 Rejected by the researcher 2026-11-11; no ceiling map will be built.**
+- **Update 2026-11-11 (three-model study):** v3 unchanged. A second model is proposed: the NHIMG-based model (P-020).
+  - Inputs: the 17 signals mapped to five 0-9 factors.
+  - Likelihood: the equal-weight average of Exposure, Age, Ownership and Usage.
+  - Impact: Privilege only.
+  - Risk: a 3 x 3 matrix to five levels, plus three raise-only overrides.
+  - Unknowns: an unknown likelihood factor's low value is at least Medium.
+  - No outputs computed.
+
+  Third model: B2 (fully compensatory average), unchanged.
+- **Update 2026-11-11 (NHIMG revision 2):** v3 and B2 unchanged. The NHIMG-based model
+  (`nhimg-model.md` revision 2, P-030) changes as follows:
+  - Inputs are direct card codes, not the 17 signals. The crosswalk, scale map and D4.3 cap are
+    withdrawn.
+  - Impact = `MAX(control, MIN(write, criticality), MIN(read, sensitivity))`, as a low-high range.
+  - Revision 1's "D6 unused" was wrong and has been corrected.
+  - Unknown likelihood factor: low 3, high 9.
+  - The overrides come from card flags; the human-use override is now representable.
+  - Variant V-G = guide-only impact.
+  - Limitation (fact): the three models no longer share inputs.
+  - No outputs computed.
+- **Update 2026-11-11 (freeze list):** no model change. Cross-model perturbation definitions at dimension level (analysis plan 11.2) and the unknown-rule swap (11.7) are proposed as P-041 and P-042; the swap needs a written spec proposal before it is built.
+- **Update 2026-11-11 (R11 wording, S29 coding):**
+  - `SPEC_v3.md` section 4 step 3 reworded (option A): the low and high vectors give the lowest and
+    highest results under the evidence rules, including R11. No behaviour change.
+  - S29 D4.3 is to be coded as an R15 partial range, R [25, 100], in both arms. This is the
+    researcher's coding choice and changes S29's output: expected to become an evidence-gap case with
+    a decision of at least INVESTIGATE, previously MONITOR_REMEDIATE. The java-implementer's rerun
+    confirms Low-High, INVESTIGATE, with an evidence gap (see Implementation). The rerun is not yet
+    committed.
+  - Reference data were not changed by research-modeler.
+- **Update 2026-11-11 (unknown-rule swap, P-044 Proposed):** no model change; both switches are off
+  by default.
+  - v3 `unknownLikelihoodFloor = MEDIUM`: if a likelihood-side M or R is present, the low likelihood
+    level is raised to Moderate after aggregation. R11 reads the unraised level; the high side is
+    unchanged.
+  - NHIMG-based `unknownFactorLow = 0` (equals N-S2).
+  - B2 is unchanged.
+  - Structural prediction: under v3 defaults the swap changes decisions only where D4.3 is the only
+    unknown (the gap can close, and the decision can fall to MONITOR_REMEDIATE).
+  - Not built and not run.
+- **Update 2026-11-13 (late; v2 written down as a study model, Proposed):** v3, NHIMG-based and B2 are
+  unchanged. The v2 model (`RiskCalculatorV2` / `DecisionEngineV2`, weights and cut-points as in the code)
+  gets its first written contract in `coverage-completion-proposal.md` sections 2-4:
+  - crosswalk X1 from the 17 signals (X2 as sensitivity);
+  - interval bounds from two unchanged calculator calls;
+  - shared decision policy as primary, native policy as secondary.
+
+  Not built, not run.
+- **Update 2026-11-14 (Report 5 protocol adaptation, Proposed P-062):** no model changed. The spec adapts the
+  Report 5 protocol to each model's own scale and rules:
+  - 25-point steps on signals;
+  - 2-point steps on the guide-based 0-9 codes, full steps only for incorrect evidence;
+  - privilege only reads D4 only (other cells no-op);
+  - for worst case, the envelope is not applicable and degraded is degenerate.
+
+  Structural facts:
+  - the capability rule (R11) cannot act on the complete-evidence cards;
+  - on those cards, worst-case incorrect-evidence rows equal v3's by construction;
+  - no guide-based card is complete-evidence.
+- **Update 2026-11-14 (Azure lab, Proposed P-064):** no model changed. Proposed an input-coding convention for
+  telemetry-derived lab cards only: S/S0 when the source covered the window, R when telemetry sets only a floor,
+  M when the source is missing or too short, NA by the spec, never A. Declared design inputs are coded S
+  "declared". Structural fact (from section 3 and 4 arithmetic): if consequence and the privilege gap are
+  missing, v3 always opens an evidence gap, because every matrix row rises from the Very-low impact column to
+  the Moderate one.
+- **Update 2026-11-14 (input coding rule v2, Proposed P-067):** no model, rule, parameter or default changed.
+  The proposal is a coding change: one provenance rule for all 17 signals (explicit unknown = M, or R from a
+  stated floor; unmentioned = A; "Access needed: Not stated" follows the arm), applied to 36 cells per arm.
+  Structural facts:
+  - after the recode, the capability rule's precondition holds on S04 only (now S04, S21, S22, S23);
+  - credential-mechanism unknowns now enter the likelihood side on 12 cards.
+
+  Outputs not computed. If accepted, the reference pack must be reissued, as for S29.
+- **Update 2026-11-14 (later; final list):** still no model, rule, parameter or default change. The final list is 34
+  cells per arm. Two input values change, not only codes: S06 ownership 0 to 50, and S20 asset consequence upper
+  value 100 to 0. Capability-rule precondition: S04 only. Outputs not computed.
+- Rules R1–R15 and limitations L1–L18 are in the Report 6 register (summarized in the spec).
+
+## Implementation (owner: java-implementer)
+- Java v3 implemented in `com.nhi.experiment.model3`; 149 tests passing; 60/60 expected
+  outputs; perturbation totals match the reissued contract (2026-11-11): 16 eligible; missing 47/77
+  (decisions changed 34), degraded 29/77 (23), incorrect 30/134 (30).
+- MSE minimum sets reproduced; results in `target/experiment-results/v3`.
+- **Update 2026-11-11 (S29 recoding, P-004 researcher response):** no code change; 149 tests pass.
+  Reran Python reference and Java on a variant input (S29 D4.3 S 25 -> R [25, 100]; contract files
+  untouched). Open ceiling = hi 100 (existing R convention). S29 Arms 1 and 2: risk Low-Low ->
+  Low-High, decision MONITOR_REMEDIATE -> INVESTIGATE, evidence gap true. Agreement with Report 5
+  labels: Arm 1 20 -> 21/30, Arm 2 19 -> 20/30. Arm 1 perturbation set drops to 16 scenarios
+  (missing 47/77, degraded 29/77, incorrect 30/134). Java = Python on all 60 rows and perturbation
+  totals (verification). Results: `results/2026-11-11-s29-d43-partial-range/`. Not committed
+  (left to the researcher); model3 code is still untracked, so the run has no code commit SHA yet.
+- **Update 2026-11-11 (contract reissue for S29, researcher-approved):** `docs/nhi-v3-reference/data`
+  reissued: S29 D4.3 = R [25, 100] in both arms. Expected outputs and perturbation expectations were
+  regenerated from the reference code; the generator reproduces the previous files byte for byte. Prior
+  files are kept in `data/previous/2026-11-11-pre-S29-reissue/`. New contract: 60/60 expected outputs;
+  perturbation eligible 16, missing 47/77, degraded 29/77, incorrect 30/134 (decisions changed 34, 23,
+  30). Three Java tests with hard-coded old values were updated; no main code changed. **149 tests pass.**
+  Python `--check` all match; perturbation reference matches. SPEC_v3.md section 8 still quotes the old
+  totals (not edited). Results: `results/2026-11-11-contract-reissue-s29/`. Not committed.
+- **Update 2026-11-11 (three-model study built and run; verification only):** new package
+  `com.nhi.experiment.threemodel` (model3 untouched; v3 output byte-identical to the contract-reissue run).
+  - Implemented: the NHIMG-based model (P-030 rev. 2, P-025 impact rule, variants N-S2, N-S3, N-S4, N-S6,
+    V-G); the weighted-average model = B2 (P-015, P-019) with weight variants (a), (b); B1; B3 and B3-A
+    (Q11 open); the common perturbation protocol (P-021, P-041, plan 11.2/11.2a) for v3, weighted-average
+    and NHIMG-based.
+  - NHIMG inputs: JSON transcription of the **first-pass AI codes** (`src/main/resources/threemodel/`),
+    checked against the markdown by a test; awaiting the researcher's re-coding (R-3, Q21).
+  - **191 tests pass** (149 + 42 new). Python cross-check (second implementation, same agent): all 600
+    baseline rows, 7163 perturbation rows, 31 fleet runs and 150 queue positions match. Per-cell v3
+    families reproduce the reference perturbation totals on the eligible set.
+  - Decisions (LOW/MON/INV/HIGH/CRIT): v3 Arm 2 0/0/14/12/4, Arm 1 0/1/13/12/4; weighted-average Arm 2
+    2/14/14/0/0, Arm 1 3/14/13/0/0; NHIMG-based (first pass) 0/0/19/9/2 with 27 gaps. B3 High or above:
+    27/30 Arm 1, 28/30 Arm 2.
+  - Not built: unknown-rule swap (not accepted); F4-N ±1-band sensitivity (Q40). Gap cards not coded, so
+    not run. Readings where the specs are silent: Q38-Q45.
+  - Results: `results/2026-11-11-three-model-first-pass/`. Not committed (left to the researcher).
+- **Update 2026-11-13 (unknown-rule swap built and run once; P-044 with rulings A1-A3; appendix-only; verification only):**
+  - v3: `V3ModelConfig.unknownLikelihoodFloor` (`NONE` default, `MEDIUM`; builder `withUnknownLikelihoodFloor`;
+    label `unknownRule=nhimg` in `describe()`, `equals()`, `hashCode()`). Trigger = any of the 13 likelihood-side
+    signals M or R (A1); A, S, S0, NA never trigger. Low likelihood raised to MAX(L, MIN(2, highL)) after aggregation,
+    before the matrix; R11 reads the unraised level (A2); high side unchanged. New output field `unknownFloorApplied`;
+    driver from the unraised low vector plus "/unknown floor".
+  - NHIMG-based: `NhimgConfig.unknownFactorLow` (renamed from `unknownLow`; default 3, swap 0, label `unknownRule=v3`);
+    `NhimgConfig.unknownRuleV3()` reuses the N-S2 code path (test N8: identical outputs). B2, B1, B3 unchanged (A3).
+  - `ThreeModelRunner` options `--v3-unknown-floor=none|medium` and `--nhimg-unknown-factor-low=3|0`, both off by default.
+  - **220 tests pass** (191 + 29 new: V1-V10, N1-N8, label, trigger and runner checks). With the switch off, both
+    pipelines are byte-identical to `results/2026-11-11-contract-reissue-s29/` and `results/2026-11-11-three-model-first-pass/`.
+    Python cross-check (same agent, not independent): all rows of both swap runs match.
+  - Results: `results/2026-11-13-unknown-rule-swap/` (run 1 `v3-unknown-rule-nhimg`, run 2 `nhimg-unknown-rule-v3`).
+    The folder contains model outputs; the researcher stays blind until their coding is done. Not committed or tagged.
+- **Update 2026-11-13 (expert agreement analysis, pilot; agreement only, not validation):** ran the frozen-choice analysis on `nhi_calibration_answers_v5.csv` (copied unchanged; SHA-256 `22ce3f2a...1b91621`). No Java changed; 220 tests pass. Results: `results/2026-11-13-expert-agreement-analysis/` (run.json, scripts, output; not committed). Handoff: `docs/context/handoffs/2026-11-13-java-implementer-expert-agreement-analysis.md`.
+  - Rule applied: submitted rows only, researcher excluded. Two qualifying experts; 29 scenarios with 2 ratings; S24 has 1 (skipped); 0 scenarios with 3. Draft-status reviewers (Varun Machanapally 11 rows, Huu Cuong Tran 5) excluded.
+  - **Data problem (fact):** the rating tool showed the draft values (88 of 90 equal `review_drafts.json`) and derived risk and action from the components. Experts mostly accepted the draft, so ratings are anchored, not cold. Expert consensus equals the draft on 27 of 29 cards.
+  - Overall risk, lowest end, QWK against consensus: v3 0.94, NHIMG-based (AI codes) 0.49, privilege-only 0.53, weighted-average 0.15 (rank-based tau-b 0.70), worst-case 0.01. Expert-expert 0.97. Results depending on deferred numbers or on AI evidence labels are labelled exploratory. Nothing tuned.
+- **Update 2026-11-13 (swap reporting run: v3-swap paired with NHIMG N-S3, plus touched counts; appendix-only; verification only):**
+  - Researcher instruction ("yes run it", DECISIONS.md end); the pairing proposal P-046 is still Proposed. No model behaviour,
+    rule, parameter or default changed.
+  - Wiring only: `ThreeModelRunner --nhimg-variant=primary|N-S3` runs the existing variant `NhimgConfig.nS3()` (unchanged)
+    through the baseline and the perturbation protocol. It cannot be combined with `--nhimg-unknown-factor-low`.
+  - **225 tests pass** (220 + 5 wiring tests). Regression: the default, explicit-off, run 1 and run 2 settings are
+    byte-identical to the recorded folders; `run-v3-java.sh` equals the contract-reissue run. Python cross-check of run 3
+    (same agent, not independent): ALL MATCH (7163 perturbation rows). Negative controls fail as they should.
+  - Touched counts for runs 1-3 (baseline and per pattern G1-G6) are in `touched_counts.txt` / `.csv`. No pattern has been
+    classified yet for any run.
+  - Results: `results/2026-11-13-unknown-rule-swap-ns3-pairing/`. Not committed (HEAD 229883b, dirty tree). Handoff:
+    `docs/context/handoffs/2026-11-13-java-implementer-swap-ns3-pairing.md`.
+- **Update 2026-11-14 (coverage completion built and run on 2026-11-13; verification only; added after first results were seen):**
+  - Authority: researcher responses to P-051 to P-057, the Q38 flag rule and the v2 contract (DECISIONS.md, 2026-11-13 late);
+    formal status is the researcher's. v2 added to the generic-pattern set (researcher override); outputs carry a
+    `patternSet` column so the three-model and four-model views are both possible. No pattern is classified.
+  - New in `threemodel`: `V2CrosswalkModel` (X1 primary, X2; D-a primary, D-c secondary; the unchanged
+    `RiskCalculatorV2` / `DecisionEngineV2` / `EvidenceCompletenessEngine`), `CoverageRules` (row status T/NO/NA/DG;
+    NHIMG flag rule), `MseAnalysis` (generalised MSE, all six models, NHIMG N-S2 companion), `CoverageCompletionRunner`
+    and `run-coverage-completion-java.sh`. `NhimgModel` gains a flag-rule overload (default path unchanged).
+    `run-three-model-java.sh` now also compiles the six v2 engine/model sources (build only).
+  - **278 tests pass** (225 + 53). Regression: the three-model default, swap runs 1-3 and `run-v3-java.sh` are
+    byte-identical to their folders; the "before relabelling" summary is byte-identical to the first-pass summary;
+    v3 Arm 1 MSE through the new engine equals `V3MseAnalysis` (64/64). Python cross-check (same agent, not
+    independent): ALL MATCH on 21,668 perturbation rows with status, 180 v2 baseline rows, 1,440 MSE card results,
+    1,016 rate rows and 449 bootstrap intervals.
+  - Intended differences (reporting only): rates now use T rows only. v3 and weighted-average F2/F2-fleet D6 rows on 8
+    cards per arm (D6 already all M) become NO; NHIMG 294 rows become NO; the NHIMG flag rule changes rows on S05, S21
+    and S08 only. Before/after rates are in `perturbation_before_after_relabelling.csv`.
+  - Readings to rule on: B3 F4a is not a duplicate by construction (S22 D5.2, both arms, differs through R11; labelled DG
+    as documented); hand case V2-14 contradicts the written quality rule (rule implemented); v2 rank key uses the exact
+    risk (half-cent rounding artefact found by test V2-15).
+  - Results: `results/2026-11-13-coverage-completion/`. Not committed (HEAD 229883b, dirty tree). Handoff:
+    `docs/context/handoffs/2026-11-14-java-implementer-coverage-completion.md`.
+- **Update 2026-11-14 (v2 added to the expert-agreement analysis; anchored, v3-aggregated draft; exploratory; not validation):**
+  - Authority: researcher instruction, DECISIONS.md end, 2026-11-14. Same rules, interval method, seed and tags as the
+    2026-11-13 analysis. v2 X1/D-a Arm 2 primary; X2/D-a and X1/D-c appendix; X1/D-a Arm 1 sensitivity. Read from the
+    coverage-completion outputs; no model rerun; no Java changed; **278 tests pass**. Nothing tuned.
+  - Added for all models: the critic's "range = could not decide" reading (14 cards) as a sensitivity; partial/full
+    groups under 8 cards are descriptive only (no interval).
+  - Verification: every existing-model figure equals the 2026-11-13 folder (646 checks, 0 mismatches). The
+    alternative reading reproduces the critic's points (v3 0.96, B3 0.67, NHIMG 0.44, B1 0.42, weighted-average 0.09).
+  - v2 X1/D-a Arm 2 (29 cards): risk lowest-end QWK 0.18 [0.09 to 0.27]; alternative reading 0.12; decision QWK
+    -0.11; gap match 83% (kappa 0.65); tau-b on the continuous low score 0.71 [0.55 to 0.83]. Its low end never
+    reaches High (0 of 29; consensus 15). D-c figures equal D-a.
+  - No participant names in the new folder (Expert A / Expert B). The input is referenced in the earlier folder, not
+    copied. Results: `results/2026-11-14-expert-agreement-v2/`. Not committed (HEAD 229883b, dirty tree). Handoff:
+    `docs/context/handoffs/2026-11-14-java-implementer-expert-agreement-v2.md`.
+- **Update 2026-11-14 (pattern-class tables and graph data from saved runs; exploratory; verification of behaviour, not validation):**
+  - Authority: researcher decision 11 (four-model classes, three-model beside, swap on the three applicable models) and the
+    analysis-plan amendment, change 7. No Java or scoring code changed; no model run; no decision marked Accepted. 278 tests
+    last run 2026-11-13 (not rerun; nothing in `src/` changed).
+  - Python only (`python3 -I`, standard library), from the saved coverage-completion, swap and pairing outputs. Classes use a
+    card-cluster bootstrap (B 2000, seed 20261114) and T rows only; e, the policy-free check and Holm are not applied.
+  - Four-model classes (Arm 2): missing-evidence direction contradicted; assumed-normal vs removal partial (capped); removal vs
+    25-point shift generic; under vs over-reporting model-specific; fleet-removal unit partial. Three-model classes are shown
+    beside them. Swap (three models): unchanged except removal vs shift becomes partial under the guide-based N-S2 rule.
+  - **No PNG files:** matplotlib is not installed; the CSV behind each of graphs a to e is in `graph_data/`. A findings note was
+    not written to the folder (blocked); its content is in the handoff and the report.
+  - Results: `results/2026-11-14-pattern-tables-and-graphs/`. Not committed (HEAD 229883b, dirty tree). Handoff:
+    `docs/context/handoffs/2026-11-14-java-implementer-pattern-tables-and-graphs.md`.
+- **Update 2026-11-14 (local web UI, tooling only, no model change):** new package `com.nhi.experiment.ui` plus `run-ui.sh` (http://127.0.0.1:8770/, loopback only). It calls the unchanged `CoverageCompletionRunner` and `ThreeModelRunner` (swap runs 1 to 3) and records every UI run under `results/<date>-ui-<id>/` with a run.json. **300 tests pass** (278 + 22 new). These include: a UI run is byte-identical to the CLI `main` entry points and to the recorded coverage and swap folders; graph data a to e ported to Java is byte-identical to the pattern-tables `graph_data/`. No UI run is saved yet; nothing committed. Handoff: `docs/context/handoffs/2026-11-14-java-implementer-web-ui.md`.
+
+## Latest critique (owner: independent-critic)
+- First critique (pre-agent) ranked C1–C13 and D1–D8. Top items: verification vs
+  validation; circularity of scenarios, drafts, labels and model; downgrade-only
+  disagreements; INVESTIGATE minimum absorbing uncertainty; 71% assumed-normal inputs;
+  rules fitted to the development set; no inferential statistics; no baselines.
+- 2026-11-11: correction to D2 (S29) in `docs/critique/2026-11-11-critique-correction-S29.md`.
+  The D2 wording "privilege creep, no review in 2 years" is not on the card. S29 is a messaging
+  service with nonexportable keys: it is granted cryptographic operations and needs config
+  reads. The sensitivity point holds but was overstated. D4.3 at 50 gives INVESTIGATE, not
+  High; the partial range [25, 100] gives an INVESTIGATE gap with upper bound High. New points:
+  the grant does not contain the stated need, and the S29 signals-file title ("Key Material
+  Extraction Overreach") suggests the card was rewritten after Report 5.
+- **2026-11-13: three-model build and unknown-rule swap reviewed** (`docs/critique/2026-11-13-critique-three-model-and-swap.md`; output-dependent detail in `...-OUTPUT-DETAIL.md`, which the researcher should not open before finishing their coding). 10 points: 2 High, 5 Medium, 3 Low.
+  - Top items: (1) the swap is not a common-rule test, and NHIMG N-S3, the variant matching v3's swapped rule, is omitted from the swap runs; (2) the NHIMG primary's unknown low value (3) can exceed a legitimate completion, so its range is not a bound; (3) driver text and damage-floor flag disagree in swap outputs (a spec-level ambiguity, implemented as written); (4) override flags fixed under perturbation and no-op pairs counted; (5) the swap leaves the assumed-normal vs unknown convention untouched.
+  - Verified independently: v3 swap baseline 60/60 rows; run 2 equals N-S2; recorded hashes; reference `--check`. Not independently verified: NHIMG, weighted-average and perturbation rows (cross-checks are by the implementing agent).
+  - Earlier items: C8 resolved in the implementation (common protocol on all 30); P-001 baselines built; C1 partly resolved (new runs say "verification"; legacy names remain, P-006 Proposed); C2 open and extended to the AI first-pass NHIMG codes; C7 open (no bootstrap code).
+  - Proposed P-045 to P-047; questions Q46 to Q48.
+  - **Addendum (second pass, same date):** `docs/critique/2026-11-13-critique-three-model-and-swap-addendum.md` (sections 3 and 4 contain model output; researcher not to open before finishing their coding). Independently recomputed or reproduced: all three runs byte-identical when rebuilt from current code; 220 tests pass on a clean copy; v3, weighted-average, B1 and B3 decision counts; v3 perturbation contract totals. Not independently implemented: the NHIMG factor means and impact rule. New points: swap runs differ greatly in strength (A1); weighted-average model cannot reach High on S01-S30 (A2); N-S2 mislabelled in nhimg-model.md (A4); stale code hashes in the first-pass run record (A5). Question Q49 added; no new decision proposal.
+- **2026-11-13 (late): expert-agreement analysis and Q48 spot-check** (`docs/critique/2026-11-13-critique-expert-agreement-and-q48.md`; contains output, by researcher consent; participants not named). 10 points: 3 High, 3 Medium, 4 Low.
+  - **Reproduces:** every headline number in the implementer's handoff (own pure-Python code, not `analysis.py`): v3 Arm 2 0.945, NHIMG-based 0.486, privilege-only 0.526, weighted-average 0.155, worst-case 0.008, expert-expert 0.972; weighted-average tau-b 0.704; gap match 83/83/72/48%; partial vs full; displayed = drafts 88/90. Hashes in run.json match.
+  - **Top items:** (1) expert "risk" and "action" are computed by the tool with v3's matrix, floor and range logic from the components (102/102 rows), so H1/H2 and every baseline comparison score models against v3's aggregation; (2) `review_drafts.json` is a hand-written, v3-aligned draft (inside v3 Arm 2 component ranges 90/90; derived risk low end = v3's on 30/30) and experts mostly kept it; where either departed, they disagreed 13/13 times; (3) collection before tool/ethics clearance and before freeze; loss of coder blinding; participant names in repo documents.
+  - Medium: the lowest-end reading of expert ranges decides baseline order (worst-case 0.01 vs 0.67 under the Q31-style reading); one-NEI exclusion and card-level H4 depart from recorded rulings (small effect); the 5-card partial/full interval is a degenerate bootstrap and descriptive only under Q33.
+  - **Q48:** NHIMG 240/240 baseline rows, weighted-average 540/540, all 7,163 first-pass and 4,262 swap perturbation rows match on levels, decisions and gaps (ranks not checked).
+  - Earlier items: C2 open and now shown in the expert data; C7 partly resolved (bootstrap implemented and reproduced); item 6 of the three-model critique (commit/tag before opening responses) not met; Q48 resolved for the fields checked.
+  - Proposed P-048 to P-050; questions Q50 to Q53.
+- **2026-11-14: coverage-completion run and v2 expert agreement reviewed** (`docs/critique/2026-11-14-critique-coverage-completion.md`; contains output, researcher not to open before finishing their coding; no participants named). 10 points: 2 High, 5 Medium, 3 Low.
+  - **Reproduces (own code, not the implementer's Python):** v2 baseline 180/180; all 20,307 signal-model and 1,361 NHIMG perturbation rows, including ranks and T/NO/NA/DG status (status follows from inputs); 872/872 T-only summaries; MSE 1,440/1,440 card results and 1,016/1,016 rate rows; v3 Arm 1 MSE 64/64 against the original; sampled bootstrap intervals; every handoff headline rate; v2 expert figures (risk QWK 0.18, queue tau-b -0.13). v2 engine unmodified; all run.json hashes match. Not done: Java rebuild (permission denied).
+  - **Top items:** (1) "D6 highest per-dimension rate across models" holds clearly only for v3: on a common card set D6 ties with other dimensions in v2, B3 and NHIMG, and the changes go in opposite directions (v3 and NHIMG down to INVESTIGATE; weighted-average and v2 up); (2) MSE "D6 essential" is mostly built in (eligible cards all have D6 evidenced; near-saturated sets; NHIMG 3 cards, 2 decided by an override); (3) give the NHIMG before/after split as counts (relabelling changes the denominator, the flag rule the numerator); (4) v2 queue tau-b -0.13 comes from the upper-bound-first rank key, not from ties; (5) the MSE denominator reading departs from "evidenced".
+  - Readings: B3 F4a DG can be narrowed by an input condition (R11 cards); V2-14 table wrong, rule right; exact rank key right; asymmetric flag rule defensible but a choice; D-c identical to D-a on every row.
+  - Earlier items: three-model item 4 and Q38/Q42a resolved; Q48 resolved for signal models (NHIMG ranks open); C4 open and now central; commit/tag and Q51 open.
+  - Proposed P-058 to P-061; questions Q61 to Q64.
+- **2026-11-14 (later): Arm 1 coding rule checked before the Report 5 protocol runs on all 30 cards** (`docs/critique/2026-11-14-critique-arm1-coding-rule.md`; card text and input codes only, no model output; no participants named). 9 points: 3 High, 4 Medium, 2 Low.
+  - **Recomputed:** Arm 1 has 362 A, 100 S, 14 S0, 28 M, 3 R and 3 NA cells, with 31 M/R cells on 16 cards. These match the task list, except that S05 D6.1 and S21 D6.1 are R, not M. All 510 cells were read against `review_cards.json`.
+  - **Top items:** (1) the rule as stated is not the rule the data follow: all M/R cells are in D4.1, D5.2, D6.1, D6.2 or D4.3, while 19 A cells (mostly "credential mechanism not specified" in D1.1) quote explicit "not specified" wording; (2) applied literally, it would move 9 of the 14 complete cards into the gap set (about 24 gap and 6 complete), but only 1 of the 16 gap cards (S29) would change; (3) "Access needed: Not stated" is A on 17 cards by the spec's Arm 1 definition, an exception the stated rule leaves out. 28 of 31 M/R cells are consistent; S19 D6.1, S21 D6.1 and S29 D4.3 are unclear. Inconsistent pairs: S06/S08 owner, S16/S20 inventory, S21/S22 against S02/S05/S07 permissions; S23 D4.1 is A against a stated "high-privilege".
+  - Earlier items: C5 (assumed normal) still open and sharpened; S29 correction still open; nothing resolved.
+  - Proposed P-065 to P-066; questions Q85 to Q87.
+- **2026-11-14 (latest): final coding rule v2 and the 35-cell list checked before applying** (`docs/critique/2026-11-14-critique-coding-rule-v2-final.md`; card text and codes only, no model output; no participants named). Verdict: **needs fixes**.
+  - **Reproduces:** all 35 listed cells, from the written tests and the rulings; old codes match in both arms; the arms differ only in the 17 "Not stated" D4.3 cells, which are untouched; the R11 precondition holds on S04 only. With S16 the final counts are **Arm 1 345/97/12/46/7/3 and Arm 2 328/97/12/63/7/3 (A/S/S0/M/R/NA); evidenced 109**. The document still shows 344/98 and 110. Complete cards: Arm 1 S01 S03 S06 S10 S18 S24; Arm 2 S06 S10. S16 changes neither list.
+  - **Top items:**
+    1. S01 and S29 are the same kind of sentence, coded opposite ways. Only the word "inventory" separates them, and the AI label coder read them the other way round.
+    2. Under T3 as written, S02, S08 and S15 D6.2 (M) would be A.
+    3. S28 D6.2 ("exact volume") and the S26 network route were ruled "no change" without a written test.
+    4. The section 0.4 claim that "two cells change a value" is wrong: 30 of 35 change a bound.
+    5. The disclosure and reconciliation text are inaccurate in places (19 cells are not all credential/exposure; 5 supported cells change, not 2; S29 and S28 are missing from the label departures).
+  - Resolved from the 2026-11-14 Arm 1 critique: items 3, 6, 7, the S19 and S21 parts of item 4, and pairs S06/S08, S16/S20, S21-S22. S29 D4.3 partly resolved. The blind second coder (P-066) is still open. Questions Q109-Q112 added.
+
+## Next priorities (agreed with the researcher)
+1. Baseline comparison: privilege-only ranking, weighted additive score, worst-case-on-unknowns.
+2. Pre-registered analysis plan; blinded expert review with a no-draft group.
+3. Statistics: scenario-cluster bootstrap CIs, range width and upper bound as outcomes,
+   Arm 3 (all assumed values missing), perturbation of evidence-gap scenarios.
+4. Literature: engage with risk-matrix criticism (Cox 2008) and peer-reviewed methods.
+5. Held-out scenario set written by people outside the design team.

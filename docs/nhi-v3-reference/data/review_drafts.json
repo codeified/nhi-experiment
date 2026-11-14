@@ -1,0 +1,422 @@
+{
+ "S01": [
+  {
+   "v": 1,
+   "r": "Read access to one non-production vault of non-sensitive configuration."
+  },
+  {
+   "v": 0,
+   "r": "Platform-managed identity with access scoped to one vault."
+  },
+  {
+   "v": 1,
+   "r": "Internet-facing, but behind authenticated perimeter controls."
+  }
+ ],
+ "S02": [
+  {
+   "v": "U",
+   "r": "What this service principal can reach isn’t stated."
+  },
+  {
+   "v": 3,
+   "r": "A 10-year secret not rotated for over 12 months."
+  },
+  {
+   "v": "U",
+   "r": "Masking is off and the logs are widely readable, but whether the secret appears in them isn’t known."
+  }
+ ],
+ "S03": [
+  {
+   "v": 3,
+   "r": "High-privilege access to corporate billing, a business-critical financial service."
+  },
+  {
+   "v": 1,
+   "r": "A strong RSA key; its rotation isn’t described."
+  },
+  {
+   "v": 2,
+   "r": "The repository is readable by 450 developers."
+  }
+ ],
+ "S04": [
+  {
+   "v": 1,
+   "r": "At least Limited: a staging warehouse. What it holds isn’t described, so it could be more."
+  },
+  {
+   "v": 3,
+   "r": "One static password hard-coded in 12 workloads across business units."
+  },
+  {
+   "v": 0,
+   "r": "No exposure beyond the shared use is described."
+  }
+ ],
+ "S05": [
+  {
+   "v": 1,
+   "r": "At least Limited: a production gateway key. Its permissions and the gateway’s importance aren’t stated, so it could be far more."
+  },
+  {
+   "v": 2,
+   "r": "An active key left inside a container image layer."
+  },
+  {
+   "v": 4,
+   "r": "The image repository is publicly readable."
+  }
+ ],
+ "S06": [
+  {
+   "v": 2,
+   "r": "Contributor on a production data lake."
+  },
+  {
+   "v": 4,
+   "r": "The VM is gone but the identity is still active with its role."
+  },
+  {
+   "v": 0,
+   "r": "No use or exposure is described."
+  }
+ ],
+ "S07": [
+  {
+   "v": "U",
+   "r": "The database’s contents and importance aren’t described."
+  },
+  {
+   "v": 3,
+   "r": "A credential 60 days past retirement is still accepted, and rotation failed silently."
+  },
+  {
+   "v": 0,
+   "r": "No exposure is described."
+  }
+ ],
+ "S08": [
+  {
+   "v": "U",
+   "r": "Contributor rights, but the resources they cover aren’t itemized."
+  },
+  {
+   "v": 4,
+   "r": "The contract ended but the identity is enabled with valid secrets."
+  },
+  {
+   "v": 0,
+   "r": "No exposure or activity is described."
+  }
+ ],
+ "S09": [
+  {
+   "v": "U",
+   "r": "A Tier-2 production API; the account’s permissions aren’t stated."
+  },
+  {
+   "v": 2,
+   "r": "Automated renewal failed; the certificate still works for now."
+  },
+  {
+   "v": 0,
+   "r": "No bypass or exposure is described."
+  }
+ ],
+ "S10": [
+  {
+   "v": 2,
+   "r": "Write access to a production archive vault."
+  },
+  {
+   "v": 4,
+   "r": "The project and its cluster are gone, but production write access remains."
+  },
+  {
+   "v": 0,
+   "r": "No sign-ins for 14 months; nothing exposed."
+  }
+ ],
+ "S11": [
+  {
+   "v": 2,
+   "r": "At least Serious: it supports a Tier-1 shared service, but its permissions aren’t listed."
+  },
+  {
+   "v": "U",
+   "r": "Credentials and rotation aren’t described."
+  },
+  {
+   "v": 1,
+   "r": "A short burst from a malfunction; it ended with no unauthorized actions."
+  }
+ ],
+ "S12": [
+  {
+   "v": 2,
+   "r": "Internal directory metadata and employee system paths."
+  },
+  {
+   "v": 1,
+   "r": "Directory lookup tools go beyond summarization, but stay read-only."
+  },
+  {
+   "v": 3,
+   "r": "Tool calls outside its normal workflow after an unrelated injected request."
+  }
+ ],
+ "S13": [
+  {
+   "v": 2,
+   "r": "Read access to a Tier-1 payment platform’s secrets, not administrative control."
+  },
+  {
+   "v": 1,
+   "r": "It can read unrelated secrets beyond the three it needs."
+  },
+  {
+   "v": 3,
+   "r": "45 unrelated secret reads in 30 seconds, far outside its normal pattern."
+  }
+ ],
+ "S14": [
+  {
+   "v": 4,
+   "r": "The only recovery copy, with no immutable or offsite replica."
+  },
+  {
+   "v": 3,
+   "r": "Admin delete rights over the recovery archive for a temp-cleanup job."
+  },
+  {
+   "v": 0,
+   "r": "No outside exposure or unusual activity; the risk comes from its excess rights and the defect."
+  }
+ ],
+ "S15": [
+  {
+   "v": "U",
+   "r": "The token’s permissions and the asset’s importance aren’t described."
+  },
+  {
+   "v": "U",
+   "r": "Credentials and ownership aren’t described."
+  },
+  {
+   "v": 1,
+   "r": "An attempted send to an unapproved endpoint was blocked at the perimeter."
+  }
+ ],
+ "S16": [
+  {
+   "v": 3,
+   "r": "Owner over a root subscription."
+  },
+  {
+   "v": 3,
+   "r": "Owner rights left behind after an emergency; it needs read-only."
+  },
+  {
+   "v": 0,
+   "r": "No exposure or activity is described."
+  }
+ ],
+ "S17": [
+  {
+   "v": 4,
+   "r": "Write and role-management rights over the corporate directory."
+  },
+  {
+   "v": 3,
+   "r": "Directory and role-management write for a profile-lookup app, with no exception."
+  },
+  {
+   "v": 0,
+   "r": "No exposure or activity is described."
+  }
+ ],
+ "S18": [
+  {
+   "v": 4,
+   "r": "Domain Admin over the forest root, the enterprise authentication control plane."
+  },
+  {
+   "v": "U",
+   "r": "Its credential, and whether the job needs Domain Admin, aren’t stated."
+  },
+  {
+   "v": 3,
+   "r": "It runs untrusted pull-request code with a route to the privileged environment."
+  }
+ ],
+ "S19": [
+  {
+   "v": "U",
+   "r": "Read-only on one bucket, but the bucket’s data isn’t classified."
+  },
+  {
+   "v": 0,
+   "r": "Its read-only scope fits its monitoring job."
+  },
+  {
+   "v": 4,
+   "r": "Wildcard trust: any AWS principal can assume the role, with only a weak ExternalId."
+  }
+ ],
+ "S20": [
+  {
+   "v": "U",
+   "r": "Cluster-admin, but the cluster’s business tier isn’t stated."
+  },
+  {
+   "v": 3,
+   "r": "Cluster-admin for a job that collects metrics from one namespace."
+  },
+  {
+   "v": 0,
+   "r": "No exposure or activity is described."
+  }
+ ],
+ "S21": [
+  {
+   "v": 1,
+   "r": "At least Limited: a production database. Its permissions and data aren’t described, so it could be far more."
+  },
+  {
+   "v": 2,
+   "r": "A plaintext password stored in a file."
+  },
+  {
+   "v": 4,
+   "r": "Anyone on the internet can download a working password."
+  }
+ ],
+ "S22": [
+  {
+   "v": "U",
+   "r": "What the tokens can reach isn’t stated."
+  },
+  {
+   "v": 0,
+   "r": "Short-lived tokens; the logging is the service’s fault, not the identity’s."
+  },
+  {
+   "v": 2,
+   "r": "A valid token is always readable by all internal IT staff."
+  }
+ ],
+ "S23": [
+  {
+   "v": "U",
+   "r": "High-privilege deployment secrets; the target environment isn’t described."
+  },
+  {
+   "v": 2,
+   "r": "High-privilege secrets made available to a test workflow."
+  },
+  {
+   "v": 3,
+   "r": "Code from untrusted forks can run with access to those secrets."
+  }
+ ],
+ "S24": [
+  {
+   "v": 1,
+   "r": "Can change resources only in a verified non-production environment that holds no production data."
+  },
+  {
+   "v": 0,
+   "r": "A short-lived, platform-issued token."
+  },
+  {
+   "v": 3,
+   "r": "A validated SSRF path can return a usable non-production token to an outside requester."
+  }
+ ],
+ "S25": [
+  {
+   "v": 3,
+   "r": "Can grant Owner on a subscription hosting shared Tier-1 services."
+  },
+  {
+   "v": "U",
+   "r": "Its need isn’t stated. If patching doesn’t require granting roles, choose Serious gaps."
+  },
+  {
+   "v": 0,
+   "r": "No exposure or activity is described."
+  }
+ ],
+ "S26": [
+  {
+   "v": 3,
+   "r": "A production database of customer records."
+  },
+  {
+   "v": "U",
+   "r": "Whether the staging identity needs production access isn’t stated."
+  },
+  {
+   "v": 0,
+   "r": "The network route isn’t fully described; no activity reported."
+  }
+ ],
+ "S27": [
+  {
+   "v": 3,
+   "r": "At least Severe: a Tier-1 recovery vault. If no other copies exist, it would be Catastrophic."
+  },
+  {
+   "v": "U",
+   "r": "Whether the service needs the lock override isn’t stated."
+  },
+  {
+   "v": 0,
+   "r": "No exposure or activity is described."
+  }
+ ],
+ "S28": [
+  {
+   "v": 3,
+   "r": "Unmasked payment-card numbers subject to PCI obligations."
+  },
+  {
+   "v": 2,
+   "r": "It reads full card numbers but needs only aggregate sums."
+  },
+  {
+   "v": 0,
+   "r": "No exposure or activity is described."
+  }
+ ],
+ "S29": [
+  {
+   "v": 2,
+   "r": "Cryptographic operations on a Tier-2 messaging service; keys can be reissued."
+  },
+  {
+   "v": 1,
+   "r": "Crypto operations beyond reading config strings; keys can’t be exported."
+  },
+  {
+   "v": 0,
+   "r": "No exposure or unusual activity is described."
+  }
+ ],
+ "S30": [
+  {
+   "v": 4,
+   "r": "Root DNS, including email, public sites and SAML login routing."
+  },
+  {
+   "v": 3,
+   "r": "Full root-zone write for a job that updates dynamic IP entries."
+  },
+  {
+   "v": 0,
+   "r": "No exposure or activity is described."
+  }
+ ]
+}

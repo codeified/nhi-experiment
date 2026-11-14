@@ -1,0 +1,7 @@
+rank,dimension,dimensionName,removalTests,removalDecisionChanged,removalRangeOpened,signalDecisionChanged,signalTests,scenariosWithEssentialSignal_PRIORITY_FLOOR_EVIDENCE_ONLY,scenariosWithEssentialSignal_PRIORITY_FLOOR_ASSUMPTION_INCLUSIVE,scenariosWithEssentialSignal_EXACT_CATEGORY_EVIDENCE_ONLY,scenariosWithEssentialSignal_EXACT_CATEGORY_ASSUMPTION_INCLUSIVE
+1,D6,Consequence,16,15,16,40,114,14,14,7,16
+2,D4,Capability and privilege gap,16,11,11,30,104,9,9,4,11
+3,D2,Lifecycle,3,3,3,3,13,2,2,2,10
+4,D5,Exposure,4,2,4,9,23,2,2,1,9
+5,D3,Behavior,2,2,2,3,12,1,1,1,9
+6,D1,Credential security,5,1,3,2,22,0,0,0,8

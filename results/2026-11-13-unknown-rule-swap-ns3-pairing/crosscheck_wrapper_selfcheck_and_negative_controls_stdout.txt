@@ -1,0 +1,19 @@
+== self-check (must be ALL MATCH): results/2026-11-11-three-model-first-pass/java/output --v3-floor=none --nhimg-config=primary
+perturbation rows: java 7163, python 7163, only-java 0, only-python 0, differing 0
+settings: v3-floor=none nhimg-config=primary; NHIMG baseline configurations in file: ['N-S2', 'N-S3', 'N-S4', 'N-S6', 'V-G', 'primary']; extra v3 swap rows checked: 0
+ALL MATCH
+exit 0
+== self-check (must be ALL MATCH): results/2026-11-13-unknown-rule-swap/run1-v3-unknown-rule-nhimg/java/output --v3-floor=medium --nhimg-config=primary
+perturbation rows: java 7163, python 7163, only-java 0, only-python 0, differing 0
+settings: v3-floor=medium nhimg-config=primary; NHIMG baseline configurations in file: ['primary']; extra v3 swap rows checked: 60
+ALL MATCH
+exit 0
+== negative control (wrong settings, must fail): results/2026-11-13-unknown-rule-swap-ns3-pairing/run3-v3-swap-vs-nhimg-NS3/java/output --v3-floor=medium --nhimg-config=primary
+perturbation rows: java 7163, python 7163, only-java 0, only-python 0, differing 340
+exit 1
+== negative control (wrong settings, must fail): results/2026-11-13-unknown-rule-swap-ns3-pairing/run3-v3-swap-vs-nhimg-NS3/java/output --v3-floor=none --nhimg-config=N-S3
+perturbation rows: java 7163, python 7163, only-java 0, only-python 0, differing 352
+exit 1
+== negative control (wrong settings, must fail): results/2026-11-13-unknown-rule-swap/run1-v3-unknown-rule-nhimg/java/output --v3-floor=medium --nhimg-config=N-S3
+perturbation rows: java 7163, python 7163, only-java 0, only-python 0, differing 340
+exit 1

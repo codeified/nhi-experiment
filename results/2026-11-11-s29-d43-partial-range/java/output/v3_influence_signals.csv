@@ -1,0 +1,18 @@
+rank,signal,signalName,dimension,evidencedScenarios,missingDecisionChanged,missingTests,degradedDecisionChanged,degradedTests,incorrectDecisionChanged,incorrectTests,totalDecisionChanged,totalTests,essential_PRIORITY_FLOOR_EVIDENCE_ONLY,appearing_PRIORITY_FLOOR_EVIDENCE_ONLY,essential_PRIORITY_FLOOR_ASSUMPTION_INCLUSIVE,appearing_PRIORITY_FLOOR_ASSUMPTION_INCLUSIVE,essential_EXACT_CATEGORY_EVIDENCE_ONLY,appearing_EXACT_CATEGORY_EVIDENCE_ONLY,essential_EXACT_CATEGORY_ASSUMPTION_INCLUSIVE,appearing_EXACT_CATEGORY_ASSUMPTION_INCLUSIVE
+1,D6.1,Target criticality,D6,16,9,16,8,16,11,28,28,60,10,12,10,12,6,6,13,15
+2,D4.1,Permission depth,D4,15,8,15,6,15,6,30,20,60,8,10,8,10,4,5,9,11
+3,D6.2,Asset consequence,D6,14,4,14,3,14,5,26,12,54,4,6,4,6,4,4,10,12
+4,D4.3,Least-privilege gap,D4,7,3,7,2,7,2,12,7,26,3,4,3,4,3,3,5,10
+5,D5.2,Credential leakage,D5,3,1,3,1,3,2,6,4,12,1,2,1,2,1,1,9,9
+6,D5.1,Network exposure,D5,2,1,2,1,2,2,4,4,8,1,2,1,2,0,0,8,8
+7,D3.2,Sequence and tool-use deviation,D3,2,1,2,1,2,1,4,3,8,1,2,1,2,1,1,9,10
+8,D4.2,Boundary crossing,D4,5,1,5,1,5,1,8,3,18,1,2,1,2,0,1,2,5
+9,D2.1,Workload association,D2,3,2,3,0,3,0,4,2,10,1,1,1,1,1,1,9,9
+10,D2.3,Dormancy,D2,1,1,1,0,1,0,1,1,3,1,1,1,1,1,1,9,9
+11,D1.1,Mechanism strength,D1,5,1,5,0,5,0,6,1,16,0,0,0,0,0,0,8,8
+12,D1.3,Sharing and reuse,D1,1,1,1,0,1,0,1,1,3,0,0,0,0,0,0,8,8
+13,D5.3,Federation and trust,D5,1,1,1,0,1,0,1,1,3,0,0,0,0,0,0,8,8
+14,D1.2,Credential validity and renewal,D1,1,0,1,0,1,0,1,0,3,0,0,0,0,0,0,8,8
+15,D2.2,Ownership,D2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,8
+16,D3.1,Volume and rate,D3,1,0,1,0,1,0,2,0,4,0,1,0,1,0,0,8,9
+17,D3.3,Network location,D3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,8

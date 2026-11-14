@@ -1,0 +1,5 @@
+missing 47 of 77 (61.0%) decision changed 34
+degraded 29 of 77 (37.7%) decision changed 23
+incorrect 30 of 134 (22.4%) decision changed 30
+eligible scenarios 16
+matches expected
