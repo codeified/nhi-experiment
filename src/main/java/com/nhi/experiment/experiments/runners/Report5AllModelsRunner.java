@@ -178,6 +178,7 @@ public final class Report5AllModelsRunner {
             return c.k() + "/" + c.n() + "; mean " + mean;
         }
         if (c.measure().endsWith("(NO / DG / skipped)")) return c.k() + " (" + c.note() + ")";
+        if (c.measure().contains("already a range")) return c.k() + "/" + c.n();
         if (c.measure().contains("opposite-direction") || c.measure().contains("became a range")) return c.k() + (c.note().isEmpty() ? "" : " (" + c.note() + ")");
         if (c.n().isEmpty()) return c.k().isEmpty() ? c.note() : c.k();
         StringBuilder sb = new StringBuilder(c.k() + "/" + c.n());

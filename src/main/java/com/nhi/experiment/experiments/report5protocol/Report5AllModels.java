@@ -224,7 +224,13 @@ public final class Report5AllModels {
                         if (!cond.equals("incorrect")) {
                             if (wc) out.add(label + ": category-sensitive", "", Integer.toString(t.size()), "", "", "", "NA",
                                     "not applicable: worst case has a single level" + (cond.equals("degraded") ? "; T only where the capability rule can act (section 1a item 5)" : ""));
-                            else out.rate(label + ": category-sensitive", t, TableRow::categorySensitive, "", guide ? "counts only" : "");
+                            else {
+                                out.rate(label + ": category-sensitive", t, TableRow::categorySensitive, "", guide ? "counts only" : "");
+                                int already = (int) t.stream().filter(r -> r.base().low() != r.base().high()).count();
+                                out.add("  of which the baseline was already a range (sensitive by construction)", Integer.toString(already),
+                                        Integer.toString(t.size()), "", "", "", "", "reading aid: on a card whose own baseline spans more"
+                                                + " than one level, a removal or widening cannot narrow the range, so the row counts as sensitive");
+                            }
                         } else {
                             out.rate("Incorrect: category changed", t, TableRow::categorySensitive, "", guide ? "counts only" : "");
                             List<TableRow> under = t.stream().filter(TableRow::under).toList(), over = t.stream().filter(r -> !r.under()).toList();

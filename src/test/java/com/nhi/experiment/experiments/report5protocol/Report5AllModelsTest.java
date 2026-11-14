@@ -125,6 +125,14 @@ class Report5AllModelsTest {
         assertEquals("NA", cell(NEW, "Missing: category-sensitive", "worst-case", "arm1", "all").status());
     }
 
+    /** Reading aid: rows whose baseline is already a range are category-sensitive by construction (missing, degraded). */
+    @Test void rowsWithARangeBaselineAreSensitiveByConstruction() {
+        for (TableRow r : NEW.rows())
+            if (!r.condition().equals("incorrect") && r.base().low() != r.base().high()) assertTrue(r.categorySensitive(), r.toString());
+        Cell c = cell(NEW, "  of which the baseline was already a range (sensitive by construction)", "v3", "arm1", "complete");
+        assertEquals("0", c.k());   // complete cards are resolved by v3 (no M or R input)
+    }
+
     /** Privilege only: rows on signals outside D4 are NO and leave the rates. */
     @Test void privilegeOnlyRowsOutsideD4AreNoOp() {
         for (TableRow r : rows(NEW, "privilege-only", "arm1", "missing", r -> true))
