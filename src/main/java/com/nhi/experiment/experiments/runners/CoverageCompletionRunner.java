@@ -70,15 +70,28 @@ public final class CoverageCompletionRunner {
     record SignalModel(String label, String patternSet, Set<V3Signal> reads, boolean b3,
                        Function<Map<V3Signal, SignalCell>, ModelOutcome> f) { }
 
+    private final PerturbationProtocol.GuideShiftRule guideShiftRule;
+
+    /** Default guide-based shift rule: {@link PerturbationProtocol.GuideShiftRule#Q67} (researcher ruling, 2026-11-14). */
+    public CoverageCompletionRunner() { this(PerturbationProtocol.GuideShiftRule.Q67); }
+
+    /** {@code CLIP_0_9_LEGACY} reproduces the outputs recorded before the Q67 ruling. */
+    public CoverageCompletionRunner(PerturbationProtocol.GuideShiftRule guideShiftRule) {
+        this.guideShiftRule = Objects.requireNonNull(guideShiftRule, "guideShiftRule");
+    }
+
+    /** Options: [outputDir] [--data=...] [--nhimg=...] [--nhimg-shift-rule=q67|clip09-legacy]. */
     public static void main(String[] args) {
         Path out = DEFAULT_OUTPUT, data = V3DatasetLoader.DEFAULT_PATH, nhimg = NhimgCardLoader.DEFAULT_PATH;
+        PerturbationProtocol.GuideShiftRule rule = PerturbationProtocol.GuideShiftRule.Q67;
         for (String a : args) {
             if (a.startsWith("--data=")) data = Path.of(a.substring(7));
             else if (a.startsWith("--nhimg=")) nhimg = Path.of(a.substring(8));
+            else if (a.startsWith("--nhimg-shift-rule=")) rule = PerturbationProtocol.GuideShiftRule.fromKey(a.substring(19));
             else if (a.startsWith("--")) throw new IllegalArgumentException("unknown option " + a);
             else out = Path.of(a);
         }
-        new CoverageCompletionRunner().run(out, data, nhimg).forEach(System.out::println);
+        new CoverageCompletionRunner(rule).run(out, data, nhimg).forEach(System.out::println);
     }
 
     public List<String> run(Path out, Path dataPath, Path nhimgPath) {
@@ -195,8 +208,8 @@ public final class CoverageCompletionRunner {
                 if (sm.label().equals("v3") || sm.label().equals("weighted-average")) beforeRows.addAll(r.rows());
             }
         }
-        PerturbationProtocol.Result nhFixed = PerturbationProtocol.nhimg("nhimg-based", cards, c -> nh.assess(c).outcome());
-        PerturbationProtocol.Result nhRule = PerturbationProtocol.nhimg("nhimg-based", cards, CoverageRules.nhimgWithFlagRule(nh, cards));
+        PerturbationProtocol.Result nhFixed = PerturbationProtocol.nhimg("nhimg-based", cards, c -> nh.assess(c).outcome(), guideShiftRule);
+        PerturbationProtocol.Result nhRule = PerturbationProtocol.nhimg("nhimg-based", cards, CoverageRules.nhimgWithFlagRule(nh, cards), guideShiftRule);
         beforeRows.addAll(nhFixed.rows());
         for (Row row : nhFixed.rows())
             nhimgFlagsFixed.add(new Tagged(row, SET_3_AND_4, CoverageRules.nhimgRowStatus(row, cards.get(row.scenarioId())), ""));
@@ -428,6 +441,7 @@ public final class CoverageCompletionRunner {
         for (Tagged t : after) statusCounts.computeIfAbsent(t.row().model() + " " + t.row().arm(), k -> new int[4])[t.status().ordinal()]++;
         statusCounts.forEach((k, c) -> log.add(String.format(Locale.ROOT, "  %-40s T %5d  NO %5d  DG %5d", k, c[0], c[1], c[3])));
         log.add("  B3 F4a degenerate check: " + dgRows + " rows; " + dgDiffer + " differ from their F4b +25 twin (or baseline).");
+        if (guideShiftRule == PerturbationProtocol.GuideShiftRule.Q67) log.add("  " + ThreeModelRunner.guideShiftLine(nhRule.skipped()));
         log.add("");
         log.add("Headline decision-change rates (T rows; Arm 2 primary for signal models), with before-relabelling rates where defined:");
         for (Agg a : afterAgg) {

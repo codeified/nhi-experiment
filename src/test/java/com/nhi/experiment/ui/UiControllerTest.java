@@ -236,8 +236,9 @@ class UiControllerTest {
             List<String> uiNames;
             try (Stream<Path> s = Files.list(dir.resolve(e.getKey()))) { uiNames = s.map(p -> p.getFileName().toString()).sorted().toList(); }
             assertEquals(names, uiNames);
-            for (String n : names)
-                assertArrayEquals(Files.readAllBytes(e.getValue().resolve(n)), Files.readAllBytes(dir.resolve(e.getKey()).resolve(n)), e.getKey() + "/" + n);
+            for (String n : names)   // recorded before the Q67 ruling; the UI runs the Q67 default (see GuideShiftLines)
+                com.nhi.experiment.experiments.runners.GuideShiftLines.assertEqualExceptGuideShift(e.getValue().resolve(n),
+                        dir.resolve(e.getKey()).resolve(n), e.getKey() + "/" + n);
         }
         assertFalse(Files.exists(dir.resolve("java/output")), "swap-only run must not invoke the coverage runner");
         JsonNode rec = json.readTree(dir.resolve("run.json").toFile());

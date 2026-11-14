@@ -37,7 +37,11 @@ import java.util.function.Function;
  * <pre>
  * java ... com.nhi.experiment.experiments.runners.ThreeModelRunner [outputDir] [--data=scenarios_v3_signals.json] [--nhimg=codes.json]
  *          [--v3-unknown-floor=none|medium] [--nhimg-unknown-factor-low=3|0] [--nhimg-variant=primary|N-S3]
+ *          [--nhimg-shift-rule=q67|clip09-legacy]
  * </pre>
+ * {@code --nhimg-shift-rule}: guide-based perturbation step rule ({@link PerturbationProtocol.GuideShiftRule}). Default
+ * {@code q67} = the researcher's ruling on Q67 (2026-11-14): own scales, full 2-point steps only, skipped steps counted
+ * (count printed in the run summary). {@code clip09-legacy} reproduces outputs recorded before that ruling.
  * {@code --nhimg-variant=N-S3} runs the existing pre-declared NHIMG variant N-S3 (unchanged) through the baseline
  * and the perturbation protocol; with {@code --v3-unknown-floor=medium} this is the v3-swap vs N-S3 reporting
  * pairing (P-046, Proposed). Default {@code primary}: outputs unchanged.
@@ -54,11 +58,21 @@ public final class ThreeModelRunner {
     static final String FIRST_PASS_NOTE = "NHIMG inputs are FIRST-PASS AI codes (research-modeler, P-029); provisional; await the researcher's re-coding (R-3, Q21).";
 
     /** Parsed command line (see the class comment). */
-    public record Options(Path out, Path data, Path nhimg, V3ModelConfig.UnknownLikelihoodFloor v3UnknownFloor, NhimgConfig nhimgRunConfig) {}
+    public record Options(Path out, Path data, Path nhimg, V3ModelConfig.UnknownLikelihoodFloor v3UnknownFloor, NhimgConfig nhimgRunConfig,
+                          PerturbationProtocol.GuideShiftRule guideShiftRule) {}
+
+    private final PerturbationProtocol.GuideShiftRule guideShiftRule;
+
+    /** Default guide-based shift rule: {@link PerturbationProtocol.GuideShiftRule#Q67}. */
+    public ThreeModelRunner() { this(PerturbationProtocol.GuideShiftRule.Q67); }
+
+    public ThreeModelRunner(PerturbationProtocol.GuideShiftRule guideShiftRule) {
+        this.guideShiftRule = Objects.requireNonNull(guideShiftRule, "guideShiftRule");
+    }
 
     public static void main(String[] args) {
         Options o = parse(args);
-        List<String> stdout = new ThreeModelRunner().run(o.out(), o.data(), o.nhimg(), o.v3UnknownFloor(), o.nhimgRunConfig());
+        List<String> stdout = new ThreeModelRunner(o.guideShiftRule()).run(o.out(), o.data(), o.nhimg(), o.v3UnknownFloor(), o.nhimgRunConfig());
         stdout.forEach(System.out::println);
     }
 
@@ -74,6 +88,7 @@ public final class ThreeModelRunner {
         V3ModelConfig.UnknownLikelihoodFloor floor = V3ModelConfig.UnknownLikelihoodFloor.NONE;
         Integer unknownFactorLow = null;
         String variant = "primary";
+        PerturbationProtocol.GuideShiftRule shiftRule = PerturbationProtocol.GuideShiftRule.Q67;
         for (String a : args) {
             if (a.startsWith("--data=")) data = Path.of(a.substring(7));
             else if (a.startsWith("--nhimg=")) nhimg = Path.of(a.substring(8));
@@ -92,6 +107,7 @@ public final class ThreeModelRunner {
                 case "N-S3" -> "N-S3";
                 default -> throw new IllegalArgumentException("--nhimg-variant must be primary or N-S3");
             };
+            else if (a.startsWith("--nhimg-shift-rule=")) shiftRule = PerturbationProtocol.GuideShiftRule.fromKey(a.substring(19));
             else if (a.startsWith("--")) throw new IllegalArgumentException("unknown option " + a);
             else out = Path.of(a);
         }
@@ -103,7 +119,7 @@ public final class ThreeModelRunner {
         } else {
             cfg = NhimgConfig.primary().withUnknownFactorLow(unknownFactorLow == null ? NhimgConfig.DEFAULT_UNKNOWN_FACTOR_LOW : unknownFactorLow);
         }
-        return new Options(out, data, nhimg, floor, cfg);
+        return new Options(out, data, nhimg, floor, cfg, shiftRule);
     }
 
     public List<String> run(Path out, Path dataPath, Path nhimgPath) {
@@ -289,7 +305,8 @@ public final class ThreeModelRunner {
         }
         NhimgModel nhPrimary = new NhimgModel(nhimgRunConfig);
         Function<Card, ModelOutcome> nhf = c -> nhPrimary.assess(c).outcome();
-        results.add(PerturbationProtocol.nhimg("nhimg-based", nh.cards(), nhf));
+        PerturbationProtocol.Result nhResult = PerturbationProtocol.nhimg("nhimg-based", nh.cards(), nhf, guideShiftRule);
+        results.add(nhResult);
         addQueue(queueCsv, "nhimg-based", "cards (first-pass)", nh.cards(), nhf);
 
         List<PerturbationProtocol.Row> rows = new ArrayList<>();
@@ -335,6 +352,7 @@ public final class ThreeModelRunner {
         log.add("");
         log.add("Perturbation protocol: " + rows.size() + " rows; " + fleet.size() + " fleet runs; "
                 + premiseRows + " NHIMG rows mark a perturbed override-flag premise (flags held fixed).");
+        if (guideShiftRule == PerturbationProtocol.GuideShiftRule.Q67) log.add(guideShiftLine(nhResult.skipped()));
         log.add("Dimension-level decision-change rates (unit ALL):");
         for (PerturbationProtocol.Summary s : summaries) {
             if (!s.unit().equals("ALL")) continue;
@@ -359,6 +377,20 @@ public final class ThreeModelRunner {
             throw new IllegalStateException("could not write outputs to " + out, e);
         }
         return log;
+    }
+
+    /**
+     * Run-summary line for the guide-based shift rule Q67 (printed only under that rule, so that legacy-rule runs stay
+     * byte-identical to outputs recorded before the ruling).
+     */
+    public static String guideShiftLine(List<PerturbationProtocol.Skipped> skipped) {
+        Map<String, Integer> byFamily = new TreeMap<>();
+        for (PerturbationProtocol.Skipped k : skipped) byFamily.merge(k.family(), 1, Integer::sum);
+        StringJoiner j = new StringJoiner(", ");
+        byFamily.forEach((f, n) -> j.add(f + " " + n));
+        return "Guide-based shift rule Q67 (researcher 2026-11-14): 2-point steps on each unit's own scale, control never shifted;"
+                + " wrong-value steps whose full step does not fit are skipped, not clipped: " + skipped.size() + " skipped"
+                + (skipped.isEmpty() ? "" : " (" + j + ")") + ".";
     }
 
     public static ModelOutcome v3Outcome(V3Assessment a) {

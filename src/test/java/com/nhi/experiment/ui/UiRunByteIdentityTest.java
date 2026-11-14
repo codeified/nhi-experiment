@@ -99,7 +99,11 @@ class UiRunByteIdentityTest {
         }
     }
 
-    /** Where the recorded CLI folders exist, the UI run on the default inputs also equals them. */
+    /**
+     * Where the recorded CLI folders exist, the UI run on the default inputs also equals them on every line that cannot
+     * depend on the guide-based shift rule. The folders were recorded before the researcher's Q67 ruling (2026-11-14) and
+     * the UI runs the Q67 default; byte identity under the legacy rule is checked in CoverageRegressionTest.
+     */
     @Test
     void defaultInputsReproduceTheRecordedCliFolders() throws Exception {
         Map<String, Path> recorded = Map.of(
@@ -112,7 +116,8 @@ class UiRunByteIdentityTest {
             if (!Files.isDirectory(e.getValue())) continue;
             SortedMap<String, Path> ui = files(uiDir, e.getKey()), rec = files(e.getValue().getParent().getParent(), "java/output");
             assertEquals(rec.keySet(), ui.keySet(), e.getKey());
-            for (String f : ui.keySet()) assertArrayEquals(Files.readAllBytes(rec.get(f)), Files.readAllBytes(ui.get(f)), e.getKey() + " " + f);
+            for (String f : ui.keySet())
+                com.nhi.experiment.experiments.runners.GuideShiftLines.assertEqualExceptGuideShift(rec.get(f), ui.get(f), e.getKey() + " " + f);
             compared++;
         }
         org.junit.jupiter.api.Assumptions.assumeTrue(compared > 0, "recorded folders not present");

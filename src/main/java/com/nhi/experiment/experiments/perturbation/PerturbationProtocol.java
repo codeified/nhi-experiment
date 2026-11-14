@@ -32,11 +32,20 @@ import java.util.function.UnaryOperator;
  *   <li>F2-fleet-N per Dx, plus the variant "no activity data" (usage to U where coded from [use] or [anom]).</li>
  *   <li>F3-N-a / F3-N-b (reverse: U to the factor's Low point; impact U parts to their lowest values);
  *       F3-dim-N: all U cells of one factor.</li>
- *   <li>F4-N-a: coded integer to [s-2, s+2] clipped to 0..9 (p keeps high 9); F4-N-b: s+2 or s-2 clipped;
+ *   <li>F4-N-a: coded integer to [s-2, s+2] clipped to the unit's scale (p keeps high 9); F4-N-b: s+2 or s-2;
  *       F4-dim-N: all coded integer cells of one factor shifted together.</li>
  * </ul>
+ * <p><b>Guide-based shift rule</b> ({@link GuideShiftRule}). Default {@link GuideShiftRule#Q67}: the researcher's ruling
+ * of 2026-11-14 on Q67 (DECISIONS.md, "Researcher said yes ... to Q67"; assumptions register 2.2.13, 4.4.2, 4.5.3), for
+ * both the common protocol and the Report 5 table: step 2 points; each unit on its own scale (likelihood factors 0..9,
+ * register 2.2.3; impact parts W 0..9, R 1..7, C 1..9, S 1..7, the U low/high of card-scores 2.1); control yes/no never
+ * shifted; degraded = [s-2, s+2] clipped to the unit's scale, a "p" code shifts the floor and keeps the open ceiling;
+ * a wrong-value step is run only where the full 2-point step fits the unit's scale, otherwise it is skipped and counted
+ * in {@link Result#skipped()} (never clipped to a half step). {@link GuideShiftRule#CLIP_0_9_LEGACY} reproduces the rule
+ * implemented before the ruling (every unit clipped to 0..9; a step run whenever the clipped value differs), kept only so
+ * that outputs recorded before the ruling can be reproduced byte for byte.
  * Implementation readings (flagged in the handoff, not model rules): a shift that cannot move a cell
- * (v3/B2 outside 0..100; NHIMG clipped to the same value) leaves that cell unchanged, and a test where
+ * (v3/B2 outside 0..100; guide-based: see the shift rule above) leaves that cell unchanged, and a test where
  * no cell moves is not run. Ctrl (yes/no/U) is not an integer and is never shifted. Override flags are
  * card codes and are held fixed under every perturbation; rows where a flag's premise factor was
  * perturbed are marked in {@code note}.
@@ -62,7 +71,39 @@ public final class PerturbationProtocol {
     public record FleetStat(String model, String arm, String family, String unit, int scenarios, int decisionsChanged,
                             double tauB, int top10Overlap) { }
 
-    public record Result(List<Row> rows, List<FleetStat> fleet) { }
+    /**
+     * A guide-based wrong-value step that was not run because the full 2-point step does not fit the unit's own scale
+     * (rule {@link GuideShiftRule#Q67}), or, under the legacy rule, because the clipped value equals the coded value.
+     */
+    public record Skipped(String model, String family, String unit, String scenarioId, String cell, String direction,
+                          String reason) { }
+
+    public record Result(List<Row> rows, List<FleetStat> fleet, List<Skipped> skipped) {
+        public Result(List<Row> rows, List<FleetStat> fleet) { this(rows, fleet, List.of()); }
+    }
+
+    /** Guide-based shift rule (see the class comment). */
+    public enum GuideShiftRule {
+        /** Researcher ruling on Q67, 2026-11-14: own scales, full steps only, skipped steps counted. Default. */
+        Q67("q67"),
+        /** Rule implemented before the Q67 ruling (clip every unit to 0..9). Reproduction of earlier outputs only. */
+        CLIP_0_9_LEGACY("clip09-legacy");
+
+        private final String key;
+        GuideShiftRule(String key) { this.key = key; }
+        public String key() { return key; }
+        public static GuideShiftRule fromKey(String k) {
+            for (GuideShiftRule r : values()) if (r.key.equals(k)) return r;
+            throw new IllegalArgumentException("guide-based shift rule must be q67 or clip09-legacy; got " + k);
+        }
+    }
+
+    /** Scale of a likelihood factor (assumptions register 2.2.3: 0-9 per factor). */
+    public static final int FACTOR_SCALE_MIN = 0, FACTOR_SCALE_MAX = 9;
+
+    /** Own scale of an impact part: the lowest and highest value an Unknown part takes (card-scores 2.1). */
+    public static int partScaleMin(Part p) { return p.unknownLow(); }
+    public static int partScaleMax(Part p) { return p.unknownHigh(); }
 
     public record Summary(String model, String arm, String family, String unit, int tests, int decisionChanged,
                           int up, int down, int gapOpened, int gapClosed, int lowChanged, int highChanged,
@@ -157,8 +198,14 @@ public final class PerturbationProtocol {
 
     // ------------------------------------------------------------------ NHIMG-based model
 
+    /** Guide-based protocol under the default shift rule ({@link GuideShiftRule#Q67}). */
     public static Result nhimg(String model, Map<String, Card> cards, Function<Card, ModelOutcome> f) {
+        return nhimg(model, cards, f, GuideShiftRule.Q67);
+    }
+
+    public static Result nhimg(String model, Map<String, Card> cards, Function<Card, ModelOutcome> f, GuideShiftRule rule) {
         Engine<Card> e = new Engine<>(model, "cards", new TreeMap<>(cards), f);
+        boolean q67 = rule == GuideShiftRule.Q67;
         for (String id : e.ids()) {
             Card c = cards.get(id);
             // F1-N
@@ -204,17 +251,22 @@ public final class PerturbationProtocol {
                 allCells.add("impact-U-parts");
             }
             if (!allCells.isEmpty()) e.single("F3-N-b", "all", id, String.join(" ", allCells), "", allLow, null);
-            // F4-N
+            // F4-N (shift rule: see GuideShiftRule)
             for (Factor fa : Factor.values()) {
                 FactorCode code = c.factor(fa);
                 if (!code.isCodedInteger()) continue;
                 int s = code.score();
-                int hi = code.kind() == Kind.KNOWN ? Math.min(9, s + 2) : 9;
+                int min = q67 ? FACTOR_SCALE_MIN : 0, max = q67 ? FACTOR_SCALE_MAX : 9;
+                int hi = code.kind() == Kind.KNOWN ? Math.min(max, s + 2) : 9;
                 e.single("F4-N-a", fa.key(), id, fa.key(), "",
-                        c.withFactor(fa, FactorCode.range(Math.max(0, s - 2), hi, code.parts())), null);
+                        c.withFactor(fa, FactorCode.range(Math.max(min, s - 2), hi, code.parts())), null);
                 for (int d : new int[]{+2, -2}) {
-                    int ns = clip9(s + d);
-                    if (ns == s) continue;
+                    Integer ns = step(s, d, min, max, q67);
+                    if (ns == null) {
+                        for (String fam : new String[]{"F4-N-b", "F4-dim-N"})
+                            e.skip(fam, fa.key(), id, fa.key(), signed(d), skipReason(q67, s, d, min, max));
+                        continue;
+                    }
                     Card shifted = c.withFactor(fa, code.withScore(ns));
                     e.single("F4-N-b", fa.key(), id, fa.key(), signed(d), shifted, null);
                     e.single("F4-dim-N", fa.key(), id, fa.key(), signed(d), shifted, null);
@@ -224,26 +276,34 @@ public final class PerturbationProtocol {
                 PartCode pc = ip.part(p);
                 if (!pc.isKnown()) continue;
                 int x = pc.lo();
+                int min = q67 ? partScaleMin(p) : 0, max = q67 ? partScaleMax(p) : 9;
                 e.single("F4-N-a", "impact", id, p.name(), "",
-                        c.withImpact(ip.with(p, PartCode.range(Math.max(0, x - 2), Math.min(9, x + 2)))), null);
+                        c.withImpact(ip.with(p, PartCode.range(Math.max(min, x - 2), Math.min(max, x + 2)))), null);
                 for (int d : new int[]{+2, -2}) {
-                    int nx = clip9(x + d);
-                    if (nx == x) continue;
+                    Integer nx = step(x, d, min, max, q67);
+                    if (nx == null) {
+                        e.skip("F4-N-b", "impact", id, p.name(), signed(d), skipReason(q67, x, d, min, max));
+                        continue;
+                    }
                     e.single("F4-N-b", "impact", id, p.name(), signed(d), c.withImpact(ip.with(p, PartCode.known(nx))), null);
                 }
             }
             for (int d : new int[]{+2, -2}) {
                 ImpactParts shifted = ip;
                 List<String> moved = new ArrayList<>();
+                boolean anyKnown = false;
                 for (Part p : Part.values()) {
                     PartCode pc = ip.part(p);
                     if (!pc.isKnown()) continue;
-                    int nx = clip9(pc.lo() + d);
-                    if (nx == pc.lo()) continue;
+                    anyKnown = true;
+                    Integer nx = step(pc.lo(), d, q67 ? partScaleMin(p) : 0, q67 ? partScaleMax(p) : 9, q67);
+                    if (nx == null) continue;
                     shifted = shifted.with(p, PartCode.known(nx));
                     moved.add(p.name());
                 }
                 if (!moved.isEmpty()) e.single("F4-dim-N", "impact", id, String.join(" ", moved), signed(d), c.withImpact(shifted), null);
+                else if (anyKnown) e.skip("F4-dim-N", "impact", id, "impact-known-parts", signed(d),
+                        q67 ? "no known part has room for the full 2-point step on its own scale" : "no known part moves after clipping to 0..9");
             }
         }
         for (String dim : DIMENSIONS) e.fleet("F2-fleet-N", dim, c -> f2(c, dim, false).card());
@@ -308,6 +368,21 @@ public final class PerturbationProtocol {
 
     private static int clip9(int v) { return Math.max(0, Math.min(9, v)); }
 
+    /**
+     * Wrong-value step of a guide-based unit, or null when the step is not run. Q67: only when s + d lies on the unit's
+     * scale [min, max]. Legacy: clipped to 0..9, run when the clipped value differs from s.
+     */
+    static Integer step(int s, int d, int min, int max, boolean q67) {
+        if (q67) return s + d < min || s + d > max ? null : s + d;
+        int ns = clip9(s + d);
+        return ns == s ? null : ns;
+    }
+
+    private static String skipReason(boolean q67, int s, int d, int min, int max) {
+        return q67 ? "full 2-point step " + s + (d > 0 ? "+" : "") + d + " = " + (s + d) + " is outside the unit's scale " + min + ".." + max
+                : "clipped value equals the coded value " + s;
+    }
+
     /** Marks rows where an override flag's premise factor was perturbed (flags are held fixed). */
     static String premiseNote(Card base, Card pert) {
         List<String> notes = new ArrayList<>();
@@ -333,6 +408,7 @@ public final class PerturbationProtocol {
         private final Set<String> baseTop;
         private final List<Row> rows = new ArrayList<>();
         private final List<FleetStat> fleet = new ArrayList<>();
+        private final List<Skipped> skipped = new ArrayList<>();
 
         Engine(String model, String arm, SortedMap<String, I> inputs, Function<I, ModelOutcome> f) {
             this.model = model; this.arm = arm; this.inputs = inputs; this.f = f;
@@ -373,7 +449,11 @@ public final class PerturbationProtocol {
             fleet.add(new FleetStat(model, arm, family, unit, inputs.size(), changed, PriorityQueueStats.tauB(base, q), top.size()));
         }
 
-        Result result() { return new Result(List.copyOf(rows), List.copyOf(fleet)); }
+        void skip(String family, String unit, String id, String cell, String direction, String reason) {
+            skipped.add(new Skipped(model, family, unit, id, cell, direction, reason));
+        }
+
+        Result result() { return new Result(List.copyOf(rows), List.copyOf(fleet), List.copyOf(skipped)); }
     }
 
     // ------------------------------------------------------------------ summaries

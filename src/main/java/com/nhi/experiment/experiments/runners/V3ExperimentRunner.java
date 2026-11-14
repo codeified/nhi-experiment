@@ -38,6 +38,7 @@ import java.util.stream.Collectors;
  * <pre>
  * java ... com.nhi.experiment.experiments.runners.V3ExperimentRunner [outputDir] [--matrix=tailored|nist]
  *          [--cap=50|75|100] [--floor=on|off] [--bound=on|off] [--data=path/to/scenarios_v3_signals.json]
+ *          [--expected=path/to/expected_outputs.json]   (step-1 comparison target; default: the reference pack's file)
  * </pre>
  */
 public final class V3ExperimentRunner {
@@ -353,6 +354,7 @@ public final class V3ExperimentRunner {
         V3ModelConfig config = V3ModelConfig.defaults();
         Path output = DEFAULT_OUTPUT;
         Path data = V3DatasetLoader.DEFAULT_PATH;
+        Path expected = V3BaselineValidation.DEFAULT_EXPECTED;
         for (String arg : args) {
             if (arg.startsWith("--matrix=")) {
                 String m = arg.substring(9);
@@ -369,13 +371,15 @@ public final class V3ExperimentRunner {
                 config = config.withBoundByConsequence(onOff(arg.substring(8)));
             } else if (arg.startsWith("--data=")) {
                 data = Path.of(arg.substring(7));
+            } else if (arg.startsWith("--expected=")) {
+                expected = Path.of(arg.substring(11));
             } else if (arg.startsWith("--")) {
                 throw new IllegalArgumentException("Unknown option: " + arg);
             } else {
                 output = Path.of(arg);
             }
         }
-        Summary summary = new V3ExperimentRunner(config, data).run(output);
+        Summary summary = new V3ExperimentRunner(config, data, expected).run(output);
         summaryLines(summary).forEach(System.out::println);
         System.out.println("Outputs: " + output.toAbsolutePath());
         System.out.println("Report:  " + output.resolve("v3_report.md").toAbsolutePath());
