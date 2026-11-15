@@ -1,0 +1,22 @@
+pattern,four-model class,four-model models,three-model (original) class,three-model (original) models
+"G1 D1 - D2 (rate of decision change, F2)",contradicted,"+: v2; -: v3, weighted average, guide-based",generic,all 3 (-)
+"G1 D1 - D3 (rate of decision change, F2)",partial,"v3, weighted average, v2 (-)",partial,"v3, weighted average (-)"
+"G1 D1 - D4 (rate of decision change, F2)",contradicted,"+: weighted average; -: v3, v2, guide-based",contradicted,"+: weighted average; -: v3, guide-based"
+"G1 D1 - D5 (rate of decision change, F2)",partial,"v3, weighted average, v2 (-)",partial,"v3, weighted average (-)"
+"G1 D1 - D6 (rate of decision change, F2)",generic,all 4 (-),generic,all 3 (-)
+"G1 D2 - D3 (rate of decision change, F2)",model-specific,v2 only (-),not shown in any model,
+"G1 D2 - D4 (rate of decision change, F2)",contradicted,"+: weighted average, guide-based; -: v3, v2",contradicted,"+: weighted average, guide-based; -: v3"
+"G1 D2 - D5 (rate of decision change, F2)",partial,"v3, v2, guide-based (-)",partial,"v3, guide-based (-)"
+"G1 D2 - D6 (rate of decision change, F2)",contradicted,"+: weighted average, guide-based; -: v3, v2",contradicted,"+: weighted average, guide-based; -: v3"
+"G1 D3 - D4 (rate of decision change, F2)",contradicted,+: weighted average; -: v3,contradicted,+: weighted average; -: v3
+"G1 D3 - D5 (rate of decision change, F2)",contradicted,+: v2; -: v3,model-specific,v3 only (-)
+"G1 D3 - D6 (rate of decision change, F2)",contradicted,+: weighted average; -: v3,contradicted,+: weighted average; -: v3
+"G1 D4 - D5 (rate of decision change, F2)",contradicted,"+: v3, v2; -: weighted average, guide-based",contradicted,"+: v3; -: weighted average, guide-based"
+"G1 D4 - D6 (rate of decision change, F2)",partial,"v3, weighted average (-)",partial,"v3, weighted average (-)"
+"G1 D5 - D6 (rate of decision change, F2)",contradicted,"+: weighted average, guide-based; -: v3, v2",contradicted,"+: weighted average, guide-based; -: v3"
+"G2 F2 (up minus down, share of tested rows)",contradicted,"+: weighted average, v2; -: v3, guide-based",contradicted,"+: weighted average; -: v3, guide-based"
+G2d F1 detail (up minus down),contradicted,"+: weighted average, v2; -: v3, guide-based",contradicted,"+: weighted average; -: v3, guide-based"
+G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),all 3 (-),partial (capped: at most partial by pre-declaration),all 2 (-)
+G5 F2 minus F4-dim (same unit and card),generic,all 4 (+),generic,all 3 (+)
+G6 under- minus over-reporting (F4-dim),contradicted,"+: v3, guide-based; -: weighted average, v2",contradicted,"+: v3, guide-based; -: weighted average"
+G4 F2-fleet: unit whose absence lowers queue tau-b most,partial,"v3: D6; weighted average: D4; v2: D6; guide-based: D4; shared unit D6 by v3, v2",partial,"v3: D6; weighted average: D4; guide-based: D4; shared unit D4 by weighted average, guide-based"

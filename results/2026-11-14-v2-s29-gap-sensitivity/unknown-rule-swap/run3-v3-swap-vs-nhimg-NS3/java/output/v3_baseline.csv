@@ -1,0 +1,61 @@
+arm,scenarioId,riskLow,riskHigh,decision,evidenceGap,r11Applied,actionText,likelihoodLow,likelihoodHigh,impactLow,impactHigh,driver,unknownFloorApplied,configuration
+arm1,S01,Low,Low,MONITOR_REMEDIATE,false,false,Fix in the normal backlog,Low,Low,Low,Low,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S02,Low,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,High,Very high,Very low,Very high,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S03,High,High,HIGH,false,false,"Fix now, with a named owner",Moderate,Moderate,High,High,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S04,Moderate,Very high,INVESTIGATE,true,true,Investigate the missing fact: what the identity can reach,High,Very high,Low,Very high,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S05,High,Very high,HIGH,true,false,Act now and confirm the missing fact,Very high,Very high,Low,Very high,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S06,High,High,HIGH,false,false,"Fix now, with a named owner",Very high,Very high,Moderate,Moderate,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S07,Low,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,High,High,Very low,Very high,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S08,Moderate,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,Very high,Very high,Very low,High,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S09,Low,High,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,Moderate,Very high,Low,Moderate,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S10,High,High,HIGH,false,false,"Fix now, with a named owner",Very high,Very high,Moderate,Moderate,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S11,Moderate,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,Moderate,Very high,Moderate,High,Activity/unknown floor,true,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S12,High,High,HIGH,false,false,"Fix now, with a named owner",High,Very high,Moderate,Moderate,Activity,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S13,High,High,HIGH,false,false,"Fix now, with a named owner",High,High,Moderate,High,Activity,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S14,Very high,Very high,CRITICAL,false,false,"Fix now, as top priority",High,Very high,Very high,Very high,Privilege gap,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S15,Low,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,Moderate,Very high,Very low,Very high,Exposure/unknown floor,true,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S16,High,Very high,HIGH,true,false,Act now and confirm the missing fact,High,Very high,High,High,Privilege gap,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S17,Very high,Very high,CRITICAL,false,false,"Fix now, as top priority",High,Very high,Very high,Very high,Privilege gap,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S18,Very high,Very high,CRITICAL,false,false,"Contain now, then fix",High,High,Very high,Very high,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S19,Moderate,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,Very high,Very high,Very low,High,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S20,Low,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,High,High,Very low,Very high,Privilege gap,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S21,High,Very high,HIGH,true,false,Act now and confirm the missing fact,Very high,Very high,Low,Very high,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S22,Low,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,Moderate,Very high,Very low,Very high,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S23,Low,High,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,High,High,Very low,High,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S24,Moderate,Moderate,INVESTIGATE,false,false,Investigate within days,High,High,Low,Low,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S25,High,Very high,HIGH,true,false,Act now and confirm the missing fact,Moderate,Very high,High,High,Impact only/damage floor/unknown floor,true,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S26,High,High,HIGH,false,false,"Review now, with a named owner: confirm the access is needed, scoped and monitored",Very low,Very low,High,High,Impact only/damage floor,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S27,High,Very high,HIGH,true,false,Act now and confirm the missing fact,Moderate,Very high,High,Very high,Impact only/damage floor/unknown floor,true,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S28,High,Very high,HIGH,true,false,Act now and confirm the missing fact,Moderate,Very high,High,High,Privilege gap,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S29,Moderate,High,INVESTIGATE,true,false,Investigate the missing fact,Moderate,High,Moderate,Moderate,Privilege gap/unknown floor,true,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm1,S30,Very high,Very high,CRITICAL,false,false,"Fix now, as top priority",High,Very high,Very high,Very high,Privilege gap,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S01,Low,Moderate,INVESTIGATE,true,false,Investigate the missing fact,Moderate,High,Low,Low,Exposure/unknown floor,true,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S02,Low,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,High,Very high,Very low,Very high,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S03,High,High,HIGH,false,false,"Fix now, with a named owner",Moderate,High,High,High,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S04,Moderate,Very high,INVESTIGATE,true,true,Investigate the missing fact: what the identity can reach,High,Very high,Low,Very high,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S05,High,Very high,HIGH,true,false,Act now and confirm the missing fact,Very high,Very high,Low,Very high,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S06,High,High,HIGH,false,false,"Fix now, with a named owner",Very high,Very high,Moderate,Moderate,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S07,Low,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,High,High,Very low,Very high,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S08,Moderate,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,Very high,Very high,Very low,High,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S09,Low,High,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,Moderate,Very high,Low,Moderate,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S10,High,High,HIGH,false,false,"Fix now, with a named owner",Very high,Very high,Moderate,Moderate,Hygiene,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S11,Moderate,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,Moderate,Very high,Moderate,High,Activity/unknown floor,true,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S12,High,High,HIGH,false,false,"Fix now, with a named owner",High,Very high,Moderate,Moderate,Activity,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S13,High,High,HIGH,false,false,"Fix now, with a named owner",High,High,Moderate,High,Activity,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S14,Very high,Very high,CRITICAL,false,false,"Fix now, as top priority",High,Very high,Very high,Very high,Privilege gap,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S15,Low,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,Moderate,Very high,Very low,Very high,Exposure/unknown floor,true,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S16,High,Very high,HIGH,true,false,Act now and confirm the missing fact,High,Very high,High,High,Privilege gap,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S17,Very high,Very high,CRITICAL,false,false,"Fix now, as top priority",High,Very high,Very high,Very high,Privilege gap,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S18,Very high,Very high,CRITICAL,false,false,"Contain now, then fix",High,High,Very high,Very high,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S19,Moderate,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,Very high,Very high,Very low,High,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S20,Low,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,High,High,Very low,Very high,Privilege gap,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S21,High,Very high,HIGH,true,false,Act now and confirm the missing fact,Very high,Very high,Low,Very high,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S22,Low,Very high,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,Moderate,Very high,Very low,Very high,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S23,Low,High,INVESTIGATE,true,false,Investigate the missing fact: what the identity can reach,High,High,Very low,High,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S24,Moderate,Moderate,INVESTIGATE,false,false,Investigate within days,High,High,Low,Low,Exposure,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S25,High,Very high,HIGH,true,false,Act now and confirm the missing fact,Moderate,Very high,High,High,Impact only/damage floor/unknown floor,true,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S26,High,High,HIGH,false,false,"Fix now, with a named owner",Moderate,High,High,High,Impact only/damage floor/unknown floor,true,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S27,High,Very high,HIGH,true,false,Act now and confirm the missing fact,Moderate,Very high,High,Very high,Impact only/damage floor/unknown floor,true,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S28,High,Very high,HIGH,true,false,Act now and confirm the missing fact,Moderate,Very high,High,High,Privilege gap,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S29,Moderate,High,INVESTIGATE,true,false,Investigate the missing fact,Moderate,High,Moderate,Moderate,Privilege gap/unknown floor,true,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg
+arm2,S30,Very high,Very high,CRITICAL,false,false,"Fix now, as top priority",High,Very high,Very high,Very high,Privilege gap,false,matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg

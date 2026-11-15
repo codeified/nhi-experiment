@@ -1,0 +1,111 @@
+model,arm,perturbation,scope,n_tested,changed,rate,up_to_higher_decision,down_to_lower_decision,rate_up,rate_down,note
+v3,arm2,dimension missing (F2),all tested rows,177,34,0.1921,0,34,0.0,0.1921,
+v3,arm2,dimension missing (F2),common card set (27 cards),162,34,0.2099,0,34,0.0,0.2099,
+v3,arm2,signal missing (F1),all tested rows,110,29,0.2636,0,29,0.0,0.2636,
+v3,arm2,signal missing (F1),common card set (27 cards),103,29,0.2816,0,29,0.0,0.2816,
+v3,arm2,degraded (F4a),all tested rows,110,23,0.2091,0,23,0.0,0.2091,
+v3,arm2,degraded (F4a),common card set (27 cards),103,23,0.2233,0,23,0.0,0.2233,
+v3,arm2,wrong value (F4b),all tested rows,193,32,0.1658,8,24,0.0415,0.1244,
+v3,arm2,wrong value (F4b),common card set (27 cards),180,32,0.1778,8,24,0.0444,0.1333,
+v3,arm2,assumed-normal to unknown (F3a),all tested rows,331,0,0.0,0,0,0.0,0.0,
+v3,arm2,assumed-normal to unknown (F3a),common card set (27 cards),299,0,0.0,0,0,0.0,0.0,
+weighted average,arm2,dimension missing (F2),all tested rows,177,69,0.3898,69,0,0.3898,0.0,
+weighted average,arm2,dimension missing (F2),common card set (27 cards),162,69,0.4259,69,0,0.4259,0.0,
+weighted average,arm2,signal missing (F1),all tested rows,110,28,0.2545,28,0,0.2545,0.0,
+weighted average,arm2,signal missing (F1),common card set (27 cards),103,28,0.2718,28,0,0.2718,0.0,
+weighted average,arm2,degraded (F4a),all tested rows,110,10,0.0909,10,0,0.0909,0.0,
+weighted average,arm2,degraded (F4a),common card set (27 cards),103,10,0.0971,10,0,0.0971,0.0,
+weighted average,arm2,wrong value (F4b),all tested rows,193,22,0.114,10,12,0.0518,0.0622,
+weighted average,arm2,wrong value (F4b),common card set (27 cards),180,18,0.1,10,8,0.0556,0.0444,
+weighted average,arm2,assumed-normal to unknown (F3a),all tested rows,331,30,0.0906,30,0,0.0906,0.0,
+weighted average,arm2,assumed-normal to unknown (F3a),common card set (27 cards),299,30,0.1003,30,0,0.1003,0.0,
+v2,arm2,dimension missing (F2),all tested rows,177,36,0.2034,36,0,0.2034,0.0,
+v2,arm2,dimension missing (F2),common card set (27 cards),162,36,0.2222,36,0,0.2222,0.0,
+v2,arm2,signal missing (F1),all tested rows,110,27,0.2455,27,0,0.2455,0.0,
+v2,arm2,signal missing (F1),common card set (27 cards),103,27,0.2621,27,0,0.2621,0.0,
+v2,arm2,degraded (F4a),all tested rows,110,14,0.1273,14,0,0.1273,0.0,
+v2,arm2,degraded (F4a),common card set (27 cards),103,14,0.1359,14,0,0.1359,0.0,
+v2,arm2,wrong value (F4b),all tested rows,193,25,0.1295,17,8,0.0881,0.0415,
+v2,arm2,wrong value (F4b),common card set (27 cards),180,25,0.1389,17,8,0.0944,0.0444,
+v2,arm2,assumed-normal to unknown (F3a),all tested rows,331,59,0.1782,59,0,0.1782,0.0,
+v2,arm2,assumed-normal to unknown (F3a),common card set (27 cards),299,59,0.1973,59,0,0.1973,0.0,
+guide-based,cards (arm-free),dimension missing (F2),all tested rows,87,26,0.2989,3,23,0.0345,0.2644,
+guide-based,cards (arm-free),dimension missing (F2),common card set (27 cards),79,26,0.3291,3,23,0.038,0.2911,
+guide-based,cards (arm-free),signal missing (F1),all tested rows,106,24,0.2264,3,21,0.0283,0.1981,
+guide-based,cards (arm-free),signal missing (F1),common card set (27 cards),98,24,0.2449,3,21,0.0306,0.2143,
+guide-based,cards (arm-free),degraded (F4a),all tested rows,109,12,0.1101,0,12,0.0,0.1101,
+guide-based,cards (arm-free),degraded (F4a),common card set (27 cards),102,12,0.1176,0,12,0.0,0.1176,
+guide-based,cards (arm-free),wrong value (F4b),all tested rows,167,16,0.0958,4,12,0.024,0.0719,
+guide-based,cards (arm-free),wrong value (F4b),common card set (27 cards),155,16,0.1032,4,12,0.0258,0.0774,
+guide-based,cards (arm-free),assumed-normal to unknown (F3a),all tested rows,110,18,0.1636,0,18,0.0,0.1636,"reverse operation (unknown to low value), not the same direction as the others"
+guide-based,cards (arm-free),assumed-normal to unknown (F3a),common card set (27 cards),96,18,0.1875,0,18,0.0,0.1875,"reverse operation (unknown to low value), not the same direction as the others"
+privilege only (reference),arm2,dimension missing (F2),all tested rows,30,10,0.3333,2,8,0.0667,0.2667,"reference row, not in class count"
+privilege only (reference),arm2,dimension missing (F2),common card set (27 cards),27,10,0.3704,2,8,0.0741,0.2963,"reference row, not in class count"
+privilege only (reference),arm2,signal missing (F1),all tested rows,30,9,0.3,4,5,0.1333,0.1667,"reference row, not in class count"
+privilege only (reference),arm2,signal missing (F1),common card set (27 cards),29,9,0.3103,4,5,0.1379,0.1724,"reference row, not in class count"
+privilege only (reference),arm2,degraded (F4a),all tested rows,30,8,0.2667,3,5,0.1,0.1667,"reference row, not in class count"
+privilege only (reference),arm2,degraded (F4a),common card set (27 cards),29,8,0.2759,3,5,0.1034,0.1724,"reference row, not in class count"
+privilege only (reference),arm2,wrong value (F4b),all tested rows,55,29,0.5273,21,8,0.3818,0.1455,"reference row, not in class count"
+privilege only (reference),arm2,wrong value (F4b),common card set (27 cards),53,28,0.5283,20,8,0.3774,0.1509,"reference row, not in class count"
+privilege only (reference),arm2,assumed-normal to unknown (F3a),all tested rows,27,2,0.0741,2,0,0.0741,0.0,"reference row, not in class count"
+privilege only (reference),arm2,assumed-normal to unknown (F3a),common card set (27 cards),24,2,0.0833,2,0,0.0833,0.0,"reference row, not in class count"
+worst case (reference),arm2,dimension missing (F2),all tested rows,177,35,0.1977,34,1,0.1921,0.0056,"reference row, not in class count"
+worst case (reference),arm2,dimension missing (F2),common card set (27 cards),162,30,0.1852,29,1,0.179,0.0062,"reference row, not in class count"
+worst case (reference),arm2,signal missing (F1),all tested rows,110,36,0.3273,36,0,0.3273,0.0,"reference row, not in class count"
+worst case (reference),arm2,signal missing (F1),common card set (27 cards),103,32,0.3107,32,0,0.3107,0.0,"reference row, not in class count"
+worst case (reference),arm2,degraded (F4a),all tested rows,0,0,,0,0,,,"reference row, not in class count"
+worst case (reference),arm2,degraded (F4a),common card set (27 cards),0,0,,0,0,,,"reference row, not in class count"
+worst case (reference),arm2,wrong value (F4b),all tested rows,193,25,0.1295,13,12,0.0674,0.0622,"reference row, not in class count"
+worst case (reference),arm2,wrong value (F4b),common card set (27 cards),180,23,0.1278,11,12,0.0611,0.0667,"reference row, not in class count"
+worst case (reference),arm2,assumed-normal to unknown (F3a),all tested rows,331,56,0.1692,56,0,0.1692,0.0,"reference row, not in class count"
+worst case (reference),arm2,assumed-normal to unknown (F3a),common card set (27 cards),299,46,0.1538,46,0,0.1538,0.0,"reference row, not in class count"
+v3,arm1,dimension missing (F2),all tested rows,177,40,0.226,6,34,0.0339,0.1921,
+v3,arm1,dimension missing (F2),common card set (27 cards),162,40,0.2469,6,34,0.037,0.2099,
+v3,arm1,signal missing (F1),all tested rows,110,35,0.3182,6,29,0.0545,0.2636,
+v3,arm1,signal missing (F1),common card set (27 cards),103,35,0.3398,6,29,0.0583,0.2816,
+v3,arm1,degraded (F4a),all tested rows,110,25,0.2273,2,23,0.0182,0.2091,
+v3,arm1,degraded (F4a),common card set (27 cards),103,25,0.2427,2,23,0.0194,0.2233,
+v3,arm1,wrong value (F4b),all tested rows,193,34,0.1762,8,26,0.0415,0.1347,
+v3,arm1,wrong value (F4b),common card set (27 cards),180,34,0.1889,8,26,0.0444,0.1444,
+v3,arm1,assumed-normal to unknown (F3a),all tested rows,348,9,0.0259,9,0,0.0259,0.0,
+v3,arm1,assumed-normal to unknown (F3a),common card set (27 cards),313,9,0.0288,9,0,0.0288,0.0,
+weighted average,arm1,dimension missing (F2),all tested rows,177,60,0.339,60,0,0.339,0.0,
+weighted average,arm1,dimension missing (F2),common card set (27 cards),162,60,0.3704,60,0,0.3704,0.0,
+weighted average,arm1,signal missing (F1),all tested rows,110,20,0.1818,20,0,0.1818,0.0,
+weighted average,arm1,signal missing (F1),common card set (27 cards),103,20,0.1942,20,0,0.1942,0.0,
+weighted average,arm1,degraded (F4a),all tested rows,110,7,0.0636,7,0,0.0636,0.0,
+weighted average,arm1,degraded (F4a),common card set (27 cards),103,7,0.068,7,0,0.068,0.0,
+weighted average,arm1,wrong value (F4b),all tested rows,193,20,0.1036,3,17,0.0155,0.0881,
+weighted average,arm1,wrong value (F4b),common card set (27 cards),180,16,0.0889,3,13,0.0167,0.0722,
+weighted average,arm1,assumed-normal to unknown (F3a),all tested rows,348,11,0.0316,11,0,0.0316,0.0,
+weighted average,arm1,assumed-normal to unknown (F3a),common card set (27 cards),313,11,0.0351,11,0,0.0351,0.0,
+v2,arm1,dimension missing (F2),all tested rows,177,53,0.2994,53,0,0.2994,0.0,
+v2,arm1,dimension missing (F2),common card set (27 cards),162,53,0.3272,53,0,0.3272,0.0,
+v2,arm1,signal missing (F1),all tested rows,110,34,0.3091,34,0,0.3091,0.0,
+v2,arm1,signal missing (F1),common card set (27 cards),103,34,0.3301,34,0,0.3301,0.0,
+v2,arm1,degraded (F4a),all tested rows,110,14,0.1273,14,0,0.1273,0.0,
+v2,arm1,degraded (F4a),common card set (27 cards),103,14,0.1359,14,0,0.1359,0.0,
+v2,arm1,wrong value (F4b),all tested rows,193,24,0.1244,18,6,0.0933,0.0311,
+v2,arm1,wrong value (F4b),common card set (27 cards),180,24,0.1333,18,6,0.1,0.0333,
+v2,arm1,assumed-normal to unknown (F3a),all tested rows,348,89,0.2557,89,0,0.2557,0.0,
+v2,arm1,assumed-normal to unknown (F3a),common card set (27 cards),313,89,0.2843,89,0,0.2843,0.0,
+privilege only (reference),arm1,dimension missing (F2),all tested rows,30,12,0.4,4,8,0.1333,0.2667,"reference row, not in class count"
+privilege only (reference),arm1,dimension missing (F2),common card set (27 cards),27,12,0.4444,4,8,0.1481,0.2963,"reference row, not in class count"
+privilege only (reference),arm1,signal missing (F1),all tested rows,30,10,0.3333,5,5,0.1667,0.1667,"reference row, not in class count"
+privilege only (reference),arm1,signal missing (F1),common card set (27 cards),29,10,0.3448,5,5,0.1724,0.1724,"reference row, not in class count"
+privilege only (reference),arm1,degraded (F4a),all tested rows,30,9,0.3,4,5,0.1333,0.1667,"reference row, not in class count"
+privilege only (reference),arm1,degraded (F4a),common card set (27 cards),29,9,0.3103,4,5,0.1379,0.1724,"reference row, not in class count"
+privilege only (reference),arm1,wrong value (F4b),all tested rows,55,34,0.6182,22,12,0.4,0.2182,"reference row, not in class count"
+privilege only (reference),arm1,wrong value (F4b),common card set (27 cards),53,32,0.6038,21,11,0.3962,0.2075,"reference row, not in class count"
+privilege only (reference),arm1,assumed-normal to unknown (F3a),all tested rows,44,7,0.1591,7,0,0.1591,0.0,"reference row, not in class count"
+privilege only (reference),arm1,assumed-normal to unknown (F3a),common card set (27 cards),38,7,0.1842,7,0,0.1842,0.0,"reference row, not in class count"
+worst case (reference),arm1,dimension missing (F2),all tested rows,177,35,0.1977,34,1,0.1921,0.0056,"reference row, not in class count"
+worst case (reference),arm1,dimension missing (F2),common card set (27 cards),162,30,0.1852,29,1,0.179,0.0062,"reference row, not in class count"
+worst case (reference),arm1,signal missing (F1),all tested rows,110,34,0.3091,34,0,0.3091,0.0,"reference row, not in class count"
+worst case (reference),arm1,signal missing (F1),common card set (27 cards),103,30,0.2913,30,0,0.2913,0.0,"reference row, not in class count"
+worst case (reference),arm1,degraded (F4a),all tested rows,0,0,,0,0,,,"reference row, not in class count"
+worst case (reference),arm1,degraded (F4a),common card set (27 cards),0,0,,0,0,,,"reference row, not in class count"
+worst case (reference),arm1,wrong value (F4b),all tested rows,193,29,0.1503,11,18,0.057,0.0933,"reference row, not in class count"
+worst case (reference),arm1,wrong value (F4b),common card set (27 cards),180,26,0.1444,9,17,0.05,0.0944,"reference row, not in class count"
+worst case (reference),arm1,assumed-normal to unknown (F3a),all tested rows,348,57,0.1638,57,0,0.1638,0.0,"reference row, not in class count"
+worst case (reference),arm1,assumed-normal to unknown (F3a),common card set (27 cards),313,47,0.1502,47,0,0.1502,0.0,"reference row, not in class count"

@@ -1,0 +1,221 @@
+id,used_in,statement,quoted_in_deck_or_draft,primary_v2_recomputed,s29_as_gap,changed
+IN1,learnings 5; draft 10.9,"Complete cards, Arm 1 / Arm 2",7 / 3,7 / 3,6 / 2,yes
+IN2,"signal-story; draft 10.6, 10.9",Arm 1 assumed normal (A) of 510,348/510,348/510,348/510,
+IN3,critique 1.1,Evidenced cells (S + S0) per arm,112,112,110,yes
+BL-v3-arm1,draft 10.9; critique 3,"v3 arm1: cards whose baseline decision changed, old inputs -> this input",,"1 (up 0, down 1: S29)","0 (up 0, down 0: -)",yes
+BL-v3-arm2,draft 10.9; critique 3,"v3 arm2: cards whose baseline decision changed, old inputs -> this input",,"1 (up 0, down 1: S29)","0 (up 0, down 0: -)",yes
+BL-guide-based-arm1,draft 10.9; critique 3,"guide-based arm1: cards whose baseline decision changed, old inputs -> this input",,"0 (up 0, down 0: -)","0 (up 0, down 0: -)",
+BL-guide-based-arm2,draft 10.9; critique 3,"guide-based arm2: cards whose baseline decision changed, old inputs -> this input",,"0 (up 0, down 0: -)","0 (up 0, down 0: -)",
+BL-v2-arm1,draft 10.9; critique 3,"v1 (code 'v2') arm1: cards whose baseline decision changed, old inputs -> this input",,"7 (up 5, down 2: S04 S13 S17 S21 S25 S29 S30)","6 (up 5, down 1: S04 S13 S17 S21 S25 S30)",yes
+BL-v2-arm2,draft 10.9; critique 3,"v1 (code 'v2') arm2: cards whose baseline decision changed, old inputs -> this input",,"5 (up 4, down 1: S11 S13 S17 S29 S30)","4 (up 4, down 0: S11 S13 S17 S30)",yes
+BL-weighted-average-arm1,draft 10.9; critique 3,"equal-weight average arm1: cards whose baseline decision changed, old inputs -> this input",,"3 (up 2, down 1: S12 S25 S29)","2 (up 2, down 0: S12 S25)",yes
+BL-weighted-average-arm2,draft 10.9; critique 3,"equal-weight average arm2: cards whose baseline decision changed, old inputs -> this input",,"2 (up 1, down 1: S12 S29)","1 (up 1, down 0: S12)",yes
+BL-privilege-only-arm1,draft 10.9; critique 3,"privilege only arm1: cards whose baseline decision changed, old inputs -> this input",,"5 (up 4, down 1: S13 S21 S22 S23 S29)","4 (up 4, down 0: S13 S21 S22 S23)",yes
+BL-privilege-only-arm2,draft 10.9; critique 3,"privilege only arm2: cards whose baseline decision changed, old inputs -> this input",,"2 (up 1, down 1: S13 S29)","1 (up 1, down 0: S13)",yes
+BL-worst-case-arm1,draft 10.9; critique 3,"worst case arm1: cards whose baseline decision changed, old inputs -> this input",,"10 (up 8, down 2: S09 S11 S15 S16 S22 S23 S25 S27 S28 S29)","9 (up 8, down 1: S09 S11 S15 S16 S22 S23 S25 S27 S28)",yes
+BL-worst-case-arm2,draft 10.9; critique 3,"worst case arm2: cards whose baseline decision changed, old inputs -> this input",,"6 (up 4, down 2: S11 S16 S23 S25 S28 S29)","5 (up 4, down 1: S11 S16 S23 S25 S28)",yes
+BL-gap-v3,draft 10.9,v3 evidence-gap cards Arm 1 / Arm 2 (old inputs 14 / 16),17 / 18,17 / 18,18 / 19,yes
+LA,"v2-vs-v3; draft 10.8, 10.9; critique 3","v3 agreement with Report 5 labels, Arm 1 / Arm 2 (old inputs 21 / 20)",20/30 / 19/30,20/30 / 19/30,21/30 / 20/30,yes
+S29-dec,draft 10.9,"S29 v3 baseline, Arm 1 / Arm 2 (levels, decision)",,Low-Low MONITOR_REMEDIATE gap false / Low-Low MONITOR_REMEDIATE gap false,Low-High INVESTIGATE gap true / Low-High INVESTIGATE gap true,yes
+DIST-v2,draft 10.3,v1 (code 'v2') Arm 1 baseline decisions LOW/MON/INV/HIGH/CRIT,3/10/17/0/0,3/10/17/0/0,2/10/18/0/0,yes
+DIST-weighted-average,draft 10.3,equal-weight average Arm 1 baseline decisions LOW/MON/INV/HIGH/CRIT,2/14/14/0/0,2/14/14/0/0,1/14/15/0/0,yes
+DIST-v3,draft 10.3,v3 Arm 1 baseline decisions LOW/MON/INV/HIGH/CRIT,,0/2/12/12/4,0/1/13/12/4,yes
+R5-res-v3,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: baseline: resolved (low level = high level), v3",13/30,13/30,12/30,yes
+R5-res-guide-based,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: baseline: resolved (low level = high level), guide-based",3/30,3/30,3/30,
+R5-res-v2,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: baseline: resolved (low level = high level), v1 (code 'v2')",14/30,14/30,13/30,yes
+R5-res-weighted-average,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: baseline: resolved (low level = high level), equal-weight average",16/30,16/30,15/30,yes
+R5-res-privilege-only,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: baseline: resolved (low level = high level), privilege only",20/30,20/30,19/30,yes
+R5-res-worst-case,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: baseline: resolved (low level = high level), worst case",30/30,30/30,30/30,
+R5-miss-v3,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Missing: category-sensitive, v3",93/112,93/112,92/110,yes
+R5-miss-guide-based,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Missing: category-sensitive, guide-based",98/106,98/106,98/106,
+R5-miss-v2,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Missing: category-sensitive, v1 (code 'v2')",86/112,86/112,84/110,yes
+R5-miss-weighted-average,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Missing: category-sensitive, equal-weight average",59/112,59/112,57/110,yes
+R5-miss-privilege-only,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Missing: category-sensitive, privilege only",29/32,29/32,27/30,yes
+R5-missdec-v3,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Missing: decision changed (up, down), v3","38/112 (9, 29)","38/112 (9, 29)","35/110 (6, 29)",yes
+R5-missdec-guide-based,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Missing: decision changed (up, down), guide-based","24/106 (3, 21)","24/106 (3, 21)","24/106 (3, 21)",
+R5-missdec-v2,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Missing: decision changed (up, down), v1 (code 'v2')","38/112 (38, 0)","38/112 (38, 0)","34/110 (34, 0)",yes
+R5-missdec-weighted-average,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Missing: decision changed (up, down), equal-weight average","24/112 (24, 0)","24/112 (24, 0)","20/110 (20, 0)",yes
+R5-missdec-privilege-only,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Missing: decision changed (up, down), privilege only","12/32 (7, 5)","12/32 (7, 5)","10/30 (5, 5)",yes
+R5-missdec-worst-case,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Missing: decision changed (up, down), worst case","35/112 (35, 0)","35/112 (35, 0)","34/110 (34, 0)",yes
+R5-deg-v3,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Degraded: category-sensitive, v3",73/112,73/112,74/110,yes
+R5-deg-guide-based,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Degraded: category-sensitive, guide-based",98/109,98/109,98/109,
+R5-deg-v2,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Degraded: category-sensitive, v1 (code 'v2')",58/112,58/112,60/110,yes
+R5-deg-weighted-average,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Degraded: category-sensitive, equal-weight average",42/112,42/112,44/110,yes
+R5-deg-privilege-only,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Degraded: category-sensitive, privilege only",27/32,27/32,25/30,yes
+R5-degdec-v3,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Degraded: decision changed (up, down), v3","26/112 (3, 23)","26/112 (3, 23)","25/110 (2, 23)",yes
+R5-degdec-guide-based,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Degraded: decision changed (up, down), guide-based","12/109 (0, 12)","12/109 (0, 12)","12/109 (0, 12)",
+R5-degdec-v2,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Degraded: decision changed (up, down), v1 (code 'v2')","14/112 (14, 0)","14/112 (14, 0)","14/110 (14, 0)",yes
+R5-degdec-weighted-average,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Degraded: decision changed (up, down), equal-weight average","7/112 (7, 0)","7/112 (7, 0)","7/110 (7, 0)",yes
+R5-degdec-privilege-only,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Degraded: decision changed (up, down), privilege only","11/32 (6, 5)","11/32 (6, 5)","9/30 (4, 5)",yes
+R5-degdec-worst-case,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Degraded: decision changed (up, down), worst case","0/3 (0, 0)","0/3 (0, 0)","0/3 (0, 0)",
+R5-inc-v3,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Incorrect: category changed, v3",45/197,45/197,44/193,yes
+R5-inc-guide-based,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Incorrect: category changed, guide-based",31/167,31/167,31/167,
+R5-inc-v2,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Incorrect: category changed, v1 (code 'v2')",21/197,21/197,21/193,yes
+R5-inc-weighted-average,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Incorrect: category changed, equal-weight average",20/197,20/197,20/193,yes
+R5-inc-privilege-only,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Incorrect: category changed, privilege only",37/59,37/59,35/55,yes
+R5-inc-worst-case,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Incorrect: category changed, worst case",29/197,29/197,29/193,yes
+R5-under-v3,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: of which under-reporting: false reassurance, v3",31/99,31/99,31/97,yes
+R5-under-guide-based,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: of which under-reporting: false reassurance, guide-based",22/93,22/93,22/93,
+R5-under-v2,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: of which under-reporting: false reassurance, v1 (code 'v2')",9/99,9/99,9/97,yes
+R5-under-weighted-average,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: of which under-reporting: false reassurance, equal-weight average",7/99,7/99,7/97,yes
+R5-under-privilege-only,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: of which under-reporting: false reassurance, privilege only",13/30,13/30,13/28,yes
+R5-under-worst-case,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: of which under-reporting: false reassurance, worst case",17/99,17/99,18/97,yes
+R5-over-v3,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: of which over-reporting: unnecessary escalation, v3",14/98,14/98,13/96,yes
+R5-over-guide-based,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: of which over-reporting: unnecessary escalation, guide-based",9/74,9/74,9/74,
+R5-over-v2,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: of which over-reporting: unnecessary escalation, v1 (code 'v2')",12/98,12/98,12/96,yes
+R5-over-weighted-average,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: of which over-reporting: unnecessary escalation, equal-weight average",13/98,13/98,13/96,yes
+R5-over-privilege-only,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: of which over-reporting: unnecessary escalation, privilege only",24/29,24/29,22/27,yes
+R5-over-worst-case,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: of which over-reporting: unnecessary escalation, worst case",12/98,12/98,11/96,yes
+R5-incdec-v3,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Incorrect: decision changed (up, down), v3","35/197 (9, 26)","35/197 (9, 26)","34/193 (8, 26)",yes
+R5-incdec-guide-based,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Incorrect: decision changed (up, down), guide-based","16/167 (4, 12)","16/167 (4, 12)","16/167 (4, 12)",
+R5-incdec-v2,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Incorrect: decision changed (up, down), v1 (code 'v2')","24/197 (18, 6)","24/197 (18, 6)","24/193 (18, 6)",yes
+R5-incdec-weighted-average,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Incorrect: decision changed (up, down), equal-weight average","20/197 (3, 17)","20/197 (3, 17)","20/193 (3, 17)",yes
+R5-incdec-privilege-only,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Incorrect: decision changed (up, down), privilege only","36/59 (24, 12)","36/59 (24, 12)","34/55 (22, 12)",yes
+R5-incdec-worst-case,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: Incorrect: decision changed (up, down), worst case","29/197 (12, 17)","29/197 (12, 17)","29/193 (11, 18)",yes
+R5-mpf-v3,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: MSE priority floor, evidence only, v3",13/13,13/13,12/12,yes
+R5-mpf-guide-based,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: MSE priority floor, evidence only, guide-based",3/3,3/3,3/3,
+R5-mpf-v2,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: MSE priority floor, evidence only, v1 (code 'v2')",14/14,14/14,13/13,yes
+R5-mpf-weighted-average,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: MSE priority floor, evidence only, equal-weight average",16/16,16/16,15/15,yes
+R5-mpf-privilege-only,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: MSE priority floor, evidence only, privilege only",20/20,20/20,19/19,yes
+R5-mpf-worst-case,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: MSE priority floor, evidence only, worst case",30/30,30/30,30/30,
+R5-mec-v3,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: MSE exact category, evidence only, v3",7/13,7/13,7/12,yes
+R5-mec-guide-based,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: MSE exact category, evidence only, guide-based",3/3,3/3,3/3,
+R5-mec-v2,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: MSE exact category, evidence only, v1 (code 'v2')",0/14,0/14,0/13,yes
+R5-mec-weighted-average,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: MSE exact category, evidence only, equal-weight average",0/16,0/16,0/15,yes
+R5-mec-privilege-only,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: MSE exact category, evidence only, privilege only",4/20,4/20,4/19,yes
+R5-mec-worst-case,"eval-all; draft 10.1, 10.4","Report 5 table Arm 1 all cards: MSE exact category, evidence only, worst case",23/30,23/30,24/30,yes
+R5pt-miss-v3,eval-all; draft 10.1,"Report 5 table Arm 1, point-baseline rows: missing category-sensitive, v3",48/67,48/67,45/63,yes
+R5pt-miss-guide-based,eval-all; draft 10.1,"Report 5 table Arm 1, point-baseline rows: missing category-sensitive, guide-based",6/14,6/14,6/14,
+R5pt-miss-v2,eval-all; draft 10.1,"Report 5 table Arm 1, point-baseline rows: missing category-sensitive, v1 (code 'v2')",42/68,42/68,38/64,yes
+R5pt-miss-weighted-average,eval-all; draft 10.1,"Report 5 table Arm 1, point-baseline rows: missing category-sensitive, equal-weight average",24/77,24/77,20/73,yes
+R5pt-miss-privilege-only,eval-all; draft 10.1,"Report 5 table Arm 1, point-baseline rows: missing category-sensitive, privilege only",28/31,28/31,26/29,yes
+R5pt-deg-v3,eval-all; draft 10.1,"Report 5 table Arm 1, point-baseline rows: degraded category-sensitive, v3",28/67,28/67,27/63,yes
+R5pt-deg-guide-based,eval-all; draft 10.1,"Report 5 table Arm 1, point-baseline rows: degraded category-sensitive, guide-based",2/13,2/13,2/13,
+R5pt-deg-v2,eval-all; draft 10.1,"Report 5 table Arm 1, point-baseline rows: degraded category-sensitive, v1 (code 'v2')",14/68,14/68,14/64,yes
+R5pt-deg-weighted-average,eval-all; draft 10.1,"Report 5 table Arm 1, point-baseline rows: degraded category-sensitive, equal-weight average",7/77,7/77,7/73,yes
+R5pt-deg-privilege-only,eval-all; draft 10.1,"Report 5 table Arm 1, point-baseline rows: degraded category-sensitive, privilege only",26/31,26/31,24/29,yes
+R5ptdec-missing-v3,draft 10.1,"Report 5 table Arm 1, point-baseline rows: missing decision changed (up, down), v3","29/67 (9, 20)","29/67 (9, 20)","26/63 (6, 20)",yes
+R5ptdec-missing-guide-based,draft 10.1,"Report 5 table Arm 1, point-baseline rows: missing decision changed (up, down), guide-based","4/14 (0, 4)","4/14 (0, 4)","4/14 (0, 4)",
+R5ptdec-missing-v2,draft 10.1,"Report 5 table Arm 1, point-baseline rows: missing decision changed (up, down), v1 (code 'v2')","38/68 (38, 0)","38/68 (38, 0)","34/64 (34, 0)",yes
+R5ptdec-missing-weighted-average,draft 10.1,"Report 5 table Arm 1, point-baseline rows: missing decision changed (up, down), equal-weight average","24/77 (24, 0)","24/77 (24, 0)","20/73 (20, 0)",yes
+R5ptdec-missing-privilege-only,draft 10.1,"Report 5 table Arm 1, point-baseline rows: missing decision changed (up, down), privilege only","12/31 (7, 5)","12/31 (7, 5)","10/29 (5, 5)",yes
+R5ptdec-degraded-v3,draft 10.1,"Report 5 table Arm 1, point-baseline rows: degraded decision changed (up, down), v3","20/67 (3, 17)","20/67 (3, 17)","19/63 (2, 17)",yes
+R5ptdec-degraded-guide-based,draft 10.1,"Report 5 table Arm 1, point-baseline rows: degraded decision changed (up, down), guide-based","2/13 (0, 2)","2/13 (0, 2)","2/13 (0, 2)",
+R5ptdec-degraded-v2,draft 10.1,"Report 5 table Arm 1, point-baseline rows: degraded decision changed (up, down), v1 (code 'v2')","14/68 (14, 0)","14/68 (14, 0)","14/64 (14, 0)",yes
+R5ptdec-degraded-weighted-average,draft 10.1,"Report 5 table Arm 1, point-baseline rows: degraded decision changed (up, down), equal-weight average","7/77 (7, 0)","7/77 (7, 0)","7/73 (7, 0)",yes
+R5ptdec-degraded-privilege-only,draft 10.1,"Report 5 table Arm 1, point-baseline rows: degraded decision changed (up, down), privilege only","11/31 (6, 5)","11/31 (6, 5)","9/29 (4, 5)",yes
+R5ptinc-v3,draft 10.1,"Report 5 table Arm 1, point-baseline rows: incorrect category changed, v3",26/116,26/116,25/108,yes
+R5ptinc-guide-based,draft 10.1,"Report 5 table Arm 1, point-baseline rows: incorrect category changed, guide-based",2/21,2/21,2/21,
+R5ptinc-v2,draft 10.1,"Report 5 table Arm 1, point-baseline rows: incorrect category changed, v1 (code 'v2')",9/119,9/119,9/111,yes
+R5ptinc-weighted-average,draft 10.1,"Report 5 table Arm 1, point-baseline rows: incorrect category changed, equal-weight average",7/132,7/132,7/124,yes
+R5ptinc-privilege-only,draft 10.1,"Report 5 table Arm 1, point-baseline rows: incorrect category changed, privilege only",35/57,35/57,33/53,yes
+R5ptinc-worst-case,draft 10.1,"Report 5 table Arm 1, point-baseline rows: incorrect category changed, worst case",29/197,29/197,29/193,yes
+R5mpfmean-v3,eval-all,"MSE priority floor, evidence only (achievable; mean), v3",13/13; mean 2.3846,13/13; mean 2.3846,12/12; mean 2.4167,yes
+R5mpfmean-guide-based,eval-all,"MSE priority floor, evidence only (achievable; mean), guide-based",3/3; mean 1.3333,3/3; mean 1.3333,3/3; mean 1.3333,
+R5mpfmean-v2,eval-all,"MSE priority floor, evidence only (achievable; mean), v1 (code 'v2')",14/14; mean 2.4286,14/14; mean 2.4286,13/13; mean 2.6154,yes
+R5mpfmean-weighted-average,eval-all,"MSE priority floor, evidence only (achievable; mean), equal-weight average",16/16; mean 2.4375,16/16; mean 2.4375,15/15; mean 2.6,yes
+R5mpfmean-privilege-only,eval-all,"MSE priority floor, evidence only (achievable; mean), privilege only",20/20; mean 0.95,20/20; mean 0.95,19/19; mean 0.9474,yes
+R5mpfmean-worst-case,eval-all,"MSE priority floor, evidence only (achievable; mean), worst case",30/30; mean 0,30/30; mean 0,30/30; mean 0,
+R5mecmean-v3,eval-all,"MSE exact category, evidence only (achievable; mean), v3",7/13; mean 3.1429,7/13; mean 3.1429,7/12; mean 3.1429,yes
+R5mecmean-guide-based,eval-all,"MSE exact category, evidence only (achievable; mean), guide-based",3/3; mean 2.3333,3/3; mean 2.3333,3/3; mean 2.3333,
+R5mecmean-v2,eval-all,"MSE exact category, evidence only (achievable; mean), v1 (code 'v2')",0/14; mean n/a,0/14; mean n/a,0/13; mean n/a,yes
+R5mecmean-weighted-average,eval-all,"MSE exact category, evidence only (achievable; mean), equal-weight average",0/16; mean n/a,0/16; mean n/a,0/15; mean n/a,yes
+R5mecmean-privilege-only,eval-all,"MSE exact category, evidence only (achievable; mean), privilege only",4/20; mean 1.25,4/20; mean 1.25,4/19; mean 1.25,yes
+R5mecmean-worst-case,eval-all,"MSE exact category, evidence only (achievable; mean), worst case",23/30; mean 0.3478,23/30; mean 0.3478,24/30; mean 0.4167,yes
+R5-v3-bycon,draft 10.9; critique item 1,v3 Arm 1 all cards: missing rows with a range baseline (sensitive by construction),45/112,45/112,47/110,yes
+UP-v3-missing,learnings (S29 box); draft 10.3,"v3 Arm 1 up-moves under missing evidence, by card",S01 6 S29 3,S01 6 S29 3,S01 6,yes
+UP-v3-degraded,learnings (S29 box); draft 10.3,"v3 Arm 1 up-moves under degraded evidence, by card",S01 2 S29 1,S01 2 S29 1,S01 2,yes
+TR-v3-missing,draft 10.3,v3 Arm 1 main transitions under missing evidence,HIGH>INVESTIGATE 18; CRITICAL>HIGH 9; MONITOR_REMEDIATE>INVESTIGATE 9; CRITICAL>INVESTIGATE 2,HIGH>INVESTIGATE 18; CRITICAL>HIGH 9; MONITOR_REMEDIATE>INVESTIGATE 9; CRITICAL>INVESTIGATE 2,HIGH>INVESTIGATE 18; CRITICAL>HIGH 9; MONITOR_REMEDIATE>INVESTIGATE 6; CRITICAL>INVESTIGATE 2,yes
+TR-wc-missing,draft 10.3,worst case Arm 1 main transitions under missing evidence,HIGH>CRITICAL 19; MONITOR_REMEDIATE>HIGH 9; INVESTIGATE>HIGH 7,HIGH>CRITICAL 19; MONITOR_REMEDIATE>HIGH 9; INVESTIGATE>HIGH 7,HIGH>CRITICAL 21; INVESTIGATE>HIGH 7; MONITOR_REMEDIATE>HIGH 6,yes
+TR-v1-missing,draft 10.3,v1 Arm 1 main transitions under missing evidence,MONITOR_REMEDIATE>INVESTIGATE 27; LOW>INVESTIGATE 11,MONITOR_REMEDIATE>INVESTIGATE 27; LOW>INVESTIGATE 11,MONITOR_REMEDIATE>INVESTIGATE 27; LOW>INVESTIGATE 7,yes
+TR-eq-missing,draft 10.3,equal-weight average Arm 1 main transitions under missing evidence,MONITOR_REMEDIATE>INVESTIGATE 19; LOW>INVESTIGATE 5,MONITOR_REMEDIATE>INVESTIGATE 19; LOW>INVESTIGATE 5,MONITOR_REMEDIATE>INVESTIGATE 19; LOW>INVESTIGATE 1,yes
+TR-po-missing,draft 10.3,privilege only Arm 1 main transitions under missing evidence,,MONITOR_REMEDIATE>INVESTIGATE 7; CRITICAL>HIGH 3; HIGH>INVESTIGATE 2,MONITOR_REMEDIATE>INVESTIGATE 5; CRITICAL>HIGH 3; HIGH>INVESTIGATE 2,yes
+V3-elig,"signal-story; draft 10.2, 10.5",v3 own resolved Arm 1 cards (eligible),13,13,12,yes
+V3-missing,"draft 10.1, 10.8; critique 3","v3 own-resolved Report 5 protocol, Arm 1: missing",48/67 (dec 29),48/67 (dec 29),45/63 (dec 26),yes
+V3-degraded,"draft 10.1, 10.8; critique 3","v3 own-resolved Report 5 protocol, Arm 1: degraded",28/67 (dec 20),28/67 (dec 20),27/63 (dec 19),yes
+V3-incorrect,"draft 10.1, 10.8; critique 3","v3 own-resolved Report 5 protocol, Arm 1: incorrect",26/116 (dec 26),26/116 (dec 26),25/108 (dec 25),yes
+MSE-v3-Priorityfloor,learnings 3; draft 10.5,"v3 MSE Priority floor, evidence only",13/13 mean 2.38 median 2.0 range 2-3,13/13 mean 2.38 median 2.0 range 2-3,12/12 mean 2.42 median 2.0 range 2-3,yes
+MSE-v3-Exactcategory,learnings 3; draft 10.5,"v3 MSE Exact category, evidence only",7/13 mean 3.14 median 3.0 range 3-4,7/13 mean 3.14 median 3.0 range 3-4,7/12 mean 3.14 median 3.0 range 3-4,yes
+MSE-v3-Exactcategory-AI,learnings 3; draft 10.5,"v3 MSE Exact category, assumption inclusive",13/13 mean 8.46 median 4.0 range 3-15,13/13 mean 8.46 median 4.0 range 3-15,12/12 mean 7.92 median 3.5 range 3-15,yes
+MSE-ess-pf,draft 10.5,"v3 essential signals, priority floor, evidence only (cards)","D6.1 7, D4.1 5, D4.3 3, D6.2 3","D6.1 7, D4.1 5, D4.3 3, D6.2 3, D2.1 1, D2.3 1, D3.2 1, D4.2 1, D5.1 1, D5.2 1","D6.1 7, D4.1 5, D4.3 3, D6.2 3, D2.1 1, D2.3 1, D3.2 1, D4.2 1, D5.1 1, D5.2 1",
+MSE-ess-ec,draft 10.5,"v3 essential signals, exact category, evidence only (cards)","D6.1 6, D4.1 4, D6.2 4, D4.3 3","D6.1 6, D4.1 4, D6.2 4, D4.3 3, D2.1 1, D2.3 1, D3.2 1, D5.2 1","D6.1 6, D4.1 4, D6.2 4, D4.3 3, D2.1 1, D2.3 1, D3.2 1, D5.2 1",
+SIG-D6.1,signal-story; draft 10.2,"v3 per-signal decision changes, D6.1","cards 13; 21/48 (m 7/13, d 6/13, i 8/22)","cards 13; 21/48 (m 7/13, d 6/13, i 8/22)","cards 12; 20/44 (m 6/12, d 6/12, i 8/20)",yes
+SIG-D4.1,signal-story; draft 10.2,"v3 per-signal decision changes, D4.1","cards 11; 15/44 (m 5/11, d 5/11, i 5/22)","cards 11; 15/44 (m 5/11, d 5/11, i 5/22)","cards 10; 15/40 (m 5/10, d 5/10, i 5/20)",yes
+SIG-D6.2,signal-story; draft 10.2,"v3 per-signal decision changes, D6.2","cards 13; 10/50 (m 4/13, d 2/13, i 4/24)","cards 13; 10/50 (m 4/13, d 2/13, i 4/24)","cards 12; 9/46 (m 3/12, d 2/12, i 4/22)",yes
+SIG-D4.3,signal-story; draft 10.2,"v3 per-signal decision changes, D4.3","cards 5; 10/19 (m 4/5, d 3/5, i 3/9)","cards 5; 10/19 (m 4/5, d 3/5, i 3/9)","cards 4; 7/15 (m 3/4, d 2/4, i 2/7)",yes
+SIG-D5.2,signal-story; draft 10.2,"v3 per-signal decision changes, D5.2","cards 3; 4/12 (m 1/3, d 1/3, i 2/6)","cards 3; 4/12 (m 1/3, d 1/3, i 2/6)","cards 3; 4/12 (m 1/3, d 1/3, i 2/6)",
+SIG-D5.1,signal-story; draft 10.2,"v3 per-signal decision changes, D5.1","cards 2; 4/8 (m 1/2, d 1/2, i 2/4)","cards 2; 4/8 (m 1/2, d 1/2, i 2/4)","cards 2; 4/8 (m 1/2, d 1/2, i 2/4)",
+SIG-D3.2,signal-story; draft 10.2,"v3 per-signal decision changes, D3.2","cards 2; 3/8 (m 1/2, d 1/2, i 1/4)","cards 2; 3/8 (m 1/2, d 1/2, i 1/4)","cards 2; 3/8 (m 1/2, d 1/2, i 1/4)",
+SIG-D4.2,signal-story; draft 10.2,"v3 per-signal decision changes, D4.2","cards 4; 3/15 (m 1/4, d 1/4, i 1/7)","cards 4; 3/15 (m 1/4, d 1/4, i 1/7)","cards 4; 3/15 (m 1/4, d 1/4, i 1/7)",
+SIG-D2.1,signal-story; draft 10.2,"v3 per-signal decision changes, D2.1","cards 3; 2/10 (m 2/3, d 0/3, i 0/4)","cards 3; 2/10 (m 2/3, d 0/3, i 0/4)","cards 3; 2/10 (m 2/3, d 0/3, i 0/4)",
+SIG-D2.3,signal-story; draft 10.2,"v3 per-signal decision changes, D2.3","cards 1; 1/3 (m 1/1, d 0/1, i 0/1)","cards 1; 1/3 (m 1/1, d 0/1, i 0/1)","cards 1; 1/3 (m 1/1, d 0/1, i 0/1)",
+SIG-D1.1,signal-story; draft 10.2,"v3 per-signal decision changes, D1.1","cards 5; 1/16 (m 1/5, d 0/5, i 0/6)","cards 5; 1/16 (m 1/5, d 0/5, i 0/6)","cards 5; 1/16 (m 1/5, d 0/5, i 0/6)",
+SIG-D1.3,signal-story; draft 10.2,"v3 per-signal decision changes, D1.3","cards 1; 1/3 (m 1/1, d 0/1, i 0/1)","cards 1; 1/3 (m 1/1, d 0/1, i 0/1)","cards 1; 1/3 (m 1/1, d 0/1, i 0/1)",
+SIG-rank,signal-story; v2-vs-v3; draft 10.2,v3 signal count ranking (top 4),"D6.1 (21), D4.1 (15), D6.2 (10), D4.3 (10)","D6.1 (21), D4.1 (15), D6.2 (10), D4.3 (10)","D6.1 (20), D4.1 (15), D6.2 (9), D4.3 (7)",yes
+SIG-total,draft 10.2,v3 per-signal totals (decision changes / tests),75/250,75/250,70/234,yes
+SIG-D6,draft 10.2,consequence dimension (D6) changes / tests,31/98,31/98,29/90,yes
+SIG-D4,draft 10.2,capability-and-gap dimension (D4) changes / tests,28/78,28/78,25/70,yes
+DIM-D6,draft 10.2,"v3 whole-dimension removal, consequence (Arm 1, own resolved cards)","range 13/13, decision 12","range 13/13, decision 12","range 12/12, decision 11",yes
+DIM-D4,draft 10.2,"v3 whole-dimension removal, capability","range 8/12, decision 8","range 8/12, decision 8","range 7/11, decision 7",yes
+F3a-v3-arm2,"learnings 4; draft 10.6, 10.9","F3a assumed normal to missing, v3 Arm 2","tests 331; upper raised 68; gap opened 50; decision changed 12 (up 12); gap opened, decision unchanged 38; cards S29 12","tests 331; upper raised 68; gap opened 50; decision changed 12 (up 12); gap opened, decision unchanged 38; cards S29 12","tests 331; upper raised 56; gap opened 38; decision changed 0 (up 0); gap opened, decision unchanged 38; cards -",yes
+F3a-v3-arm1,learnings (S29 box); draft 10.6,"F3a, v3 Arm 1","tests 348; upper raised 69; gap opened 59; decision changed 21 (up 21); gap opened, decision unchanged 38; cards S01 9 S29 12","tests 348; upper raised 69; gap opened 59; decision changed 21 (up 21); gap opened, decision unchanged 38; cards S01 9 S29 12","tests 348; upper raised 57; gap opened 47; decision changed 9 (up 9); gap opened, decision unchanged 38; cards S01 9",yes
+F3a-weighted-average,draft 10.6,"F3a, weighted-average Arm 2",tests 331; upper raised 128; gap opened 43; decision changed 43,"tests 331; upper raised 128; gap opened 43; decision changed 43 (up 43); gap opened, decision unchanged 0; cards S01 9 S17 11 S21 10 S29 13","tests 331; upper raised 115; gap opened 30; decision changed 30 (up 30); gap opened, decision unchanged 0; cards S01 9 S17 11 S21 10",yes
+F3a-v2,draft 10.6,"F3a, v2 Arm 2",tests 331; upper raised 184; gap opened 78; decision changed 72,"tests 331; upper raised 184; gap opened 78; decision changed 72 (up 72); gap opened, decision unchanged 6; cards S01 7 S06 3 S10 9 S12 9 S14 7 S16 8 S26 9 S28 7 S29 13","tests 331; upper raised 178; gap opened 65; decision changed 59 (up 59); gap opened, decision unchanged 6; cards S01 7 S06 3 S10 9 S12 9 S14 7 S16 8 S26 9 S28 7",yes
+F3a-B1-privilege-only,draft 10.6,"F3a, B1-privilege-only Arm 2",tests 27; upper raised 8; gap opened 8; decision changed 3,"tests 27; upper raised 8; gap opened 8; decision changed 3 (up 3); gap opened, decision unchanged 5; cards S12 1 S19 1 S29 1","tests 27; upper raised 7; gap opened 7; decision changed 2 (up 2); gap opened, decision unchanged 5; cards S12 1 S19 1",yes
+F3a-B3-worst-case,draft 10.6,"F3a, B3-worst-case Arm 2",tests 331; upper raised 68; gap opened 0; decision changed 68,"tests 331; upper raised 68; gap opened 0; decision changed 68 (up 68); gap opened, decision unchanged 0; cards S01 8 S03 10 S13 9 S23 10 S24 7 S26 12 S29 12","tests 331; upper raised 56; gap opened 0; decision changed 56 (up 56); gap opened, decision unchanged 0; cards S01 8 S03 10 S13 9 S23 10 S24 7 S26 12",yes
+F3b-v3-arm2,draft 10.6,"all assumed-normal cells at once (F3b), v3 Arm 2",cards 30; upper raised 7; gap opened 5; decision changed 1 (S29),cards 30; upper raised 7; gap opened 5; decision changed 1 (S29),cards 30; upper raised 6; gap opened 4; decision changed 0 (),yes
+F3b-v3-arm1,draft 10.6,"F3b, v3 Arm 1 decision changes",decision changed 2 (S01 S29),cards 30; upper raised 7; gap opened 6; decision changed 2 (S01 S29),cards 30; upper raised 6; gap opened 5; decision changed 1 (S01),yes
+F3b-eq-arm2,draft 10.6,"F3b, equal-weight average Arm 2 decision changes",decision changed 16,cards 30; upper raised 30; gap opened 16; decision changed 16 (),cards 30; upper raised 30; gap opened 15; decision changed 15 (),yes
+F3b-v1-arm2,draft 10.6,"F3b, v1 Arm 2 decision changes",decision changed 9,cards 30; upper raised 30; gap opened 10; decision changed 9 (),cards 30; upper raised 30; gap opened 9; decision changed 8 (),yes
+F3-guide,draft 10.6,"guide-based unknown to low point (F3-N-a), decisions changed",18/110 (down 18),18/110 (down 18),18/110 (down 18),
+CP-v3-arm2-F1,draft 10.9; critique 1.3,"common protocol T-only decision changes, v3 arm2 F1",32/112,32/112,29/110,yes
+CP-v3-arm2-F3a,draft 10.9; critique 1.3,"common protocol T-only decision changes, v3 arm2 F3a",12/331,12/331,0/331,yes
+CP-weighted-average-arm2-F2,draft 10.9; critique 1.3,"common protocol T-only decision changes, weighted-average arm2 F2",75/177,75/177,69/177,yes
+CP-v2-arm2-F2,draft 10.9; critique 1.3,"common protocol T-only decision changes, v2 arm2 F2",42/177,42/177,36/177,yes
+CP-nhimg-based-cards-F1-N,draft 10.9; critique 1.3,"common protocol T-only decision changes, nhimg-based cards F1-N",24/106,24/106,24/106,
+CP-nhimg-based-cards-F4-N-b,draft 10.9; critique 1.3,"common protocol T-only decision changes, nhimg-based cards F4-N-b",16/167,16/167,16/167,
+G6-arm2-v3,draft 10.4,"claim 6 under minus over (F4-dim), Arm 2, v3","+0.25 [0.06, 0.46] n 63","+0.25 [0.06, 0.46] n 63","+0.26 [0.06, 0.47] n 62",yes
+G6-arm2-weighted average,draft 10.4,"claim 6 under minus over (F4-dim), Arm 2, weighted average","-0.10 [-0.28, 0.10] n 63","-0.10 [-0.28, 0.10] n 63","-0.10 [-0.29, 0.10] n 62",yes
+G6-arm2-v2,draft 10.4,"claim 6 under minus over (F4-dim), Arm 2, v2","-0.11 [-0.32, 0.11] n 63","-0.11 [-0.32, 0.11] n 63","-0.10 [-0.30, 0.13] n 62",yes
+G6-arm2-guide-based,draft 10.4,"claim 6 under minus over (F4-dim), Arm 2, guide-based","+0.10 [-0.04, 0.24] n 52","+0.10 [-0.04, 0.24] n 52","+0.10 [-0.04, 0.24] n 52",
+G6-arm2-privilege only (reference),draft 10.4,"claim 6 under minus over (F4-dim), Arm 2, privilege only (reference)","-0.05 [-0.32, 0.21] n 20","-0.05 [-0.32, 0.21] n 20","-0.05 [-0.33, 0.21] n 19",yes
+G6-arm2-worst case (reference),draft 10.4,"claim 6 under minus over (F4-dim), Arm 2, worst case (reference)","+0.02 [-0.14, 0.18] n 63","+0.02 [-0.14, 0.18] n 63","+0.03 [-0.13, 0.20] n 62",yes
+G6-arm1-v3,draft 10.4,"claim 6, Arm 1, v3","+0.30 [0.10, 0.50] n 63","+0.30 [0.10, 0.50] n 63","+0.31 [0.11, 0.51] n 62",yes
+G5-arm2-v2,draft 10.9,"claim 5 removal minus shift (G5), Arm 2, v2","+0.07 [-0.06, 0.20] n 135","+0.07 [-0.07, 0.20] n 135","+0.05 [-0.09, 0.18] n 133",yes
+G5-arm2-v3,draft 10.9,"claim 5 removal minus shift (G5), Arm 2, v3","+0.25 [0.13, 0.37] n 135","+0.25 [0.13, 0.37] n 135","+0.24 [0.11, 0.36] n 133",yes
+G5-arm2-weighted average,draft 10.9,"claim 5 removal minus shift (G5), Arm 2, weighted average","+0.33 [0.15, 0.51] n 135","+0.33 [0.15, 0.51] n 135","+0.31 [0.12, 0.49] n 133",yes
+EA-v3-low,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, v3 Arm 2, risk level lowest end (primary)",0.94 [0.87 to 0.99],0.94 [0.87 to 0.99],0.94 [0.87 to 0.99],
+EA-v3-up,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, v3 Arm 2, risk level upper end (sensitivity)",0.80 [0.35 to 0.92],0.80 [0.35 to 0.92],0.62 [0.31 to 0.82],yes
+EA-v3-dec,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, v3 Arm 2, decision (secondary)",0.89 [0.72 to 0.98],0.89 [0.72 to 0.98],0.85 [0.68 to 0.96],yes
+EA-guide-based-low,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, NHIMG-based (first-pass AI codes), risk level lowest end (primary)",0.49 [0.21 to 0.71],0.49 [0.21 to 0.71],0.49 [0.21 to 0.71],
+EA-guide-based-up,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, NHIMG-based (first-pass AI codes), risk level upper end (sensitivity)",0.66 [0.24 to 0.87],0.66 [0.24 to 0.87],0.66 [0.24 to 0.87],
+EA-guide-based-dec,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, NHIMG-based (first-pass AI codes), decision (secondary)",0.22 [-0.10 to 0.51],0.22 [-0.10 to 0.51],0.22 [-0.10 to 0.51],
+EA-privilege-only-low,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, B1 privilege-only Arm 2, risk level lowest end (primary)",0.50 [0.22 to 0.70],0.50 [0.22 to 0.70],0.50 [0.22 to 0.70],
+EA-privilege-only-up,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, B1 privilege-only Arm 2, risk level upper end (sensitivity)",0.29 [-0.13 to 0.65],0.29 [-0.13 to 0.65],0.01 [-0.23 to 0.33],yes
+EA-privilege-only-dec,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, B1 privilege-only Arm 2, decision (secondary)",0.47 [0.14 to 0.69],0.47 [0.14 to 0.69],0.41 [0.10 to 0.64],yes
+EA-v2-low,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, v2 X1/D-a Arm 2 (primary), risk level lowest end (primary)",0.18 [0.09 to 0.27],0.18 [0.09 to 0.27],0.18 [0.09 to 0.27],
+EA-v2-up,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, v2 X1/D-a Arm 2 (primary), risk level upper end (sensitivity)",0.12 [-0.02 to 0.26],0.12 [-0.02 to 0.26],0.09 [-0.02 to 0.21],yes
+EA-v2-dec,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, v2 X1/D-a Arm 2 (primary), decision (secondary)",0.09 [-0.20 to 0.32],0.09 [-0.20 to 0.32],-0.03 [-0.28 to 0.22],yes
+EA-weighted-average-low,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, Weighted-average Arm 2, risk level lowest end (primary)",0.15 [0.09 to 0.22],0.15 [0.09 to 0.22],0.15 [0.09 to 0.22],
+EA-weighted-average-up,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, Weighted-average Arm 2, risk level upper end (sensitivity)",0.05 [0.00 to 0.11],0.05 [0.00 to 0.11],0.02 [0.00 to 0.07],yes
+EA-weighted-average-dec,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, Weighted-average Arm 2, decision (secondary)",-0.03 [-0.25 to 0.18],-0.03 [-0.25 to 0.18],-0.13 [-0.33 to 0.07],yes
+EA-worst-case-low,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, B3 worst-case Arm 2, risk level lowest end (primary)",0.11 [-0.07 to 0.33],0.11 [-0.07 to 0.33],0.05 [-0.08 to 0.21],yes
+EA-worst-case-up,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, B3 worst-case Arm 2, risk level upper end (sensitivity)",0.80 [0.35 to 0.92],0.80 [0.35 to 0.92],0.62 [0.31 to 0.82],yes
+EA-worst-case-dec,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, B3 worst-case Arm 2, decision (secondary)",0.22 [-0.06 to 0.48],0.22 [-0.06 to 0.48],0.12 [-0.07 to 0.31],yes
+EA-v3a1-low,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, v3 Arm 1, risk level lowest end (primary)",,0.94 [0.87 to 0.99],0.94 [0.87 to 0.99],
+EA-v3a1-up,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, v3 Arm 1, risk level upper end (sensitivity)",0.84 [0.35 to 0.96],0.84 [0.35 to 0.96],0.69 [0.31 to 0.90],yes
+EA-v3a1-dec,"draft 10.7, 10.9; critique 1.5","QWK vs Expert A + B consensus, v3 Arm 1, decision (secondary)",0.92 [0.77 to 1.00],0.92 [0.77 to 1.00],0.89 [0.72 to 0.98],yes
+EAx-v3,draft 10.9,"exact agreement, lowest end, v3 Arm 2",0.86,0.86,0.86,
+EAx-worst-case,draft 10.9,"exact agreement, lowest end, B3 worst-case Arm 2",0.38,0.38,0.34,yes
+NEI-v3,draft 10.7,"gap flag vs experts' 'not enough information' (kappa, primary rule), v3 Arm 2",0.65 [0.36 to 0.92],0.65 [0.36 to 0.92],0.58 [0.27 to 0.86],yes
+NEI-weighted-average,draft 10.7,"gap flag vs experts' 'not enough information' (kappa, primary rule), Weighted-average Arm 2",0.66 [0.36 to 0.93],0.66 [0.36 to 0.93],0.59 [0.26 to 0.86],yes
+NEI-v2,draft 10.7,"gap flag vs experts' 'not enough information' (kappa, primary rule), v2 X1/D-a Arm 2 (primary)",0.58 [0.27 to 0.86],0.58 [0.27 to 0.86],0.51 [0.20 to 0.79],yes
+NEI-privilege-only,draft 10.7,"gap flag vs experts' 'not enough information' (kappa, primary rule), B1 privilege-only Arm 2",0.44 [0.10 to 0.73],0.44 [0.10 to 0.73],0.37 [0.03 to 0.70],yes
+NEI-guide-based,draft 10.7,"gap flag vs experts' 'not enough information' (kappa, primary rule), NHIMG-based (first-pass AI codes)",-0.06 [-0.28 to 0.17],-0.06 [-0.28 to 0.17],-0.06 [-0.28 to 0.17],
+EA-researcher-v3,draft 10.7,v3 Arm 2 lowest end vs researcher (separate column),0.79 [0.57 to 0.95],0.79 [0.57 to 0.95],0.79 [0.57 to 0.95],
+BA-v3,draft 10.3,"share of cards below / above consensus (lowest end, Arm 2), v3",0.07 / 0.07,0.07 / 0.07,0.07 / 0.07,
+BA-guide-based,draft 10.3,"share of cards below / above consensus (lowest end, Arm 2), guide-based",0.45 / 0.14,0.45 / 0.14,0.45 / 0.14,
+BA-v2,draft 10.3,"share of cards below / above consensus (lowest end, Arm 2), v1 (code 'v2')",0.97 / 0.00,0.97 / 0.00,0.97 / 0.00,
+BA-weighted-average,draft 10.3,"share of cards below / above consensus (lowest end, Arm 2), equal-weight average",1.00 / 0.00,1.00 / 0.00,1.00 / 0.00,
+BA-privilege-only,draft 10.3,"share of cards below / above consensus (lowest end, Arm 2), privilege only",0.69 / 0.10,0.69 / 0.10,0.69 / 0.10,
+BA-worst-case,draft 10.3,"share of cards below / above consensus (lowest end, Arm 2), worst case",0.00 / 0.62,0.00 / 0.62,0.00 / 0.66,yes

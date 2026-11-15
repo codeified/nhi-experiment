@@ -1,0 +1,7 @@
+per-signal perturbation counts: 48 Java rows vs 48 Python rows: 0 mismatches
+Java step 1: Step 1 validation against expected_outputs.json: 60/60 match
+totals (Python): eligible 12; missing 45/63 dec 26 down 23 up 26; degraded 27/63 dec 19 down 20 up 8; incorrect 25/108 dec 25 down 20 up 5
+totals missing Java (45, 63, 23, 26, 26) Python (45, 63, 23, 26, 26) MATCH
+totals degraded Java (27, 63, 20, 8, 19) Python (27, 63, 20, 8, 19) MATCH
+totals incorrect Java (25, 108, 20, 5, 25) Python (25, 108, 20, 5, 25) MATCH
+ALL MATCH
