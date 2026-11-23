@@ -1,0 +1,10 @@
+[
+ {
+  "id": "f0000003-0000-4000-8000-000000000003",
+  "issuer": "https://vstoken.dev.azure.com/f0000000-0000-4000-8000-0000000000ff",
+  "subject": "sc://org-fixture/proj-fixture/conn-fixture",
+  "audiences": [
+   "api://AzureADTokenExchange"
+  ]
+ }
+]

@@ -1,0 +1,41 @@
+[
+ {
+  "id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.Web/sites/app01-fixture",
+  "type": "Microsoft.Web/sites",
+  "identityType": "SystemAssigned",
+  "systemPrincipalId": "11111111-1111-4111-8111-000000000004",
+  "userAssigned": [],
+  "tags": [
+   "env"
+  ]
+ },
+ {
+  "id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.Web/sites/app02-fixture",
+  "type": "Microsoft.Web/sites",
+  "identityType": "UserAssigned",
+  "systemPrincipalId": null,
+  "userAssigned": [
+   "11111111-1111-4111-8111-000000000005",
+   "11111111-1111-4111-8111-000000000010"
+  ],
+  "tags": []
+ },
+ {
+  "id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.Web/sites/extra-host-fixture",
+  "type": "Microsoft.Web/sites",
+  "identityType": "UserAssigned",
+  "systemPrincipalId": null,
+  "userAssigned": [
+   "11111111-1111-4111-8111-000000000005"
+  ],
+  "tags": []
+ },
+ {
+  "id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.Web/sites/outsider-host",
+  "type": "Microsoft.Web/sites",
+  "identityType": "SystemAssigned",
+  "systemPrincipalId": "99999999-9999-4999-8999-999999999999",
+  "userAssigned": [],
+  "tags": []
+ }
+]

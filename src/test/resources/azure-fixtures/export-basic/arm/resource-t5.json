@@ -1,0 +1,8 @@
+{
+ "id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.Sql/servers/sql-fixture/databases/db-app06",
+ "type": "x",
+ "publicNetworkAccess": null,
+ "defaultAction": null,
+ "allowBlobPublicAccess": null,
+ "privateEndpoints": null
+}

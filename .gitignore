@@ -48,3 +48,13 @@ docs/context/handoffs/2026-11-13-java-implementer-expert-agreement-analysis.md
 # Third-party tooling, not study material
 .planning/
 .claude/hooks/
+
+# Researcher's own prior report (source only; hash recorded in SOURCES.md)
+docs/sources/NHI_Progress_Report_5*.docx
+
+# Azure lab: local inputs and any raw export stay out of git (protocol section 12). Fill files only under local/.
+scripts/azure-export/local/
+azure-export-raw/
+# Researcher's own Report 4 (hash in SOURCES.md) and Word lock files
+docs/sources/NHI_Practicum_Progress_Report_4*.docx
+docs/sources/~$*

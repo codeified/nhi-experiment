@@ -1,0 +1,20 @@
+{
+  "_comment": "SYNTHETIC fixture declared inputs. Not the design-intent register; values are invented to exercise the rules.",
+  "schema": "nhi-lab-declared-v1",
+  "register_commit": "fixture",
+  "identities": {
+    "NHI01": {"type": "SPS", "primary_target": "APP06", "workload": "APP01", "required_class": "C1", "needs_escalation": false,
+              "criticality_tier": "Tier-1", "criticality_number": 95, "data_sensitivity": "regulated or highly sensitive"},
+    "NHI02": {"type": "SPC", "primary_target": "APP03", "workload": null, "required_class": "C1", "needs_escalation": false,
+              "criticality_tier": null, "criticality_number": 60, "data_sensitivity": "confidential"},
+    "NHI03": {"type": "FED", "primary_target": "APP04", "workload": null, "required_class": "C2", "needs_escalation": false,
+              "criticality_tier": "Tier-2", "criticality_number": null, "data_sensitivity": null},
+    "NHI04": {"type": "SMI", "primary_target": "APP01", "workload": "APP01", "required_class": "C1", "needs_escalation": false,
+              "criticality_tier": "Tier-3", "criticality_number": 30, "data_sensitivity": "internal"},
+    "NHI05": {"type": "UMI", "primary_target": "APP02", "workload": "APP02", "required_class": "Not stated", "needs_escalation": false,
+              "criticality_tier": "Tier-2", "criticality_number": 60, "data_sensitivity": "none"},
+    "NHI10": {"type": "AGT", "primary_target": "APP02", "workload": "APP02", "required_class": "C1", "needs_escalation": false,
+              "needs_sensitive_read": false, "criticality_tier": "Tier-1", "criticality_number": 95,
+              "data_sensitivity": "regulated or highly sensitive"}
+  }
+}

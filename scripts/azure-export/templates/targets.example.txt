@@ -1,0 +1,5 @@
+# Targets (TEMPLATE): one ARM resource ID per line for each listed target of NHI01-NHI10 and each resource that
+# hosts one of them (web app, function, VM). Lab resource group only (the export stops on any other). Non-ARM targets (Azure DevOps, the Entra test
+# surface) need no line here: DevOps is read through DEVOPS_ORG/DEVOPS_PROJECT, Entra through the directory calls.
+# Copy to scripts/azure-export/local/targets.txt (git-ignored) and fill locally.
+# /subscriptions/<subscription>/resourceGroups/<lab RG>/providers/Microsoft.Sql/servers/<server>/databases/<db>

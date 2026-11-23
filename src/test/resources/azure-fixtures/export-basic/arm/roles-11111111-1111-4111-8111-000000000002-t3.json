@@ -1,0 +1,9 @@
+[
+ {
+  "id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.Storage/storageAccounts/stapp03fixture/providers/Microsoft.Authorization/roleAssignments/r02010000-0000-4000-8000-000000000000",
+  "principalId": "11111111-1111-4111-8111-000000000002",
+  "roleDefinitionName": "Storage Blob Data Contributor",
+  "scope": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.Storage/storageAccounts/stapp03fixture",
+  "condition": null
+ }
+]

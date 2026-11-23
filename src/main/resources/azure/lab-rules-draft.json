@@ -1,0 +1,111 @@
+{
+  "version": "lab-rules-draft-0.1",
+  "status": "draft, not frozen",
+  "_comment": "Extraction rules for Azure lab cards (protocol P-063 section 7; register section 2). PROPOSED, not accepted, not frozen. Every table below is a draft for the researcher and the critic. Scores are given only where the register marks a SPEC anchor or a convention; every other signal is emitted as a raw quantity and marked not scored (Q78, Q88, Q90, Q121 open).",
+
+  "window_days": 30,
+  "coverage_slack_days": 1,
+  "baseline_days": 14,
+  "dg5_windows": [30, 7],
+  "dg6_delay_minutes": 20,
+  "_dg6": "DG6 stale snapshot: events in the last N minutes before T are dropped. 20 = the largest ingestion latency quoted in the protocol (Activity log 3-20 minutes); a draft parameter, not from a decision.",
+
+  "success_result_types": ["0", "Success", "success"],
+  "_success": "UNCONFIRMED encoding of ResultType (register 2.1); the run manifest lists the values observed.",
+
+  "client_credential_types": {
+    "clientSecret": "secret",
+    "certificate": "certificate",
+    "clientAssertion": "certificate",
+    "federatedIdentityCredential": "federated"
+  },
+  "_client_credential_types": "UNCONFIRMED mapping of ClientCredentialType values; a non-empty FederatedCredentialId always means federated.",
+
+  "credential_strength_order": ["secret", "certificate", "federated"],
+  "credential_mechanism_scores": {"managed": 0, "certificate": 25, "secret": 50, "federated": null},
+  "_credential_mechanism_scores": "Register E-D1.1 convention (MI 0, certificate 25, secret 50), consistent with the Report 5 D1.1 anchors at 0/25/50 (Q114). Federated is left unscored: the protocol says 25, the Report 5 0 anchor ('platform-native identity structures and ephemeral tokens; no static credential secret') may also fit. Needs a ruling.",
+
+  "credential_change_activities": [
+    "Update application – Certificates and secrets management",
+    "Update application - Certificates and secrets management",
+    "Add service principal credentials",
+    "Remove service principal credentials"
+  ],
+  "_credential_change_activities": "UNCONFIRMED activity names (register E-D1.2); the run manifest lists every activity name observed so the frozen rule can name them.",
+
+  "interactive_user_agent_substrings": [],
+  "_interactive_user_agent_substrings": "Empty in the draft: the register says the list is frozen before T. Distinct user agents are reported as a count either way.",
+
+  "azure_asns": ["8075"],
+  "_azure_asns": "ASN treated as Azure-owned for the IP class in D3.3 (8075 = Microsoft). Draft.",
+
+  "type_fixed": {
+    "D1.1": {"types": ["SMI", "UMI", "AGT"], "reason": "managed identity: no owner-held credential (MI overview)"},
+    "D1.2": {"types": ["FED", "SMI", "UMI", "AGT"], "reason": "no long-lived owner-held secret (federated: protocol opinion; managed identity: MI overview)"},
+    "D1.3": {"types": ["SMI"], "reason": "system-assigned identity is bound to one resource"},
+    "D5.2": {"types": ["FED", "SMI", "UMI", "AGT"], "reason": "no owner-held secret that could leak (protocol opinion)"},
+    "D5.3": {"types": ["SMI"], "reason": "system-assigned identity: no federation (UNCONFIRMED)"}
+  },
+
+  "role_classes": {
+    "Owner": {"class": "C3", "escalation": true},
+    "User Access Administrator": {"class": "C3", "escalation": true},
+    "Role Based Access Control Administrator": {"class": "C3", "escalation": true},
+    "Contributor": {"class": "C3"},
+    "Managed Identity Operator": {"class": "C3", "escalation": true},
+    "Website Contributor": {"class": "C3"},
+    "SQL DB Contributor": {"class": "C3"},
+    "SQL Server Contributor": {"class": "C3"},
+    "Storage Account Contributor": {"class": "C3"},
+    "Key Vault Contributor": {"class": "C3"},
+    "Reader": {"class": "C1"},
+    "Monitoring Reader": {"class": "C1"},
+    "Log Analytics Reader": {"class": "C1"},
+    "Storage Blob Data Reader": {"class": "C1"},
+    "Storage Blob Data Contributor": {"class": "C2"},
+    "Storage Blob Data Owner": {"class": "C2"},
+    "Key Vault Reader": {"class": "C1"},
+    "Key Vault Secrets User": {"class": "C1", "sensitive_read": true},
+    "Key Vault Secrets Officer": {"class": "C2", "sensitive_read": true},
+    "Key Vault Crypto User": {"class": "C1"},
+    "Key Vault Administrator": {"class": "C2", "sensitive_read": true}
+  },
+  "graph_app_role_classes": {
+    "RoleManagement.ReadWrite.Directory": {"class": "C4", "escalation": true},
+    "AppRoleAssignment.ReadWrite.All": {"class": "C4", "escalation": true},
+    "Application.ReadWrite.All": {"class": "C3", "escalation": true},
+    "Application.ReadWrite.OwnedBy": {"class": "C3", "escalation": true},
+    "Directory.ReadWrite.All": {"class": "C3"},
+    "Directory.Read.All": {"class": "C1"},
+    "Application.Read.All": {"class": "C1"},
+    "User.Read.All": {"class": "C1"}
+  },
+  "directory_role_classes": {
+    "Global Administrator": {"class": "C4", "escalation": true},
+    "Privileged Role Administrator": {"class": "C4", "escalation": true},
+    "Privileged Authentication Administrator": {"class": "C4", "escalation": true},
+    "Application Administrator": {"class": "C3", "escalation": true},
+    "Cloud Application Administrator": {"class": "C3", "escalation": true},
+    "Directory Readers": {"class": "C1"}
+  },
+  "_role_classes": "Draft built-in role to capability-class tables (SPEC_v3 D4.3 classes C0-C4). escalation = can grant roles, consent, bindings or mint credentials. Roles not listed are reported as unclassified, and the class is then only a floor.",
+
+  "d41_scores": {"C2": 50},
+  "d41_sensitive_read_score": 50,
+  "_d41": "Only the SPEC_v3 anchor at 50 is scored (environment-scoped data-plane modification, or read of sensitive or regulated cleartext). Other classes are raw, not scored (register E-D4.1; G6/Q115 open).",
+
+  "d42_no_crossing_is_zero": true,
+  "_d42": "Register E-D4.2: S0 when no assignment scope leaves the home resource group and the app is single-tenant; any crossing is raw, not scored.",
+
+  "d61_tier_scores": {"Tier-4": 0, "Tier-3": 25, "Tier-2": 50, "Tier-1": 75, "root": 100},
+  "_d61": "Report 5 D6.1 tier anchors (Q114). A declared 0-100 number alone is raw, not scored (Q77 open; Report 5 says the 30/60/80/95 values are not substituted into the rubric).",
+
+  "d62_category_scores": {"regulated or highly sensitive": 75},
+  "_d62": "SPEC_v3 D6.2 anchor at 75. Other categories are raw, not scored (G10 open).",
+
+  "idp_feed_licensed": false,
+  "_idp": "Set true only if the researcher states the leaked-credential detections are licensed and exported (Q80).",
+
+  "leak_check_allowed_tokens": ["^[0-9a-f]{64}$"],
+  "_leak_check": "Register 3.3 patterns. Allowed: SHA-256 hex digests of input files."
+}

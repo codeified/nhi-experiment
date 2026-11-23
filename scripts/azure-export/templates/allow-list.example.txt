@@ -1,0 +1,5 @@
+# Allow-list (TEMPLATE): one Entra object ID (service principal or managed identity principal ID) per line,
+# for NHI01-NHI10 only (scope ruling). Copy to scripts/azure-export/local/allow-list.txt (git-ignored) and fill
+# locally. The export stops if this file has no IDs or more than ten. Comments after # are ignored.
+# <object ID of NHI01>
+# <object ID of NHI02>

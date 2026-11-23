@@ -1,0 +1,9 @@
+[
+ {
+  "id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.KeyVault/vaults/kv-app05-fixture/providers/Microsoft.Authorization/roleAssignments/r10010000-0000-4000-8000-000000000000",
+  "principalId": "11111111-1111-4111-8111-000000000010",
+  "roleDefinitionName": "Key Vault Secrets User",
+  "scope": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.KeyVault/vaults/kv-app05-fixture",
+  "condition": null
+ }
+]

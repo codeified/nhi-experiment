@@ -1,0 +1,16 @@
+{
+  "_comment": "TEMPLATE for the private mapping file read by the Java parser. Keep the filled file OUTSIDE the repository, beside the HMAC key (register section 3.2). It joins Azure IDs to research IDs; nothing from it is written to results/ except its SHA-256.",
+  "schema": "nhi-lab-mapping-v1",
+  "tenant_id": "<lab tenant ID>",
+  "subscription_id": "<lab subscription ID>",
+  "home_resource_group": "<lab resource group name>",
+  "custom_domains": ["<custom domain of the tenant, if any>"],
+  "identities": [
+    {"research_id": "NHI01", "object_id": "<object ID>", "targets": ["APP06"]},
+    {"research_id": "NHI03", "object_id": "<object ID>", "targets": ["APP04"]}
+  ],
+  "resources": [
+    {"research_id": "APP06", "resource_id": "/subscriptions/<sub>/resourceGroups/<rg>/providers/Microsoft.Sql/servers/<server>/databases/<db>"},
+    {"research_id": "APP04", "resource_id": "non-arm:azure-devops"}
+  ]
+}
