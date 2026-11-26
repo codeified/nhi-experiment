@@ -46,6 +46,13 @@ public record LabCell(V3Signal signal, Provenance provenance, Integer low, Integ
         };
     }
 
+    /** The same cell with extra raw entries (for example the short-window flag). */
+    public LabCell withRaw(Map<String, Object> extra) {
+        Map<String, Object> m = new LinkedHashMap<>(raw);
+        m.putAll(extra);
+        return new LabCell(signal, provenance, low, high, scored, m, sources, evidenceClass, declared, reason);
+    }
+
     // ---- builder ----
     public static Builder of(V3Signal signal) { return new Builder(signal); }
 

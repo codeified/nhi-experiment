@@ -13,7 +13,12 @@ public final class RuleSet {
     public static final String DEFAULT_RESOURCE = "/azure/lab-rules-draft.json";
 
     /** One role-table entry. */
-    public record RoleClass(int capabilityClass, boolean escalation, boolean sensitiveRead) { }
+    /**
+     * One role-table entry. {@code dataRead}: the role reads data-plane content, so it counts as a sensitive read when the
+     * target's declared sensitivity is confidential or regulated (Accepted 2026-11-24, D4.1 part 1). {@code actions}: the
+     * data-plane action classes (read, update, delete) the role allows; null = not listed, so no surplus is claimed from it.
+     */
+    public record RoleClass(int capabilityClass, boolean escalation, boolean sensitiveRead, boolean dataRead, Set<String> actions) { }
 
     private final Map<?, ?> root;
 
@@ -77,8 +82,10 @@ public final class RuleSet {
         Map<?, ?> m = Json.obj(entry, name);
         String cls = Json.str(m, "class");
         if (cls == null || !cls.matches("C[0-4]")) throw new IllegalStateException("Bad class for " + name);
+        Set<String> actions = m.get("actions") == null ? null
+                : Json.list(m.get("actions"), name + ".actions").stream().map(String::valueOf).collect(java.util.stream.Collectors.toUnmodifiableSet());
         return Optional.of(new RoleClass(cls.charAt(1) - '0', Boolean.TRUE.equals(Json.bool(m, "escalation")),
-                Boolean.TRUE.equals(Json.bool(m, "sensitive_read"))));
+                Boolean.TRUE.equals(Json.bool(m, "sensitive_read")), Boolean.TRUE.equals(Json.bool(m, "data_read")), actions));
     }
 
     /** D4.1 score for a capability class; null = not scored. */

@@ -188,6 +188,8 @@ token_for() { # <rid> <auth> <client id> <resource> -> access token on stdout
       fi
       ;;
   esac
+  # On failure, keep only Entra's error code (e.g. AADSTS7000215) for the ledger; never the response itself.
+  printf '%s' "$body" | tr -d '\n' | grep -o 'AADSTS[0-9]*' | head -n 1 > "$TMP/err-$rid" || true
   printf '%s' "$body" | tr -d '\n' | sed -n 's/.*"access_token" *: *"\([^"]*\)".*/\1/p'
 }
 
@@ -198,7 +200,9 @@ for entry in "${LINES[@]}"; do
   res="$(resource_of "$op" "$tgt")" ; url="$(url_of "$op" "$tgt")"
   if [ "$DRY" = 1 ]; then printf 'WOULD %s %s: token for %s%s\n' "$rid" "$op" "$res" "${url:+, then GET $url}"; continue; fi
   status="token-failed"
+  rm -f "$TMP/err-$rid"
   tok="$(token_for "$rid" "$auth" "$cid" "$res" || true)"
+  [ -n "$tok" ] || { [ -s "$TMP/err-$rid" ] && status="token-failed:$(cat "$TMP/err-$rid")"; }
   if [ -n "$tok" ]; then
     if [ "$op" = token ]; then status="token-ok"
     else

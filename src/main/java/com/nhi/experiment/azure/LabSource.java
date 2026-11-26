@@ -13,7 +13,9 @@ public enum LabSource {
     ARM("ARM", null, null),
     DEVOPS("ADO", null, null),
     IDP("IDP", null, null),
-    DECLARED("DES", null, null);
+    DECLARED("DES", null, null),
+    /** The researcher's read-only database catalog check (research IDs only); never removed by a replay. */
+    CATALOG("CAT", null, null);
 
     private final String key;
     private final String logName;

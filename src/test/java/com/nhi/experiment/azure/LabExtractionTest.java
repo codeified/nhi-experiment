@@ -42,8 +42,8 @@ class LabExtractionTest {
 
     @Test void baselineMatchesHandWorkedTable() {
         Map<String, String> expected = new LinkedHashMap<>();
-        expected.put("L01", "D1.1:S=50 D1.2:R* D1.3:S* D2.1:S* D2.2:S* D2.3:S* D3.1:S* D3.2:M D3.3:S* D4.1:R* D4.2:S0 D4.3:R=0-100 D5.1:M D5.2:M D5.3:S0 D6.1:S=75 D6.2:S=75");
-        expected.put("L02", "D1.1:S=25 D1.2:R* D1.3:S* D2.1:M D2.2:S* D2.3:S* D3.1:S* D3.2:S* D3.3:S* D4.1:S=50 D4.2:S0 D4.3:S=50 D5.1:S* D5.2:M D5.3:S0 D6.1:S* D6.2:S*");
+        expected.put("L01", "D1.1:S=50 D1.2:S* D1.3:S* D2.1:S* D2.2:S* D2.3:S* D3.1:S* D3.2:M D3.3:S* D4.1:R* D4.2:S0 D4.3:R=0-100 D5.1:M D5.2:M D5.3:S0 D6.1:S=75 D6.2:S=75");
+        expected.put("L02", "D1.1:S=25 D1.2:S* D1.3:S* D2.1:M D2.2:S* D2.3:S* D3.1:S* D3.2:S* D3.3:S* D4.1:S=50 D4.2:S0 D4.3:S=50 D5.1:S* D5.2:M D5.3:S0 D6.1:S* D6.2:S*");
         expected.put("L03", "D1.1:S* D1.2:S0 D1.3:S* D2.1:S* D2.2:S* D2.3:S* D3.1:S* D3.2:S* D3.3:S* D4.1:S* D4.2:S* D4.3:S=75 D5.1:M D5.2:S0 D5.3:S* D6.1:S=50 D6.2:M");
         expected.put("L04", "D1.1:S0 D1.2:S0 D1.3:S0 D2.1:S* D2.2:S* D2.3:S* D3.1:S* D3.2:M D3.3:M D4.1:S* D4.2:S0 D4.3:S0 D5.1:S* D5.2:S0 D5.3:S0 D6.1:S=25 D6.2:S*");
         expected.put("L05", "D1.1:S0 D1.2:S0 D1.3:S* D2.1:S* D2.2:S* D2.3:S* D3.1:S* D3.2:M D3.3:S* D4.1:S* D4.2:S0 D4.3:M D5.1:R* D5.2:S0 D5.3:S0 D6.1:S=50 D6.2:S*");
@@ -53,7 +53,8 @@ class LabExtractionTest {
         for (LabCard c : cards) assertEquals(expected.get(c.cardId()), compact(c), c.cardId());
         assertEquals(List.of("SPS", "SPC", "FED", "SMI", "UMI", "AGT"), cards.stream().map(LabCard::typeUsed).toList(),
                 "one identity per type; type read from telemetry, AGT from the declared type");
-        assertTrue(cards.stream().allMatch(c -> c.findings().isEmpty()), "declared types agree with telemetry");
+        assertTrue(cards.stream().flatMap(c -> c.findings().stream()).allMatch(f -> f.startsWith("window: ")),
+                "declared types agree with telemetry; the only findings are the shortened-window statements");
     }
 
     @Test void handWorkedRawQuantities() {
@@ -61,7 +62,8 @@ class LabExtractionTest {
         Map<String, Object> d12 = card(cards, "L01").cells().get(V3Signal.D1_2).raw();
         assertEquals(365L, d12.get("max_lifetime_days"), "2026-01-01 to 2027-01-01");
         assertEquals(334L, d12.get("max_age_days_at_T"), "2026-01-01 to cut-off 2026-12-01");
-        assertTrue(String.valueOf(d12.get("rotations_in_window")).startsWith("M"), "7-day audit table does not cover 30 days");
+        assertTrue(String.valueOf(d12.get("rotations_in_window")).startsWith("M"), "credential-change activity list is empty by ruling: rotation history is not observed");
+        assertFalse(card(cards, "L01").cells().get(V3Signal.D1_2).sources().contains(LabSource.AUDIT.key()), "audit log is not read for D1.2");
         assertEquals(2L, card(cards, "L02").cells().get(V3Signal.D2_3).raw().get("days_since_last_success"));
         assertEquals(30, card(cards, "L10").cells().get(V3Signal.D2_3).raw().get("days_since_last_success_at_least"));
         assertEquals(List.of("azure"), card(cards, "L03").cells().get(V3Signal.D3_3).raw().get("ip_classes"), "ASN 8075 is Azure-owned in the draft");

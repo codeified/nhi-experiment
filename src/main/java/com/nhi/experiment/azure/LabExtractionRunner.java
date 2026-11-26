@@ -199,6 +199,7 @@ public final class LabExtractionRunner {
         m.put("window_days", rules.windowDays());
         m.put("export_window_days", snap.exportWindowDays());
         m.put("register_commit", declared.registerCommit());
+        if (declared.catalogDate() != null) m.put("catalog_check_date", declared.catalogDate());
         m.put("mapping_file_sha256", sha256(mappingFile));
         m.put("declared_file_sha256", sha256(declaredFile));
         m.put("export_files_sha256", snap.fileHashes());

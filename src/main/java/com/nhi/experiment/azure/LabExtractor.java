@@ -16,6 +16,8 @@ import java.util.stream.Collectors;
  */
 public final class LabExtractor {
 
+    private static final String DB_LABEL = "declared (database grant not observed)";
+    private static final String CAT_LABEL = "observed (researcher catalog query)";
     private static final Set<String> MULTI_TENANT = Set.of("azureadmultipleorgs", "azureadandpersonalmicrosoftaccount", "personalmicrosoftaccount");
     private static final Set<String> CROSSING = Set.of("subscription", "other-subscription", "management-group", "other-resource-group", "other-rg-resource");
     private static final Set<String> BROADER = Set.of("resource-group", "subscription", "management-group", "other-subscription", "other-resource-group");
@@ -62,24 +64,46 @@ public final class LabExtractor {
         boolean declaredAvail() { return avail(LabSource.DECLARED) && decl.isPresent(); }
         boolean inWindow(Instant x) { return x != null && x.isAfter(lower) && !x.isAfter(upper); }
 
-        /** Register 2.1 coverage test (Q93): retention >= W, earliest record within slack of T-W, latest within slack of T. */
-        boolean covered(LabSource s) {
-            if (!avail(s) || !s.isLog()) return false;
+        /**
+         * Observation window of one log table (Accepted 2026-11-25, window shorter than configured). The window starts at
+         * the table's earliest record when that is later than T - W (and no earlier than T - retention); the shortened
+         * window is stated on the card. A table with no rows, an unknown retention, or no record near T has no window.
+         */
+        record Win(boolean ok, Instant start, boolean shortened, long days, String note) {
+            static Win none(String note) { return new Win(false, null, false, 0, note); }
+        }
+
+        Win window(LabSource s) {
+            if (!avail(s) || !s.isLog()) return Win.none(s.key() + " not available");
             Optional<ExportSnapshot.Coverage> c = snap.coverage(s);
-            if (c.isEmpty()) return false;
+            if (c.isEmpty()) return Win.none(s.key() + " coverage not recorded");
             ExportSnapshot.Coverage cov = c.get();
             Duration slack = Duration.ofDays(rules.coverageSlackDays());
-            if (cov.retentionDays() == null || cov.retentionDays() < w) return false;
-            if (cov.rows() <= 0 || cov.earliest() == null || cov.latest() == null) return false;
-            if (cov.earliest().isAfter(lower.plus(slack))) return false;
+            if (cov.retentionDays() == null) return Win.none(s.key() + " retention unknown");
+            if (cov.rows() <= 0 || cov.earliest() == null || cov.latest() == null) return Win.none(s.key() + " has no records");
             Instant latest = cov.latest().isAfter(upper) ? upper : cov.latest();
-            return !latest.isBefore(t.minus(slack));
+            if (latest.isBefore(t.minus(slack))) return Win.none(s.key() + " has no record near the cut-off (ingestion stopped)");
+            Instant start = lower;
+            if (cov.earliest().isAfter(start)) start = cov.earliest();
+            Instant retained = t.minus(Duration.ofDays(cov.retentionDays()));
+            if (retained.isAfter(start)) start = retained;
+            if (!start.isBefore(t)) return Win.none(s.key() + " window is empty");
+            boolean shortened = start.isAfter(lower.plus(slack));
+            long days = shortened ? Duration.between(start, t).toDays() : w;
+            return new Win(true, start, shortened, days, shortened
+                    ? s.key() + " window shortened to " + days + " days (of " + w + "); earliest record "
+                      + Duration.between(cov.earliest(), t).toDays() + " days before T, retention " + cov.retentionDays() + " days"
+                    : s.key() + " covered " + w + " days");
         }
+
+        boolean covered(LabSource s) { return window(s).ok(); }
+        boolean shortWindow(LabSource s) { Win x = window(s); return x.ok() && x.shortened(); }
 
         String coverageNote(LabSource s) {
             if (!snap.present(s)) return s.key() + " absent from export";
             if (replay.excludes(s)) return s.key() + " excluded (" + replay.id() + ")";
-            return covered(s) ? s.key() + " covered " + w + " days" : s.key() + " does not cover the " + w + "-day window";
+            Win x = window(s);
+            return x.note();
         }
 
         void resolveKind() {
@@ -171,8 +195,33 @@ public final class LabExtractor {
             cells.put(V3Signal.D5_3, d53());
             cells.put(V3Signal.D6_1, d61());
             cells.put(V3Signal.D6_2, d62());
+            stateShortWindows(cells);
             return new LabCard(LabCard.cardIdOf(rid), rid, decl.map(DeclaredInputs.Identity::type).orElse(null), kind, type,
                     kindSource, cells, findings);
+        }
+
+        /**
+         * Accepted 2026-11-25: the shortened window is stated on the card. Every cell that reads a shortened table records the
+         * window in days; D3 cells (and D2.3, in its own rule) from a shortened window are flagged short-window.
+         */
+        void stateShortWindows(EnumMap<V3Signal, LabCell> cells) {
+            Set<V3Signal> d3 = EnumSet.of(V3Signal.D3_1, V3Signal.D3_2, V3Signal.D3_3);
+            Set<LabSource> stated = new TreeSet<>();
+            for (V3Signal sig : new ArrayList<>(cells.keySet())) {
+                LabCell c = cells.get(sig);
+                Map<String, Object> days = new TreeMap<>();
+                for (LabSource s : LabSource.values()) {
+                    if (!s.isLog() || !c.sources().contains(s.key())) continue;
+                    Win x = window(s);
+                    if (x.ok() && x.shortened()) { days.put(s.key(), x.days()); stated.add(s); }
+                }
+                if (days.isEmpty()) continue;
+                Map<String, Object> extra = new LinkedHashMap<>();
+                extra.put("window_days_by_shortened_source", days);
+                if (d3.contains(sig)) extra.put("short_window", true);
+                cells.put(sig, c.withRaw(extra));
+            }
+            for (LabSource s : stated) findings.add("window: " + window(s).note() + "; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)");
         }
 
         // ---- D1 credential security ----
@@ -227,6 +276,12 @@ public final class LabExtractor {
             b.raw("active_credentials", act.size()).raw("max_lifetime_days", maxLife < 0 ? null : maxLife)
              .raw("max_age_days_at_T", maxAge < 0 ? null : maxAge)
              .raw("never_expires", act.stream().anyMatch(c -> c.end() == null));
+            // Accepted 2026-11-25: the credential-change activity list stays empty, so the audit log is not read for rotations.
+            // D1.2 comes from the credential start and end dates in the directory configuration only.
+            if (rules.credentialChangeActivities().isEmpty()) {
+                b.raw("rotations_in_window", "M: rotation history not observed (credential-change activity list is empty by ruling)");
+                return b.rawSupported("lifetime and age from directory config (credential dates only); rotation history not observed; not scored (Q121)");
+            }
             boolean auditOk = covered(LabSource.AUDIT);
             if (auditOk) {
                 long rotations = snap.audit().stream().filter(a -> a.rid().equals(rid) && inWindow(a.time()))
@@ -336,14 +391,28 @@ public final class LabExtractor {
             LabSource src = signInSource();
             if (src == null) return b.missing("identity type not established");
             b.source(src);
+            Win win = window(src);
             Optional<Instant> last = signIns(true).stream().map(ExportSnapshot.SignIn::time).max(Comparator.naturalOrder());
-            if (last.isPresent())
+            if (last.isPresent()) {
+                if (win.shortened()) b.raw("short_window", true).raw("window_days", win.days());
                 return b.raw("days_since_last_success", Duration.between(last.get(), t).toDays())
                         .rawSupported("last successful sign-in in the window; Report 5 bands not ruled for the lab (Q121)");
-            if (covered(src))
+            }
+            if (!win.ok()) return b.missing(coverageNote(src));
+            if (!win.shortened())
                 return b.raw("days_since_last_success_at_least", w)
                         .rawRange("no successful sign-in in a covered " + w + "-day window: dormant at least " + w + " days; floor not scored");
-            return b.missing(coverageNote(src));
+            // Accepted 2026-11-25 (window shorter than configured; NHI07 expected cadence): the score is limited to what the
+            // shortened window supports under Report 5 Appendix A8's D2.3 table. Fewer than 30 days supports at most 25
+            // (1-29 days since last activity), and only when the inactivity is abnormal relative to the expected cadence.
+            b.raw("days_since_last_success_at_least", win.days()).raw("short_window", true).raw("window_days", win.days());
+            if (win.days() < 1) return b.rawRange("no use in a window shorter than one day: the D2.3 table needs at least 1 day; not scored");
+            boolean regular = declaredAvail() && "regular".equals(decl.get().expectedCadence());
+            if (!regular)
+                return b.rawRange("no use in a " + win.days() + "-day window; expected cadence not declared, so abnormal inactivity cannot be judged; not scored");
+            return b.source(LabSource.DECLARED).declared().evidence("generated traffic + declared cadence")
+                    .raw("expected_cadence", "regular")
+                    .supported(25, "no use in a " + win.days() + "-day window (short-window), abnormal for a regular cadence: at most 25 under the D2.3 table");
         }
 
         // ---- D3 behaviour ----
@@ -425,7 +494,23 @@ public final class LabExtractor {
         // ---- D4 capability and privilege gap ----
 
         record Grants(int highest, boolean escalation, boolean sensitiveRead, boolean broaderAtHighest,
-                      List<String> missingParts, List<Map<String, Object>> list, List<ExportSnapshot.Grant> armGrants) { }
+                      List<String> missingParts, List<Map<String, Object>> list, List<ExportSnapshot.Grant> armGrants,
+                      boolean usedDeclaredSensitivity, Set<String> actionsAtHighest, boolean actionsKnown, List<String> rolesForReview,
+                      boolean usedDbStandIn, boolean usedCatalog) { }
+
+        boolean same(DeclaredInputs.DbGrant a, DeclaredInputs.DbGrant b) {
+            return a.capabilityClass() == b.capabilityClass() && a.sensitiveRead() == b.sensitiveRead()
+                    && new TreeSet<>(a.actions() == null ? List.of() : a.actions()).equals(new TreeSet<>(b.actions() == null ? List.of() : b.actions()));
+        }
+
+        /** Declared sensitivity that makes a data read a sensitive read ("confidential" counts, Accepted 2026-11-24). */
+        boolean declaredSensitive() {
+            if (!declaredAvail()) return false;
+            String c = decl.get().dataSensitivity();
+            if (c == null) return false;
+            String l = c.toLowerCase(Locale.ROOT);
+            return l.contains("confidential") || l.contains("regulated") || l.contains("highly sensitive");
+        }
 
         Grants grants() {
             if (!avail(LabSource.ARM)) return null;
@@ -436,14 +521,16 @@ public final class LabExtractor {
             boolean sqlTarget = id.targets().stream().map(x -> mapping.resourceOf(x).orElse(""))
                     .anyMatch(r -> r.contains("/providers/microsoft.sql/"));
             if (sqlTarget) missing.add("SQL in-database roles (metadata query not run)");
-            int highest = -1; boolean esc = false, sens = false;
+            int highest = -1; boolean esc = false, sens = false, usedDecl = false;
+            List<String> review = new ArrayList<>();
             List<Map<String, Object>> list = new ArrayList<>();
             List<ExportSnapshot.Grant> mine = snap.grants().stream().filter(g -> g.rid().equals(rid))
                     .filter(g -> g.table().equals("role_classes") || dir).toList();
             for (ExportSnapshot.Grant g : mine) {
                 Optional<RuleSet.RoleClass> rc = g.name() == null ? Optional.empty() : rules.roleClass(g.table(), g.name());
                 Map<String, Object> e = new LinkedHashMap<>();
-                e.put("role", rc.isPresent() ? g.name() : g.name() == null ? "(no name)" : pz.label(Pseudonymiser.Field.ROLE, g.name()));
+                String label = g.name() == null ? "(no name)" : pz.label(Pseudonymiser.Field.ROLE, g.name());
+                e.put("role", rc.isPresent() ? g.name() : label);
                 e.put("class", rc.map(r -> "C" + r.capabilityClass()).orElse("unclassified"));
                 e.put("scope", g.scopeKind());
                 if (g.scopeTarget() != null) e.put("target", g.scopeTarget());
@@ -451,8 +538,13 @@ public final class LabExtractor {
                     highest = Math.max(highest, rc.get().capabilityClass());
                     esc |= rc.get().escalation();
                     sens |= rc.get().sensitiveRead();
+                    boolean primary = decl.isPresent() && g.scopeTarget() != null && g.scopeTarget().equals(decl.get().primaryTarget());
+                    if (rc.get().dataRead() && primary && declaredSensitive()) { sens = true; usedDecl = true; e.put("sensitive_by_declared_category", true); }
                     if (rc.get().escalation()) e.put("escalation", true);
-                } else if (!missing.contains("unclassified roles (class is a floor)")) missing.add("unclassified roles (class is a floor)");
+                } else {
+                    if (!missing.contains("unclassified roles (class is a floor)")) missing.add("unclassified roles (class is a floor)");
+                    review.add(label + " at " + g.scopeKind() + (g.scopeTarget() != null ? " " + g.scopeTarget() : ""));
+                }
                 list.add(e);
             }
             list.sort(Comparator.comparing(m -> Json.compact(m)));
@@ -460,8 +552,48 @@ public final class LabExtractor {
             boolean broader = mine.stream().filter(g -> g.name() != null)
                     .filter(g -> rules.roleClass(g.table(), g.name()).map(r -> r.capabilityClass() == h).orElse(false))
                     .anyMatch(g -> BROADER.contains(g.scopeKind()));
+            Set<String> acts = new TreeSet<>();
+            boolean actsKnown = true;
+            for (ExportSnapshot.Grant g : mine) {
+                if (g.name() == null) continue;
+                Optional<RuleSet.RoleClass> rc = rules.roleClass(g.table(), g.name());
+                if (rc.isEmpty() || rc.get().capabilityClass() != h) continue;
+                if (rc.get().actions() == null) actsKnown = false; else acts.addAll(rc.get().actions());
+            }
+            if (!review.isEmpty())
+                findings.add("ROLE-REVIEW: role(s) not in the role-to-class table, flagged for the researcher's review; D4.1 is a floor from the listed roles until reviewed: "
+                        + String.join("; ", review));
+            // Accepted 2026-11-25 (Q131, option C): in-database roles are not exported, so the declared database grant stands in,
+            // labelled "declared (database grant not observed)". Without declared inputs (telemetry-only view) the part stays
+            // missing and the cell keeps the existing floor rule (a range from the roles that were observed).
+            boolean dbStandIn = false, catalogUsed = false;
+            Optional<DeclaredInputs.DbGrant> cat = declared.catalogOf(rid);
+            boolean sqlPartOpen = missing.contains("SQL in-database roles (metadata query not run)");
+            Optional<DeclaredInputs.DbGrant> standIn = declaredAvail() ? Optional.ofNullable(decl.get().databaseGrant()) : Optional.empty();
+            // Priority (Accepted 2026-11-25): the researcher's catalog check, kept in every view; else the declared stand-in.
+            Optional<DeclaredInputs.DbGrant> dgOpt = sqlTarget && sqlPartOpen ? (cat.isPresent() ? cat : standIn) : Optional.empty();
+            if (dgOpt.isPresent()) {
+                DeclaredInputs.DbGrant dg = dgOpt.get();
+                catalogUsed = cat.isPresent();
+                dbStandIn = !catalogUsed;
+                missing.remove("SQL in-database roles (metadata query not run)");
+                Map<String, Object> e = new LinkedHashMap<>();
+                e.put("role", catalogUsed ? "database grant from the researcher's catalog check" : "declared database grant (not observed)");
+                e.put("class", "C" + dg.capabilityClass());
+                list.add(e);
+                if (dg.capabilityClass() > highest) { highest = dg.capabilityClass(); acts.clear(); actsKnown = true; }
+                if (dg.capabilityClass() == highest) {
+                    if (dg.actions() == null) actsKnown = false; else acts.addAll(dg.actions());
+                }
+                sens |= dg.sensitiveRead();
+                if (catalogUsed && standIn.isPresent() && !same(standIn.get(), dg))
+                    findings.add("DECLARED-VS-OBSERVED: the catalog check differs from the register's declared database grant (declared C"
+                            + standIn.get().capabilityClass() + ", sensitive read " + standIn.get().sensitiveRead() + ", actions " + standIn.get().actions()
+                            + "; observed C" + dg.capabilityClass() + ", sensitive read " + dg.sensitiveRead() + ", actions " + dg.actions()
+                            + "); the observed grant is used, not corrected");
+            }
             List<ExportSnapshot.Grant> arm = mine.stream().filter(g -> g.table().equals("role_classes")).toList();
-            return new Grants(highest, esc, sens, broader, missing, list, arm);
+            return new Grants(highest, esc, sens, broader, missing, list, arm, usedDecl, acts, actsKnown, List.copyOf(review), dbStandIn, catalogUsed);
         }
 
         LabCell d41(Grants g) {
@@ -472,6 +604,13 @@ public final class LabExtractor {
             b.raw("grants", g.list()).raw("highest_class", g.highest() < 0 ? "none" : "C" + g.highest())
              .raw("escalation_capable", g.escalation()).raw("sensitive_read", g.sensitiveRead());
             if (!g.missingParts().isEmpty()) b.raw("parts_not_read", g.missingParts());
+            if (!g.rolesForReview().isEmpty()) b.raw("roles_for_researcher_review", g.rolesForReview());
+            if (g.usedDbStandIn()) b.source(LabSource.DECLARED).declared().evidence(DB_LABEL);
+            if (g.usedCatalog()) {
+                b.source(LabSource.CATALOG).evidence(CAT_LABEL);
+                if (declared.catalogOffsetHours(rid) != null) b.raw("catalog_check_offset_hours_before_cutoff", declared.catalogOffsetHours(rid));
+            }
+            if (g.usedDeclaredSensitivity()) b.source(LabSource.DECLARED).declared().raw("data_sensitivity_declared", decl.get().dataSensitivity());
             Integer score = null;
             if (g.highest() >= 0) {
                 score = rules.d41Score(g.highest());
@@ -518,6 +657,8 @@ public final class LabExtractor {
             if (decl.isEmpty()) return b.missing("identity not in the declared inputs");
             DeclaredInputs.Identity d = decl.get();
             b.source(LabSource.DECLARED);
+            if (g != null && g.usedDbStandIn()) b.evidence(DB_LABEL);
+            if (g != null && g.usedCatalog()) b.source(LabSource.CATALOG).evidence(CAT_LABEL);
             if (!d.needStated()) return b.missing("need not stated in the register (Q89 open: the arm rule is not applied to lab cards)");
             if (g == null) return b.missing("granted access unknown: ARM config not read");
             b.source(LabSource.ARM);
@@ -526,6 +667,8 @@ public final class LabExtractor {
              .raw("escalation_granted", g.escalation()).raw("escalation_needed", d.needsEscalation())
              .raw("broader_scope_at_granted_class", g.broaderAtHighest()).raw("sensitive_read_granted", g.sensitiveRead());
             if (!g.missingParts().isEmpty()) b.raw("parts_not_read", g.missingParts());
+            boolean actionSurplus = d.neededActions() != null && g.actionsKnown() && !d.neededActions().containsAll(g.actionsAtHighest());
+            if (d.neededActions() != null) b.raw("needed_actions", d.neededActions()).raw("granted_actions_at_highest_class", g.actionsKnown() ? g.actionsAtHighest() : "not listed in the role table");
             Integer score; String why;
             if (g.escalation() && d.needsEscalation() == null) { score = null; why = "escalation need not declared"; }
             else if (g.escalation() && !d.needsEscalation()) { score = 100; why = "escalation-capable surplus"; }
@@ -535,7 +678,10 @@ public final class LabExtractor {
             else if (gr == rq + 1) { score = 50; why = "one class above requirement"; }
             else if (gr >= rq + 2) { score = null; why = "two or more classes above, not administrative: not covered by the table (Q90)"; }
             else if (g.sensitiveRead() && Boolean.FALSE.equals(d.needsSensitiveRead())) { score = 50; why = "sensitive read beyond need"; }
-            else if (gr == rq && g.broaderAtHighest()) { score = 25; why = "surplus within the required class (broader scope)"; }
+            else if (gr == rq && (g.broaderAtHighest() || actionSurplus)) {
+                score = 25;
+                why = "surplus within the required class (" + (g.broaderAtHighest() ? "broader scope" : "actions beyond the declared need") + ")";
+            }
             else { score = 0; why = "no verified gap"; }
             String note = "SPEC_v3 D4.3 table, checked in order 100, 75, 50, 25, 0: " + why
                     + "; NA rule not applied (workload association is not scored)";

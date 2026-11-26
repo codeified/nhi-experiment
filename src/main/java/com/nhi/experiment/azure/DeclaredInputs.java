@@ -15,10 +15,17 @@ public final class DeclaredInputs {
 
     public record Identity(String type, String primaryTarget, String workload, Integer requiredClass,
                            boolean needStated, Boolean needsEscalation, Boolean needsSensitiveRead,
-                           String criticalityTier, Integer criticalityNumber, String dataSensitivity) { }
+                           String criticalityTier, Integer criticalityNumber, String dataSensitivity,
+                           String expectedCadence, List<String> neededActions, DbGrant databaseGrant) { }
+
+    /** Declared database grant (register "granted access"), a stand-in because in-database roles are not in the export (Q131, option C). */
+    public record DbGrant(int capabilityClass, boolean sensitiveRead, List<String> actions) { }
 
     private final String registerCommit;
     private final Map<String, Identity> byResearchId;
+    private final Map<String, DbGrant> catalog = new LinkedHashMap<>();
+    private final Map<String, Long> catalogOffsetHours = new LinkedHashMap<>();
+    private String catalogDate;
 
     public DeclaredInputs(String registerCommit, Map<String, Identity> byResearchId) {
         this.registerCommit = registerCommit;
@@ -40,10 +47,46 @@ public final class DeclaredInputs {
                 throw new IllegalStateException(k + ": required_class must be C0-C4 or \"Not stated\"");
             m.put(String.valueOf(k), new Identity(type, Json.str(e, "primary_target"), Json.str(e, "workload"), cls, stated,
                     Json.bool(e, "needs_escalation"), Json.bool(e, "needs_sensitive_read"),
-                    Json.str(e, "criticality_tier"), Json.integer(e, "criticality_number"), Json.str(e, "data_sensitivity")));
+                    Json.str(e, "criticality_tier"), Json.integer(e, "criticality_number"), Json.str(e, "data_sensitivity"),
+                    Json.str(e, "expected_cadence"), actions(e.get("needed_actions"), String.valueOf(k)), dbGrant(e.get("database_grant"), String.valueOf(k))));
         });
-        return new DeclaredInputs(Json.str(root, "register_commit"), m);
+        DeclaredInputs di = new DeclaredInputs(Json.str(root, "register_commit"), m);
+        // Optional catalog check (researcher's read-only database catalog queries; research IDs only; amends Q131, Accepted 2026-11-25).
+        if (root.get("catalog_check") != null) {
+            Map<?, ?> cc = Json.obj(root.get("catalog_check"), "catalog_check");
+            di.catalogDate = Json.str(cc, "date");
+            Json.obj(cc.get("identities"), "catalog_check.identities").forEach((k, v) -> {
+                Map<?, ?> e = Json.obj(v, String.valueOf(k));
+                di.catalog.put(String.valueOf(k), dbGrant(e, String.valueOf(k)));
+                Integer off = Json.integer(e, "offset_hours_before_cutoff");
+                if (off != null) di.catalogOffsetHours.put(String.valueOf(k), off.longValue());
+            });
+        }
+        return di;
     }
+
+    private static final Set<String> ACTIONS = Set.of("read", "update", "delete");
+
+    /** Optional list of data-plane action classes the declared need covers; null if not declared. */
+    private static List<String> actions(Object o, String id) {
+        if (o == null) return null;
+        List<String> l = Json.list(o, id + ".needed_actions").stream().map(String::valueOf).toList();
+        for (String a : l) if (!ACTIONS.contains(a)) throw new IllegalStateException(id + ": needed_actions must be from " + ACTIONS);
+        return l;
+    }
+
+    private static DbGrant dbGrant(Object o, String id) {
+        if (o == null) return null;
+        Map<?, ?> m = Json.obj(o, id + ".database_grant");
+        String c = Json.str(m, "class");
+        if (c == null || !c.matches("C[0-4]")) throw new IllegalStateException(id + ": database_grant.class must be C0-C4");
+        return new DbGrant(c.charAt(1) - '0', Boolean.TRUE.equals(Json.bool(m, "sensitive_read")), actions(m.get("actions"), id + ".database_grant"));
+    }
+
+    /** The catalog check for an identity (not removed in the telemetry-only view). */
+    public Optional<DbGrant> catalogOf(String researchId) { return Optional.ofNullable(catalog.get(researchId)); }
+    public Long catalogOffsetHours(String researchId) { return catalogOffsetHours.get(researchId); }
+    public String catalogDate() { return catalogDate; }
 
     public String registerCommit() { return registerCommit; }
     public Optional<Identity> of(String researchId) { return Optional.ofNullable(byResearchId.get(researchId)); }

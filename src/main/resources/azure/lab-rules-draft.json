@@ -25,13 +25,8 @@
   "credential_mechanism_scores": {"managed": 0, "certificate": 25, "secret": 50, "federated": null},
   "_credential_mechanism_scores": "Register E-D1.1 convention (MI 0, certificate 25, secret 50), consistent with the Report 5 D1.1 anchors at 0/25/50 (Q114). Federated is left unscored: the protocol says 25, the Report 5 0 anchor ('platform-native identity structures and ephemeral tokens; no static credential secret') may also fit. Needs a ruling.",
 
-  "credential_change_activities": [
-    "Update application – Certificates and secrets management",
-    "Update application - Certificates and secrets management",
-    "Add service principal credentials",
-    "Remove service principal credentials"
-  ],
-  "_credential_change_activities": "UNCONFIRMED activity names (register E-D1.2); the run manifest lists every activity name observed so the frozen rule can name them.",
+  "credential_change_activities": [],
+  "_credential_change_activities": "EMPTY by researcher ruling (Accepted 2026-11-25, credential-change audit events, option B): D1.2 is read from credential start and end dates in the directory configuration only; audit-log rotation events are not read. Disclosed as a limit (rotation history not observed).",
 
   "interactive_user_agent_substrings": [],
   "_interactive_user_agent_substrings": "Empty in the draft: the register says the list is frozen before T. Distinct user agents are reported as a count either way.",
@@ -61,14 +56,14 @@
     "Reader": {"class": "C1"},
     "Monitoring Reader": {"class": "C1"},
     "Log Analytics Reader": {"class": "C1"},
-    "Storage Blob Data Reader": {"class": "C1"},
-    "Storage Blob Data Contributor": {"class": "C2"},
-    "Storage Blob Data Owner": {"class": "C2"},
+    "Storage Blob Data Reader": {"class": "C1", "data_read": true, "actions": ["read"]},
+    "Storage Blob Data Contributor": {"class": "C2", "data_read": true, "actions": ["read", "update", "delete"]},
+    "Storage Blob Data Owner": {"class": "C2", "data_read": true, "actions": ["read", "update", "delete"]},
     "Key Vault Reader": {"class": "C1"},
-    "Key Vault Secrets User": {"class": "C1", "sensitive_read": true},
-    "Key Vault Secrets Officer": {"class": "C2", "sensitive_read": true},
+    "Key Vault Secrets User": {"class": "C1", "sensitive_read": true, "actions": ["read"]},
+    "Key Vault Secrets Officer": {"class": "C2", "sensitive_read": true, "actions": ["read", "update", "delete"]},
     "Key Vault Crypto User": {"class": "C1"},
-    "Key Vault Administrator": {"class": "C2", "sensitive_read": true}
+    "Key Vault Administrator": {"class": "C2", "sensitive_read": true, "actions": ["read", "update", "delete"]}
   },
   "graph_app_role_classes": {
     "RoleManagement.ReadWrite.Directory": {"class": "C4", "escalation": true},
@@ -88,7 +83,7 @@
     "Cloud Application Administrator": {"class": "C3", "escalation": true},
     "Directory Readers": {"class": "C1"}
   },
-  "_role_classes": "Draft built-in role to capability-class tables (SPEC_v3 D4.3 classes C0-C4). escalation = can grant roles, consent, bindings or mint credentials. Roles not listed are reported as unclassified, and the class is then only a floor.",
+  "_role_classes": "Draft built-in role to capability-class tables (SPEC_v3 D4.3 classes C0-C4). escalation = can grant roles, consent, bindings or mint credentials. Roles not listed are reported as unclassified, flagged for the researcher's review, and the class is then only a floor. Aligned 2026-11-25 (Accepted, role-to-class table) so that the five built roles reproduce the permission-depth and least-privilege-gap rulings of 2026-11-24: data_read = reads data-plane content (counts as a sensitive read when the target's declared sensitivity is confidential or regulated); sensitive_read = reads secret values (always sensitive); actions = data-plane action classes read/update/delete the role allows, compared with the declared need to find surplus within the required class (SPEC_v3 D4.3, 25). SQL in-database roles are not in the export (Q131).",
 
   "d41_scores": {"C2": 50},
   "d41_sensitive_read_score": 50,

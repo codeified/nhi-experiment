@@ -69,6 +69,25 @@ or owner records), the difference is reported as a declared-versus-observed find
 no native owner field for a managed identity (protocol section 4: tags or RBAC only), so NHI06's owner can only be
 seen if it is recorded as a tag or similar; otherwise telemetry shows it as missing.
 
+## Target criticality (researcher declared 2026-11-25, before the export)
+Declared tier under Report 5 Appendix A8's D6.1 table. Report 4's illustrative values are kept for reference only; they
+are not scores (Report 5).
+| Target | Declared tier | D6.1 | Report 4 value (reference only) |
+|---|---|---|---|
+| APP06 critical production database | Tier 1 | 75 | 95 |
+| APP05 secrets vault | Tier 1 | 75 | 95 |
+| APP03 enterprise data lake | Tier 1 | 75 | 80 |
+| APP02 confidential business data | Tier 2 | 50 | 60 |
+
+## Asset consequence (researcher declared 2026-11-25, before the export)
+Declared under Report 5 Appendix A8's D6.2 table (SPEC_v3 revision at 75).
+| Target | D6.2 | Reason |
+|---|---|---|
+| APP06 critical production database | 75 | Regulated payment data |
+| APP05 secrets vault | 50 | Loss stops every service that reads its secrets |
+| APP03 enterprise data lake | 50 | Loss is a sustained outage of the workflows that rely on it |
+| APP02 confidential business data | 50 | Loss is an outage of that business service |
+
 ## Status
 All register rows filled 2026-11-22. Next: the researcher reviews this file; then it is committed before any
 generated traffic or export (protocol step order).

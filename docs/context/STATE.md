@@ -200,6 +200,38 @@ its own sections._
   Critic items 2-5 applied (T4b 0-anchor clause; S19 D1.1 and S23 D4.1 added to the second-coding named cells;
   disclosure wording; single reason for restoration/duration; S26 quote). Report 5 protocol figures and register
   row 1.25 updated; Q113 answered. No data, Java or decision changed.
+- **Update 2026-11-14 (blind second-coder pack):** `docs/research/second-coder-pack.md` written (PROPOSED; details
+  rule file section 7.2 / P-066). Part B (researcher only, do not send): blinding departures from rule v2, the
+  pre-stated comparison against the v2 Arm 1 coding (`scenarios_v3_signals_v2.json`, SHA-256 `cdf2f008...1e33`):
+  primary = cell disagreement rate over 493 non-mechanical cells (classes A / S+S0 / M+R / NA), kappa overall, per
+  dimension and per signal, card gap status, named cells, cluster bootstrap by card (B 10,000, seed 20261114), leak
+  check, pre-send checklist. Part A (coder packet): plain-language rule and steps with invented examples, 17-item
+  definitions sheet (SPEC_v3 anchors only), CSV return spec, 30 blank sheets with verbatim card text (script-checked).
+  No current codes, labels, outputs or model names in Part A. No data, Java, result or decision changed.
+- **Update 2026-11-14 (paper methods draft; writing only):** filled `docs/research/paper-methods-draft.md` (sections
+  1-9: design, cards and coding rule v2 with recode disclosure, six models and shared rules, experiments, anchored expert
+  review, implementation and reproducibility, proposed Azure lab, deviations, limitations). No result numbers; input
+  counts and design facts only; pending rules marked "(status pending)". Working notes list 14 document disagreements
+  (for example a stale register on the recode and commits, 71% vs 68% assumed normal, B 2,000 vs 10,000) and 11 items
+  for the researcher. No data, Java, result, decision or question file changed; no model run; no output read.
+- **Update 2026-11-14 (paper results and discussion draft; writing only):** wrote
+  `docs/research/paper-results-discussion-draft.md`. Sections 10.1-10.9 and 11.1-11.2 use the new model names
+  (v1 = weighted scorecard, v2 = Report 5 model, v3; name-map footnote). Content: Report 5 table, Arm 1, with
+  point-baseline lines first; v3 per-signal findings; direction of failure; under/over; MSE; flags vs decisions;
+  expert agreement (three measures, anchored); model evolution; recode before/after; implications [opinion];
+  limitations. Point-baseline split recomputed from `report5_rows.csv` and matches the main session and critic.
+  New facts from recounts: all 12 v3 Arm 2 assumed-normal-to-missing decision changes are on S29; v3's up-moves sit on
+  S01 and S29. Everything is labelled exploratory. No data, Java, result, decision or question changed; no model run.
+- **Update 2026-11-24 (paper drafts merged; writing only):** wrote `docs/research/paper-draft.md`: abstract,
+  introduction, methods, results, discussion, limits, conclusion, and Appendix A "Assumptions and coding rules" (status
+  copied from DECISIONS.md: Accepted / Proposed / no decision entry; nothing upgraded). Arm 2 primary throughout (researcher
+  choice 2026-11-15), Arm 1 as side check; six models plus v2 as reference, in a fixed order; MSE kept as a core outcome
+  with the critic's 2026-11-15 framing (floor holds whatever the other inputs are; decision kept 11 of 12; exact split 3
+  vs 14-15). Every number re-traced to `results/` or `experiment-results/nhi5-java-run/` with read-only scripts (scratch
+  area, outside the repository); the Python reference was used read-only for the 11-of-12 check. "Exploratory study"
+  replaces "pilot"; no expert "not enough information" rule or result recorded; participants named Expert A and Expert
+  B only; Azure lab described as method only, research IDs only. The two source drafts are left unchanged. No data,
+  Java, spec, result, decision or question changed; no model run.
 
 ## Model (owner: research-modeler)
 - **Version:** v3, card-aligned (Report 6). Contract: `docs/nhi-v3-reference/SPEC_v3.md`.
@@ -292,6 +324,13 @@ its own sections._
   arm; 33 change a value bound (25 raise, 8 lower). Capability-rule precondition: S04 only. Outputs not computed.
 - **Update 2026-11-14 (Q113):** no model change. S23 D4.1 input becomes S:50 (was R [50, 100] in the list); R 4,
   S 100, evidenced 112 per arm; bound counts and capability-rule precondition (S04 only) unchanged.
+- **Update 2026-11-14 (anchor text, Proposed P-070, in the handoff):** no model, spec, data or default changed. Proposed
+  0/25/50/75/100 wording for 16 signals (all except D4.3; the missing levels of D4.1 and D6.2), each level sourced
+  (STD) or marked data-derived or opinion, plus a telemetry form for the lab. This is new text, not Report 6's (Q114),
+  adopted after results if at all, and not tuned. Checked against the recoded inputs (v2 file): 3 definite conflicts
+  (S08, S17, S18 D4.1 under the class-table option; S08 only under the data option), 8 possible conflicts, 1 fragile
+  (S10 D2.1). Report only; no recode; no output computed. File: `docs/research/anchor-text-proposal.md`; Q114-Q121.
+- **Update 2026-11-14 (anchor text reconciled with Report 5; P-070 revised):** no model, spec, data or default changed. The researcher's Report 5 Appendix A8 score tables, with the SPEC_v3 revisions, cover 84 of 85 level cells of the 17 signals (only credential mechanism at 100 has no anchor); the D5.2 gap in SPEC_v3 is closed by Report 5. The earlier proposed wording is withdrawn except gap text (G1-G10, new, after results). Re-check of the v2 inputs: 1 conflict group (S08 50 vs S14, S20 75 on permission depth over a tier not shown critical), 1 plain-reading conflict (S17 permission depth at 100), 8 possible, 4 precedent-based groups. No recode; no output computed. Q114-Q121 revised, Q122-Q124 added, Q117 and the S21 part of Q119 proposed for closure, Q77 recommendation revised. File: `docs/research/anchor-text-proposal.md`.
 - Rules R1–R15 and limitations L1–L18 are in the Report 6 register (summarized in the spec).
 
 ## Implementation (owner: java-implementer)
@@ -413,6 +452,23 @@ its own sections._
     `docs/context/handoffs/2026-11-14-java-implementer-pattern-tables-and-graphs.md`.
 - **Update 2026-11-14 (local web UI, tooling only, no model change):** new package `com.nhi.experiment.ui` plus `run-ui.sh` (http://127.0.0.1:8770/, loopback only). It calls the unchanged `CoverageCompletionRunner` and `ThreeModelRunner` (swap runs 1 to 3) and records every UI run under `results/<date>-ui-<id>/` with a run.json. **300 tests pass** (278 + 22 new). These include: a UI run is byte-identical to the CLI `main` entry points and to the recorded coverage and swap folders; graph data a to e ported to Java is byte-identical to the pattern-tables `graph_data/`. No UI run is saved yet; nothing committed. Handoff: `docs/context/handoffs/2026-11-14-java-implementer-web-ui.md`.
 - **Update 2026-11-14 (package restructure into layers; moves and renames only, no logic change):** packages are now `models.*` (common, v3, guidebased, v2, v2.engine, weightedaverage, privilegeonly, worstcase, report5 legacy, report5.pipeline legacy), `experiments.*` (baseline, perturbation, report5protocol, mse, aggregation, runners), `data`, `azure` (empty, package-info only), `ui` (unchanged) and `legacy.*` (v1, v2app, v2experiment). The old `model3`, `threemodel`, `revised`, `nhi5`, `engine`, `model`, `service` and `experiment` packages are gone. The full map is in `docs/research/code-structure.md`. 103 files moved with `git mv`; some members were widened to public (listed there). **300 tests pass**, with the same count per test class as the tag. All 8 CLI runner invocations are byte-identical to a build of tag `pre-recode-2026-11-14`: coverage, three-model default, swap runs 1 to 3, v3 default and one variant, and Nhi5. That is 152 files including stdout; manifest SHA-256 `cb7cd230...beaaa`. The outputs also equal the saved folders. UI run records show new class names and paths. Staged, not committed. Handoff: `docs/context/handoffs/2026-11-14-java-implementer-package-restructure.md`.
+- **Update 2026-11-14 (coding rule v2 applied as new data files; Q67 guide-based step rule; Report 5 table on six models; every experiment re-run; exploratory, inputs recoded after results existed; verification, not validation):**
+  - Data (commit `fac5b58`): `docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json` (SHA-256 `cdf2f008...1e33`; old file `9bba3e7e...32fd` untouched) with the 38-cell list of `arm-coding-rule-v2.md` in both arms; script asserted every old code, then Arm 1 348/100/12/43/4/3, Arm 2 331/100/12/60/4/3, 112 evidenced, complete Arm 1 S01 S03 S06 S10 S18 S24 S29 and Arm 2 S06 S10 S29, R11 precondition S04 only. Guide-based `nhimg_card_codes_first_pass_v2.json` (`7ab683d1...dec7`): only S04 exposure 7 -> 7p (Q105). Reference pack expected files not edited; v2-data targets generated into `results/2026-11-14-v2-v3-detail/reference/`.
+  - Code (commits `ddb3f10`, `cd28814`): Q67 shift rule is the default for guide-based shifts (own scales, full steps only, skipped steps counted); legacy rule kept as `--nhimg-shift-rule=clip09-legacy` for reproduction only. New `Report5AllModels` / `Report5AllModelsRunner` (P-062 as amended by section 1a, P-069). `--expected=` option on the v3 runner. **326 tests pass** (300 + 26). On the old inputs, legacy rule: all 152 runner files byte-identical to tag `pre-recode-2026-11-14`; Q67 default: only guide-based F4-N-b / F4-dim-N rows change (33 + 28 removed, 12 added per run), listed in `results/2026-11-14-v2-q67-rule-old-data/`.
+  - Results (commit `b702eb8`): `results/2026-11-14-v2-{baselines, coverage-completion, unknown-rule-swap, v3-detail, report5-protocol-all-models, pattern-tables, expert-agreement, q67-rule-old-data, before-after}/`. Coverage Python cross-check ALL MATCH (21,444 rows). v3 = Python on v2 targets: 60/60; 48/67, 28/67, 26/116 (eligible 13). Expert files name no participant (0 hits on a word-boundary scan). Azure layer not run. Q68-Q72 readings follow the research-modeler's recommendations (still OPEN). Handoff: `docs/context/handoffs/2026-11-14-java-implementer-coding-rule-v2-rerun.md`.
+- **Update 2026-11-14 (S29-as-gap sensitivity, P-072, run approved by the researcher; exploratory; verification, not validation):** no code or model change; **326 tests pass**. Input (commit `bda73d1`): copy of the v2 file with only S29 D4.1 and D4.3 set to the pre-Q109 codes R [25, 100] in both arms (`14ce8624...d390`; generator asserts all other cells equal v2). All headline runs repeated (baselines, coverage completion, swaps 1-3, v3 detail, Report 5 table, pattern tables, expert agreement); v3 = Python reference 60/60 and 48/48 per-signal rows; coverage cross-check ALL MATCH; 0 name hits. Main results: v3 label agreement 21/30 and 20/30 (primary 20, 19); the recode then changes no v3 baseline decision; v3 F3a 0/331 Arm 2 (primary 12); v3 own-resolved 12 cards, 45/63, 27/63, 25/108; v3 upper-end and decision QWK 0.62 and 0.85 (primary 0.80, 0.89; old inputs 0.65, 0.85); lowest end 0.94 unchanged. Results (commit `c764007`): `results/2026-11-14-v2-s29-gap-sensitivity/` (`comparison/headline_comparison.csv`, `comparison/statement_changes.csv`). Handoff: `docs/context/handoffs/2026-11-14-java-implementer-s29-gap-sensitivity.md`.
+- **Update 2026-11-14 (Azure lab export-then-parse layer, synthetic fixtures only; tooling for P-063/P-064, both PROPOSED; no model change; verification only):** **369 tests pass** (326 + 43 new in `com.nhi.experiment.azure`). Added: the read-only export script `scripts/azure-export/export-lab.sh` (researcher-run, own `az login`; allow-list of up to ten object IDs; prints the exact plan first; `--plan-only`; guarded read-only allow-list and deny-list; export folder must be outside the repository), with README and templates. Added the Java parser `azure.*`: HMAC-SHA-256 pseudonyms (per-field prefixes, 12 hex, fail on collision, key from env/file outside the repository/macOS keychain; labels cross-checked against Python `hmac`), allow-list filter on parse, secret-value guard, P-064 provenance (A impossible by construction), the configurable rule set `src/main/resources/azure/lab-rules-draft.json` (version `lab-rules-draft-0.1`, "draft, not frozen"), unscored raw quantities where anchors or their measurable forms are not ruled, lab cards L01-L10 in the scenario-file shape (separate files), replays DG1-DG9 and a leak check on every output. Fixtures: `src/test/resources/azure-fixtures/` (SPS, SPC, FED, SMI, UMI, AGT and one outsider; made-up IDs). Not run against any tenant; no results folder (no lab data exists). `.gitignore` gains `scripts/azure-export/local/`. Nothing committed. Handoff: `docs/context/handoffs/2026-11-14-java-implementer-azure-export-parse.md`.
+- **Update 2026-11-15 (S24 single-expert consensus side check of the expert-agreement analysis; researcher approval 2026-11-15, added after results existed; exploratory; agreement, not validation):** no Java, model or data change; **369 tests pass**. `analysis_v4.py` = `analysis_v3.py` plus the option `--single-expert-on-skip` (off by default; off reproduces `results/2026-11-14-v2-expert-agreement` byte for byte, 11 files and stdout). With it on, S24 (Expert A skipped, no comment) takes Expert B's rating (Moderate / INVESTIGATE) as consensus: 30 cards; researcher excluded from the reference, S24 rating as context only; expert-vs-expert measures stay on the 29 two-rater cards. Same inputs as the primary. Six models, Arm 2, QWK 29 to 30 cards: v3 0.94/0.80/0.89 to 0.94/0.82/0.89 (lowest/upper/decision); guide-based 0.49/0.66/0.22 to 0.48/0.70/0.23; equal-weight average 0.15/0.05/-0.03 to 0.15/0.05/-0.02; privilege only 0.50/0.29/0.47 to 0.50/0.24/0.47; worst case 0.11/0.80/0.22 to 0.12/0.82/0.24; v1 (code v2 X1/D-a) 0.18/0.12/0.09 to 0.18/0.12/0.08. v3 and worst case match Expert B on S24 at all three; no headline moves by more than 0.05. Same-author cross-check 0 mismatches; 0 name hits. Results: `results/2026-11-15-v2-expert-agreement-s24-single/` (code `ed6f774`, results `e6f1ffe`). Handoff: `docs/context/handoffs/2026-11-15-java-implementer-s24-single-expert.md`.
+
+- **Update 2026-11-25 (Azure lab: Accepted extraction rules implemented; intent cards built; intent-card run done after Q129; verification only; nothing committed):** **398 tests pass** (376 + 22 new; the 4 changed expectations are listed in the handoff). No model, SPEC_v3 or S01-S30 datum changed; the v3 verification against `expected_outputs.json` holds on all 60 rows through the new runner.
+  - Window rule (Accepted 2026-11-24/25): a log table's window starts at its earliest record (and no earlier than T minus retention); the shortened window is stated on the card and on each cell that reads it; D3 cells from it carry `short_window`; D2.3 is scored at most 25 in a window under 30 days, only for a declared `regular` cadence (NHI07 ruling). Tests: `ShortWindowTest` (10).
+  - Role-to-class table: `data_read` and `actions` added; a data read counts as sensitive when the target's declared sensitivity is confidential or regulated; surplus actions beyond the declared need give D4.3 = 25; a role not in the table is flagged `ROLE-REVIEW` and never scored by the parser. Tests: `RoleTableTest` (5).
+  - Credential-change activity list emptied (D1.2 from credential dates only). Times in outputs are offsets from the cut-off (already so).
+  - New `LabModelRunner` (v3, v2 X1 shared, weighted-average, privilege-only, worst-case on lab cards) and the draft intent cards `src/main/resources/azure/lab-intent-cards-draft.json` (NHI01, NHI02, NHI06, NHI07, NHI10; 49 "not designed" cells). Q129 answered (highest value among targets): NHI10 D6.1 = D6.2 = 75; the run was then made. Derived scores to check: Q130 (NHI01 D1.2 = 50), Q132 (ownership, activity). Other open: Q131 (SQL in-database roles are not in the export), Q133 (two readings in the window rule).
+  - Results folder: `results/2026-11-25-azure-lab-intent-predictions/` (source commit d2c7012, tree dirty, not committed). Handoff: `docs/context/handoffs/2026-11-25-java-implementer-azure-lab-rules-and-intent-cards.md`.
+  - Q131 (Accepted option C, 2026-11-25): optional declared `database_grant` stands in for unobserved in-database roles on SQL targets; D4.1 and D4.3 carry evidence class "declared (database grant not observed)"; removed with the declared inputs in the telemetry-only view, where the existing floor rule applies (range from observed roles; floor unscored when only C1 roles are seen; D4.3 M). **399 tests pass.** Intent-card predictions unchanged.
+  - Q131 amended (Accepted 2026-11-25, catalog check): optional `catalog_check` input (research IDs, date once, offsets) gives D4.1/D4.3 on SQL targets the class "observed (researcher catalog query)", priority over the declared stand-in, kept in the telemetry-only view (D4.3 there stays M: the need is declared); a difference from the register is a `DECLARED-VS-OBSERVED` finding. **402 tests pass**, v3 60/60; intent cards and saved predictions byte-identical.
+  - Q132 option A applied (2026-11-25): intent-card "has an owner" and "Active" cells (7) relabelled S0 to A; predictions byte-identical, only provenance labels differ. **403 tests pass**, v3 60/60.
 
 ## Latest critique (owner: independent-critic)
 - First critique (pre-agent) ranked C1–C13 and D1–D8. Top items: verification vs
@@ -460,8 +516,105 @@ its own sections._
     5. The disclosure and reconciliation text are inaccurate in places (19 cells are not all credential/exposure; 5 supported cells change, not 2; S29 and S28 are missing from the label departures).
   - Resolved from the 2026-11-14 Arm 1 critique: items 3, 6, 7, the S19 and S21 parts of item 4, and pairs S06/S08, S16/S20, S21-S22. S29 D4.3 partly resolved. The blind second coder (P-066) is still open. Questions Q109-Q112 added.
 - **2026-11-14 (recheck): apply-ready rule v2, 38-cell list** (`docs/critique/2026-11-14-critique-coding-rule-v2-apply-ready.md`). **Ready to apply as listed**: all 38 old/new codes, 16 kept cells, counts (348/99/12/43/5/3 and 331/99/12/60/5/3; evidenced 111; complete 7 and 3; R11 S04 only), the disclosure numbers and the label cross-tab reproduce with the critic's own script. Top items: (1) S23 D4.1 R [50, 100] is the only R cell with no unknown phrase naming its signal, which rule (2) needs; researcher sentence or recode needed (Q113); (2) T4b needs a "0-anchor facts are not stated values" clause (S19 D1.1); (3)-(5) editorial (Arm 2 has 7 complete-to-gap cards, not 8; S01 quote; "restoration" given two reasons; S26 AG quote). All items of the previous critique are resolved except item 9 (ruled, reason opinion), P-066 and C5.
+- **2026-11-14 (latest): coding-rule v2 re-run verified** (`docs/critique/2026-11-14-critique-coding-rule-v2-rerun.md`;
+  contains model output and agreement figures, not for the blind second coder; no participants named). **Every
+  requested figure reproduces** with the critic's own code:
+  - data: 38 cells, counts, guide-based S04 only;
+  - 330/330 baseline rows and the decision-change lists;
+  - every stress-test row (20,132 signal-model and 1,312 guide-based), 872 summaries, and the Q67 rule and old-data
+    diff;
+  - 4,210 + 382 Report 5 rows and the 48/67, 28/67, 26/116 figures;
+  - all QWK figures, with no names in any output.
 
-## Next priorities (agreed with the researcher)
+  No headline number is wrong. Top items:
+  1. The Report 5 "missing/degraded sensitive" cells on all 30 cards are mostly sensitive by construction
+     (guide-based: 92 of 98; v3: 45 of 93). Lead with point-baseline rows instead (v3 48/67).
+  2. S29 is the only v3 decision change. v3 label agreement falls to 20/30 (Arm 1) and 19/30 (Arm 2); the plan still
+     cites 21/30.
+  3. v3 upper-end and decision QWK rose after a recode ruled with the expert data seen (Arm 2: 0.65 to 0.80; 0.85 to
+     0.89). Do not say worst case "improved" (0.11, interval [-0.07, 0.33]).
+  4. The before/after note gives the wrong cause for worst case's two down-moves (they are S23 and S29).
+  5. Worst-case degraded S04 rows are degenerate in fact.
+  6. The G5 change is real, not a bootstrap artefact (v2 0.21 to 0.07; same at B 2,000 and 10,000).
+
+  Resolved: apply-ready items 1-3; commit/tag before runs. Open: P-066, C5, C2. Proposed P-071 and P-072; questions
+  Q125 and Q126.
+- **2026-11-15: 33-slide presentation reviewed** (`docs/critique/2026-11-15-critique-presentation.md`; contains output;
+  no participant named). Both main-session number sets reproduce with the critic's own code: the point-baseline split
+  (v3 28/67, guide 2/13, v1 14/68, equal-weight 7/77, privilege 26/31), and v3 against the experts (lowest level 25/29,
+  decision 25/29, range vs gap 25/29 under the "either expert" rule (24/29 under the primary rule), and the level
+  distributions). Top items:
+  1. On 5 of the 6 differing cards both experts kept every displayed draft value. S04 is a 1-1 split rounded up, and
+     S05 and S21 come from the tool showing damage as "?".
+  2. "Pre-registered analysis plan" is false (the plan is a draft).
+  3. The unknown-rule swap slide is stale: the v3 swap now reaches 16 and 25 cards and still changes 0 decisions.
+  4. "Two or three facts hold most priorities" applies to 13 resolved cards, with assumed-normal inputs fixed.
+
+  Self-correction: the 2026-11-13 "drafts-derived low end = v3 on 30/30" fails for the displayed values on S05 and
+  S21. Resolved in the deck: rerun items 1, 2 and 5; item 3 partly. Proposed P-073 and P-074; questions Q127 and Q128.
+- **2026-11-15 (recheck): rewritten 25+5-slide deck** (`docs/critique/2026-11-15-critique-presentation-recheck.md`).
+  All High and Medium fixes are applied. H3 (finding1) and M5 (models-vs-experts) are partly applied. Every new number
+  reproduces with the critic's own code: S04 codes, outputs and test; swap reach 21/16 and 38/25; F3b; 76/87 and 86/90;
+  the direction split; the S29 lines. **Ready after five small text fixes:**
+  1. models-vs-experts: worst case's lowest-level kappa moves 0.11 to 0.05 with S29 as a gap card, so it is not
+     "unchanged".
+  2. finding1 notes: the swap changes risk levels on 2 cards (S11, S15), not 3.
+  3. finding1 notes: "3 of 2,876 rows" are decision changes.
+  4. finding1 headline: "only flags" should read "only risk ranges" (self-correction).
+  5. experiment-flow step 3 order.
+
+  Rerun item 3 is now resolved.
+- **2026-11-15 (final): takeaway blocks, drivers-all, eval-read** (`docs/critique/2026-11-15-critique-presentation-takeaways.md`).
+  Every number reproduces with the critic's own code:
+  - all drivers-all cells and directions (v3 36 down / 9 up; v1 2/41; equal-weight 7/17; worst case 9/21);
+  - eval-read;
+  - all percentage conversions;
+  - all 14 takeaway blocks.
+
+  **Do not lock yet. Six text fixes:**
+  1. drivers-all headline: "every signal model" is false for guide-based and privilege only, holds by count only,
+     and is a cross-model superlative.
+  2. drivers-all: the guide-based bold should be on capability 18/86, and the footer should say critic-checked.
+  3. v3-vs-experts: S15, the "22 others" count and the range/gap counts left the slide.
+  4. models-vs-experts: the kappa explanation and the S29 line left the slide.
+  5. signal-story: 348/510 is on a different base from the slide.
+  6. finding1: 6 gap cards per arm are at High, so the mechanism needs "mainly" (self-correction).
+
+  Layout risk (estimated): summary, disclosures, learnings and example-s04 may overflow.
+
+  Recheck fixes 2-5 are applied. Fix 1 is in the notes only (see item 4).
+- **2026-11-15 (latest): Arm 2 switch and model-set consistency** (`docs/critique/2026-11-15-critique-arm2-switch.md`).
+  Every Arm 2 figure and every Arm 1 side-check note reproduces with the critic's own code. That covers
+  `report5_rows.csv` for both the primary and S29 runs, `mse_cards.csv`, the data files and v3_baseline. No Arm 1
+  figure is shown as primary, the disclosure is present, and the summary layout edit is kept. **Do not lock yet.
+  Five text and order fixes:**
+  1. eval-all: v2 moves to a separated last reference column; row 1 becomes "certainty, not accuracy"; add a
+     reading line.
+  2. One model-set rule (six compared models plus v2 as a reference) on models, models-vs-experts (rule order, not
+     kappa order), drivers-all (footer stating why v2 is absent; no row), finding2, experiment-flow and cover.
+  3. The eval-all closing line and the eval-read title: v1 (77%) is now above v3 (72%) on missing.
+  4. Three "not yet critic-checked" notes.
+  5. The viewer copy is still on Arm 1.
+- **2026-11-15 (tradeoffs and model-fit; three rewordings)** (`docs/critique/2026-11-15-critique-tradeoffs.md`). Every
+  number reproduces with the critic's own code, except that the rank correlation is 0.63-0.70, not 0.65-0.71. **Not fine
+  yet:**
+  1. The tradeoffs takeaway "only model that both surfaces severe risk and flags what it does not know" is false.
+     Guide-based surfaces 11 and flags all 27 of its ranges, and every model flags each range it gives.
+  2. Several marks are inconsistent in v3's favour: privilege only 18 ranges ● against v3's 18 ✓; privilege only 43%
+     false reassurance ● against v3's 31% ✗; worst case ● against v1 ✓.
+  3. The headline "every model does something well" contradicts the grid.
+  4. The eval-read title "moves on most tests" holds only for missing evidence.
+
+  Finding2 is fine. Layout: tradeoffs overlaps the footer if the viewer does not reset margins. (agreed with the researcher)
+- **2026-11-15 (MSE slides and four edits)** (`docs/critique/2026-11-15-critique-mse-slides.md`). Every number reproduces,
+  including the critic's own v3 search with the reference code. **Not fine yet:**
+  1. "The 2-3 facts hold only because the rest is assumed normal" is wrong for the floor. The floor holds whatever
+     the other inputs are. What rests on assumptions is the level being held. The "about 8" is a 3.1 / 14-15 split.
+     This corrects the critic's own 15 Nov wording (P-075).
+  2. The mse body needs the selection caveat beside "12 of 12 ... verify first".
+  3. "Keeps its action" holds on 11 of 12 (S29 becomes Investigate).
+  4. Smaller fixes: "on these cards", counts only for N = 3, S09 partly known fact, question notes.
+  Selection item of 14 Nov: partly resolved.
 1. Baseline comparison: privilege-only ranking, weighted additive score, worst-case-on-unknowns.
 2. Pre-registered analysis plan; blinded expert review with a no-draft group.
 3. Statistics: scenario-cluster bootstrap CIs, range width and upper bound as outcomes,

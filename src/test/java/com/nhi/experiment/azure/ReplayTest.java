@@ -51,15 +51,15 @@ class ReplayTest {
         assertEquals(Provenance.S, cell("DG1", "L10", V3Signal.D3_3).provenance(), "Key Vault caller addresses remain");
     }
 
-    @Test void dg2AuditRemovedChangesNothingWhenAuditNeverCoveredTheWindow() {
-        assertEquals(Set.of(), changed("DG2"));
-        assertTrue(cell("DG2", "L01", V3Signal.D1_2).raw().get("rotations_in_window").toString().contains("excluded (DG2)"));
+    @Test void dg2AuditRemovedChangesNothingBecauseTheAuditLogIsNotRead() {
+        assertEquals(Set.of(), changed("DG2"), "credential-change activity list is empty (Accepted 2026-11-25): no cell reads the audit log");
+        assertTrue(cell("DG2", "L01", V3Signal.D1_2).raw().get("rotations_in_window").toString().startsWith("M: rotation history not observed"));
     }
 
     @Test void dg3ResourceLogsEachAlone() {
         assertEquals(Set.of("L10 D3.1", "L10 D3.2", "L10 D3.3"), changed("DG3a"));
         assertEquals(Set.of("L02 D3.1", "L02 D3.2"), changed("DG3b"));
-        assertEquals(Set.of(), changed("DG3c"), "SQL table starts 11 days before T, so it never covered the window");
+        assertEquals(Set.of(), changed("DG3c"), "SQL table starts 11 days before T (shortened window); its cells are already M (history under the 14-day baseline) or unchanged");
     }
 
     @Test void dg4ActivityLogRemoved() {
@@ -69,9 +69,7 @@ class ReplayTest {
     @Test void dg5LookbackWindow() {
         assertEquals(Set.of(), changed("DG5-30"), "30 days is the baseline window");
         assertEquals(7, cell("DG5-7", "L10", V3Signal.D2_3).raw().get("days_since_last_success_at_least"));
-        assertEquals(Provenance.S, cell("DG5-7", "L01", V3Signal.D1_2).provenance(),
-                "7-day audit table covers a 7-day window: rotation history becomes known (window replay, not a source removal)");
-        assertEquals(1L, cell("DG5-7", "L01", V3Signal.D1_2).raw().get("rotations_in_window"));
+        assertEquals(Provenance.S, cell("DG5-7", "L01", V3Signal.D1_2).provenance(), "dates only; unchanged by the window");
         for (String c : List.of("L01", "L02", "L03", "L04", "L05", "L10"))
             assertEquals(Provenance.M, cell("DG5-7", c, V3Signal.D3_1).provenance(), c + ": 7 days is shorter than the 14-day baseline");
     }
