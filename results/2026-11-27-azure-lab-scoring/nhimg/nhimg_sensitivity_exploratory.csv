@@ -1,0 +1,17 @@
+variant,card,change,level_low,level_high,decision,evidence_gap,impact_low,impact_high
+base,L01,none,High,Critical,HIGH,true,7,7
+base,L02,none,High,Critical,HIGH,true,7,7
+base,L06,none,Medium,Critical,INVESTIGATE,true,5,7
+base,L07,none,Medium,High,INVESTIGATE,true,5,5
+base,L10,none,Medium,Critical,INVESTIGATE,true,7,7
+1 criticality 8,L01,C U -> 8,High,Critical,HIGH,true,7,7
+1 criticality 8,L02,C U -> 8,High,Critical,HIGH,true,7,7
+1 criticality 8,L06,C U -> 8,High,Critical,HIGH,true,7,7
+1 criticality 8,L07,C U -> 8,Medium,High,INVESTIGATE,true,5,5
+1 criticality 8,L10,C U -> 8,Medium,Critical,INVESTIGATE,true,7,7
+2 read reach U,L01,R 7 -> U,Low,Critical,INVESTIGATE,true,1,7
+2 read reach U,L02,R 7 -> U,Low,Critical,INVESTIGATE,true,1,7
+2 read reach U,L10,R 7 -> U,Note,Critical,INVESTIGATE,true,1,7
+3 sensitivity 5,L01,S 7 -> 5,Medium,High,INVESTIGATE,true,5,5
+3 sensitivity 5,L02,S 7 -> 5,Medium,Critical,INVESTIGATE,true,5,7
+3 sensitivity 5,L10,S 7 -> 5,Low,High,INVESTIGATE,true,5,5

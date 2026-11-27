@@ -18,6 +18,9 @@
 # Usage:
 #   export-lab.sh --config <lab.env> --allow-list <allow-list.txt> --targets <targets.txt> --out <dir> [--yes]
 #   export-lab.sh ... --plan-only     (print the exact command list and stop; makes no az call)
+#   export-lab.sh ... --debug         (troubleshooting: timings per call, az --verbose output kept in debug/*.log)
+#   NHI_AZ_TIMEOUT=<seconds>          (stop any single az call after this long; default 900; it is then recorded
+#                                      as FAILED, so that source is coded missing)
 #
 # Bash 3.2 compatible (macOS default shell).
 
@@ -27,7 +30,9 @@ umask 077
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd -P)"
 REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || true)"
 
-CONFIG="" ; ALLOW_LIST="" ; TARGETS="" ; OUT="" ; ASSUME_YES=0 ; PLAN_ONLY=0
+CONFIG="" ; ALLOW_LIST="" ; TARGETS="" ; OUT="" ; ASSUME_YES=0 ; PLAN_ONLY=0 ; DEBUG=0
+AZ_TIMEOUT="${NHI_AZ_TIMEOUT:-900}"
+[[ "$AZ_TIMEOUT" =~ ^[0-9]+$ ]] && [ "$AZ_TIMEOUT" -ge 30 ] || { printf 'STOP: NHI_AZ_TIMEOUT must be a number of seconds, 30 or more\n' >&2; exit 2; }
 
 die() { printf 'STOP: %s\n' "$*" >&2; exit 2; }
 
@@ -39,7 +44,8 @@ while [ $# -gt 0 ]; do
     --out) OUT="${2:-}"; shift 2 ;;
     --yes) ASSUME_YES=1; shift ;;
     --plan-only) PLAN_ONLY=1; shift ;;
-    -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
+    --debug) DEBUG=1; shift ;;
+    -h|--help) sed -n '2,25p' "$0"; exit 0 ;;
     *) die "unknown argument: $1" ;;
   esac
 done
@@ -138,6 +144,9 @@ GRAPH_APP_ID="00000003-0000-0000-c000-000000000000"
 DEVOPS_URL="https://dev.azure.com/$DEVOPS_ORG"
 T="$CUTOFF_UTC" ; W="$WINDOW_DAYS"
 WIN="where TimeGenerated > datetime($T) - ${W}d and TimeGenerated <= datetime($T)"
+# Server-side time range for every Log Analytics query (limits the scan to the window; the WIN filter stays as well).
+T_START="$(date -u -j -v-"${W}"d -f '%Y-%m-%dT%H:%M:%SZ' "$T" '+%Y-%m-%dT%H:%M:%SZ' 2>/dev/null || date -u -d "$T - $W days" '+%Y-%m-%dT%H:%M:%SZ')"
+[[ "$T_START" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]] || die "could not compute the window start from CUTOFF_UTC"
 
 # BEGIN-DENYLIST (the guard test strips this block before scanning the script for forbidden commands)
 DENY_PATTERNS=(
@@ -183,6 +192,7 @@ ALLOWED_COMMANDS=(
   "monitor diagnostic-settings list"
   "monitor log-analytics query"
   "monitor log-analytics workspace table show"
+  "extension show"
   "rest"
   "devops service-endpoint list"
   "devops invoke"
@@ -235,30 +245,64 @@ ro_az() {
   if [ "$MODE" = plan ]; then printf '  %s  > %s\n' "$(show_cmd "$@")" "$rel"; return 0; fi
   mkdir -p "$OUT/$(dirname "$rel")"
   printf '%s  > %s\n' "$(show_cmd "$@")" "$rel" >> "$OUT/commands.txt"
-  printf 'RUN %s\n' "$rel"
-  # A refused or failed read leaves no file: the parser then codes that source as missing (M), never as normal.
-  if az "$@" -o json > "$OUT/$rel.part" 2> "$OUT/$rel.err"; then
+  printf 'RUN %s   [%s]\n' "$rel" "$(date -u '+%H:%M:%SZ')"
+  local extra="" t0 el rc=0 timed_out=0 last_note=0 errline
+  if [ "$DEBUG" = 1 ]; then extra="--verbose"; fi
+  t0="$(date +%s)"
+  # stdin is closed: az can otherwise wait silently on a prompt (for example "install the log-analytics extension?").
+  # A refused, failed or timed-out read leaves no file: the parser then codes that source as missing (M), never normal.
+  az "$@" ${extra:+"$extra"} -o json < /dev/null > "$OUT/$rel.part" 2> "$OUT/$rel.err" &
+  AZ_PID=$!
+  while kill -0 "$AZ_PID" 2>/dev/null; do
+    sleep 1
+    el=$(( $(date +%s) - t0 ))
+    if [ "$el" -ge "$AZ_TIMEOUT" ]; then
+      kill "$AZ_PID" 2>/dev/null || true; timed_out=1; break
+    fi
+    if [ $(( el - last_note )) -ge 30 ]; then
+      last_note=$el
+      printf '  ... still running %s: %ss so far (timeout %ss); output so far %s bytes\n' "$rel" "$el" "$AZ_TIMEOUT" \
+        "$(wc -c < "$OUT/$rel.part" | tr -d ' ')"
+      if [ "$DEBUG" = 1 ]; then printf '      last az log line: %s\n' "$(tail -n 1 "$OUT/$rel.err" | cut -c1-160)"; fi
+    fi
+  done
+  wait "$AZ_PID" 2>/dev/null || rc=$?
+  AZ_PID=""
+  el=$(( $(date +%s) - t0 ))
+  if [ "$timed_out" = 1 ]; then rc=124; fi
+  if [ "$DEBUG" = 1 ]; then
+    mkdir -p "$OUT/debug"
+    printf '%s\trc=%s\tseconds=%s\tbytes=%s\t%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$rc" "$el" \
+      "$(wc -c < "$OUT/$rel.part" | tr -d ' ')" "$rel" >> "$OUT/debug/timings.tsv"
+    cp "$OUT/$rel.err" "$OUT/debug/$(printf '%s' "$rel" | tr '/' '_').log" 2>/dev/null || true
+  fi
+  if [ "$rc" = 0 ]; then
     mv "$OUT/$rel.part" "$OUT/$rel"; rm -f "$OUT/$rel.err"
+    if [ "$DEBUG" = 1 ]; then printf '  ok %s in %ss\n' "$rel" "$el"; fi
   else
     rm -f "$OUT/$rel.part"
-    printf 'FAILED %s: %s\n' "$rel" "$(head -n 1 "$OUT/$rel.err")" >> "$OUT/errors.txt"
+    if [ "$timed_out" = 1 ]; then errline="timed out after ${AZ_TIMEOUT}s"
+    else errline="$(grep -m 1 '^ERROR' "$OUT/$rel.err" || head -n 1 "$OUT/$rel.err" || true)"; fi
+    printf 'FAILED %s: %s\n' "$rel" "$errline" >> "$OUT/errors.txt"
     rm -f "$OUT/$rel.err"
-    printf 'FAILED %s (recorded in errors.txt; continuing)\n' "$rel"
+    printf 'FAILED %s after %ss (recorded in errors.txt; continuing)\n' "$rel" "$el"
   fi
 }
+AZ_PID=""
+trap '[ -n "$AZ_PID" ] && kill "$AZ_PID" 2>/dev/null; printf "\nSTOP: interrupted\n" >&2; exit 130' INT TERM
 # ro_value <placeholder> <az args...>: a derived value used by later commands (printed as a placeholder in the plan).
 ro_value() {
   local ph="$1"; shift
   guard "$@"
   if [ "$MODE" = plan ]; then printf '  %s  -> %s\n' "$(show_cmd "$@")" "$ph" >&2; printf '%s' "$ph"; return 0; fi
   printf '%s  -> %s\n' "$(show_cmd "$@")" "$ph" >> "$OUT/commands.txt"
-  az "$@" -o tsv 2>/dev/null | tr -d '\r' || true
+  az "$@" -o tsv < /dev/null 2>/dev/null | tr -d '\r' || true
 }
 
 json_list() { local first=1 x; printf '['; for x in "$@"; do [ $first = 1 ] || printf ','; printf '"%s"' "$x"; first=0; done; printf ']'; }
 
 la_query() { # <relative file> <KQL>
-  ro_az "$1" monitor log-analytics query --workspace "$WORKSPACE_ID" --analytics-query "$2"
+  ro_az "$1" monitor log-analytics query --workspace "$WORKSPACE_ID" --timespan "$T_START/$T" --analytics-query "$2"
 }
 
 do_export() {
@@ -329,7 +373,7 @@ do_export() {
   done
   # Subscription diagnostic settings and Entra diagnostic settings are not read (outside the lab resource group).
 
-  echo "== 3. Log Analytics: retention, coverage (aggregate only) and allow-listed rows in the window =="
+  echo "== 3. Log Analytics: retention, coverage (aggregate, allow-listed identities only) and allow-listed rows in the window =="
   local TABLES="AADServicePrincipalSignInLogs AADManagedIdentitySignInLogs AuditLogs AzureActivity StorageBlobLogs $KV_TABLE"
   [ "$SQL_TABLE" = "$KV_TABLE" ] || TABLES="$TABLES $SQL_TABLE"
   for tbl in $TABLES; do
@@ -337,9 +381,9 @@ do_export() {
   done
   local INRG="where _ResourceId startswith '$(lc "$RG_SCOPE")/'"
   local SUMMARY="| summarize Earliest=min(TimeGenerated), Latest=max(TimeGenerated), Rows=count()"
-  la_query "coverage/sp_signin.json" "AADServicePrincipalSignInLogs | $WIN $SUMMARY"
-  la_query "coverage/mi_signin.json" "AADManagedIdentitySignInLogs | $WIN $SUMMARY"
-  la_query "coverage/audit.json" "AuditLogs | $WIN $SUMMARY"
+  la_query "coverage/sp_signin.json" "AADServicePrincipalSignInLogs | $WIN | where ServicePrincipalId in (dynamic($OID_LIST)) $SUMMARY"
+  la_query "coverage/mi_signin.json" "AADManagedIdentitySignInLogs | $WIN | where ServicePrincipalId in (dynamic($OID_LIST)) $SUMMARY"
+  la_query "coverage/audit.json" "AuditLogs | $WIN | where tostring(TargetResources) has_any (dynamic($ALL_IDS)) $SUMMARY"
   la_query "coverage/activity.json" "AzureActivity | $WIN | $INRG $SUMMARY"
   la_query "coverage/keyvault.json" "$KV_TABLE | $WIN | where ResourceProvider == 'MICROSOFT.KEYVAULT' and Category == 'AuditEvent' | $INRG $SUMMARY"
   la_query "coverage/storage.json" "StorageBlobLogs | $WIN | $INRG $SUMMARY"
@@ -386,6 +430,10 @@ if [ -n "$SUBSCRIPTION_NAME" ]; then
   ACC_SUBNAME="$(ro_value "{active subscription name}" account show --query name)"
   [ "$ACC_SUBNAME" = "$SUBSCRIPTION_NAME" ] || die "active subscription name does not match SUBSCRIPTION_NAME"
 fi
+# Preflight: "monitor log-analytics query" needs the log-analytics az extension. Without it az would prompt to install it.
+LA_EXT="$(ro_value "{log-analytics extension version}" extension show --name log-analytics --query version)"
+[ -n "$LA_EXT" ] || die "the az extension 'log-analytics' is not installed; install it yourself with: az extension add --name log-analytics   then rerun into a new empty folder"
+echo "Preflight: az log-analytics extension $LA_EXT. Per-call timeout ${AZ_TIMEOUT}s. Debug: $( [ "$DEBUG" = 1 ] && echo on || echo off )."
 do_export
 
 SCRIPT_SHA="$(shasum -a 256 "$0" | cut -d' ' -f1)"

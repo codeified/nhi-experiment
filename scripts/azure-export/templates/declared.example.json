@@ -13,8 +13,7 @@
       "needs_escalation": false,
       "needs_sensitive_read": null,
       "needed_actions": [
-        "read",
-        "update"
+        "read"
       ],
       "expected_cadence": "regular",
       "database_grant": {
@@ -26,7 +25,16 @@
       },
       "criticality_tier": "<Tier-4 | Tier-3 | Tier-2 | Tier-1 | root, or null>",
       "criticality_number": 95,
-      "data_sensitivity": "<none | internal | confidential | regulated or highly sensitive, or null>"
+      "data_sensitivity": "<none | internal | confidential | regulated or highly sensitive, or null>",
+      "asset_consequence": 75,
+      "additional_targets": [
+        {
+          "target": "<research ID of a further target the identity can reach; list every such target (Q129: the identity scores the highest value)>",
+          "criticality_tier": "<tier of that target>",
+          "data_sensitivity": "<category of that target>",
+          "asset_consequence": 50
+        }
+      ]
     }
   },
   "_comment_4": "catalog_check (optional, research IDs only, outside the repository): the researcher's read-only database catalog check; evidence class 'observed (researcher catalog query)'; takes priority over database_grant and is KEPT in the telemetry-only view. date is recorded once; offset_hours_before_cutoff is each check's time as an offset from the cut-off.",

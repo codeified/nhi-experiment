@@ -16,7 +16,28 @@ public final class DeclaredInputs {
     public record Identity(String type, String primaryTarget, String workload, Integer requiredClass,
                            boolean needStated, Boolean needsEscalation, Boolean needsSensitiveRead,
                            String criticalityTier, Integer criticalityNumber, String dataSensitivity,
-                           String expectedCadence, List<String> neededActions, DbGrant databaseGrant) { }
+                           String expectedCadence, List<String> neededActions, DbGrant databaseGrant,
+                           Integer assetConsequence, List<Target> additionalTargets) {
+        /** Identity without an asset-consequence value or further targets (single declared target). */
+        public Identity(String type, String primaryTarget, String workload, Integer requiredClass,
+                        boolean needStated, Boolean needsEscalation, Boolean needsSensitiveRead,
+                        String criticalityTier, Integer criticalityNumber, String dataSensitivity,
+                        String expectedCadence, List<String> neededActions, DbGrant databaseGrant) {
+            this(type, primaryTarget, workload, requiredClass, needStated, needsEscalation, needsSensitiveRead,
+                    criticalityTier, criticalityNumber, dataSensitivity, expectedCadence, neededActions, databaseGrant, null, List.of());
+        }
+
+        /** Every target whose consequence the identity can reach: the primary target first, then the additional ones (Q129). */
+        public List<Target> allTargets() {
+            List<Target> l = new ArrayList<>();
+            l.add(new Target(primaryTarget, criticalityTier, criticalityNumber, dataSensitivity, assetConsequence));
+            l.addAll(additionalTargets);
+            return l;
+        }
+    }
+
+    /** Declared consequence inputs of one target: tier (D6.1), data sensitivity category and declared asset-consequence value (D6.2). */
+    public record Target(String target, String criticalityTier, Integer criticalityNumber, String dataSensitivity, Integer assetConsequence) { }
 
     /** Declared database grant (register "granted access"), a stand-in because in-database roles are not in the export (Q131, option C). */
     public record DbGrant(int capabilityClass, boolean sensitiveRead, List<String> actions) { }
@@ -48,7 +69,8 @@ public final class DeclaredInputs {
             m.put(String.valueOf(k), new Identity(type, Json.str(e, "primary_target"), Json.str(e, "workload"), cls, stated,
                     Json.bool(e, "needs_escalation"), Json.bool(e, "needs_sensitive_read"),
                     Json.str(e, "criticality_tier"), Json.integer(e, "criticality_number"), Json.str(e, "data_sensitivity"),
-                    Json.str(e, "expected_cadence"), actions(e.get("needed_actions"), String.valueOf(k)), dbGrant(e.get("database_grant"), String.valueOf(k))));
+                    Json.str(e, "expected_cadence"), actions(e.get("needed_actions"), String.valueOf(k)), dbGrant(e.get("database_grant"), String.valueOf(k)),
+                    Json.integer(e, "asset_consequence"), targets(e.get("additional_targets"), String.valueOf(k))));
         });
         DeclaredInputs di = new DeclaredInputs(Json.str(root, "register_commit"), m);
         // Optional catalog check (researcher's read-only database catalog queries; research IDs only; amends Q131, Accepted 2026-11-25).
@@ -73,6 +95,16 @@ public final class DeclaredInputs {
         List<String> l = Json.list(o, id + ".needed_actions").stream().map(String::valueOf).toList();
         for (String a : l) if (!ACTIONS.contains(a)) throw new IllegalStateException(id + ": needed_actions must be from " + ACTIONS);
         return l;
+    }
+
+    /** Optional further targets the identity can reach (Q129): each with its own tier, sensitivity and asset consequence. */
+    private static List<Target> targets(Object o, String id) {
+        if (o == null) return List.of();
+        List<Target> l = new ArrayList<>();
+        for (Map<?, ?> t : Json.rows(o, id + ".additional_targets"))
+            l.add(new Target(Json.str(t, "target"), Json.str(t, "criticality_tier"), Json.integer(t, "criticality_number"),
+                    Json.str(t, "data_sensitivity"), Json.integer(t, "asset_consequence")));
+        return List.copyOf(l);
     }
 
     private static DbGrant dbGrant(Object o, String id) {

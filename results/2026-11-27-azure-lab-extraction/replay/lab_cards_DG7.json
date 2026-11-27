@@ -1,0 +1,2972 @@
+{
+  "version": "Azure lab cards (protocol P-063, minimal version); lab cards only, never pooled with S01-S30",
+  "view": "directory_config_removed",
+  "replay": "DG7",
+  "rule_set": {
+    "version": "lab-rules-1.0",
+    "status": "final, frozen 2026-11-27 (every extraction ruling Accepted by the researcher)"
+  },
+  "signals": ["D1.1", "D1.2", "D1.3", "D2.1", "D2.2", "D2.3", "D3.1", "D3.2", "D3.3", "D4.1", "D4.2", "D4.3", "D5.1", "D5.2", "D5.3", "D6.1", "D6.2"],
+  "provenance_codes": {
+    "S": "supported value",
+    "S0": "supported zero",
+    "M": "missing: any value 0-100",
+    "NA": "not applicable",
+    "R": "partial range [low, high]: telemetry sets a floor, ceiling open",
+    "A": "never used on lab cards (P-064)"
+  },
+  "note": "value null with scored false = raw quantity, not scored (anchor or its measurable form not ruled). arm1 equals arm2: need is declared (protocol E0.6); an unstated need is M in both arms (Q89 open).",
+  "scenarios": {
+    "L01": {
+      "title": "NHI01 (SP)",
+      "research_id": "NHI01",
+      "declared_type": "SPS",
+      "type": "SP",
+      "type_from": "declared type",
+      "model_ready": false,
+      "findings": ["window: SP-SI window shortened to 1 days (of 30); earliest record 1 days before T, retention 30 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)", "window: ACT window shortened to 2 days (of 30); earliest record 2 days before T, retention 90 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)", "window: KV window shortened to 27 days (of 30); earliest record 27 days before T, retention 30 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)"],
+      "arm1": {
+        "D1.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["SP-SI"],
+          "reason": "directory config not read; types used in sign-ins set a floor",
+          "raw": {
+            "types_used_in_window": ["secret"],
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D1.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "directory config not read",
+          "raw": {}
+        },
+        "D1.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI"],
+          "reason": "per-key distinct networks, ASNs, user agents and resources; not scored (Q78)",
+          "raw": {
+            "keys_used": 1,
+            "per_key": [
+              {
+                "networks": 2,
+                "asns": 1,
+                "user_agents": 1,
+                "resources": 1
+              }
+            ],
+            "sign_ins_without_key_id": false,
+            "interactive_user_agent_seen": "not evaluated (list empty in draft)",
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D2.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "declared + generated traffic",
+          "source": ["SP-SI"],
+          "reason": "no native binding and no declared workload",
+          "raw": {
+            "sign_in_resources": 1,
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D2.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "owner list not read",
+          "raw": {}
+        },
+        "D2.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI"],
+          "reason": "last successful sign-in in the window; Report 5 bands not ruled for the lab (Q121)",
+          "raw": {
+            "short_window": true,
+            "window_days": 1,
+            "days_since_last_success": 0,
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D3.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI", "KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "counts": {
+              "SP-SI": {
+                "rows": 7,
+                "active_days": 2
+              },
+              "KV": {
+                "rows": 0,
+                "active_days": 0
+              },
+              "ACT": {
+                "rows": 0,
+                "active_days": 0
+              }
+            },
+            "sources_not_covered": ["STG", "SQL"],
+            "history_days": 1,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27,
+              "SP-SI": 1
+            },
+            "short_window": true
+          }
+        },
+        "D3.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "sources_not_covered": ["STG", "SQL"],
+            "operations": 0,
+            "distinct_operations": 0,
+            "distinct_bigrams": 0,
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27
+            },
+            "short_window": true
+          }
+        },
+        "D3.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI", "KV"],
+          "reason": "IP class, ASN and country computed before pseudonymisation; not scored (Q78)",
+          "raw": {
+            "ip_classes": ["public"],
+            "networks": 2,
+            "asns": 1,
+            "countries": ["US"],
+            "window_days_by_shortened_source": {
+              "KV": 27,
+              "SP-SI": 1
+            },
+            "short_window": true
+          }
+        },
+        "D4.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": false,
+          "evidence_class": "observed (researcher catalog query)",
+          "source": ["ARM", "CAT"],
+          "reason": "some grants not read; the class seen is a floor",
+          "raw": {
+            "grants": [
+              {
+                "role": "database grant from the researcher's catalog check",
+                "class": "C1"
+              }
+            ],
+            "highest_class": "C1",
+            "escalation_capable": false,
+            "sensitive_read": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "catalog_check_offset_hours_before_cutoff": -6
+          }
+        },
+        "D4.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "multi-tenant setting not read, and no crossing seen",
+          "raw": {
+            "scopes_outside_home_rg": 0,
+            "outside_subscription": false,
+            "multi_tenant": "M: directory config not read"
+          }
+        },
+        "D4.3": {
+          "prov": "R",
+          "value": [0, 100],
+          "scored": true,
+          "declared": true,
+          "evidence_class": "observed (researcher catalog query)",
+          "source": ["DES", "CAT", "ARM"],
+          "reason": "SPEC_v3 D4.3 table, checked in order 100, 75, 50, 25, 0: no verified gap; NA rule not applied (workload association is not scored); granted class is a floor",
+          "raw": {
+            "granted_class": "C1",
+            "required_class": "C1",
+            "escalation_granted": false,
+            "escalation_needed": false,
+            "broader_scope_at_granted_class": false,
+            "sensitive_read_granted": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "needed_actions": ["read"],
+            "granted_actions_at_highest_class": ["read"]
+          }
+        },
+        "D5.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "public access and restrictions of targets and hosts; not scored (Q78)",
+          "raw": {
+            "resources": [
+              {
+                "resource": "APP06",
+                "private_endpoints": 0
+              }
+            ]
+          }
+        },
+        "D5.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "no licensed leaked-credential feed in the export; app-setting values are never read (protocol 12)",
+          "raw": {}
+        },
+        "D5.3": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "federated credentials not read",
+          "raw": {}
+        },
+        "D6.1": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared tier on the Report 5 D6.1 tier anchors",
+          "raw": {
+            "primary_target": "APP06",
+            "declared_tier": "Tier-1"
+          }
+        },
+        "D6.2": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared asset consequence or SPEC_v3 D6.2 anchor at 75 (Report 5 Appendix A8 D6.2 table)",
+          "raw": {
+            "declared_category": "regulated or highly sensitive",
+            "declared_asset_consequence": 75
+          }
+        }
+      },
+      "arm2": {
+        "D1.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["SP-SI"],
+          "reason": "directory config not read; types used in sign-ins set a floor",
+          "raw": {
+            "types_used_in_window": ["secret"],
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D1.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "directory config not read",
+          "raw": {}
+        },
+        "D1.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI"],
+          "reason": "per-key distinct networks, ASNs, user agents and resources; not scored (Q78)",
+          "raw": {
+            "keys_used": 1,
+            "per_key": [
+              {
+                "networks": 2,
+                "asns": 1,
+                "user_agents": 1,
+                "resources": 1
+              }
+            ],
+            "sign_ins_without_key_id": false,
+            "interactive_user_agent_seen": "not evaluated (list empty in draft)",
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D2.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "declared + generated traffic",
+          "source": ["SP-SI"],
+          "reason": "no native binding and no declared workload",
+          "raw": {
+            "sign_in_resources": 1,
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D2.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "owner list not read",
+          "raw": {}
+        },
+        "D2.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI"],
+          "reason": "last successful sign-in in the window; Report 5 bands not ruled for the lab (Q121)",
+          "raw": {
+            "short_window": true,
+            "window_days": 1,
+            "days_since_last_success": 0,
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D3.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI", "KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "counts": {
+              "SP-SI": {
+                "rows": 7,
+                "active_days": 2
+              },
+              "KV": {
+                "rows": 0,
+                "active_days": 0
+              },
+              "ACT": {
+                "rows": 0,
+                "active_days": 0
+              }
+            },
+            "sources_not_covered": ["STG", "SQL"],
+            "history_days": 1,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27,
+              "SP-SI": 1
+            },
+            "short_window": true
+          }
+        },
+        "D3.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "sources_not_covered": ["STG", "SQL"],
+            "operations": 0,
+            "distinct_operations": 0,
+            "distinct_bigrams": 0,
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27
+            },
+            "short_window": true
+          }
+        },
+        "D3.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI", "KV"],
+          "reason": "IP class, ASN and country computed before pseudonymisation; not scored (Q78)",
+          "raw": {
+            "ip_classes": ["public"],
+            "networks": 2,
+            "asns": 1,
+            "countries": ["US"],
+            "window_days_by_shortened_source": {
+              "KV": 27,
+              "SP-SI": 1
+            },
+            "short_window": true
+          }
+        },
+        "D4.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": false,
+          "evidence_class": "observed (researcher catalog query)",
+          "source": ["ARM", "CAT"],
+          "reason": "some grants not read; the class seen is a floor",
+          "raw": {
+            "grants": [
+              {
+                "role": "database grant from the researcher's catalog check",
+                "class": "C1"
+              }
+            ],
+            "highest_class": "C1",
+            "escalation_capable": false,
+            "sensitive_read": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "catalog_check_offset_hours_before_cutoff": -6
+          }
+        },
+        "D4.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "multi-tenant setting not read, and no crossing seen",
+          "raw": {
+            "scopes_outside_home_rg": 0,
+            "outside_subscription": false,
+            "multi_tenant": "M: directory config not read"
+          }
+        },
+        "D4.3": {
+          "prov": "R",
+          "value": [0, 100],
+          "scored": true,
+          "declared": true,
+          "evidence_class": "observed (researcher catalog query)",
+          "source": ["DES", "CAT", "ARM"],
+          "reason": "SPEC_v3 D4.3 table, checked in order 100, 75, 50, 25, 0: no verified gap; NA rule not applied (workload association is not scored); granted class is a floor",
+          "raw": {
+            "granted_class": "C1",
+            "required_class": "C1",
+            "escalation_granted": false,
+            "escalation_needed": false,
+            "broader_scope_at_granted_class": false,
+            "sensitive_read_granted": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "needed_actions": ["read"],
+            "granted_actions_at_highest_class": ["read"]
+          }
+        },
+        "D5.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "public access and restrictions of targets and hosts; not scored (Q78)",
+          "raw": {
+            "resources": [
+              {
+                "resource": "APP06",
+                "private_endpoints": 0
+              }
+            ]
+          }
+        },
+        "D5.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "no licensed leaked-credential feed in the export; app-setting values are never read (protocol 12)",
+          "raw": {}
+        },
+        "D5.3": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "federated credentials not read",
+          "raw": {}
+        },
+        "D6.1": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared tier on the Report 5 D6.1 tier anchors",
+          "raw": {
+            "primary_target": "APP06",
+            "declared_tier": "Tier-1"
+          }
+        },
+        "D6.2": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared asset consequence or SPEC_v3 D6.2 anchor at 75 (Report 5 Appendix A8 D6.2 table)",
+          "raw": {
+            "declared_category": "regulated or highly sensitive",
+            "declared_asset_consequence": 75
+          }
+        }
+      }
+    },
+    "L02": {
+      "title": "NHI02 (SP)",
+      "research_id": "NHI02",
+      "declared_type": "SPS",
+      "type": "SP",
+      "type_from": "declared type",
+      "model_ready": false,
+      "findings": ["window: SP-SI window shortened to 1 days (of 30); earliest record 1 days before T, retention 30 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)", "window: ACT window shortened to 2 days (of 30); earliest record 2 days before T, retention 90 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)", "window: KV window shortened to 27 days (of 30); earliest record 27 days before T, retention 30 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)"],
+      "arm1": {
+        "D1.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["SP-SI"],
+          "reason": "directory config not read; types used in sign-ins set a floor",
+          "raw": {
+            "types_used_in_window": ["secret"],
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D1.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "directory config not read",
+          "raw": {}
+        },
+        "D1.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI"],
+          "reason": "per-key distinct networks, ASNs, user agents and resources; not scored (Q78)",
+          "raw": {
+            "keys_used": 1,
+            "per_key": [
+              {
+                "networks": 2,
+                "asns": 1,
+                "user_agents": 1,
+                "resources": 1
+              }
+            ],
+            "sign_ins_without_key_id": false,
+            "interactive_user_agent_seen": "not evaluated (list empty in draft)",
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D2.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "declared + generated traffic",
+          "source": ["SP-SI"],
+          "reason": "no native binding and no declared workload",
+          "raw": {
+            "sign_in_resources": 1,
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D2.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "owner list not read",
+          "raw": {}
+        },
+        "D2.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI"],
+          "reason": "last successful sign-in in the window; Report 5 bands not ruled for the lab (Q121)",
+          "raw": {
+            "short_window": true,
+            "window_days": 1,
+            "days_since_last_success": 0,
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D3.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI", "KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "counts": {
+              "SP-SI": {
+                "rows": 6,
+                "active_days": 2
+              },
+              "KV": {
+                "rows": 0,
+                "active_days": 0
+              },
+              "ACT": {
+                "rows": 0,
+                "active_days": 0
+              }
+            },
+            "sources_not_covered": ["STG", "SQL"],
+            "history_days": 1,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27,
+              "SP-SI": 1
+            },
+            "short_window": true
+          }
+        },
+        "D3.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "sources_not_covered": ["STG", "SQL"],
+            "operations": 0,
+            "distinct_operations": 0,
+            "distinct_bigrams": 0,
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27
+            },
+            "short_window": true
+          }
+        },
+        "D3.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI", "KV"],
+          "reason": "IP class, ASN and country computed before pseudonymisation; not scored (Q78)",
+          "raw": {
+            "ip_classes": ["public"],
+            "networks": 2,
+            "asns": 1,
+            "countries": ["US"],
+            "window_days_by_shortened_source": {
+              "KV": 27,
+              "SP-SI": 1
+            },
+            "short_window": true
+          }
+        },
+        "D4.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": false,
+          "evidence_class": "observed (researcher catalog query)",
+          "source": ["ARM", "CAT"],
+          "reason": "some grants not read; the class seen is a floor",
+          "raw": {
+            "grants": [
+              {
+                "role": "database grant from the researcher's catalog check",
+                "class": "C2"
+              }
+            ],
+            "highest_class": "C2",
+            "escalation_capable": false,
+            "sensitive_read": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "catalog_check_offset_hours_before_cutoff": -6
+          }
+        },
+        "D4.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "multi-tenant setting not read, and no crossing seen",
+          "raw": {
+            "scopes_outside_home_rg": 0,
+            "outside_subscription": false,
+            "multi_tenant": "M: directory config not read"
+          }
+        },
+        "D4.3": {
+          "prov": "R",
+          "value": [0, 100],
+          "scored": true,
+          "declared": true,
+          "evidence_class": "observed (researcher catalog query)",
+          "source": ["DES", "CAT", "ARM"],
+          "reason": "SPEC_v3 D4.3 table, checked in order 100, 75, 50, 25, 0: no verified gap; NA rule not applied (workload association is not scored); granted class is a floor",
+          "raw": {
+            "granted_class": "C2",
+            "required_class": "C2",
+            "escalation_granted": false,
+            "escalation_needed": false,
+            "broader_scope_at_granted_class": false,
+            "sensitive_read_granted": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "needed_actions": ["read", "update"],
+            "granted_actions_at_highest_class": ["read", "update"]
+          }
+        },
+        "D5.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "public access and restrictions of targets and hosts; not scored (Q78)",
+          "raw": {
+            "resources": [
+              {
+                "resource": "APP06",
+                "private_endpoints": 0
+              }
+            ]
+          }
+        },
+        "D5.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "no licensed leaked-credential feed in the export; app-setting values are never read (protocol 12)",
+          "raw": {}
+        },
+        "D5.3": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "federated credentials not read",
+          "raw": {}
+        },
+        "D6.1": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared tier on the Report 5 D6.1 tier anchors",
+          "raw": {
+            "primary_target": "APP06",
+            "declared_tier": "Tier-1"
+          }
+        },
+        "D6.2": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared asset consequence or SPEC_v3 D6.2 anchor at 75 (Report 5 Appendix A8 D6.2 table)",
+          "raw": {
+            "declared_category": "regulated or highly sensitive",
+            "declared_asset_consequence": 75
+          }
+        }
+      },
+      "arm2": {
+        "D1.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["SP-SI"],
+          "reason": "directory config not read; types used in sign-ins set a floor",
+          "raw": {
+            "types_used_in_window": ["secret"],
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D1.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "directory config not read",
+          "raw": {}
+        },
+        "D1.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI"],
+          "reason": "per-key distinct networks, ASNs, user agents and resources; not scored (Q78)",
+          "raw": {
+            "keys_used": 1,
+            "per_key": [
+              {
+                "networks": 2,
+                "asns": 1,
+                "user_agents": 1,
+                "resources": 1
+              }
+            ],
+            "sign_ins_without_key_id": false,
+            "interactive_user_agent_seen": "not evaluated (list empty in draft)",
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D2.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "declared + generated traffic",
+          "source": ["SP-SI"],
+          "reason": "no native binding and no declared workload",
+          "raw": {
+            "sign_in_resources": 1,
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D2.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "owner list not read",
+          "raw": {}
+        },
+        "D2.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI"],
+          "reason": "last successful sign-in in the window; Report 5 bands not ruled for the lab (Q121)",
+          "raw": {
+            "short_window": true,
+            "window_days": 1,
+            "days_since_last_success": 0,
+            "window_days_by_shortened_source": {
+              "SP-SI": 1
+            }
+          }
+        },
+        "D3.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI", "KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "counts": {
+              "SP-SI": {
+                "rows": 6,
+                "active_days": 2
+              },
+              "KV": {
+                "rows": 0,
+                "active_days": 0
+              },
+              "ACT": {
+                "rows": 0,
+                "active_days": 0
+              }
+            },
+            "sources_not_covered": ["STG", "SQL"],
+            "history_days": 1,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27,
+              "SP-SI": 1
+            },
+            "short_window": true
+          }
+        },
+        "D3.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "sources_not_covered": ["STG", "SQL"],
+            "operations": 0,
+            "distinct_operations": 0,
+            "distinct_bigrams": 0,
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27
+            },
+            "short_window": true
+          }
+        },
+        "D3.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["SP-SI", "KV"],
+          "reason": "IP class, ASN and country computed before pseudonymisation; not scored (Q78)",
+          "raw": {
+            "ip_classes": ["public"],
+            "networks": 2,
+            "asns": 1,
+            "countries": ["US"],
+            "window_days_by_shortened_source": {
+              "KV": 27,
+              "SP-SI": 1
+            },
+            "short_window": true
+          }
+        },
+        "D4.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": false,
+          "evidence_class": "observed (researcher catalog query)",
+          "source": ["ARM", "CAT"],
+          "reason": "some grants not read; the class seen is a floor",
+          "raw": {
+            "grants": [
+              {
+                "role": "database grant from the researcher's catalog check",
+                "class": "C2"
+              }
+            ],
+            "highest_class": "C2",
+            "escalation_capable": false,
+            "sensitive_read": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "catalog_check_offset_hours_before_cutoff": -6
+          }
+        },
+        "D4.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "multi-tenant setting not read, and no crossing seen",
+          "raw": {
+            "scopes_outside_home_rg": 0,
+            "outside_subscription": false,
+            "multi_tenant": "M: directory config not read"
+          }
+        },
+        "D4.3": {
+          "prov": "R",
+          "value": [0, 100],
+          "scored": true,
+          "declared": true,
+          "evidence_class": "observed (researcher catalog query)",
+          "source": ["DES", "CAT", "ARM"],
+          "reason": "SPEC_v3 D4.3 table, checked in order 100, 75, 50, 25, 0: no verified gap; NA rule not applied (workload association is not scored); granted class is a floor",
+          "raw": {
+            "granted_class": "C2",
+            "required_class": "C2",
+            "escalation_granted": false,
+            "escalation_needed": false,
+            "broader_scope_at_granted_class": false,
+            "sensitive_read_granted": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "needed_actions": ["read", "update"],
+            "granted_actions_at_highest_class": ["read", "update"]
+          }
+        },
+        "D5.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "public access and restrictions of targets and hosts; not scored (Q78)",
+          "raw": {
+            "resources": [
+              {
+                "resource": "APP06",
+                "private_endpoints": 0
+              }
+            ]
+          }
+        },
+        "D5.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "no licensed leaked-credential feed in the export; app-setting values are never read (protocol 12)",
+          "raw": {}
+        },
+        "D5.3": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": [],
+          "reason": "federated credentials not read",
+          "raw": {}
+        },
+        "D6.1": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared tier on the Report 5 D6.1 tier anchors",
+          "raw": {
+            "primary_target": "APP06",
+            "declared_tier": "Tier-1"
+          }
+        },
+        "D6.2": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared asset consequence or SPEC_v3 D6.2 anchor at 75 (Report 5 Appendix A8 D6.2 table)",
+          "raw": {
+            "declared_category": "regulated or highly sensitive",
+            "declared_asset_consequence": 75
+          }
+        }
+      }
+    },
+    "L06": {
+      "title": "NHI06 (UMI)",
+      "research_id": "NHI06",
+      "declared_type": "UMI",
+      "type": "UMI",
+      "type_from": "arm",
+      "model_ready": false,
+      "findings": ["window: MI-SI window shortened to 0 days (of 30); earliest record 0 days before T, retention 30 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)", "window: ACT window shortened to 2 days (of 30); earliest record 2 days before T, retention 90 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)", "window: KV window shortened to 27 days (of 30); earliest record 27 days before T, retention 30 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)"],
+      "arm1": {
+        "D1.1": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "managed identity: no owner-held credential (MI overview)",
+          "raw": {
+            "type": "UMI",
+            "type_from": "arm"
+          }
+        },
+        "D1.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "no long-lived owner-held secret (federated: protocol opinion; managed identity: MI overview)",
+          "raw": {
+            "type": "UMI",
+            "type_from": "arm"
+          }
+        },
+        "D1.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "attachment count from ARM; not scored (Q78)",
+          "raw": {
+            "attachments": 1
+          }
+        },
+        "D2.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "binding from ARM; not scored (Q78)",
+          "raw": {
+            "attachments": 1
+          }
+        },
+        "D2.2": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "tags of the identity resource; not scored (Q78)",
+          "raw": {
+            "tag_keys": 1,
+            "owner_tag": false
+          }
+        },
+        "D2.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI"],
+          "reason": "last successful sign-in in the window; Report 5 bands not ruled for the lab (Q121)",
+          "raw": {
+            "short_window": true,
+            "window_days": 0,
+            "days_since_last_success": 0,
+            "window_days_by_shortened_source": {
+              "MI-SI": 0
+            }
+          }
+        },
+        "D3.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI", "KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "counts": {
+              "MI-SI": {
+                "rows": 2,
+                "active_days": 2
+              },
+              "KV": {
+                "rows": 3,
+                "active_days": 2
+              },
+              "ACT": {
+                "rows": 0,
+                "active_days": 0
+              }
+            },
+            "sources_not_covered": ["STG", "SQL"],
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27,
+              "MI-SI": 0
+            },
+            "short_window": true
+          }
+        },
+        "D3.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "sources_not_covered": ["STG", "SQL"],
+            "operations": 3,
+            "distinct_operations": 1,
+            "distinct_bigrams": 1,
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27
+            },
+            "short_window": true
+          }
+        },
+        "D3.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI", "KV"],
+          "reason": "IP class, ASN and country computed before pseudonymisation; not scored (Q78)",
+          "raw": {
+            "ip_classes": ["public"],
+            "networks": 2,
+            "asns": 0,
+            "countries": [],
+            "window_days_by_shortened_source": {
+              "KV": 27,
+              "MI-SI": 0
+            },
+            "short_window": true
+          }
+        },
+        "D4.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "some grants not read; the class seen is a floor",
+          "raw": {
+            "grants": [
+              {
+                "role": "Key Vault Secrets Officer",
+                "class": "C2",
+                "scope": "resource",
+                "target": "APP05"
+              }
+            ],
+            "highest_class": "C2",
+            "escalation_capable": false,
+            "sensitive_read": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"]
+          }
+        },
+        "D4.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "no assignment scope outside the home resource group; single tenant",
+          "raw": {
+            "scopes_outside_home_rg": 0,
+            "outside_subscription": false,
+            "multi_tenant": false
+          }
+        },
+        "D4.3": {
+          "prov": "R",
+          "value": [25, 100],
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared + configured",
+          "source": ["DES", "ARM"],
+          "reason": "SPEC_v3 D4.3 table, checked in order 100, 75, 50, 25, 0: surplus within the required class (actions beyond the declared need); NA rule not applied (workload association is not scored); granted class is a floor",
+          "raw": {
+            "granted_class": "C2",
+            "required_class": "C2",
+            "escalation_granted": false,
+            "escalation_needed": false,
+            "broader_scope_at_granted_class": false,
+            "sensitive_read_granted": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "needed_actions": ["read", "update"],
+            "granted_actions_at_highest_class": ["delete", "read", "update"]
+          }
+        },
+        "D5.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "public access and restrictions of targets and hosts; not scored (Q78)",
+          "raw": {
+            "resources": [
+              {
+                "resource": "APP05",
+                "public_network_access": "Enabled",
+                "default_action": "Allow",
+                "private_endpoints": 0
+              },
+              {
+                "resource": "RES-3a5fe6ceb2ab",
+                "public_network_access": "Enabled",
+                "private_endpoints": 0,
+                "web_access_restrictions": 1
+              }
+            ]
+          }
+        },
+        "D5.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "no owner-held secret that could leak (protocol opinion)",
+          "raw": {
+            "type": "UMI",
+            "type_from": "arm"
+          }
+        },
+        "D5.3": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "no federated credential; single tenant",
+          "raw": {
+            "multi_tenant": false,
+            "federated_credentials": 0
+          }
+        },
+        "D6.1": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared tier on the Report 5 D6.1 tier anchors",
+          "raw": {
+            "primary_target": "APP05",
+            "declared_tier": "Tier-1"
+          }
+        },
+        "D6.2": {
+          "prov": "S",
+          "value": 50,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared asset consequence or SPEC_v3 D6.2 anchor at 75 (Report 5 Appendix A8 D6.2 table)",
+          "raw": {
+            "declared_category": "confidential",
+            "declared_asset_consequence": 50
+          }
+        }
+      },
+      "arm2": {
+        "D1.1": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "managed identity: no owner-held credential (MI overview)",
+          "raw": {
+            "type": "UMI",
+            "type_from": "arm"
+          }
+        },
+        "D1.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "no long-lived owner-held secret (federated: protocol opinion; managed identity: MI overview)",
+          "raw": {
+            "type": "UMI",
+            "type_from": "arm"
+          }
+        },
+        "D1.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "attachment count from ARM; not scored (Q78)",
+          "raw": {
+            "attachments": 1
+          }
+        },
+        "D2.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "binding from ARM; not scored (Q78)",
+          "raw": {
+            "attachments": 1
+          }
+        },
+        "D2.2": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "tags of the identity resource; not scored (Q78)",
+          "raw": {
+            "tag_keys": 1,
+            "owner_tag": false
+          }
+        },
+        "D2.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI"],
+          "reason": "last successful sign-in in the window; Report 5 bands not ruled for the lab (Q121)",
+          "raw": {
+            "short_window": true,
+            "window_days": 0,
+            "days_since_last_success": 0,
+            "window_days_by_shortened_source": {
+              "MI-SI": 0
+            }
+          }
+        },
+        "D3.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI", "KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "counts": {
+              "MI-SI": {
+                "rows": 2,
+                "active_days": 2
+              },
+              "KV": {
+                "rows": 3,
+                "active_days": 2
+              },
+              "ACT": {
+                "rows": 0,
+                "active_days": 0
+              }
+            },
+            "sources_not_covered": ["STG", "SQL"],
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27,
+              "MI-SI": 0
+            },
+            "short_window": true
+          }
+        },
+        "D3.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "sources_not_covered": ["STG", "SQL"],
+            "operations": 3,
+            "distinct_operations": 1,
+            "distinct_bigrams": 1,
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27
+            },
+            "short_window": true
+          }
+        },
+        "D3.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI", "KV"],
+          "reason": "IP class, ASN and country computed before pseudonymisation; not scored (Q78)",
+          "raw": {
+            "ip_classes": ["public"],
+            "networks": 2,
+            "asns": 0,
+            "countries": [],
+            "window_days_by_shortened_source": {
+              "KV": 27,
+              "MI-SI": 0
+            },
+            "short_window": true
+          }
+        },
+        "D4.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "some grants not read; the class seen is a floor",
+          "raw": {
+            "grants": [
+              {
+                "role": "Key Vault Secrets Officer",
+                "class": "C2",
+                "scope": "resource",
+                "target": "APP05"
+              }
+            ],
+            "highest_class": "C2",
+            "escalation_capable": false,
+            "sensitive_read": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"]
+          }
+        },
+        "D4.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "no assignment scope outside the home resource group; single tenant",
+          "raw": {
+            "scopes_outside_home_rg": 0,
+            "outside_subscription": false,
+            "multi_tenant": false
+          }
+        },
+        "D4.3": {
+          "prov": "R",
+          "value": [25, 100],
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared + configured",
+          "source": ["DES", "ARM"],
+          "reason": "SPEC_v3 D4.3 table, checked in order 100, 75, 50, 25, 0: surplus within the required class (actions beyond the declared need); NA rule not applied (workload association is not scored); granted class is a floor",
+          "raw": {
+            "granted_class": "C2",
+            "required_class": "C2",
+            "escalation_granted": false,
+            "escalation_needed": false,
+            "broader_scope_at_granted_class": false,
+            "sensitive_read_granted": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "needed_actions": ["read", "update"],
+            "granted_actions_at_highest_class": ["delete", "read", "update"]
+          }
+        },
+        "D5.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "public access and restrictions of targets and hosts; not scored (Q78)",
+          "raw": {
+            "resources": [
+              {
+                "resource": "APP05",
+                "public_network_access": "Enabled",
+                "default_action": "Allow",
+                "private_endpoints": 0
+              },
+              {
+                "resource": "RES-3a5fe6ceb2ab",
+                "public_network_access": "Enabled",
+                "private_endpoints": 0,
+                "web_access_restrictions": 1
+              }
+            ]
+          }
+        },
+        "D5.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "no owner-held secret that could leak (protocol opinion)",
+          "raw": {
+            "type": "UMI",
+            "type_from": "arm"
+          }
+        },
+        "D5.3": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "no federated credential; single tenant",
+          "raw": {
+            "multi_tenant": false,
+            "federated_credentials": 0
+          }
+        },
+        "D6.1": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared tier on the Report 5 D6.1 tier anchors",
+          "raw": {
+            "primary_target": "APP05",
+            "declared_tier": "Tier-1"
+          }
+        },
+        "D6.2": {
+          "prov": "S",
+          "value": 50,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared asset consequence or SPEC_v3 D6.2 anchor at 75 (Report 5 Appendix A8 D6.2 table)",
+          "raw": {
+            "declared_category": "confidential",
+            "declared_asset_consequence": 50
+          }
+        }
+      }
+    },
+    "L07": {
+      "title": "NHI07 (UMI)",
+      "research_id": "NHI07",
+      "declared_type": "UMI",
+      "type": "UMI",
+      "type_from": "arm",
+      "model_ready": false,
+      "findings": ["window: MI-SI window shortened to 0 days (of 30); earliest record 0 days before T, retention 30 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)", "window: ACT window shortened to 2 days (of 30); earliest record 2 days before T, retention 90 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)", "window: KV window shortened to 27 days (of 30); earliest record 27 days before T, retention 30 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)"],
+      "arm1": {
+        "D1.1": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "managed identity: no owner-held credential (MI overview)",
+          "raw": {
+            "type": "UMI",
+            "type_from": "arm"
+          }
+        },
+        "D1.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "no long-lived owner-held secret (federated: protocol opinion; managed identity: MI overview)",
+          "raw": {
+            "type": "UMI",
+            "type_from": "arm"
+          }
+        },
+        "D1.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "attachment count from ARM; not scored (Q78)",
+          "raw": {
+            "attachments": 1
+          }
+        },
+        "D2.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "binding from ARM; not scored (Q78)",
+          "raw": {
+            "attachments": 1
+          }
+        },
+        "D2.2": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "tags of the identity resource; not scored (Q78)",
+          "raw": {
+            "tag_keys": 1,
+            "owner_tag": false
+          }
+        },
+        "D2.3": {
+          "prov": "R",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI"],
+          "reason": "no use in a window shorter than one day: the D2.3 table needs at least 1 day; not scored",
+          "raw": {
+            "days_since_last_success_at_least": 0,
+            "short_window": true,
+            "window_days": 0,
+            "window_days_by_shortened_source": {
+              "MI-SI": 0
+            }
+          }
+        },
+        "D3.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI", "KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "counts": {
+              "MI-SI": {
+                "rows": 0,
+                "active_days": 0
+              },
+              "KV": {
+                "rows": 0,
+                "active_days": 0
+              },
+              "ACT": {
+                "rows": 0,
+                "active_days": 0
+              }
+            },
+            "sources_not_covered": ["STG", "SQL"],
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27,
+              "MI-SI": 0
+            },
+            "short_window": true
+          }
+        },
+        "D3.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "sources_not_covered": ["STG", "SQL"],
+            "operations": 0,
+            "distinct_operations": 0,
+            "distinct_bigrams": 0,
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27
+            },
+            "short_window": true
+          }
+        },
+        "D3.3": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI", "KV"],
+          "reason": "IP empty on all rows",
+          "raw": {
+            "window_days_by_shortened_source": {
+              "KV": 27,
+              "MI-SI": 0
+            },
+            "short_window": true
+          }
+        },
+        "D4.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": true,
+          "evidence_class": "configured",
+          "source": ["ARM", "DES"],
+          "reason": "some grants not read; the class seen is a floor",
+          "raw": {
+            "grants": [
+              {
+                "role": "Storage Blob Data Reader",
+                "class": "C1",
+                "scope": "resource",
+                "target": "APP03",
+                "sensitive_by_declared_category": true
+              }
+            ],
+            "highest_class": "C1",
+            "escalation_capable": false,
+            "sensitive_read": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "data_sensitivity_declared": "confidential"
+          }
+        },
+        "D4.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "no assignment scope outside the home resource group; single tenant",
+          "raw": {
+            "scopes_outside_home_rg": 0,
+            "outside_subscription": false,
+            "multi_tenant": false
+          }
+        },
+        "D4.3": {
+          "prov": "R",
+          "value": [0, 100],
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared + configured",
+          "source": ["DES", "ARM"],
+          "reason": "SPEC_v3 D4.3 table, checked in order 100, 75, 50, 25, 0: no verified gap; NA rule not applied (workload association is not scored); granted class is a floor",
+          "raw": {
+            "granted_class": "C1",
+            "required_class": "C1",
+            "escalation_granted": false,
+            "escalation_needed": false,
+            "broader_scope_at_granted_class": false,
+            "sensitive_read_granted": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "needed_actions": ["read"],
+            "granted_actions_at_highest_class": ["read"]
+          }
+        },
+        "D5.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "public access and restrictions of targets and hosts; not scored (Q78)",
+          "raw": {
+            "resources": [
+              {
+                "resource": "APP03",
+                "public_network_access": "Enabled",
+                "default_action": "Allow",
+                "allow_blob_public_access": false,
+                "private_endpoints": 0
+              },
+              {
+                "resource": "RES-3a5fe6ceb2ab",
+                "public_network_access": "Enabled",
+                "private_endpoints": 0,
+                "web_access_restrictions": 1
+              }
+            ]
+          }
+        },
+        "D5.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "no owner-held secret that could leak (protocol opinion)",
+          "raw": {
+            "type": "UMI",
+            "type_from": "arm"
+          }
+        },
+        "D5.3": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "no federated credential; single tenant",
+          "raw": {
+            "multi_tenant": false,
+            "federated_credentials": 0
+          }
+        },
+        "D6.1": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared tier on the Report 5 D6.1 tier anchors",
+          "raw": {
+            "primary_target": "APP03",
+            "declared_tier": "Tier-1"
+          }
+        },
+        "D6.2": {
+          "prov": "S",
+          "value": 50,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared asset consequence or SPEC_v3 D6.2 anchor at 75 (Report 5 Appendix A8 D6.2 table)",
+          "raw": {
+            "declared_category": "confidential",
+            "declared_asset_consequence": 50
+          }
+        }
+      },
+      "arm2": {
+        "D1.1": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "managed identity: no owner-held credential (MI overview)",
+          "raw": {
+            "type": "UMI",
+            "type_from": "arm"
+          }
+        },
+        "D1.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "no long-lived owner-held secret (federated: protocol opinion; managed identity: MI overview)",
+          "raw": {
+            "type": "UMI",
+            "type_from": "arm"
+          }
+        },
+        "D1.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "attachment count from ARM; not scored (Q78)",
+          "raw": {
+            "attachments": 1
+          }
+        },
+        "D2.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "binding from ARM; not scored (Q78)",
+          "raw": {
+            "attachments": 1
+          }
+        },
+        "D2.2": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "tags of the identity resource; not scored (Q78)",
+          "raw": {
+            "tag_keys": 1,
+            "owner_tag": false
+          }
+        },
+        "D2.3": {
+          "prov": "R",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI"],
+          "reason": "no use in a window shorter than one day: the D2.3 table needs at least 1 day; not scored",
+          "raw": {
+            "days_since_last_success_at_least": 0,
+            "short_window": true,
+            "window_days": 0,
+            "window_days_by_shortened_source": {
+              "MI-SI": 0
+            }
+          }
+        },
+        "D3.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI", "KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "counts": {
+              "MI-SI": {
+                "rows": 0,
+                "active_days": 0
+              },
+              "KV": {
+                "rows": 0,
+                "active_days": 0
+              },
+              "ACT": {
+                "rows": 0,
+                "active_days": 0
+              }
+            },
+            "sources_not_covered": ["STG", "SQL"],
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27,
+              "MI-SI": 0
+            },
+            "short_window": true
+          }
+        },
+        "D3.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "sources_not_covered": ["STG", "SQL"],
+            "operations": 0,
+            "distinct_operations": 0,
+            "distinct_bigrams": 0,
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27
+            },
+            "short_window": true
+          }
+        },
+        "D3.3": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI", "KV"],
+          "reason": "IP empty on all rows",
+          "raw": {
+            "window_days_by_shortened_source": {
+              "KV": 27,
+              "MI-SI": 0
+            },
+            "short_window": true
+          }
+        },
+        "D4.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": true,
+          "evidence_class": "configured",
+          "source": ["ARM", "DES"],
+          "reason": "some grants not read; the class seen is a floor",
+          "raw": {
+            "grants": [
+              {
+                "role": "Storage Blob Data Reader",
+                "class": "C1",
+                "scope": "resource",
+                "target": "APP03",
+                "sensitive_by_declared_category": true
+              }
+            ],
+            "highest_class": "C1",
+            "escalation_capable": false,
+            "sensitive_read": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "data_sensitivity_declared": "confidential"
+          }
+        },
+        "D4.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "no assignment scope outside the home resource group; single tenant",
+          "raw": {
+            "scopes_outside_home_rg": 0,
+            "outside_subscription": false,
+            "multi_tenant": false
+          }
+        },
+        "D4.3": {
+          "prov": "R",
+          "value": [0, 100],
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared + configured",
+          "source": ["DES", "ARM"],
+          "reason": "SPEC_v3 D4.3 table, checked in order 100, 75, 50, 25, 0: no verified gap; NA rule not applied (workload association is not scored); granted class is a floor",
+          "raw": {
+            "granted_class": "C1",
+            "required_class": "C1",
+            "escalation_granted": false,
+            "escalation_needed": false,
+            "broader_scope_at_granted_class": false,
+            "sensitive_read_granted": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "needed_actions": ["read"],
+            "granted_actions_at_highest_class": ["read"]
+          }
+        },
+        "D5.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "public access and restrictions of targets and hosts; not scored (Q78)",
+          "raw": {
+            "resources": [
+              {
+                "resource": "APP03",
+                "public_network_access": "Enabled",
+                "default_action": "Allow",
+                "allow_blob_public_access": false,
+                "private_endpoints": 0
+              },
+              {
+                "resource": "RES-3a5fe6ceb2ab",
+                "public_network_access": "Enabled",
+                "private_endpoints": 0,
+                "web_access_restrictions": 1
+              }
+            ]
+          }
+        },
+        "D5.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "no owner-held secret that could leak (protocol opinion)",
+          "raw": {
+            "type": "UMI",
+            "type_from": "arm"
+          }
+        },
+        "D5.3": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "no federated credential; single tenant",
+          "raw": {
+            "multi_tenant": false,
+            "federated_credentials": 0
+          }
+        },
+        "D6.1": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared tier on the Report 5 D6.1 tier anchors",
+          "raw": {
+            "primary_target": "APP03",
+            "declared_tier": "Tier-1"
+          }
+        },
+        "D6.2": {
+          "prov": "S",
+          "value": 50,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "declared asset consequence or SPEC_v3 D6.2 anchor at 75 (Report 5 Appendix A8 D6.2 table)",
+          "raw": {
+            "declared_category": "confidential",
+            "declared_asset_consequence": 50
+          }
+        }
+      }
+    },
+    "L10": {
+      "title": "NHI10 (AGT)",
+      "research_id": "NHI10",
+      "declared_type": "AGT",
+      "type": "AGT",
+      "type_from": "arm",
+      "model_ready": false,
+      "findings": ["window: MI-SI window shortened to 0 days (of 30); earliest record 0 days before T, retention 30 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)", "window: ACT window shortened to 2 days (of 30); earliest record 2 days before T, retention 90 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)", "window: KV window shortened to 27 days (of 30); earliest record 27 days before T, retention 30 days; signals read from it are flagged short-window (D3) or limited to what it supports (D2.3)"],
+      "arm1": {
+        "D1.1": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "managed identity: no owner-held credential (MI overview)",
+          "raw": {
+            "type": "AGT",
+            "type_from": "arm"
+          }
+        },
+        "D1.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "no long-lived owner-held secret (federated: protocol opinion; managed identity: MI overview)",
+          "raw": {
+            "type": "AGT",
+            "type_from": "arm"
+          }
+        },
+        "D1.3": {
+          "prov": "R",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "attachments known; human use through the agent app is not observable",
+          "raw": {
+            "attachments": 1,
+            "human_use_through_agent_app": "M: not visible in platform telemetry"
+          }
+        },
+        "D2.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "binding from ARM; not scored (Q78)",
+          "raw": {
+            "attachments": 1
+          }
+        },
+        "D2.2": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "tags of the identity resource; not scored (Q78)",
+          "raw": {
+            "tag_keys": 1,
+            "owner_tag": false
+          }
+        },
+        "D2.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI"],
+          "reason": "last successful sign-in in the window; Report 5 bands not ruled for the lab (Q121)",
+          "raw": {
+            "short_window": true,
+            "window_days": 0,
+            "days_since_last_success": 0,
+            "window_days_by_shortened_source": {
+              "MI-SI": 0
+            }
+          }
+        },
+        "D3.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI", "KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "counts": {
+              "MI-SI": {
+                "rows": 3,
+                "active_days": 2
+              },
+              "KV": {
+                "rows": 0,
+                "active_days": 0
+              },
+              "ACT": {
+                "rows": 0,
+                "active_days": 0
+              }
+            },
+            "sources_not_covered": ["STG", "SQL"],
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27,
+              "MI-SI": 0
+            },
+            "short_window": true
+          }
+        },
+        "D3.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "sources_not_covered": ["STG", "SQL"],
+            "agent_tool_calls": "M: agent tool-call logs are not in platform telemetry",
+            "operations": 0,
+            "distinct_operations": 0,
+            "distinct_bigrams": 0,
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27
+            },
+            "short_window": true
+          }
+        },
+        "D3.3": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI", "KV"],
+          "reason": "IP empty on all rows",
+          "raw": {
+            "window_days_by_shortened_source": {
+              "KV": 27,
+              "MI-SI": 0
+            },
+            "short_window": true
+          }
+        },
+        "D4.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": false,
+          "evidence_class": "observed (researcher catalog query)",
+          "source": ["ARM", "CAT"],
+          "reason": "some grants not read; the class seen is a floor",
+          "raw": {
+            "grants": [
+              {
+                "role": "database grant from the researcher's catalog check",
+                "class": "C1"
+              }
+            ],
+            "highest_class": "C1",
+            "escalation_capable": false,
+            "sensitive_read": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "catalog_check_offset_hours_before_cutoff": -6
+          }
+        },
+        "D4.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "no assignment scope outside the home resource group; single tenant",
+          "raw": {
+            "scopes_outside_home_rg": 0,
+            "outside_subscription": false,
+            "multi_tenant": false
+          }
+        },
+        "D4.3": {
+          "prov": "R",
+          "value": [0, 100],
+          "scored": true,
+          "declared": true,
+          "evidence_class": "observed (researcher catalog query)",
+          "source": ["DES", "CAT", "ARM"],
+          "reason": "SPEC_v3 D4.3 table, checked in order 100, 75, 50, 25, 0: no verified gap; NA rule not applied (workload association is not scored); granted class is a floor",
+          "raw": {
+            "granted_class": "C1",
+            "required_class": "C1",
+            "escalation_granted": false,
+            "escalation_needed": false,
+            "broader_scope_at_granted_class": false,
+            "sensitive_read_granted": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "needed_actions": ["read"],
+            "granted_actions_at_highest_class": ["read"]
+          }
+        },
+        "D5.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "public access and restrictions of targets and hosts; not scored (Q78)",
+          "raw": {
+            "resources": [
+              {
+                "resource": "APP02",
+                "private_endpoints": 0
+              },
+              {
+                "resource": "APP06",
+                "private_endpoints": 0
+              },
+              {
+                "resource": "RES-3a5fe6ceb2ab",
+                "public_network_access": "Enabled",
+                "private_endpoints": 0,
+                "web_access_restrictions": 1
+              }
+            ]
+          }
+        },
+        "D5.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "no owner-held secret that could leak (protocol opinion)",
+          "raw": {
+            "type": "AGT",
+            "type_from": "arm"
+          }
+        },
+        "D5.3": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "no federated credential; single tenant",
+          "raw": {
+            "multi_tenant": false,
+            "federated_credentials": 0
+          }
+        },
+        "D6.1": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "highest declared tier among the targets the identity can reach (Q129), on the Report 5 D6.1 tier anchors",
+          "raw": {
+            "primary_target": "APP02",
+            "targets_considered": 2,
+            "declared_tiers": ["Tier-2", "Tier-1"]
+          }
+        },
+        "D6.2": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "highest declared value among the targets the identity can reach (Q129); Report 5 Appendix A8 D6.2 table, SPEC_v3 revision at 75",
+          "raw": {
+            "targets_considered": 2,
+            "declared_categories": ["confidential", "regulated or highly sensitive"]
+          }
+        }
+      },
+      "arm2": {
+        "D1.1": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "managed identity: no owner-held credential (MI overview)",
+          "raw": {
+            "type": "AGT",
+            "type_from": "arm"
+          }
+        },
+        "D1.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "no long-lived owner-held secret (federated: protocol opinion; managed identity: MI overview)",
+          "raw": {
+            "type": "AGT",
+            "type_from": "arm"
+          }
+        },
+        "D1.3": {
+          "prov": "R",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "attachments known; human use through the agent app is not observable",
+          "raw": {
+            "attachments": 1,
+            "human_use_through_agent_app": "M: not visible in platform telemetry"
+          }
+        },
+        "D2.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "binding from ARM; not scored (Q78)",
+          "raw": {
+            "attachments": 1
+          }
+        },
+        "D2.2": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "tags of the identity resource; not scored (Q78)",
+          "raw": {
+            "tag_keys": 1,
+            "owner_tag": false
+          }
+        },
+        "D2.3": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI"],
+          "reason": "last successful sign-in in the window; Report 5 bands not ruled for the lab (Q121)",
+          "raw": {
+            "short_window": true,
+            "window_days": 0,
+            "days_since_last_success": 0,
+            "window_days_by_shortened_source": {
+              "MI-SI": 0
+            }
+          }
+        },
+        "D3.1": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI", "KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "counts": {
+              "MI-SI": {
+                "rows": 3,
+                "active_days": 2
+              },
+              "KV": {
+                "rows": 0,
+                "active_days": 0
+              },
+              "ACT": {
+                "rows": 0,
+                "active_days": 0
+              }
+            },
+            "sources_not_covered": ["STG", "SQL"],
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27,
+              "MI-SI": 0
+            },
+            "short_window": true
+          }
+        },
+        "D3.2": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["KV", "ACT"],
+          "reason": "history shorter than the baseline period; counts reported only",
+          "raw": {
+            "sources_not_covered": ["STG", "SQL"],
+            "agent_tool_calls": "M: agent tool-call logs are not in platform telemetry",
+            "operations": 0,
+            "distinct_operations": 0,
+            "distinct_bigrams": 0,
+            "history_days": 0,
+            "baseline_days_needed": 14,
+            "window_days_by_shortened_source": {
+              "ACT": 2,
+              "KV": 27
+            },
+            "short_window": true
+          }
+        },
+        "D3.3": {
+          "prov": "M",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "generated traffic",
+          "source": ["MI-SI", "KV"],
+          "reason": "IP empty on all rows",
+          "raw": {
+            "window_days_by_shortened_source": {
+              "KV": 27,
+              "MI-SI": 0
+            },
+            "short_window": true
+          }
+        },
+        "D4.1": {
+          "prov": "R",
+          "value": [50, 100],
+          "scored": true,
+          "declared": false,
+          "evidence_class": "observed (researcher catalog query)",
+          "source": ["ARM", "CAT"],
+          "reason": "some grants not read; the class seen is a floor",
+          "raw": {
+            "grants": [
+              {
+                "role": "database grant from the researcher's catalog check",
+                "class": "C1"
+              }
+            ],
+            "highest_class": "C1",
+            "escalation_capable": false,
+            "sensitive_read": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "catalog_check_offset_hours_before_cutoff": -6
+          }
+        },
+        "D4.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "no assignment scope outside the home resource group; single tenant",
+          "raw": {
+            "scopes_outside_home_rg": 0,
+            "outside_subscription": false,
+            "multi_tenant": false
+          }
+        },
+        "D4.3": {
+          "prov": "R",
+          "value": [0, 100],
+          "scored": true,
+          "declared": true,
+          "evidence_class": "observed (researcher catalog query)",
+          "source": ["DES", "CAT", "ARM"],
+          "reason": "SPEC_v3 D4.3 table, checked in order 100, 75, 50, 25, 0: no verified gap; NA rule not applied (workload association is not scored); granted class is a floor",
+          "raw": {
+            "granted_class": "C1",
+            "required_class": "C1",
+            "escalation_granted": false,
+            "escalation_needed": false,
+            "broader_scope_at_granted_class": false,
+            "sensitive_read_granted": true,
+            "parts_not_read": ["directory roles and Graph app roles (directory config not read)"],
+            "needed_actions": ["read"],
+            "granted_actions_at_highest_class": ["read"]
+          }
+        },
+        "D5.1": {
+          "prov": "S",
+          "value": null,
+          "scored": false,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "public access and restrictions of targets and hosts; not scored (Q78)",
+          "raw": {
+            "resources": [
+              {
+                "resource": "APP02",
+                "private_endpoints": 0
+              },
+              {
+                "resource": "APP06",
+                "private_endpoints": 0
+              },
+              {
+                "resource": "RES-3a5fe6ceb2ab",
+                "public_network_access": "Enabled",
+                "private_endpoints": 0,
+                "web_access_restrictions": 1
+              }
+            ]
+          }
+        },
+        "D5.2": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "fixed by type",
+          "source": [],
+          "reason": "no owner-held secret that could leak (protocol opinion)",
+          "raw": {
+            "type": "AGT",
+            "type_from": "arm"
+          }
+        },
+        "D5.3": {
+          "prov": "S0",
+          "value": 0,
+          "scored": true,
+          "declared": false,
+          "evidence_class": "configured",
+          "source": ["ARM"],
+          "reason": "no federated credential; single tenant",
+          "raw": {
+            "multi_tenant": false,
+            "federated_credentials": 0
+          }
+        },
+        "D6.1": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "highest declared tier among the targets the identity can reach (Q129), on the Report 5 D6.1 tier anchors",
+          "raw": {
+            "primary_target": "APP02",
+            "targets_considered": 2,
+            "declared_tiers": ["Tier-2", "Tier-1"]
+          }
+        },
+        "D6.2": {
+          "prov": "S",
+          "value": 75,
+          "scored": true,
+          "declared": true,
+          "evidence_class": "declared",
+          "source": ["DES"],
+          "reason": "highest declared value among the targets the identity can reach (Q129); Report 5 Appendix A8 D6.2 table, SPEC_v3 revision at 75",
+          "raw": {
+            "targets_considered": 2,
+            "declared_categories": ["confidential", "regulated or highly sensitive"]
+          }
+        }
+      }
+    }
+  }
+}

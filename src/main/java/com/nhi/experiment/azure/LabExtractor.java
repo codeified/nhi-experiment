@@ -17,6 +17,9 @@ import java.util.stream.Collectors;
 public final class LabExtractor {
 
     private static final String DB_LABEL = "declared (database grant not observed)";
+    private static final String SENS_DROPPED_REASON = "catalog sensitive-read flag treated as declared in telemetry-only view (Q145, 2026-11-27)";
+    private static final String SENS_DROPPED_RAW = "catalog sensitive-read flag removed (declared in this view)";
+    private static final String SENS_DROPPED_PART = "database sensitive-read flag (declared in this view, removed)";
     private static final String CAT_LABEL = "observed (researcher catalog query)";
     private static final Set<String> MULTI_TENANT = Set.of("azureadmultipleorgs", "azureadandpersonalmicrosoftaccount", "personalmicrosoftaccount");
     private static final Set<String> CROSSING = Set.of("subscription", "other-subscription", "management-group", "other-resource-group", "other-rg-resource");
@@ -496,7 +499,7 @@ public final class LabExtractor {
         record Grants(int highest, boolean escalation, boolean sensitiveRead, boolean broaderAtHighest,
                       List<String> missingParts, List<Map<String, Object>> list, List<ExportSnapshot.Grant> armGrants,
                       boolean usedDeclaredSensitivity, Set<String> actionsAtHighest, boolean actionsKnown, List<String> rolesForReview,
-                      boolean usedDbStandIn, boolean usedCatalog) { }
+                      boolean usedDbStandIn, boolean usedCatalog, boolean catalogSensDropped) { }
 
         boolean same(DeclaredInputs.DbGrant a, DeclaredInputs.DbGrant b) {
             return a.capabilityClass() == b.capabilityClass() && a.sensitiveRead() == b.sensitiveRead()
@@ -566,7 +569,7 @@ public final class LabExtractor {
             // Accepted 2026-11-25 (Q131, option C): in-database roles are not exported, so the declared database grant stands in,
             // labelled "declared (database grant not observed)". Without declared inputs (telemetry-only view) the part stays
             // missing and the cell keeps the existing floor rule (a range from the roles that were observed).
-            boolean dbStandIn = false, catalogUsed = false;
+            boolean dbStandIn = false, catalogUsed = false, catalogSensDropped = false;
             Optional<DeclaredInputs.DbGrant> cat = declared.catalogOf(rid);
             boolean sqlPartOpen = missing.contains("SQL in-database roles (metadata query not run)");
             Optional<DeclaredInputs.DbGrant> standIn = declaredAvail() ? Optional.ofNullable(decl.get().databaseGrant()) : Optional.empty();
@@ -585,15 +588,24 @@ public final class LabExtractor {
                 if (dg.capabilityClass() == highest) {
                     if (dg.actions() == null) actsKnown = false; else acts.addAll(dg.actions());
                 }
-                sens |= dg.sensitiveRead();
+                // Ruling Q145 (2026-11-27): in the telemetry-only view the catalog record's sensitive-read flag is a declared
+                // fact and is removed; class and actions stay (observed permissions). The flag is then an unstated fact: it is
+                // not read, and where it could change the score the cell is a floor from the parts that were read.
+                if (catalogUsed && replay.excludes(LabSource.DECLARED)) catalogSensDropped = true;
+                else sens |= dg.sensitiveRead();
                 if (catalogUsed && standIn.isPresent() && !same(standIn.get(), dg))
                     findings.add("DECLARED-VS-OBSERVED: the catalog check differs from the register's declared database grant (declared C"
                             + standIn.get().capabilityClass() + ", sensitive read " + standIn.get().sensitiveRead() + ", actions " + standIn.get().actions()
                             + "; observed C" + dg.capabilityClass() + ", sensitive read " + dg.sensitiveRead() + ", actions " + dg.actions()
                             + "); the observed grant is used, not corrected");
             }
+            if (catalogSensDropped && !sens && highest >= 0 && highest <= 2 && rules.d41SensitiveReadScore() != null) {
+                Integer classScore = rules.d41Score(highest);
+                if (classScore == null || classScore < rules.d41SensitiveReadScore())
+                    missing.add(SENS_DROPPED_PART);
+            }
             List<ExportSnapshot.Grant> arm = mine.stream().filter(g -> g.table().equals("role_classes")).toList();
-            return new Grants(highest, esc, sens, broader, missing, list, arm, usedDecl, acts, actsKnown, List.copyOf(review), dbStandIn, catalogUsed);
+            return new Grants(highest, esc, sens, broader, missing, list, arm, usedDecl, acts, actsKnown, List.copyOf(review), dbStandIn, catalogUsed, catalogSensDropped);
         }
 
         LabCell d41(Grants g) {
@@ -602,7 +614,9 @@ public final class LabExtractor {
             b.source(LabSource.ARM);
             if (avail(LabSource.DIRECTORY)) b.source(LabSource.DIRECTORY);
             b.raw("grants", g.list()).raw("highest_class", g.highest() < 0 ? "none" : "C" + g.highest())
-             .raw("escalation_capable", g.escalation()).raw("sensitive_read", g.sensitiveRead());
+             .raw("escalation_capable", g.escalation());
+            if (g.catalogSensDropped() && !g.sensitiveRead()) b.raw("sensitive_read", "M: " + SENS_DROPPED_RAW);
+            else b.raw("sensitive_read", g.sensitiveRead());
             if (!g.missingParts().isEmpty()) b.raw("parts_not_read", g.missingParts());
             if (!g.rolesForReview().isEmpty()) b.raw("roles_for_researcher_review", g.rolesForReview());
             if (g.usedDbStandIn()) b.source(LabSource.DECLARED).declared().evidence(DB_LABEL);
@@ -611,6 +625,7 @@ public final class LabExtractor {
                 if (declared.catalogOffsetHours(rid) != null) b.raw("catalog_check_offset_hours_before_cutoff", declared.catalogOffsetHours(rid));
             }
             if (g.usedDeclaredSensitivity()) b.source(LabSource.DECLARED).declared().raw("data_sensitivity_declared", decl.get().dataSensitivity());
+            if (g.catalogSensDropped()) b.reasonSuffix(SENS_DROPPED_REASON);
             Integer score = null;
             if (g.highest() >= 0) {
                 score = rules.d41Score(g.highest());
@@ -792,12 +807,25 @@ public final class LabExtractor {
             if (decl.isEmpty()) return b.missing("identity not in the declared inputs");
             DeclaredInputs.Identity d = decl.get();
             b.source(LabSource.DECLARED).raw("primary_target", d.primaryTarget());
-            Integer score = rules.d61TierScore(d.criticalityTier());
-            if (d.criticalityTier() != null) b.raw("declared_tier", d.criticalityTier());
-            if (d.criticalityNumber() != null) b.raw("declared_number", d.criticalityNumber());
-            if (score != null) return b.supported(score, "declared tier on the Report 5 D6.1 tier anchors");
-            if (d.criticalityTier() != null || d.criticalityNumber() != null)
-                return b.rawSupported("declared criticality has no ruled mapping to a score (Q77)");
+            List<DeclaredInputs.Target> ts = d.allTargets();
+            Integer score = null;
+            boolean anyDeclared = false;
+            for (DeclaredInputs.Target t : ts) {
+                Integer s = rules.d61TierScore(t.criticalityTier());
+                if (s != null && (score == null || s > score)) score = s;
+                anyDeclared |= t.criticalityTier() != null || t.criticalityNumber() != null;
+            }
+            if (ts.size() == 1) {
+                if (d.criticalityTier() != null) b.raw("declared_tier", d.criticalityTier());
+                if (d.criticalityNumber() != null) b.raw("declared_number", d.criticalityNumber());
+            } else {
+                b.raw("targets_considered", ts.size());
+                b.raw("declared_tiers", ts.stream().map(t -> String.valueOf(t.criticalityTier())).toList());
+            }
+            if (score != null) return b.supported(score, ts.size() > 1
+                    ? "highest declared tier among the targets the identity can reach (Q129), on the Report 5 D6.1 tier anchors"
+                    : "declared tier on the Report 5 D6.1 tier anchors");
+            if (anyDeclared) return b.rawSupported("declared criticality has no ruled mapping to a score (Q77)");
             return b.missing("criticality not declared");
         }
 
@@ -807,11 +835,27 @@ public final class LabExtractor {
             if (decl.isEmpty()) return b.missing("identity not in the declared inputs");
             DeclaredInputs.Identity d = decl.get();
             b.source(LabSource.DECLARED);
-            if (d.dataSensitivity() == null) return b.missing("data sensitivity not declared");
-            b.raw("declared_category", d.dataSensitivity());
-            Integer score = rules.d62CategoryScore(d.dataSensitivity());
-            return score != null ? b.supported(score, "SPEC_v3 D6.2 anchor at 75")
-                    : b.rawSupported("category has no written anchor (G10); not scored");
+            List<DeclaredInputs.Target> ts = d.allTargets();
+            Integer score = null;
+            boolean anyDeclared = false;
+            for (DeclaredInputs.Target t : ts) {
+                anyDeclared |= t.dataSensitivity() != null || t.assetConsequence() != null;
+                Integer s = rules.d62CategoryScore(t.dataSensitivity());
+                if (s != null && (score == null || s > score)) score = s;
+                if (rules.d62DeclaredValueAllowed(t.assetConsequence()) && (score == null || t.assetConsequence() > score)) score = t.assetConsequence();
+            }
+            if (!anyDeclared) return b.missing("data sensitivity not declared");
+            if (ts.size() == 1) {
+                if (d.dataSensitivity() != null) b.raw("declared_category", d.dataSensitivity());
+                if (d.assetConsequence() != null) b.raw("declared_asset_consequence", d.assetConsequence());
+            } else {
+                b.raw("targets_considered", ts.size());
+                b.raw("declared_categories", ts.stream().map(t -> String.valueOf(t.dataSensitivity())).toList());
+            }
+            if (score != null) return b.supported(score, ts.size() > 1
+                    ? "highest declared value among the targets the identity can reach (Q129); Report 5 Appendix A8 D6.2 table, SPEC_v3 revision at 75"
+                    : "declared asset consequence or SPEC_v3 D6.2 anchor at 75 (Report 5 Appendix A8 D6.2 table)");
+            return b.rawSupported("category has no written anchor (G10); not scored");
         }
     }
 }

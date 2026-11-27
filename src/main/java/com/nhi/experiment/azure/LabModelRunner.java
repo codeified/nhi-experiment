@@ -61,7 +61,10 @@ public final class LabModelRunner {
     }
 
     /** One card as read from the file: scenario vectors plus the per-cell listing fields. */
-    record Loaded(List<V3Scenario> scenarios, List<String[]> listing) { }
+    record Loaded(List<V3Scenario> scenarios, List<String[]> listing, List<String[]> ruled) { }
+
+    /** Reason written on every cell coded M by the 2026-11-27 ruling, so those cells are countable in the outputs. */
+    public static final String RULING_REASON = "observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling";
 
     static Loaded load(Path cards) {
         Map<?, ?> root = Json.obj(Json.read(cards), "cards");
@@ -69,6 +72,7 @@ public final class LabModelRunner {
         List<V3Scenario> out = new ArrayList<>();
         List<String[]> listing = new ArrayList<>();
         List<String> open = new ArrayList<>();
+        List<String[]> ruled = new ArrayList<>();
         for (Map.Entry<?, ?> e : sc.entrySet()) {
             String id = String.valueOf(e.getKey());
             Map<?, ?> card = Json.obj(e.getValue(), id);
@@ -81,6 +85,18 @@ public final class LabModelRunner {
                     Map<?, ?> cell = Json.obj(c.getValue(), id + "." + s.id());
                     String prov = String.valueOf(cell.get("prov"));
                     if (prov.equals("OPEN")) { open.add(id + " " + arm.key() + " " + s.id()); continue; }
+                    // 2026-11-27 ruling (lab cards only): an observed cell with no accepted scoring rule (scored false, value null,
+                    // prov S or R) is coded M for scoring. The raw quantities stay in the extraction output. Cells without a
+                    // "scored" field (S01-S30, intent cards) and scored cells are never touched.
+                    boolean coded = Boolean.FALSE.equals(cell.get("scored")) && cell.get("value") == null && (prov.equals("S") || prov.equals("R"));
+                    if (coded) {
+                        v.put(s, SignalCell.missing());
+                        if (arm == V3Arm.ARM1) {
+                            ruled.add(new String[]{id, s.id(), prov, str(cell.get("reason")), RULING_REASON});
+                            listing.add(new String[]{id, s.id(), "M", "0", str(cell.get("basis")), str(cell.get("source")), RULING_REASON});
+                        }
+                        continue;
+                    }
                     v.put(s, toCell(id, s, Provenance.valueOf(prov), cell.get("value")));
                     if (arm == V3Arm.ARM1)
                         listing.add(new String[]{id, s.id(), prov, String.valueOf(Json.compact(cell.get("value"))), str(cell.get("basis")),
@@ -93,7 +109,7 @@ public final class LabModelRunner {
         }
         if (!open.isEmpty()) throw new IllegalStateException("Fields the rulings do not settle (prov OPEN); no model was run: " + open);
         out.sort(Comparator.comparing(V3Scenario::scenarioId));
-        return new Loaded(out, listing);
+        return new Loaded(out, listing, ruled);
     }
 
     private static String str(Object o) { return o == null ? "" : String.valueOf(o); }
@@ -145,10 +161,42 @@ public final class LabModelRunner {
         StringBuilder nd = new StringBuilder("card,signal,value\n");
         for (String[] r : loaded.listing()) if (r[4].equals("not designed")) nd.append(String.join(",", r[0], r[1], r[3])).append('\n');
         files.put("not_designed_cells.csv", nd.toString());
+        StringBuilder rc = new StringBuilder("card,signal,extracted_prov,extraction_reason,coding\n");
+        for (String[] r : loaded.ruled()) rc.append(String.join(",", Arrays.stream(r).map(LabModelRunner::quote).toList())).append('\n');
+        files.put("ruling_coded_m_cells.csv", rc.toString());
         StringBuilder cfg = new StringBuilder();
         configs.forEach((k, v) -> cfg.append(k).append(": ").append(v).append('\n'));
         files.put("model_configurations.txt", cfg.toString());
         return new Result(preds, files, identical);
+    }
+
+    /**
+     * Added 2026-11-27: the model named v1 in the paper (2026-11-14 naming instruction; code models.v2, V2CrosswalkModel, called "v2" in
+     * the runner and in the five-model outputs). Same configuration as results/2026-11-14-v2-report5-protocol-all-models
+     * (crosswalk X1, shared policy D-a). It is the same object the "v2" column of {@link #models} uses; this entry point only
+     * writes it under the label v1, in a separate file, so the five-model outputs stay byte-identical.
+     */
+    public static String v1Csv(Path cards) {
+        Loaded loaded = load(cards);
+        V2CrosswalkModel v1 = new V2CrosswalkModel(V2CrosswalkModel.Crosswalk.X1, V2CrosswalkModel.Policy.SHARED);
+        StringBuilder csv = new StringBuilder("card,arm,model,risk_low,risk_high,decision,evidence_gap,configuration\n");
+        for (V3Scenario s : loaded.scenarios())
+            for (V3Arm arm : V3Arm.values()) {
+                ModelOutcome o = v1.assess(s.vector(arm)).outcome();
+                csv.append(String.join(",", s.scenarioId(), arm.key(), "v1", Level.of(o.low()).label(), Level.of(o.high()).label(),
+                        o.decision().name(), String.valueOf(o.evidenceGap()), quote(v1.describe()))).append('\n');
+            }
+        return csv.toString();
+    }
+
+    public static void mainV1(String[] args) throws IOException {
+        if (args.length != 2) throw new IllegalArgumentException("usage: LabV1 <cards.json> <outFile>");
+        Files.writeString(Path.of(args[1]), v1Csv(Path.of(args[0])), StandardCharsets.UTF_8);
+    }
+
+    /** Entry point for the v1-only scoring: java -cp target/classes com.nhi.experiment.azure.LabModelRunner$V1Main cards.json out.csv */
+    public static final class V1Main {
+        public static void main(String[] args) throws IOException { mainV1(args); }
     }
 
     private static String quote(String s) {

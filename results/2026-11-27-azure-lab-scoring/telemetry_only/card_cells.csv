@@ -1,0 +1,86 @@
+card,signal,prov,value,basis,source,note
+L01,D1.1,S,50,,"[SP-SI, CFG]",
+L01,D1.2,M,0,,[CFG],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L01,D1.3,M,0,,[SP-SI],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L01,D2.1,M,0,,[SP-SI],
+L01,D2.2,M,0,,[CFG],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L01,D2.3,M,0,,[SP-SI],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L01,D3.1,M,0,,"[SP-SI, KV, ACT]",
+L01,D3.2,M,0,,"[KV, ACT]",
+L01,D3.3,M,0,,"[SP-SI, KV]","observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L01,D4.1,S,50,,"[ARM, CFG, CAT]",
+L01,D4.2,S0,0,,"[ARM, CFG]",
+L01,D4.3,M,0,,[],
+L01,D5.1,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L01,D5.2,M,0,,[],
+L01,D5.3,S0,0,,[CFG],
+L01,D6.1,M,0,,[],
+L01,D6.2,M,0,,[],
+L02,D1.1,S,50,,"[SP-SI, CFG]",
+L02,D1.2,M,0,,[CFG],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L02,D1.3,M,0,,[SP-SI],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L02,D2.1,M,0,,[SP-SI],
+L02,D2.2,M,0,,[CFG],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L02,D2.3,M,0,,[SP-SI],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L02,D3.1,M,0,,"[SP-SI, KV, ACT]",
+L02,D3.2,M,0,,"[KV, ACT]",
+L02,D3.3,M,0,,"[SP-SI, KV]","observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L02,D4.1,S,50,,"[ARM, CFG, CAT]",
+L02,D4.2,S0,0,,"[ARM, CFG]",
+L02,D4.3,M,0,,[],
+L02,D5.1,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L02,D5.2,M,0,,[],
+L02,D5.3,S0,0,,[CFG],
+L02,D6.1,M,0,,[],
+L02,D6.2,M,0,,[],
+L06,D1.1,S0,0,,[],
+L06,D1.2,S0,0,,[],
+L06,D1.3,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L06,D2.1,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L06,D2.2,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L06,D2.3,M,0,,[MI-SI],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L06,D3.1,M,0,,"[MI-SI, KV, ACT]",
+L06,D3.2,M,0,,"[KV, ACT]",
+L06,D3.3,M,0,,"[MI-SI, KV]","observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L06,D4.1,S,50,,"[ARM, CFG]",
+L06,D4.2,S0,0,,[ARM],
+L06,D4.3,M,0,,[],
+L06,D5.1,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L06,D5.2,S0,0,,[],
+L06,D5.3,S0,0,,[ARM],
+L06,D6.1,M,0,,[],
+L06,D6.2,M,0,,[],
+L07,D1.1,S0,0,,[],
+L07,D1.2,S0,0,,[],
+L07,D1.3,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L07,D2.1,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L07,D2.2,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L07,D2.3,M,0,,[MI-SI],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L07,D3.1,M,0,,"[MI-SI, KV, ACT]",
+L07,D3.2,M,0,,"[KV, ACT]",
+L07,D3.3,M,0,,"[MI-SI, KV]",
+L07,D4.1,M,0,,"[ARM, CFG]","observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L07,D4.2,S0,0,,[ARM],
+L07,D4.3,M,0,,[],
+L07,D5.1,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L07,D5.2,S0,0,,[],
+L07,D5.3,S0,0,,[ARM],
+L07,D6.1,M,0,,[],
+L07,D6.2,M,0,,[],
+L10,D1.1,S0,0,,[],
+L10,D1.2,S0,0,,[],
+L10,D1.3,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L10,D2.1,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L10,D2.2,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L10,D2.3,M,0,,[MI-SI],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L10,D3.1,M,0,,"[MI-SI, KV, ACT]",
+L10,D3.2,M,0,,"[KV, ACT]",
+L10,D3.3,M,0,,"[MI-SI, KV]",
+L10,D4.1,S,50,,"[ARM, CFG, CAT]",
+L10,D4.2,S0,0,,[ARM],
+L10,D4.3,M,0,,[],
+L10,D5.1,M,0,,[ARM],"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+L10,D5.2,S0,0,,[],
+L10,D5.3,S0,0,,[ARM],
+L10,D6.1,M,0,,[],
+L10,D6.2,M,0,,[],

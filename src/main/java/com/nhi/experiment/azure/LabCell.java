@@ -62,6 +62,7 @@ public record LabCell(V3Signal signal, Provenance provenance, Integer low, Integ
         private final List<String> sources = new ArrayList<>();
         private String evidenceClass = "configured";
         private boolean declared;
+        private String suffix;
 
         private Builder(V3Signal signal) { this.signal = signal; }
 
@@ -69,20 +70,23 @@ public record LabCell(V3Signal signal, Provenance provenance, Integer low, Integ
         public Builder source(LabSource s) { if (!sources.contains(s.key())) sources.add(s.key()); return this; }
         public Builder evidence(String c) { evidenceClass = c; return this; }
         public Builder declared() { declared = true; return this; }
+        /** Text appended to the reason of the finished cell. */
+        public Builder reasonSuffix(String t) { suffix = t; return this; }
+        private String r(String reason) { return suffix == null ? reason : reason + "; " + suffix; }
 
         public LabCell supported(int v, String reason) {
             Provenance p = v == 0 ? Provenance.S0 : Provenance.S;
-            return new LabCell(signal, p, v, v, true, raw, sources, evidenceClass, declared, reason);
+            return new LabCell(signal, p, v, v, true, raw, sources, evidenceClass, declared, r(reason));
         }
-        public LabCell supportedZero(String reason) { return new LabCell(signal, Provenance.S0, 0, 0, true, raw, sources, evidenceClass, declared, reason); }
-        public LabCell missing(String reason) { return new LabCell(signal, Provenance.M, 0, 100, true, raw, sources, evidenceClass, declared, reason); }
+        public LabCell supportedZero(String reason) { return new LabCell(signal, Provenance.S0, 0, 0, true, raw, sources, evidenceClass, declared, r(reason)); }
+        public LabCell missing(String reason) { return new LabCell(signal, Provenance.M, 0, 100, true, raw, sources, evidenceClass, declared, r(reason)); }
         public LabCell range(int floor, String reason) {
-            if (floor == 100) return new LabCell(signal, Provenance.S, 100, 100, true, raw, sources, evidenceClass, declared, reason);
-            return new LabCell(signal, Provenance.R, floor, 100, true, raw, sources, evidenceClass, declared, reason);
+            if (floor == 100) return new LabCell(signal, Provenance.S, 100, 100, true, raw, sources, evidenceClass, declared, r(reason));
+            return new LabCell(signal, Provenance.R, floor, 100, true, raw, sources, evidenceClass, declared, r(reason));
         }
         /** Supported by the source, but no ruled anchor turns the raw quantity into a score. */
-        public LabCell rawSupported(String reason) { return new LabCell(signal, Provenance.S, null, null, false, raw, sources, evidenceClass, declared, reason); }
+        public LabCell rawSupported(String reason) { return new LabCell(signal, Provenance.S, null, null, false, raw, sources, evidenceClass, declared, r(reason)); }
         /** Telemetry sets only a floor, and the floor itself is not scored. */
-        public LabCell rawRange(String reason) { return new LabCell(signal, Provenance.R, null, null, false, raw, sources, evidenceClass, declared, reason); }
+        public LabCell rawRange(String reason) { return new LabCell(signal, Provenance.R, null, null, false, raw, sources, evidenceClass, declared, r(reason)); }
     }
 }

@@ -126,7 +126,7 @@ class LabExtractionTest {
             assertEquals(card.get("arm1"), card.get("arm2"), "need is declared, so the arms are equal (E0.6)");
             assertEquals(17, Json.obj(card.get("arm1"), "arm1").size());
         }
-        assertTrue(json.contains("\"status\": \"draft, not frozen\""));
+        assertTrue(json.contains("\"status\": \"final, frozen 2026-11-27"));
     }
 
     @Test void runsAreDeterministic() {
@@ -169,9 +169,9 @@ class LabExtractionTest {
         assertThrows(IllegalStateException.class, () -> LabExtractionRunner.checkPaths(repo, outside, tmp.resolve("m.json"), repo.resolve("src")));
     }
 
-    @Test void ruleSetIsMarkedDraft() {
+    @Test void ruleSetIsMarkedFinal() {
         RuleSet r = RuleSet.loadDefault();
-        assertEquals("lab-rules-draft-0.1", r.version());
-        assertEquals("draft, not frozen", r.status());
+        assertEquals("lab-rules-1.0", r.version());
+        assertTrue(r.status().startsWith("final, frozen 2026-11-27"));
     }
 }

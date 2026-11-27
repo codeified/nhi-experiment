@@ -1,7 +1,7 @@
 {
-  "version": "lab-rules-draft-0.1",
-  "status": "draft, not frozen",
-  "_comment": "Extraction rules for Azure lab cards (protocol P-063 section 7; register section 2). PROPOSED, not accepted, not frozen. Every table below is a draft for the researcher and the critic. Scores are given only where the register marks a SPEC anchor or a convention; every other signal is emitted as a raw quantity and marked not scored (Q78, Q88, Q90, Q121 open).",
+  "version": "lab-rules-1.0",
+  "status": "final, frozen 2026-11-27 (every extraction ruling Accepted by the researcher)",
+  "_comment": "Extraction rules for Azure lab cards (protocol P-063 section 7; register section 2). Final: every extraction ruling is Accepted by the researcher (DECISIONS.md 2026-11-24 to 2026-11-27); frozen 2026-11-27. Scores are given only where the register marks a SPEC anchor or a convention; every other signal is emitted as a raw quantity and marked not scored (Q78, Q88, Q90, Q121 open).",
 
   "window_days": 30,
   "coverage_slack_days": 1,
@@ -97,6 +97,8 @@
 
   "d62_category_scores": {"regulated or highly sensitive": 75},
   "_d62": "SPEC_v3 D6.2 anchor at 75. Other categories are raw, not scored (G10 open).",
+  "d62_declared_scores": [50, 75],
+  "_d62_declared": "Asset consequence ruling (Accepted 2026-11-25): D6.2 is scored from the declared value per target (Report 5 Appendix A8 D6.2 table, SPEC_v3 revision at 75). Declared values 50 and 75 only; any other declared value is raw, not scored.",
 
   "idp_feed_licensed": false,
   "_idp": "Set true only if the researcher states the leaked-credential detections are licensed and exported (Q80).",

@@ -165,7 +165,10 @@ class RoleTableTest {
         assertEquals(OBS, cell(r, "BASE", "L01", V3Signal.D4_3).evidenceClass());
         assertTrue(r.files().get("run_manifest.json").contains("\"catalog_check_date\": \"2026-11-25\""), "date recorded once");
         LabCell t41 = cell(r, "DG9", "L01", V3Signal.D4_1);
-        assertEquals(50, t41.fileValue(), "kept in the telemetry-only view");
+        // Q145 (2026-11-27): the class stays (observed); the sensitive-read flag is dropped, so C1 is an unscored floor here.
+        assertEquals(Provenance.R, t41.provenance());
+        assertFalse(t41.scored());
+        assertEquals("C1", t41.raw().get("highest_class"));
         assertEquals(OBS, t41.evidenceClass());
         assertFalse(t41.declared());
         assertEquals(Provenance.M, cell(r, "DG9", "L01", V3Signal.D4_3).provenance(), "D4.3 needs the declared need, which that view removes");
@@ -187,5 +190,47 @@ class RoleTableTest {
         assertEquals(OBS, c.cells().get(V3Signal.D4_1).evidenceClass());
         assertEquals(50, c.cells().get(V3Signal.D4_1).fileValue(), "observed grant used, not corrected");
         assertEquals(50, c.cells().get(V3Signal.D4_3).fileValue(), "C2 granted against a declared C1 need: one class above");
+    }
+
+    static final String Q145 = "catalog sensitive-read flag treated as declared in telemetry-only view (Q145, 2026-11-27)";
+    static String cat(String cls, boolean sens, String actions) {
+        return "{\"date\": \"2026-11-25\", \"identities\": {\"NHI01\": {\"class\": \"" + cls + "\", \"sensitive_read\": " + sens
+                + ", \"actions\": " + actions + ", \"offset_hours_before_cutoff\": 12}}}";
+    }
+
+    @Test void telemetryOnlyViewDropsTheCatalogSensitiveReadFlagAndKeepsClassAndActions(@TempDir Path tmp) throws IOException {
+        var yes = run(LabExtractionTest.EXPORT, withCatalog(tmp, cat("C1", true, "[\"read\"]"), false));
+        LabCell b = cell(yes, "BASE", "L01", V3Signal.D4_1), t = cell(yes, "DG9", "L01", V3Signal.D4_1);
+        assertEquals(50, b.fileValue(), "base view keeps the flag");
+        assertFalse(b.reason().contains("Q145"));
+        assertEquals(Provenance.R, t.provenance());
+        assertFalse(t.scored(), "C1 has no ruled score without the flag");
+        assertEquals("C1", t.raw().get("highest_class"));
+        assertTrue(t.raw().get("sensitive_read").toString().startsWith("M:"));
+        assertTrue(t.raw().get("parts_not_read").toString().contains("sensitive-read flag"));
+        assertTrue(t.reason().endsWith(Q145), t.reason());
+        assertTrue(t.sources().contains("CAT"));
+        assertEquals(OBS, t.evidenceClass());
+    }
+
+    @Test void telemetryOnlyViewIsTheSameWhateverTheCatalogFlagSaysAndOtherViewsAreUnchanged(@TempDir Path tmp) throws IOException {
+        var yes = run(LabExtractionTest.EXPORT, withCatalog(tmp, cat("C1", true, "[\"read\"]"), false));
+        var no = run(LabExtractionTest.EXPORT, withCatalog(tmp.resolve("n"), cat("C1", false, "[\"read\"]"), false));
+        assertEquals(yes.files().get("lab_cards_telemetry_only.json"), no.files().get("lab_cards_telemetry_only.json"));
+        assertNotEquals(yes.files().get("lab_cards_telemetry_plus_declared.json"), no.files().get("lab_cards_telemetry_plus_declared.json"));
+        // a source-removal replay that keeps the declared inputs still sees the flag
+        var all = LabExtractionRunner.run(LabExtractionTest.EXPORT, LabExtractionTest.MAPPING, withCatalog(tmp.resolve("a"), cat("C1", true, "[\"read\"]"), false),
+                RuleSet.loadDefault(), PseudonymiserTest.KEY, "DG1");
+        assertEquals(50, cell(all, "DG1", "L01", V3Signal.D4_1).fileValue());
+        assertFalse(cell(all, "DG1", "L01", V3Signal.D4_1).reason().contains("Q145"));
+    }
+
+    @Test void whenTheClassAloneScoresTheFlagChangesOnlyTheRawFieldAndReason(@TempDir Path tmp) throws IOException {
+        var r = run(LabExtractionTest.EXPORT, withCatalog(tmp, cat("C2", true, "[\"read\", \"update\"]"), false));
+        LabCell b = cell(r, "BASE", "L01", V3Signal.D4_1), t = cell(r, "DG9", "L01", V3Signal.D4_1);
+        assertEquals(50, t.fileValue());
+        assertEquals(b.provenance(), t.provenance());
+        assertFalse(t.raw().containsKey("parts_not_read"));
+        assertTrue(t.reason().endsWith(Q145));
     }
 }

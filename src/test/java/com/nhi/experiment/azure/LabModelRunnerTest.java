@@ -71,4 +71,59 @@ class LabModelRunnerTest {
         }
         assertEquals(17, r.files().get("not_designed_cells.csv").lines().count() - 1);
     }
+
+    // ---- 2026-11-27 ruling: observed cells without an accepted scoring rule are coded M for scoring (lab cards only) ----
+
+    private static final String[] IDS = {"D1.1", "D1.2", "D1.3", "D2.1", "D2.2", "D2.3", "D3.1", "D3.2", "D3.3", "D4.1", "D4.2", "D4.3", "D5.1", "D5.2", "D5.3", "D6.1", "D6.2"};
+
+    private static String arm(java.util.function.Function<String, String> cellFor) {
+        StringBuilder a = new StringBuilder("{");
+        for (int i = 0; i < IDS.length; i++) a.append(i > 0 ? "," : "").append('"').append(IDS[i]).append("\": ").append(cellFor.apply(IDS[i]));
+        return a.append('}').toString();
+    }
+
+    private static final String UNSCORED = "{\"prov\": \"S\", \"value\": null, \"scored\": false, \"reason\": \"not scored (Q78)\", \"raw\": {\"owners\": 0}}";
+    private static final String UNSCORED_R = "{\"prov\": \"R\", \"value\": null, \"scored\": false, \"reason\": \"not scored (Q121)\", \"raw\": {}}";
+
+    @Test void anUnscoredObservedCellBecomesMForScoringAndIsMarked(@TempDir Path tmp) throws IOException {
+        String a = arm(id -> id.equals("D2.2") ? UNSCORED : id.equals("D2.3") ? UNSCORED_R : "{\"prov\": \"S0\", \"value\": 0, \"scored\": true}");
+        Path f = tmp.resolve("cards.json");
+        Files.writeString(f, "{\"scenarios\": {\"L01\": {\"title\": \"t\", \"arm1\": " + a + ", \"arm2\": " + a + "}}}");
+        LabModelRunner.Result r = LabModelRunner.run(f);
+        String coded = r.files().get("ruling_coded_m_cells.csv");
+        assertEquals(3, coded.lines().count(), "header plus two cells");
+        assertTrue(coded.contains("L01,D2.2,S,") && coded.contains("L01,D2.3,R,"));
+        assertTrue(coded.contains(LabModelRunner.RULING_REASON));
+        assertTrue(r.files().get("card_cells.csv").contains("L01,D2.2,M,0,"));
+        // identical to a card where those two cells are written as M directly
+        String b = arm(id -> id.equals("D2.2") || id.equals("D2.3") ? "{\"prov\": \"M\", \"value\": 0}" : "{\"prov\": \"S0\", \"value\": 0, \"scored\": true}");
+        Path g = tmp.resolve("direct.json");
+        Files.writeString(g, "{\"scenarios\": {\"L01\": {\"title\": \"t\", \"arm1\": " + b + ", \"arm2\": " + b + "}}}");
+        assertEquals(r.files().get("lab_predictions.csv"), LabModelRunner.run(g).files().get("lab_predictions.csv"));
+    }
+
+    @Test void aScoredCellIsUntouchedAndSCellsWithoutAScoredFieldAreNotRecoded(@TempDir Path tmp) throws IOException {
+        String a = arm(id -> id.equals("D4.1") ? "{\"prov\": \"S\", \"value\": 50, \"scored\": true}" : id.equals("D6.1") ? "{\"prov\": \"S\", \"value\": 75}" : "{\"prov\": \"S0\", \"value\": 0, \"scored\": true}");
+        Path f = tmp.resolve("cards.json");
+        Files.writeString(f, "{\"scenarios\": {\"L01\": {\"title\": \"t\", \"arm1\": " + a + ", \"arm2\": " + a + "}}}");
+        LabModelRunner.Result r = LabModelRunner.run(f);
+        assertEquals(1, r.files().get("ruling_coded_m_cells.csv").lines().count(), "header only");
+        assertTrue(r.files().get("card_cells.csv").contains("L01,D4.1,S,50,"));
+        assertTrue(r.files().get("card_cells.csv").contains("L01,D6.1,S,75,"));
+    }
+
+    @Test void theRulingNeverTouchesTheContractCards() {
+        LabModelRunner.Result r = LabModelRunner.run(CONTRACT);
+        assertEquals(1, r.files().get("ruling_coded_m_cells.csv").lines().count());
+    }
+
+    @Test void v1WiringEqualsTheRunnersWeightedScorecardColumnAndTheNov14Configuration() {
+        String v1 = LabModelRunner.v1Csv(CONTRACT);
+        List<String> old = LabModelRunner.run(CONTRACT).files().get("lab_predictions.csv").lines()
+                .filter(l -> l.split(",", 9)[2].equals("v2")).map(l -> l.split(",", 8)).map(c -> String.join(",", c[0], c[1], c[3], c[4], c[5], c[6])).toList();
+        List<String> now = v1.lines().skip(1).map(l -> l.split(",", 8)).map(c -> String.join(",", c[0], c[1], c[3], c[4], c[5], c[6])).toList();
+        assertEquals(60, now.size());
+        assertEquals(old, now);
+        assertTrue(v1.lines().skip(1).allMatch(l -> l.contains(",v1,") && l.endsWith("v2 crosswalk=X1 policy=SHARED(D-a)")));
+    }
 }

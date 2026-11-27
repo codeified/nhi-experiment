@@ -563,6 +563,9 @@ public final class ExportSnapshot {
 
     private static Instant time(String s) {
         if (s == null) return null;
+        // az CLI writes an empty aggregate (min/max over zero rows) as "None"; treat it, "null" and blank as no time.
+        String v = s.trim();
+        if (v.isEmpty() || v.equalsIgnoreCase("none") || v.equalsIgnoreCase("null")) return null;
         try { return Instant.parse(s.trim().endsWith("Z") || s.contains("+") ? s.trim() : s.trim() + "Z"); }
         catch (DateTimeParseException e) {
             try { return java.time.OffsetDateTime.parse(s.trim()).toInstant(); }

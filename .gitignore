@@ -64,3 +64,6 @@ scripts/expert-extract/out/
 scripts/expert-extract/local/
 *unanchored_extract*.csv
 __pycache__/
+
+# Local-only review files (expert-round rows that could identify individual ratings)
+results/*/local-review/

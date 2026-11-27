@@ -14,6 +14,7 @@
  "command": "java -cp target/classes com.nhi.experiment.azure.LabModelRunner src/main/resources/azure/lab-intent-cards-draft.json results/2026-11-25-azure-lab-intent-predictions",
  "source_commit": "d2c7012154439771049427e2fe84704dbfca3549",
  "working_tree": "DIRTY: the code, rules, cards and tests that produced this run are uncommitted (researcher approves the commit). Re-record the commit SHA after the commit.",
+ "commit_note": "Added 2026-11-26 (critique 2026-11-26 issue 6): this run was committed in 816c7ee (Azure lab: accepted extraction rules and pre-export intent predictions). source_commit above is the base commit at run time and is left unchanged; no value or hash in this file was altered.",
  "inputs": {
   "src/main/resources/azure/lab-intent-cards-draft.json": "23033bcc463801ef55c7942f8ff403b1af8ececab1f660985b48fc2a64835cfc",
   "docs/research/azure-lab-register.md": "24efc7866691b5d2c68bdd481f0ec227083e1b3388246c1a4de1468184b750b1"

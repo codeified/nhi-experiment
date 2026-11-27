@@ -1,0 +1,10 @@
+== lab_cards_telemetry_plus_declared
+Exception in thread "main" java.lang.NullPointerException: Cannot invoke "java.lang.Number.intValue()" because "value" is null
+	at com.nhi.experiment.azure.LabModelRunner.toCell(LabModelRunner.java:103)
+	at com.nhi.experiment.azure.LabModelRunner.load(LabModelRunner.java:84)
+	at com.nhi.experiment.azure.LabModelRunner.run(LabModelRunner.java:116)
+== lab_cards_telemetry_only
+Exception in thread "main" java.lang.NullPointerException: Cannot invoke "java.lang.Number.intValue()" because "value" is null
+	at com.nhi.experiment.azure.LabModelRunner.toCell(LabModelRunner.java:103)
+	at com.nhi.experiment.azure.LabModelRunner.load(LabModelRunner.java:84)
+	at com.nhi.experiment.azure.LabModelRunner.run(LabModelRunner.java:116)

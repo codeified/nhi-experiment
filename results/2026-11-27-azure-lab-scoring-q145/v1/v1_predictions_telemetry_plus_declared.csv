@@ -1,0 +1,11 @@
+card,arm,model,risk_low,risk_high,decision,evidence_gap,configuration
+L01,arm1,v1,Low,High,INVESTIGATE,true,v2 crosswalk=X1 policy=SHARED(D-a)
+L01,arm2,v1,Low,High,INVESTIGATE,true,v2 crosswalk=X1 policy=SHARED(D-a)
+L02,arm1,v1,Low,High,INVESTIGATE,true,v2 crosswalk=X1 policy=SHARED(D-a)
+L02,arm2,v1,Low,High,INVESTIGATE,true,v2 crosswalk=X1 policy=SHARED(D-a)
+L06,arm1,v1,Low,High,INVESTIGATE,true,v2 crosswalk=X1 policy=SHARED(D-a)
+L06,arm2,v1,Low,High,INVESTIGATE,true,v2 crosswalk=X1 policy=SHARED(D-a)
+L07,arm1,v1,Low,High,INVESTIGATE,true,v2 crosswalk=X1 policy=SHARED(D-a)
+L07,arm2,v1,Low,High,INVESTIGATE,true,v2 crosswalk=X1 policy=SHARED(D-a)
+L10,arm1,v1,Low,High,INVESTIGATE,true,v2 crosswalk=X1 policy=SHARED(D-a)
+L10,arm2,v1,Low,High,INVESTIGATE,true,v2 crosswalk=X1 policy=SHARED(D-a)

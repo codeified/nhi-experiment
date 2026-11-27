@@ -70,6 +70,11 @@ public final class NhimgCardLoader {
         };
     }
 
+    /** Public entry to the existing code readers, for the lab runner (no change to behaviour). */
+    public static Ctrl ctrlOf(String code) { return ctrl(code); }
+
+    public static FactorCode factorOf(String id, Factor f, String code, List<String> parts) { return factor(id, f, code, parts); }
+
     static Ctrl ctrl(String code) {
         return switch (code) {
             case "yes" -> Ctrl.YES;

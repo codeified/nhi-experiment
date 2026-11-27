@@ -101,6 +101,12 @@ public final class RuleSet {
         return category == null ? null : Json.integer(Json.obj(root.get("d62_category_scores"), "d62_category_scores"), category);
     }
 
+    /** True if a declared asset-consequence value is one the Accepted asset-consequence ruling allows (Appendix A8 D6.2 anchors 50 and 75). */
+    public boolean d62DeclaredValueAllowed(Integer v) {
+        if (v == null || root.get("d62_declared_scores") == null) return false;
+        return Json.list(root.get("d62_declared_scores"), "d62_declared_scores").stream().anyMatch(x -> x instanceof Number n && n.intValue() == v);
+    }
+
     private List<String> strings(String key) {
         return Json.list(root.get(key), key).stream().map(String::valueOf).toList();
     }
