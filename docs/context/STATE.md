@@ -232,6 +232,34 @@ its own sections._
   replaces "pilot"; no expert "not enough information" rule or result recorded; participants named Expert A and Expert
   B only; Azure lab described as method only, research IDs only. The two source drafts are left unchanged. No data,
   Java, spec, result, decision or question changed; no model run.
+- **Update 2026-11-25 (unanchored expert round: single pre-specified plan; writing only; nothing run):**
+  - Plan: `docs/research/unanchored-expert-analysis-plan.md` (Proposed P-076, P-077). Kept by the researcher's
+    decision (2026-11-25) as the single plan. Written without opening the raw rating files; its author has seen all
+    model outputs and the anchored round. Stop rule: no comparison with any model or the anchored round until the
+    researcher accepts the plan, rules on the blocking questions and has it committed.
+  - Content: consensus of Expert A and Expert B (median, ties higher); primary v3 Arm 2 lowest-end QWK; reliability
+    gate alpha 0.667 (convention, page unconfirmed); confirmatory set limited to v3 vs the expert-expert reference
+    (estimate only, no margin) and v3 vs five like-for-like models (Holm); v2 (reference) descriptive; movement from
+    the anchored round as a separate descriptive analysis. Limits: two raters, 30 development cards, raters previously
+    saw v3-aligned drafts, shared employer, instrument changed. Not validation except in the plan's qualified form.
+  - Researcher statements recorded once in DECISIONS.md: same two experts; no drafts or model output shown; both
+    files final; pseudonyms by the earlier alphabetical rule; researcher unblinded since 2026-11-13.
+  - **Coordination error (fact):** a separate research-modeler run the same day opened the raw files for a structure
+    check only (each expert 30/30 valid levels; flags Expert A 5, Expert B 3, each flagged card also rated; S24 rated
+    by both; tool card titles differ from `review_cards.json` on 30/30). Its text-field-length dump (could partly
+    reveal values) was not tabulated or used. Its plan file was overwritten; its duplicate P-076 row and Q134-Q137 were
+    removed in the clean-up. Disclosed in the plan's blind statement and in DECISIONS.md.
+  - Clean-up additions: card-text check as a precondition (plan section 3 item 0; Q141, blocks the run); researcher's
+    flag ruling recorded (Q134 ANSWERED: every rating used as given, flag counts reported, one sensitivity without
+    flagged cards); remaining flag details open (Q142).
+  - Open for this round: Q135-Q142 except Q134 (blocking: Q136, Q138, Q140, Q141). No data, Java, spec, result or
+    decision status changed; nothing committed.
+- **Update 2026-11-26 (unanchored plan amended to the researcher's rulings):** `docs/research/unanchored-expert-analysis-plan.md`
+  now matches the Q134-Q143 rulings (change log, plan section 11): existing Arm 2 inputs on all 30 cards; two fixed
+  side comparisons (14 fact-difference cards; S02 and S22); anchored-round comparison and its extract removed;
+  one researcher-run extract outside git; no per-expert per-card value committed; "agreement with two experts",
+  never "validation". P-076 row points to the amended plan; still Proposed, awaiting the researcher. No rating read;
+  nothing committed.
 
 ## Model (owner: research-modeler)
 - **Version:** v3, card-aligned (Report 6). Contract: `docs/nhi-v3-reference/SPEC_v3.md`.
@@ -332,6 +360,9 @@ its own sections._
   (S10 D2.1). Report only; no recode; no output computed. File: `docs/research/anchor-text-proposal.md`; Q114-Q121.
 - **Update 2026-11-14 (anchor text reconciled with Report 5; P-070 revised):** no model, spec, data or default changed. The researcher's Report 5 Appendix A8 score tables, with the SPEC_v3 revisions, cover 84 of 85 level cells of the 17 signals (only credential mechanism at 100 has no anchor); the D5.2 gap in SPEC_v3 is closed by Report 5. The earlier proposed wording is withdrawn except gap text (G1-G10, new, after results). Re-check of the v2 inputs: 1 conflict group (S08 50 vs S14, S20 75 on permission depth over a tier not shown critical), 1 plain-reading conflict (S17 permission depth at 100), 8 possible, 4 precedent-based groups. No recode; no output computed. Q114-Q121 revised, Q122-Q124 added, Q117 and the S21 part of Q119 proposed for closure, Q77 recommendation revised. File: `docs/research/anchor-text-proposal.md`.
 - Rules R1–R15 and limitations L1–L18 are in the Report 6 register (summarized in the spec).
+- **Update 2026-11-25:** no model, spec, data or default changed. The unanchored expert plan (P-076) reuses saved
+  coding-rule-v2 outputs only (commit `b702eb8`; v2 (reference) from `a815c05`) and fixes models, arms and
+  configurations before the run; nothing is re-run or tuned.
 
 ## Implementation (owner: java-implementer)
 - Java v3 implemented in `com.nhi.experiment.model3`; 149 tests passing; 60/60 expected
@@ -386,7 +417,7 @@ its own sections._
   - Results: `results/2026-11-13-unknown-rule-swap/` (run 1 `v3-unknown-rule-nhimg`, run 2 `nhimg-unknown-rule-v3`).
     The folder contains model outputs; the researcher stays blind until their coding is done. Not committed or tagged.
 - **Update 2026-11-13 (expert agreement analysis, pilot; agreement only, not validation):** ran the frozen-choice analysis on `nhi_calibration_answers_v5.csv` (copied unchanged; SHA-256 `22ce3f2a...1b91621`). No Java changed; 220 tests pass. Results: `results/2026-11-13-expert-agreement-analysis/` (run.json, scripts, output; not committed). Handoff: `docs/context/handoffs/2026-11-13-java-implementer-expert-agreement-analysis.md`.
-  - Rule applied: submitted rows only, researcher excluded. Two qualifying experts; 29 scenarios with 2 ratings; S24 has 1 (skipped); 0 scenarios with 3. Draft-status reviewers (Varun Machanapally 11 rows, Huu Cuong Tran 5) excluded.
+  - Rule applied: submitted rows only, researcher excluded. Two qualifying experts; 29 scenarios with 2 ratings; S24 has 1 (skipped); 0 scenarios with 3. Draft-status reviewers (Reviewer C 11 rows, Reviewer D 5) excluded.
   - **Data problem (fact):** the rating tool showed the draft values (88 of 90 equal `review_drafts.json`) and derived risk and action from the components. Experts mostly accepted the draft, so ratings are anchored, not cold. Expert consensus equals the draft on 27 of 29 cards.
   - Overall risk, lowest end, QWK against consensus: v3 0.94, NHIMG-based (AI codes) 0.49, privilege-only 0.53, weighted-average 0.15 (rank-based tau-b 0.70), worst-case 0.01. Expert-expert 0.97. Results depending on deferred numbers or on AI evidence labels are labelled exploratory. Nothing tuned.
 - **Update 2026-11-13 (swap reporting run: v3-swap paired with NHIMG N-S3, plus touched counts; appendix-only; verification only):**
@@ -615,6 +646,21 @@ its own sections._
   3. "Keeps its action" holds on 11 of 12 (S29 becomes Investigate).
   4. Smaller fixes: "on these cards", counts only for N = 3, S09 partly known fact, question notes.
   Selection item of 14 Nov: partly resolved.
+- **2026-11-25 (latest): card-text check for the unanchored round** (`docs/critique/2026-11-25-critique-card-text-check.md`;
+  no rating file opened or read; input codes only, no model output). The rating tool showed the **Report 5 scenario
+  descriptions** (exact on 18/30; the other 12 had the score annotations removed), not `review_cards.json`.
+  Classes: **1 same (S29), 1 minor (S01), 28 material**. Of the 28, 14 differ in a fact (S03 S06 S09 S10 S12 S13 S14 S16
+  S18 S22 S23 S24 S25 S26) and 14 only in explicit-unknown wording (M or R codes that would become A under rule (3)).
+  Top items:
+  1. The comparison with card-coded inputs is not like-for-like, and the item 0 leave-out sensitivity would leave 2 cards.
+  2. Models had tiers, recovery times, permission bounds and "verified" isolation facts that the experts did not see.
+  3. Experts saw events stated as not established on the cards (S24 token forwarded, S14 active deletion, S12
+     malicious injection, S26 direct path).
+  4. Action and scoring cues remain (S02 and S22 "investigation"; S13; S23).
+  5. Plan section 6 (change from the anchored round) is confounded by the text change.
+
+  Earlier: the 2026-11-11 "card rewritten after Report 5" point is confirmed and widened; circularity is still open;
+  Q141 is partly answered (order fixed). Proposed P-078 and P-079; questions Q143 and Q144.
 1. Baseline comparison: privilege-only ranking, weighted additive score, worst-case-on-unknowns.
 2. Pre-registered analysis plan; blinded expert review with a no-draft group.
 3. Statistics: scenario-cluster bootstrap CIs, range width and upper bound as outcomes,
