@@ -1,0 +1,33 @@
+{
+ "label": "EXPLORATORY, post hoc; agreement with two experts on development cards; not validation",
+ "bootstrap": {
+  "B": 10000,
+  "seed": 20261125,
+  "tag": "set of all 30 cards (same resamples as the unanchored analysis)"
+ },
+ "resamples_dropped_total": 91,
+ "resamples_dropped_by_statistic": {
+  "v2 (reference) on v3 inputs (Arm 2)upper end of risk range tau": 1,
+  "v2 (reference) on v3 inputs (Arm 2)decision, own policy as level (E7: LOW=Very low ... CRITICAL=Very high) tau": 45,
+  "v2 (reference) on v3 inputs (Arm 1, side check)decision, own policy as level (E7) tau": 45
+ },
+ "crosscheck_mismatches": 0,
+ "own_data_vs_v3_input_output_level": {
+  "cards": 29,
+  "v2ref_single_level_equals_own_level": 9,
+  "native_decision_equals_own_action": 11
+ },
+ "paired_lowest_end_v2ref_minus_v3": "0.03 [-0.12 to 0.15]",
+ "inputs_sha256": {
+  "results/2026-11-26-unanchored-expert-agreement/output/card_by_card_consensus_and_models.csv": "322994a3bfe55236a13a0d3c82e22892a48d5492f85e0b2debc4da9eb4db1356",
+  "results/2026-11-26-unanchored-expert-agreement/output/primary_and_secondary_by_model.csv": "dae1e2f5db4cbfcd72050ed8ec637ef5e3593dd6a2396494e48cad6c23e41230",
+  "results/2026-11-14-v2-baselines/java/output/v3_baseline.csv": "483f754554900e2c84fc03d1cd298193500e47a3c70b9871f055398d0d2628de",
+  "results/2026-11-14-v2-report5-protocol-all-models/java/output/report5_rows.csv": "54b6f24203f6401163fa35a4f6b16f53bb0f9c60391f6c8b98c5021cdf85d3b8",
+  "results/2026-11-14-v2-report5-protocol-all-models/java/output/report5_table_long.csv": "2ba6353a7da5eb2d2f398017db427a01ff8ebfac8ea7fe958959237a7ce922b5",
+  "experiment-results/nhi5-java-run/nhi5_baseline.csv": "1bc9243d27cd0e71fdc0f66eda7c64905182d1b41d1dc38c58886470e40e14db",
+  "results/2026-11-28-v2-on-v3-inputs/java/output/v2ref_baseline_both_arms.csv": "0fc176df9ad528afadaba3e2ee3ecd65b8a141b8d7d61d142d937010aa1dd3ba",
+  "results/2026-11-28-v2-on-v3-inputs/java/output/v2ref_translated_cells.csv": "2f0e10722e9f2e7e381fa36d2d39243fa1ae1e827d553603ba6a44d976e3d9fa",
+  "results/2026-11-28-v2-on-v3-inputs/java/output/v2ref_report5_protocol_rows.csv": "8236a23dddd6883a7ce3ab48f2f7c6a882cbd728062929cb28e1949076186eca",
+  "results/2026-11-28-v2-on-v3-inputs/java/output/v2ref_report5_protocol_rates.csv": "3b9d6af317c300902d3697e2ab6efef4b9519a10490be1d531aaac4c980d3805"
+ }
+}

@@ -1,0 +1,11 @@
+model,n_cards,lowest_end_below_consensus,lowest_end_equal,lowest_end_above_consensus,consensus_within_model_range,source,label
+v3,30,18,12,0,26,from card_by_card CSV (Arm 2),"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+Guide-based,30,23,6,1,26,from card_by_card CSV (Arm 2),"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+v1,30,30,0,0,3,from card_by_card CSV (Arm 2),"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+Equal-weight average,30,30,0,0,0,from card_by_card CSV (Arm 2),"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+Privilege only,30,26,2,2,19,from card_by_card CSV (Arm 2),"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+Worst case,30,4,13,13,13,from card_by_card CSV (Arm 2),"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+"v2 (reference) on v3 inputs, risk range",30,15,15,0,27,Arm 2 (= Arm 1),"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+"v2 (reference) on v3 inputs, decision shared policy",30,15,15,0,15,point value: in range = equal,"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+"v2 (reference) on v3 inputs, decision own policy (E7)",30,23,7,0,7,point value: in range = equal,"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+"v2 (reference), own Report 5 data (29 cards, S02 not evaluable)",29,8,19,2,19,point value; from experiment-results/nhi5-java-run,"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"

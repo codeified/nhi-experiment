@@ -1,0 +1,2 @@
+arm1: shared cards 29; identical on all 18 signals (status and score) 0; identical on effective value (not applicable, assumed normal and supported zero all contribute 0 to the MAX; missing = 0..100) 4; differing cells over the 29 cards, strict 108 of 522, effective 66
+arm2: shared cards 29; identical on all 18 signals (status and score) 0; identical on effective value (not applicable, assumed normal and supported zero all contribute 0 to the MAX; missing = 0..100) 4; differing cells over the 29 cards, strict 108 of 522, effective 66
