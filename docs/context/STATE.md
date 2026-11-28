@@ -3,6 +3,8 @@
 _Last updated: 2026-11-08 (seeded from the research design sessions). Each agent updates only
 its own sections._
 
+> **2026-11-27 (late):** lab re-run on lab-rules-1.1 committed as `9018255`; paper updated (floor check, critic fixes, q130 lab numbers). Agent sections below were not updated today; current state and open queue are in `handoffs/2026-11-27-main-session-summary-2.md`.
+
 ## Research (owner: research-modeler)
 - **Question:** how does imperfect evidence (missing, degraded, incorrect) change NHI risk
   prioritization, and which evidence is decision-critical?
@@ -260,6 +262,23 @@ its own sections._
   one researcher-run extract outside git; no per-expert per-card value committed; "agreement with two experts",
   never "validation". P-076 row points to the amended plan; still Proposed, awaiting the researcher. No rating read;
   nothing committed.
+- **Update 2026-11-27 (paper: Azure lab section; writing only):** `docs/research/paper-draft.md` (uncommitted) now
+  has the lab as one short illustration: section 2.7 rewritten as the method used (resource-group-only export, cut-off
+  2026-11-25T18:01:14Z, 30-day window, five identities, lab-rules-1.0, two views, replays DG1-DG9, generated traffic,
+  catalog query about 6 hours after the cut-off, three post-export amendments); section 2.8 item 6 (lab deviations);
+  new section 3.11 with Table 7 (seven models, primary view); one paragraph in section 4, one bullet in section 5, one
+  abstract sentence. Counts only, never pooled, "verification". Numbers taken from
+  `results/2026-11-27-azure-lab-scoring-q145/`, `.../azure-lab-scoring/nhimg/`, `.../azure-lab-extraction-q145/`
+  and `.../2026-11-25-azure-lab-intent-predictions/` (list in the handoff). **Record discrepancy found:** the five
+  pre-registered signal models already included v1 (filed as "v2" in the runner and pre-export record), so the lab
+  amendment added the NHIMG-based model and v2 (reference), not v1; the paper says so; the 2026-11-27 seven-model
+  ruling text says otherwise (Q149). Title unchanged; appendix A.6 not edited (Q150). No data, Java, spec, result or
+  decision status changed; nothing committed.
+- **Update 2026-11-28 (paper: unsure-sentence wording fixes; writing only):** applied critique 2026-11-27
+  (unsure sentences) items 1, 3, 4, 5, 6, 7, 9 and 13 to `docs/research/paper-draft.md` per the researcher's
+  2026-11-28 rulings (item 2: no consent sentence; items 8, 10-12 unchanged). Numbers checked against
+  `expert_reference_and_gate.csv`, `exploratory_v3_groups.csv` and `card_by_card_consensus_and_models.csv`. Rulings
+  recorded in DECISIONS (no status changes). Pre-edit copy in the session scratchpad. Nothing committed.
 
 ## Model (owner: research-modeler)
 - **Version:** v3, card-aligned (Report 6). Contract: `docs/nhi-v3-reference/SPEC_v3.md`.
@@ -698,6 +717,10 @@ its own sections._
 - **2026-11-27 (latest): lab fact cards re-checked after the corrections and the Q145-Q148 rulings** (re-check section appended to `docs/critique/2026-11-27-critique-lab-fact-cards.md`; no model output used). Both views **FAIL on text only**. Hashes match the README; every other fact matches the BASE and DG9 rows; no leakage; no absent-as-normal wording.
   - Required: (RC1) "catalog check taken 6 hours before the cutoff" (L01, L02, L10, both views) is wrong. The raw offset is -6, so the check ran about 6 hours after the cutoff. (RC2) The telemetry-only preamble still says action lists are absent, which contradicts Q147. Recommended: the role-action source label (lab rule-set table, not a role definition), the plus-view "catalog query flags" wording, and the preamble and L10 heading.
   - Resolved: S1, S2, S3(a) (by Q148), S3(b), S3(c), #3, #5, #8, #9, #10, #11, T4; T1 to T3 superseded by Q147; Q145, Q146 and Q148 applied; Q147 applied in the card bodies. Not applied: the #1 "if kept" wording. Self-critique: the first pass missed RC1. Results folders are still uncommitted.
+- **2026-11-27 (latest): 13 sentences the research-modeler flagged as uncertain in the expert-round sections** (`docs/critique/2026-11-27-critique-unsure-sentences.md`; summary figures only, no raw ratings opened). Verdicts: 5 fine (8 to 12), 5 fix wording (1, 3, 4, 5, 6), 3 need a researcher ruling (2, 7, 13); no wrong number found. None conflicts with Table 5a or 5b.
+  - Top items: (1) the paper never says that the rating tool showed the earlier scenario text, whose facts differ from the model inputs on 14 of 30 cards (DECISIONS 2026-11-26). Without those cards, v3 minus NHIMG-based is +0.05, Holm p 1.00. This bears on E1 "met". (2) "No evidence of a difference" also covers the breach-analogue groups, which have no interval. (3) The 47% alpha share rests on the critic's uncommitted script. (4) The consent sentence is gone from 2.5. (5) "No anchor in this round" overstates, given the earlier drafts.
+  - Confirmed: 26/30 inside the range for v3 and for NHIMG-based; worst case 13/30 against v3 12/30 exact; alpha 0.009 above the gate.
+  - Question Q151 added; no new decision proposal.
 1. Baseline comparison: privilege-only ranking, weighted additive score, worst-case-on-unknowns.
 2. Pre-registered analysis plan; blinded expert review with a no-draft group.
 3. Statistics: scenario-cluster bootstrap CIs, range width and upper bound as outcomes,

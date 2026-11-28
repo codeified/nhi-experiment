@@ -1,6 +1,6 @@
 # Analysis plan: the unanchored expert round (S01-S30)
 
-**Status: PROPOSED, not accepted.** Written 2026-11-25 by research-modeler; amended 2026-11-26 to match the
+**Status: ACCEPTED by the researcher 2026-11-26 (P-076); fixed in commit 4ec33b6 before any rating was read.** Written 2026-11-25 by research-modeler; amended 2026-11-26 to match the
 researcher's rulings (change log, section 11). Decision entries P-076 (this plan) and P-077 (data handling, accepted
 as amended by the researcher on 2026-11-26) in `docs/context/DECISIONS.md`. Questions Q134-Q143 in
 `docs/context/OPEN_QUESTIONS.md` are all answered. This is the single plan for the round.
