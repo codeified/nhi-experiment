@@ -1,0 +1,4 @@
+label: agreement with two experts; development cards; exploratory; not validation
+gate: PASSED, tentative (0.667 <= alpha < 0.800): every confirmatory statement carries the word tentative alpha point 0.6762
+crosscheck mismatches: 0 | resamples dropped (all statistics): 1266
+{"ties_lower": 30, "flag": 23, "s29gap": 30, "side_a": 16, "side_b": 28}
