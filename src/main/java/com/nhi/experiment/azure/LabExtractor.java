@@ -283,6 +283,12 @@ public final class LabExtractor {
             // D1.2 comes from the credential start and end dates in the directory configuration only.
             if (rules.credentialChangeActivities().isEmpty()) {
                 b.raw("rotations_in_window", "M: rotation history not observed (credential-change activity list is empty by ruling)");
+                // Q130 (Accepted 2026-11-25, option A): Report 5 Appendix A8 D1.2 = 50 for a secret valid over 90 days or with no end date.
+                Integer q130 = rules.d12LongLivedSecretScore();
+                boolean longLivedSecret = active("secret").stream().anyMatch(c -> c.start() != null
+                        && (c.end() == null || Duration.between(c.start(), c.end()).toDays() > rules.d12SecretOverDays()));
+                if (q130 != null && rules.d12ScoredResearchIds().contains(rid) && longLivedSecret)
+                    return b.supported(q130, "Q130: active secret valid over " + rules.d12SecretOverDays() + " days or with no end date, from credential start and end dates (Report 5 Appendix A8 D1.2 = 50); rotation history not observed, so higher bands cannot be shown");
                 return b.rawSupported("lifetime and age from directory config (credential dates only); rotation history not observed; not scored (Q121)");
             }
             boolean auditOk = covered(LabSource.AUDIT);

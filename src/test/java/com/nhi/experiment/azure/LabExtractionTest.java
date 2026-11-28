@@ -42,7 +42,7 @@ class LabExtractionTest {
 
     @Test void baselineMatchesHandWorkedTable() {
         Map<String, String> expected = new LinkedHashMap<>();
-        expected.put("L01", "D1.1:S=50 D1.2:S* D1.3:S* D2.1:S* D2.2:S* D2.3:S* D3.1:S* D3.2:M D3.3:S* D4.1:R* D4.2:S0 D4.3:R=0-100 D5.1:M D5.2:M D5.3:S0 D6.1:S=75 D6.2:S=75");
+        expected.put("L01", "D1.1:S=50 D1.2:S=50 D1.3:S* D2.1:S* D2.2:S* D2.3:S* D3.1:S* D3.2:M D3.3:S* D4.1:R* D4.2:S0 D4.3:R=0-100 D5.1:M D5.2:M D5.3:S0 D6.1:S=75 D6.2:S=75");
         expected.put("L02", "D1.1:S=25 D1.2:S* D1.3:S* D2.1:M D2.2:S* D2.3:S* D3.1:S* D3.2:S* D3.3:S* D4.1:S=50 D4.2:S0 D4.3:S=50 D5.1:S* D5.2:M D5.3:S0 D6.1:S* D6.2:S*");
         expected.put("L03", "D1.1:S* D1.2:S0 D1.3:S* D2.1:S* D2.2:S* D2.3:S* D3.1:S* D3.2:S* D3.3:S* D4.1:S* D4.2:S* D4.3:S=75 D5.1:M D5.2:S0 D5.3:S* D6.1:S=50 D6.2:M");
         expected.put("L04", "D1.1:S0 D1.2:S0 D1.3:S0 D2.1:S* D2.2:S* D2.3:S* D3.1:S* D3.2:M D3.3:M D4.1:S* D4.2:S0 D4.3:S0 D5.1:S* D5.2:S0 D5.3:S0 D6.1:S=25 D6.2:S*");
@@ -55,6 +55,19 @@ class LabExtractionTest {
                 "one identity per type; type read from telemetry, AGT from the declared type");
         assertTrue(cards.stream().flatMap(c -> c.findings().stream()).allMatch(f -> f.startsWith("window: ")),
                 "declared types agree with telemetry; the only findings are the shortened-window statements");
+    }
+
+    @Test void q130ScoresNhi01AndNhi02SecretValidityAndNothingElse() {
+        LabCell c = card(run("none").cardsByReplay().get(Replay.BASELINE_ID), "L01").cells().get(V3Signal.D1_2);
+        assertEquals(Provenance.S, c.provenance());
+        assertTrue(c.scored());
+        assertEquals(50, c.fileValue(), "fixture secret 2026-01-01 to 2027-01-01 = 365 days, over 90");
+        assertTrue(c.reason().startsWith("Q130"));
+        assertEquals(Set.of("NHI01", "NHI02"), RuleSet.loadDefault().d12ScoredResearchIds(), "post-export extension to NHI02, ruling 2026-11-27");
+        LabCell l02 = card(run("none").cardsByReplay().get(Replay.BASELINE_ID), "L02").cells().get(V3Signal.D1_2);
+        assertFalse(l02.scored(), "fixture L02 holds a certificate only, no active secret: the same condition is not met, so it stays raw (the real L02 holds secrets)");
+        RuleSet noRule = RuleSet.load(FIX.resolve("rules-with-audit-activities.json"));
+        assertNull(noRule.d12LongLivedSecretScore(), "a rule set without the Q130 keys leaves D1.2 unscored");
     }
 
     @Test void handWorkedRawQuantities() {
@@ -171,7 +184,7 @@ class LabExtractionTest {
 
     @Test void ruleSetIsMarkedFinal() {
         RuleSet r = RuleSet.loadDefault();
-        assertEquals("lab-rules-1.0", r.version());
+        assertEquals("lab-rules-1.1", r.version());
         assertTrue(r.status().startsWith("final, frozen 2026-11-27"));
     }
 }

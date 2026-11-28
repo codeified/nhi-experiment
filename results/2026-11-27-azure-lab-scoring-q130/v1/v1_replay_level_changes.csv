@@ -1,0 +1,9 @@
+replay,card,model,base_range,base_decision,replay_range,replay_decision
+DG7,L01,v1,Low-High,INVESTIGATE,Low-Very high,INVESTIGATE
+DG7,L02,v1,Low-High,INVESTIGATE,Low-Very high,INVESTIGATE
+DG7,L10,v1,Low-High,INVESTIGATE,Low-Very high,INVESTIGATE
+DG8,L01,v1,Low-High,INVESTIGATE,Low-Very high,INVESTIGATE
+DG8,L02,v1,Low-High,INVESTIGATE,Low-Very high,INVESTIGATE
+DG8,L06,v1,Low-High,INVESTIGATE,Very low-Very high,INVESTIGATE
+DG8,L07,v1,Low-High,INVESTIGATE,Very low-Very high,INVESTIGATE
+DG8,L10,v1,Low-High,INVESTIGATE,Very low-Very high,INVESTIGATE

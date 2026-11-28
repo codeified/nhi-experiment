@@ -1,6 +1,6 @@
 {
-  "version": "lab-rules-1.0",
-  "status": "final, frozen 2026-11-27 (every extraction ruling Accepted by the researcher)",
+  "version": "lab-rules-1.1",
+  "status": "final, frozen 2026-11-27 (every extraction ruling Accepted by the researcher); 1.1 adds only the Q130 D1.2 rule for NHI01 plus its post-export extension to NHI02 (researcher ruling 2026-11-27)",
   "_comment": "Extraction rules for Azure lab cards (protocol P-063 section 7; register section 2). Final: every extraction ruling is Accepted by the researcher (DECISIONS.md 2026-11-24 to 2026-11-27); frozen 2026-11-27. Scores are given only where the register marks a SPEC anchor or a convention; every other signal is emitted as a raw quantity and marked not scored (Q78, Q88, Q90, Q121 open).",
 
   "window_days": 30,
@@ -24,6 +24,11 @@
   "credential_strength_order": ["secret", "certificate", "federated"],
   "credential_mechanism_scores": {"managed": 0, "certificate": 25, "secret": 50, "federated": null},
   "_credential_mechanism_scores": "Register E-D1.1 convention (MI 0, certificate 25, secret 50), consistent with the Report 5 D1.1 anchors at 0/25/50 (Q114). Federated is left unscored: the protocol says 25, the Report 5 0 anchor ('platform-native identity structures and ephemeral tokens; no static credential secret') may also fit. Needs a ruling.",
+
+  "d12_long_lived_secret_score": 50,
+  "d12_secret_over_days": 90,
+  "d12_scored_research_ids": ["NHI01", "NHI02"],
+  "_d12": "Q130 (Accepted 2026-11-25, option A; applied as an implementation correction 2026-11-27): NHI01's D1.2 = 50 under Report 5 Appendix A8 (secret valid over 90 days, or possibly permanent), scored from the secret's start and end dates. Higher bands need evidence of an overdue rotation, which cannot be shown here. Extended to NHI02 by the researcher's 2026-11-27 ruling (option B), a post-export rule; other identities stay raw, not scored.",
 
   "credential_change_activities": [],
   "_credential_change_activities": "EMPTY by researcher ruling (Accepted 2026-11-25, credential-change audit events, option B): D1.2 is read from credential start and end dates in the directory configuration only; audit-log rotation events are not read. Disclosed as a limit (rotation history not observed).",

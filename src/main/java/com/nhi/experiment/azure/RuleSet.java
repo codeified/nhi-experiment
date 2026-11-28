@@ -38,6 +38,10 @@ public final class RuleSet {
     public int dg6DelayMinutes() { return Json.integer(root, "dg6_delay_minutes"); }
     public boolean idpFeedLicensed() { return Boolean.TRUE.equals(Json.bool(root, "idp_feed_licensed")); }
     public boolean d42NoCrossingIsZero() { return Boolean.TRUE.equals(Json.bool(root, "d42_no_crossing_is_zero")); }
+    /** Q130 (Accepted 2026-11-25): score for a research identity's active secret valid over d12_secret_over_days or with no end date; null = rule absent. */
+    public Integer d12LongLivedSecretScore() { return root.containsKey("d12_long_lived_secret_score") ? Json.integer(root, "d12_long_lived_secret_score") : null; }
+    public int d12SecretOverDays() { return root.containsKey("d12_secret_over_days") ? Json.integer(root, "d12_secret_over_days") : 90; }
+    public Set<String> d12ScoredResearchIds() { return root.containsKey("d12_scored_research_ids") ? Set.copyOf(strings("d12_scored_research_ids")) : Set.of(); }
     public Integer d41SensitiveReadScore() { return Json.integer(root, "d41_sensitive_read_score"); }
 
     public List<Integer> dg5Windows() {

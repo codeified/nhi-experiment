@@ -1,0 +1,13 @@
+model,level,below_recomputed,below_in_primary_file,above_recomputed,above_in_primary_file,status
+v3,lowest end,0.60,0.60,0.00,0.00,OK
+v3,upper end,0.13,0.13,0.43,0.43,OK
+NHIMG-based,lowest end,0.77,0.77,0.03,0.03,OK
+NHIMG-based,upper end,0.10,0.10,0.53,0.53,OK
+v1,lowest end,1.00,1.00,0.00,0.00,OK
+v1,upper end,0.90,0.90,0.00,0.00,OK
+Equal-weight average,lowest end,1.00,1.00,0.00,0.00,OK
+Equal-weight average,upper end,1.00,1.00,0.00,0.00,OK
+Privilege only,lowest end,0.87,0.87,0.07,0.07,OK
+Privilege only,upper end,0.30,0.30,0.50,0.50,OK
+Worst case,lowest end,0.13,0.13,0.43,0.43,OK
+Worst case,upper end,0.13,0.13,0.43,0.43,OK
