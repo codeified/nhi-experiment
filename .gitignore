@@ -73,3 +73,6 @@ results/**/before_after/diff_rows.csv
 
 # FluentForge tooling, not part of the study (kept locally, untracked)
 scripts/ff-*.cjs
+
+# Word-editing scripts for the paper (local tooling, not part of the experiment)
+docs/research/ieee/tools/
