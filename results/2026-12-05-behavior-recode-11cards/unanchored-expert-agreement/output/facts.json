@@ -1,0 +1,45 @@
+{
+ "label": "agreement with two experts; development cards; exploratory; not validation",
+ "cards": 30,
+ "card_status": {
+  "two_ratings": 30,
+  "one_rating": 0,
+  "no_rating": 0
+ },
+ "flags": {
+  "Expert A": 5,
+  "Expert B": 3,
+  "cards_flagged_by_either": 7,
+  "reasons_present": {
+   "Expert A": 5,
+   "Expert B": 3
+  }
+ },
+ "cards_two_or_more_levels_apart_count_only": 1,
+ "cards_one_level_apart": 8,
+ "cards_identical": 21,
+ "gate": {
+  "alpha_point": 0.6762459946306401,
+  "result": "PASSED, tentative (0.667 <= alpha < 0.800): every confirmatory statement carries the word tentative"
+ },
+ "set_sizes": {
+  "ties_lower": 30,
+  "flag": 23,
+  "s29gap": 30,
+  "side_a": 16,
+  "side_b": 28
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20261125,
+  "unit": "card",
+  "interval": "percentile 95%",
+  "stream": "numpy SeedSequence([seed, crc32('set:' + comma-joined card IDs)]); identical card sets share resamples"
+ },
+ "resamples_dropped_total_all_statistics": 14,
+ "resamples_dropped_by_statistic": {
+  "primary upper end tau Guide-based": 13,
+  "primary upper end tau Privilege only": 1
+ },
+ "crosscheck_mismatches": 0
+}

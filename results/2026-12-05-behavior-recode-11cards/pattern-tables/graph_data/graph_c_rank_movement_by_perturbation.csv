@@ -1,0 +1,54 @@
+model,arm,perturbation,n_tested,mean_rank_displacement,share_any_rank_move,share_top10_membership_changed,note
+v3,arm2,dimension missing (F2),166,2.988,0.3735,0.1566,rank key and ties differ by model: sizes not comparable across models
+v3,arm2,signal missing (F1),112,3.9821,0.5179,0.2232,rank key and ties differ by model: sizes not comparable across models
+v3,arm2,degraded (F4a),112,2.0625,0.3125,0.125,rank key and ties differ by model: sizes not comparable across models
+v3,arm2,wrong value (F4b),197,2.203,0.269,0.0964,rank key and ties differ by model: sizes not comparable across models
+v3,arm2,assumed-normal to unknown (F3a),298,1.255,0.1376,0.0705,rank key and ties differ by model: sizes not comparable across models
+weighted average,arm2,dimension missing (F2),166,6.5663,0.9277,0.3614,rank key and ties differ by model: sizes not comparable across models
+weighted average,arm2,signal missing (F1),112,2.3036,0.6339,0.0804,rank key and ties differ by model: sizes not comparable across models
+weighted average,arm2,degraded (F4a),112,0.8929,0.3661,0.0268,rank key and ties differ by model: sizes not comparable across models
+weighted average,arm2,wrong value (F4b),197,1.4061,0.4467,0.0254,rank key and ties differ by model: sizes not comparable across models
+weighted average,arm2,assumed-normal to unknown (F3a),298,3.1107,0.7852,0.1174,rank key and ties differ by model: sizes not comparable across models
+v2,arm2,dimension missing (F2),166,4.2651,0.6867,0.2048,rank key and ties differ by model: sizes not comparable across models
+v2,arm2,signal missing (F1),112,2.3036,0.6339,0.0982,rank key and ties differ by model: sizes not comparable across models
+v2,arm2,degraded (F4a),112,1.0536,0.3929,0.0536,rank key and ties differ by model: sizes not comparable across models
+v2,arm2,wrong value (F4b),197,1.4772,0.4416,0.0558,rank key and ties differ by model: sizes not comparable across models
+v2,arm2,assumed-normal to unknown (F3a),298,4.2315,0.6141,0.2315,rank key and ties differ by model: sizes not comparable across models
+guide-based,cards (arm-free),dimension missing (F2),87,5.5287,0.7011,0.2759,rank key and ties differ by model: sizes not comparable across models
+guide-based,cards (arm-free),signal missing (F1),106,4.7453,0.6132,0.2075,rank key and ties differ by model: sizes not comparable across models
+guide-based,cards (arm-free),degraded (F4a),109,1.4128,0.3028,0.0917,rank key and ties differ by model: sizes not comparable across models
+guide-based,cards (arm-free),wrong value (F4b),167,1.7365,0.3473,0.0778,rank key and ties differ by model: sizes not comparable across models
+guide-based,cards (arm-free),assumed-normal to unknown (F3a),110,5.0091,0.6545,0.1455,rank key and ties differ by model: sizes not comparable across models
+privilege only (reference),arm2,dimension missing (F2),30,6.8333,0.7,0.3333,rank key and ties differ by model: sizes not comparable across models
+privilege only (reference),arm2,signal missing (F1),32,10.0312,0.8125,0.375,rank key and ties differ by model: sizes not comparable across models
+privilege only (reference),arm2,degraded (F4a),32,3.4375,0.6875,0.25,rank key and ties differ by model: sizes not comparable across models
+privilege only (reference),arm2,wrong value (F4b),59,3.7288,0.6271,0.2034,rank key and ties differ by model: sizes not comparable across models
+privilege only (reference),arm2,assumed-normal to unknown (F3a),27,4.8889,0.2963,0.1481,rank key and ties differ by model: sizes not comparable across models
+worst case (reference),arm2,dimension missing (F2),166,1.6265,0.1627,0.0602,rank key and ties differ by model: sizes not comparable across models
+worst case (reference),arm2,signal missing (F1),112,2.7232,0.2321,0.1161,rank key and ties differ by model: sizes not comparable across models
+worst case (reference),arm2,wrong value (F4b),197,1.3046,0.0964,0.0508,rank key and ties differ by model: sizes not comparable across models
+worst case (reference),arm2,assumed-normal to unknown (F3a),298,1.1342,0.1376,0.0302,rank key and ties differ by model: sizes not comparable across models
+v3,arm1,dimension missing (F2),166,2.9759,0.3735,0.1566,rank key and ties differ by model: sizes not comparable across models
+v3,arm1,signal missing (F1),112,3.8125,0.5089,0.2143,rank key and ties differ by model: sizes not comparable across models
+v3,arm1,degraded (F4a),112,2.0625,0.3393,0.125,rank key and ties differ by model: sizes not comparable across models
+v3,arm1,wrong value (F4b),197,2.269,0.269,0.0964,rank key and ties differ by model: sizes not comparable across models
+v3,arm1,assumed-normal to unknown (F3a),315,1.1873,0.1302,0.0667,rank key and ties differ by model: sizes not comparable across models
+weighted average,arm1,dimension missing (F2),166,5.7771,0.9277,0.3193,rank key and ties differ by model: sizes not comparable across models
+weighted average,arm1,signal missing (F1),112,1.9018,0.6696,0.0536,rank key and ties differ by model: sizes not comparable across models
+weighted average,arm1,degraded (F4a),112,0.7143,0.3036,0.0,rank key and ties differ by model: sizes not comparable across models
+weighted average,arm1,wrong value (F4b),197,1.2589,0.4213,0.0102,rank key and ties differ by model: sizes not comparable across models
+weighted average,arm1,assumed-normal to unknown (F3a),315,1.981,0.8032,0.019,rank key and ties differ by model: sizes not comparable across models
+v2,arm1,dimension missing (F2),166,5.1024,0.7711,0.1687,rank key and ties differ by model: sizes not comparable across models
+v2,arm1,signal missing (F1),112,2.5804,0.6607,0.0536,rank key and ties differ by model: sizes not comparable across models
+v2,arm1,degraded (F4a),112,0.9821,0.3661,0.0,rank key and ties differ by model: sizes not comparable across models
+v2,arm1,wrong value (F4b),197,1.3655,0.4264,0.0152,rank key and ties differ by model: sizes not comparable across models
+v2,arm1,assumed-normal to unknown (F3a),315,4.8635,0.7175,0.181,rank key and ties differ by model: sizes not comparable across models
+privilege only (reference),arm1,dimension missing (F2),30,7.4667,0.7333,0.3333,rank key and ties differ by model: sizes not comparable across models
+privilege only (reference),arm1,signal missing (F1),32,12.0625,0.875,0.6562,rank key and ties differ by model: sizes not comparable across models
+privilege only (reference),arm1,degraded (F4a),32,4.3125,0.75,0.25,rank key and ties differ by model: sizes not comparable across models
+privilege only (reference),arm1,wrong value (F4b),59,4.6949,0.6102,0.1864,rank key and ties differ by model: sizes not comparable across models
+privilege only (reference),arm1,assumed-normal to unknown (F3a),44,9.1818,0.5227,0.5227,rank key and ties differ by model: sizes not comparable across models
+worst case (reference),arm1,dimension missing (F2),166,1.5723,0.1566,0.0602,rank key and ties differ by model: sizes not comparable across models
+worst case (reference),arm1,signal missing (F1),112,2.5625,0.2143,0.1161,rank key and ties differ by model: sizes not comparable across models
+worst case (reference),arm1,wrong value (F4b),197,1.3959,0.1168,0.0558,rank key and ties differ by model: sizes not comparable across models
+worst case (reference),arm1,assumed-normal to unknown (F3a),315,1.073,0.1302,0.0286,rank key and ties differ by model: sizes not comparable across models

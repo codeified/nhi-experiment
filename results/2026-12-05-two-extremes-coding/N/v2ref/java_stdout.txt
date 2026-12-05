@@ -1,0 +1,3 @@
+v2 (reference) on v3 inputs: exploratory, post hoc, verification of model behaviour; not validation.
+arm1: shared cards 29; identical on all 18 signals (status and score) 0; identical on effective value (not applicable, assumed normal and supported zero all contribute 0 to the MAX; missing = 0..100) 7; differing cells over the 29 cards, strict 84 of 522, effective 40
+arm2: shared cards 29; identical on all 18 signals (status and score) 0; identical on effective value (not applicable, assumed normal and supported zero all contribute 0 to the MAX; missing = 0..100) 7; differing cells over the 29 cards, strict 84 of 522, effective 40

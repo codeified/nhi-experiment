@@ -14,6 +14,10 @@ while IFS= read -r -d '' source_file; do
     */Nhi5ExperimentController.java|*/Nhi5ExperimentConfiguration.java)
       continue
       ;;
+    # Need the azure package (not part of this CLI's source list); no runner here uses them (fix 2026-12-05, build wiring only).
+    */V2RefOnV3Inputs.java|*/V2RefMseAndAssumedNormal.java)
+      continue
+      ;;
   esac
   SOURCES[${#SOURCES[@]}]="$source_file"
 done < <(

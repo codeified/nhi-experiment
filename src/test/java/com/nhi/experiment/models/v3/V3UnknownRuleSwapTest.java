@@ -242,10 +242,10 @@ class V3UnknownRuleSwapTest {
         assertTrue(r.allMatch(), "60/60 expected outputs with the switch off");
         for (V3BaselineValidation.Row row : r.rows()) assertFalse(row.computed().unknownFloorApplied());
         V3PerturbationHarness.Result p = new V3PerturbationHarness(none).run(scenarios);
-        assertEquals(16, p.eligible());
-        assertEquals(List.of(47, 77, 34), totals(p.condition(Condition.MISSING)));
-        assertEquals(List.of(29, 77, 23), totals(p.condition(Condition.DEGRADED)));
-        assertEquals(List.of(30, 134, 30), totals(p.condition(Condition.INCORRECT)));
+        assertEquals(14, p.eligible()); // 2026-12-05 behavior recode; previously 16, 47/77/34, 29/77/23
+        assertEquals(List.of(37, 65, 32), totals(p.condition(Condition.MISSING)));
+        assertEquals(List.of(24, 65, 21), totals(p.condition(Condition.DEGRADED)));
+        assertEquals(List.of(24, 113, 24), totals(p.condition(Condition.INCORRECT)));
     }
 
     /** Spec 2.6 item 3 (input counts): the trigger holds on S02, S29 in Arm 1 and on 18 cards in Arm 2. */
@@ -255,9 +255,10 @@ class V3UnknownRuleSwapTest {
             if (V3RiskModel.hasLikelihoodUnknown(s.vector(V3Arm.ARM1))) arm1.add(s.scenarioId());
             if (V3RiskModel.hasLikelihoodUnknown(s.vector(V3Arm.ARM2))) arm2.add(s.scenarioId());
         }
-        assertEquals(List.of("S02", "S29"), arm1);
-        assertEquals(List.of("S01", "S02", "S03", "S04", "S05", "S07", "S09", "S11", "S15", "S18", "S21", "S22", "S23",
-                "S24", "S25", "S26", "S27", "S29"), arm2);
+        // 2026-12-05 behavior recode: D3 is missing on the 11 recoded cards, so the likelihood-unknown trigger now also holds on them (previously S02, S29 / 18 cards).
+        assertEquals(List.of("S02", "S03", "S05", "S08", "S17", "S19", "S21", "S22", "S23", "S24", "S29", "S30"), arm1);
+        assertEquals(List.of("S01", "S02", "S03", "S04", "S05", "S07", "S08", "S09", "S11", "S15", "S17", "S18", "S19", "S21", "S22", "S23",
+                "S24", "S25", "S26", "S27", "S29", "S30"), arm2);
     }
 
     private static List<Integer> totals(V3PerturbationHarness.ConditionSummary s) {

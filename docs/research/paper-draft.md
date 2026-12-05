@@ -32,7 +32,8 @@ and it makes no validation claim.
 In files dated before 2026-11-14, and in Azure lab files up to 2026-11-27 (for example the 2026-11-25 intent
 predictions, `comparison_with_predictions.csv` and `replay_level_changes.csv`), "v2" means v1 here; the lab's v2
 (reference) outputs are in the `v2-report5/` folders. The six compared models are always listed in the order above.
-On S01 to S30, v2 is a reference on its own data, never a like-for-like column. In the Azure lab (section 3.11,
+On S01 to S30, v2 is a reference on its own data, never a like-for-like column. A post-hoc run of v2 on the v3 inputs is
+reported in section 3.9. In the Azure lab (section 3.11,
 Table 7) it is a seventh column, run on the lab cards through a reverse signal mapping made after the export.
 
 ---
@@ -48,7 +49,8 @@ baselines (privilege only, worst case). The project's earlier 18-signal model (v
 Each model was stress-tested against its own output: one fact made missing, blurred by one step, or wrong by one
 step. When one fact went missing, the decision changed in 29% (32/112) of tests for v3, 23% (24/106) for the
 NHIMG-based model, 28% (31/112) for v1, 29% (32/112) for the equal-weight average, 34% (11/32) for privilege only
-and 33% (37/112) for worst case, against 82% (106/130) for v2 on its own data. The rates are similar, but the
+and 33% (37/112) for worst case, against 82% (106/130) for v2 on its own data, where every card it scores is complete (28% on the same inputs as the
+others, in a post-hoc check). The rates are similar, but the
 directions differ. v3 and the NHIMG-based model mostly soften "fix now" to "investigate". The additive models and
 worst case only move up. On the 12 cards v3 resolves, two or three verified facts guaranteed at least its current
 priority, whatever the other inputs were. Consequence evidence was in every minimum set, partly because of the
@@ -57,7 +59,8 @@ level agreed with their consensus at quadratic-weighted kappa 0.43 (95% CI 0.25 
 ratings are rounded down), less than the experts agreed with each other (0.70). It was below the experts on 18 of
 30 scenarios and never above. v3's own upper end (the worst-case baseline) agreed slightly better (0.46), with no
 evidence of a difference. Tentatively (expert reliability alpha 0.68), v3 agreed better than v1, the equal-weight
-average and privilege only, and better than the NHIMG-based model by a small, not robust margin. In a small cloud lab (five identities,
+average and privilege only, and better than the NHIMG-based model by a small, not robust margin. In a post-hoc check on the same inputs, the
+earlier 18-signal model (v2) agreed about as well as v3 (0.46). In a small cloud lab (five identities,
 verification only), 42 of 85 evidence inputs could not be used, 26 of them observed but without an accepted
 scoring rule, and v3 rated all five identities alike. This is agreement
 with two experts on development scenarios, not validation; all results are exploratory.
@@ -67,7 +70,7 @@ with two experts on development scenarios, not validation; all results are explo
 ## 1. Introduction
 
 **Problem** [evidence-backed for the sources; opinion for the framing]. Non-human identities often outnumber human
-accounts and carry standing privilege. The OWASP Non-Human Identities Top 10 (2025) lists overprivilege (NHI5),
+accounts and carry standing privilege. The OWASP Non-Human Identities Top 10 (OWASP Foundation, 2025) lists overprivilege (NHI5),
 secret leakage (NHI2) and long-lived secrets (NHI7) among its risks. NIST SP 800-30 Rev. 1 (Joint Task Force Transformation Initiative, 2012) frames risk as
 likelihood by impact on ordinal levels and asks assessors to express uncertainty. In practice, the inventory behind
 a ranking is rarely complete. A permission set may be known while the need behind it is not, and an owner may be
@@ -240,7 +243,7 @@ Primary configuration: tailored matrix, cap 75, floor on, consequence bound on, 
 (separating decision from severity, and exploitability from impact).
 
 **NHIMG-based model** [evidence-backed for the definition]. Source: NHI Mgmt Group, *NHI Risk Scoring Guide:
-Prioritising Machine Identity Risk*, "updated 24 October 2026", archived with SHA-256 fingerprints. It is
+Prioritising Machine Identity Risk* (NHI Mgmt Group, 2026), "updated 24 October 2026", archived with SHA-256 fingerprints. It is
 practitioner content and states that it was written with AI tools, so it is a comparator, not a method source.
 Likelihood is the equal-weight mean of four factors (exposure, age, ownership, usage); impact is scored from what
 the identity can do, how critical the systems it reaches are, and how sensitive the data is. The criticality steps go
@@ -356,7 +359,7 @@ are stored or reported.
   **C2**, v3's QWK minus each other model's, paired, Holm-corrected (Holm, 1979) across five at
   0.05.
 - *Secondary*: the upper end; each expert separately; exact agreement; Gwet's AC2 (Gwet, 2008); shares
-  below and above the consensus; Kendall's tau-b (Kendall 1945); sensitivities with ties to the lower level, without
+  below and above the consensus; Kendall's tau-b (Kendall, 1945); sensitivities with ties to the lower level, without
   single-rater scenarios, with S29 as a gap card, without the scenarios two or more levels apart, and without every
   scenario either expert flagged. The last two are reported as aggregate figures only, with no scenario IDs and no
   per-scenario markers (researcher's ruling of 2026-11-27, which reverses an earlier ruling, made after the results,
@@ -375,10 +378,10 @@ are stored or reported.
 - **Run records.** Every run is saved under `results/` with its configuration, command, input hashes, code version and
   outputs; earlier folders are never overwritten. Versions: tag `pre-recode-2026-11-14` (commit `a3126f7`); recoded
   inputs `fac5b58`; re-run results `b702eb8`; S29 sensitivity `c764007`; expert-round plan `4ec33b6`; expert-round
-  analysis `results/2026-11-26-unanchored-expert-agreement/` (code commit pending); Azure lab code, rules
-(lab-rules-1.0) and first results `39c82ed`; the rules change to lab-rules-1.1 and the re-run on it
+  analysis `results/2026-11-26-unanchored-expert-agreement/` `05b8280`; Azure lab code, rules and results
 (`results/2026-11-27-azure-lab-extraction-q130/`, `results/2026-11-27-azure-lab-scoring-q130/`) and the breach-analogue floor
-check (`results/2026-11-27-incident-pattern-floor-check/`) `9018255`.
+check (`results/2026-11-27-incident-pattern-floor-check/`) `9018255`; post-hoc v2 on the v3 inputs
+(`results/2026-11-28-v2-on-v3-inputs/`) `18063ab`.
 - **Expert-round analysis.** The critic agent recomputed every headline figure of section 3.8 with its own code:
   point estimates match at two decimals and interval ends within 0.01 (different bootstrap seed). This is
   verification of the analysis, not of any model.
@@ -388,7 +391,7 @@ check (`results/2026-11-27-incident-pattern-floor-check/`) `9018255`.
 
 ### 2.7 Azure lab (one practical illustration) [evidence-backed]
 A small illustration on real telemetry, not part of the main comparison (`results/2026-11-27-azure-lab-scoring-q130/`,
-commit 9018255; first run on lab-rules-1.0 `39c82ed`).
+commit 9018255).
 - **Setting.** The researcher's own tenant and one lab subscription with synthetic situations (no employer data or system
   used). Five identities by research ID: NHI01 and NHI02
   (service principals), NHI06, NHI07 and NHI10 (managed identities; NHI10 serves an AI agent), scored as cards L01,
@@ -401,8 +404,7 @@ commit 9018255; first run on lab-rules-1.0 `39c82ed`).
   Database grants come from a one-time, researcher-run catalog query taken about 6 hours after the cut-off; no grant
   changes were made in between. They count as observed.
 - **Generated traffic.** Sign-in and key-vault activity came from the researcher's traffic script, not natural use.
-- **Coding.** Rules lab-rules-1.1: lab-rules-1.0, frozen 2026-11-27, changed once after the freeze (section 2.8,
-  item 6); no cell is assumed normal. Two views: telemetry plus declared (primary) and
+- **Coding.** Rules lab-rules-1.1; no cell is assumed normal. Two views: telemetry plus declared (primary) and
   telemetry only. Replays DG1 to DG9 remove one source or change the window: sign-in, audit, resource and activity
   logs, a 7-day window, a 20-minute delay, directory configuration, resource (ARM) configuration, and declared inputs
   (DG9 = telemetry only).
@@ -414,7 +416,7 @@ commit 9018255; first run on lab-rules-1.0 `39c82ed`).
   (3) NHIMG-based codes come from plain fact cards, coded by a repository agent under frozen rubric v1: first-pass,
   provisional, and not blind to the extraction cells, although the protocol asked for a coder outside the repository.
   (4) The credential-validity rule (secret valid over 90 days or possibly permanent = 50, Report 5 Appendix A8),
-  accepted for NHI01 only, was extended to NHI02 (lab-rules-1.1).
+  accepted for NHI01 before the export, was extended to NHI02 after it.
 - **Separation.** Counts only; never pooled with S01 to S30; no ground truth; verification, not validation.
 
 ### 2.8 Deviations and disclosures [evidence-backed]
@@ -440,14 +442,8 @@ commit 9018255; first run on lab-rules-1.0 `39c82ed`).
    to the extraction cells, against the protocol's call for an outside coder; the catalog query ran about 6 hours
    after the cut-off, not before it as first planned; on the telemetry-only cards, the catalog record's "data is
    sensitive" flag is treated as declared and removed; NHI02's declared credential type was set to a client secret to
-   match the export (F12); the rules were changed once after being frozen, from
-   lab-rules-1.0 to lab-rules-1.1, which (a) applied an accepted 2026-11-25 ruling (NHI01 credential validity = 50)
-   that had been left out of the rules file and the code, and (b) extended it to NHI02 as a new rule made after the
-   export, when the lab-rules-1.0 outputs and L02's raw credential values were already known (Appendix A.6, F42 and
-   F43). On the re-run no base range or decision changed for any card, model, view or arm, and no Table 7 cell
-   changed; in one replay (DG8, configuration removed) the equal-weight range on L01 and L02 narrowed from Low to Very
-   high to Low to High; two cells per view changed from missing to scored. The NHIMG-based model was not re-run,
-   because its inputs (the fact cards) were unchanged.
+   match the export (F12); the credential-validity rule accepted for NHI01 was extended to NHI02 after the export,
+   when NHI02's raw credential values and earlier lab outputs were already known (Appendix A.6, F43).
 
 ---
 
@@ -728,13 +724,13 @@ only (section 2.5).
 Aggregates only: no scenario IDs. C2 is v3 minus the model, with the
 Holm-adjusted p across five.
 
-| Check | Scenarios left out | v3 QWK | Expert A against Expert B | C1 | C2, NHIMG-based model | Other C2 (Holm at 0.05) |
-|---|---|---|---|---|---|---|
-| Primary (Table 5) | none | 0.43 [0.25, 0.62] | 0.70 [0.39, 0.88] | −0.28 [−0.44, −0.04] | +0.17 [0.02, 0.34]; 0.046 | v1, equal-weight, privilege only rejected; worst case not |
-| Ties to the lower level | none | 0.60 [0.39, 0.76] | 0.70 [0.39, 0.88] | −0.11 [−0.32, 0.15] | +0.33 [0.17, 0.49]; <0.0001 | v1, equal-weight, privilege only rejected; worst case +0.25 [−0.01, 0.62], not |
-| S29 as a gap card | none (inputs changed) | 0.43 [0.25, 0.62] | 0.70 [0.39, 0.88] | −0.28 [−0.44, −0.04] | +0.17 [0.02, 0.34]; 0.046 | v1, equal-weight, privilege only rejected; worst case +0.05 [−0.18, 0.37], not |
-| Cards two or more levels apart left out | 1 | 0.43 [0.25, 0.63] | 0.79 [0.58, 0.91] | −0.36 [−0.47, −0.21] | +0.17 [0.02, 0.34]; 0.056, **not rejected** | v1, equal-weight, privilege only rejected; worst case −0.03 [−0.25, 0.35], not |
-| Cards either expert flagged left out | 7 | 0.49 [0.26, 0.72] | 0.71 [0.35, 0.89] | −0.22 [−0.40, 0.03] | +0.19 [0.01, 0.40]; 0.076, **not rejected** | v1, equal-weight, privilege only rejected; worst case −0.13 [−0.30, 0.19], not |
+| Check | Scenarios left out | v3 QWK | Worst case QWK | Expert A against Expert B | C1 | C2, NHIMG-based model | Other C2 (Holm at 0.05) |
+|---|---|---|---|---|---|---|---|
+| Primary (Table 5) | none | 0.43 [0.25, 0.62] | 0.46 [0.05, 0.67] | 0.70 [0.39, 0.88] | −0.28 [−0.44, −0.04] | +0.17 [0.02, 0.34]; 0.046 | v1, equal-weight, privilege only rejected; worst case −0.03 [−0.24, 0.32], not |
+| Ties to the lower level | none | 0.60 [0.39, 0.76] | 0.35 [−0.07, 0.62] | 0.70 [0.39, 0.88] | −0.11 [−0.32, 0.15] | +0.33 [0.17, 0.49]; <0.0001 | v1, equal-weight, privilege only rejected; worst case +0.25 [−0.01, 0.62], not |
+| S29 as a gap card | none (inputs changed) | 0.43 [0.25, 0.62] | 0.38 [0.02, 0.62] | 0.70 [0.39, 0.88] | −0.28 [−0.44, −0.04] | +0.17 [0.02, 0.34]; 0.046 | v1, equal-weight, privilege only rejected; worst case +0.05 [−0.18, 0.37], not |
+| Cards two or more levels apart left out | 1 | 0.43 [0.25, 0.63] | 0.46 [0.02, 0.69] | 0.79 [0.58, 0.91] | −0.36 [−0.47, −0.21] | +0.17 [0.02, 0.34]; 0.056, **not rejected** | v1, equal-weight, privilege only rejected; worst case −0.03 [−0.25, 0.35], not |
+| Cards either expert flagged left out | 7 | 0.49 [0.26, 0.72] | **0.61 [0.17, 0.76]** | 0.71 [0.35, 0.89] | −0.22 [−0.40, 0.03] | +0.19 [0.01, 0.40]; 0.076, **not rejected** | v1, equal-weight, privilege only rejected; worst case −0.13 [−0.30, 0.19], not |
 
 Sources: rows 1 to 3, `output/` (Table 5 and `sensitivities.csv`); rows 4 and 5, the run's local review files, kept
 out of git under the 2026-11-26 storage ruling (Appendix A.5.1). Single-rater scenarios: none, so that check equals
@@ -744,7 +740,11 @@ Reading of Table 5b [evidence-backed for the figures]. **The NHIMG-based compari
 two checks**: v3's lead stays positive (+0.17 and +0.19) and its unadjusted intervals stay just above zero, but the
 Holm-adjusted p is 0.056 and 0.076, above 0.05, so Holm does not reject. Together with the 0.04 to 0.06 range under
 other seeds, v3's lead over the NHIMG-based model is not robust. The comparisons with v1, the equal-weight average and
-privilege only are rejected in every check; the comparison with worst case is rejected in none. Leaving out the cards
+privilege only are rejected in every check; the comparison with worst case is rejected in none. **Worst case (v3's
+upper end) agreed better than v3's lowest end in three of the five rows**: the primary analysis (0.46 against 0.43),
+cards two or more levels apart left out (0.46 against 0.43) and, most clearly, cards either expert flagged left out
+(0.61 against 0.49), with no evidence of a difference in any of them (v3 minus worst case −0.03, −0.03 and −0.13; all
+intervals include zero). Leaving out the cards
 two or more levels apart raises the experts' agreement with each other (0.79) and widens v3's gap to them (C1 −0.36).
 In the flag check, alpha is 0.670 [0.30, 0.89], 0.003 above the gate, so the "tentative" label still applies; alpha
 for the other check is not in the stored results. [opinion] These checks are on subsets of the 30 development scenarios
@@ -814,6 +814,23 @@ degraded evidence far less often than v2, because of the change in the missing-e
 v3 handles evidence better. v1 and v3 read the same coded inputs: on these cards, under the shared policy, v1 never
 issues HIGH or CRITICAL, and its lowest end is below the experts' consensus on all 30 scenarios (section 3.8).
 
+**Post-hoc check: v2 on the v3 inputs** [evidence-backed; exploratory, chosen after all results, including the expert
+round, were known; not pre-specified]. v2 was also run on the same 30 coded cards as the six models, translated by the
+lab's reverse mapping (Appendix A.6, F17 and F18). The two copied signals do not change any result, because likelihood
+is the maximum over all its signals. v3 D4.3 is dropped, so Arm 1 and Arm 2 are identical for v2, and its 9 missing, 9
+degraded and 14 wrong-value tests on D4.3 are no-op rows, left out as for privilege only. Under its own policy, v2's
+decision changed in 28% (29/103) of missing tests, inside the six models' 23% to 34%. On the 7 cards it resolves, the
+rate was 71% (29/41), against 27% (11/41) for the same rows under the shared policy. Under the shared policy its rates
+were 29% (30/103) for missing, 17% (18/103) for degraded and 21% (38/183) for wrong values. The 82% in Table 1
+therefore reflects v2's own data, on which every card it scores is complete, as well as its missing-evidence rule.
+v2's lowest end agreed with the two experts' consensus at QWK 0.46 (95% CI 0.20 to 0.69), against 0.43 for v3 (paired
+difference +0.03, −0.12 to 0.15; descriptive only). On the same inputs, v3 is not shown to agree better with the
+experts than its predecessor. The two gave the same lowest level on 21 of 30 cards. Where they differed, v2 was higher
+and closer to the consensus on 8 and v3 on 1. On 6 of the 8, the cause was the risk matrix at low impact (Report 5's
+matrix gives one level more than v3's tailored matrix); on 2, it was v2's reading of permission depth as likelihood.
+This is agreement with two experts on development cards, not validation. Source:
+`results/2026-11-28-v2-on-v3-inputs/` (card-level check in `card-level/`).
+
 ### 3.10 Sensitivity to the recode and to S29 [evidence-backed]
 
 All from `results/2026-11-14-v2-before-after/` and `results/2026-11-14-v2-s29-gap-sensitivity/`. The recode was made
@@ -842,10 +859,6 @@ that moved with the recode is evidence of improvement. Much of what moved depend
 Five lab cards; counts only; never pooled with S01 to S30. Signal models in Arm 2 (Arm 1 is identical on every card).
 Sources: `results/2026-11-27-azure-lab-scoring-q130/`, `results/2026-11-27-azure-lab-scoring/nhimg/`,
 `results/2026-11-27-azure-lab-extraction-q130/run_manifest.json`, `results/2026-11-25-azure-lab-intent-predictions/`.
-Rules lab-rules-1.1 (section 2.8, item 6). Against the lab-rules-1.0 run (`results/2026-11-27-azure-lab-scoring-q145/`)
-the only cell change is credential validity on L01 and L02, from missing to scored 50; every base range, decision and
-Table 7 cell is unchanged, and in DG8 the equal-weight range on L01 and L02 no longer widens
-(`comparison_with_previous_scoring.csv`).
 
 **Observability.** The primary view has 85 cells (5 cards, 17 signals). After the missing-coding rule: 20 supported,
 23 supported zero, 42 missing, 0 partial range, none assumed normal. Before that rule the extraction gave 16
@@ -933,7 +946,8 @@ of inputs were assumed normal, and the result held at a given level rests on tha
 model can reach an urgent decision at all. The additive models never issue HIGH or CRITICAL on these cards, and worst case
 sends almost everything to the top. Against two experts, tentatively, v3 agreed better than the additive models and
 privilege only, and better than the NHIMG-based model by a small, not robust margin; its own upper end did no worse, and its lowest end
-erred only downward. On the 22 breach-analogue cards, v3's lowest end fell below High on 9 and the additive models' on
+erred only downward. On the same inputs, its predecessor v2 also did no worse (post hoc, section 3.9); where the two
+differed, the main cause was the risk matrix at low impact, not where permission depth enters the model. On the 22 breach-analogue cards, v3's lowest end fell below High on 9 and the additive models' on
 all 22; the additive models' upper end also stayed below High on 20 (v1) and 22 (equal-weight average), while v3's
 range, like the NHIMG-based model's, always reached High (section 3.8, Table 5a; exploratory, departs from P-024). The experts' high ratings are reached by worst case and v3's upper end far more often than by the averaging models (Tables 5 and 5a) [evidence-backed]; we read them as closer to a worst-signal view than to averaging [opinion], but the comparison
 does not rank the models: two raters, borderline reliability and development scenarios do not support it. Level
@@ -984,7 +998,7 @@ cards, the rules, the coding and the labels.
   the pre-specified tie rule (C1 −0.28 with ties up, −0.11 with ties down). One response was saved but not formally
   submitted (confirmed final by the researcher). Scenarios appeared in a fixed order. Two pre-specified sensitivities
   (cards two or more levels apart left out; flagged cards left out) are reported as aggregates only, to protect
-  individual ratings; in both, v3's lead over the NHIMG-based model is not rejected (Table 5b). With one card removed
+  individual ratings; in both, v3's lead over the NHIMG-based model is not significant after the Holm correction (Holm p 0.056 and 0.076; Table 5b). With one card removed
   in the first check, a reader could identify that card from the published per-card consensus; this reveals at most a
   two-level disagreement on one synthetic scenario, with no names. The researcher designed the scenarios, labels and model, and had seen
   every model output [evidence-backed]; any carry-over from the earlier drafts would flatter v3 [opinion].
@@ -1002,7 +1016,8 @@ cards, the rules, the coding and the labels.
   rows come from each model's own resolved cards.
 - **Pattern safeguards omitted** [evidence-backed]. The pattern computation used B = 2,000 and omitted the planned effect
   size, Holm correction and policy-free check. The three deferred numbers were never set.
-- **v2 not comparable** [evidence-backed]. It runs on its own data and policy.
+- **v2 comparable only post hoc** [evidence-backed]. Its Table 1 column runs on its own data and policy. The post-hoc
+  run on the shared inputs (section 3.9) drops v3 D4.3 and was chosen after the results were known.
 - **Small samples** [evidence-backed]. Thirty clustered cards give wide intervals; with two experts, expert variance cannot
   be estimated, and the intervals cover scenario sampling only.
 - **Checks by one AI system** [opinion]. The cross-checks were made by AI agents of one system under the researcher's
@@ -1010,8 +1025,7 @@ cards, the rules, the coding and the labels.
 - **Azure lab** [evidence-backed]. One tenant, one snapshot and five identities, all built and declared by the
   researcher; their activity was generated by the researcher's traffic script. Several choices were made after the
   export: coding unscored observed cells as missing, which widens ranges; adding two models with new mapping rules;
-  one change to the frozen rules (lab-rules-1.1), which restored an accepted rule left out of the code and extended
-  it to NHI02, changing no base range or decision; and NHIMG-based codes from a repository agent who was not blind to the extraction. The lab results are
+  extending an accepted credential-validity rule to NHI02; and NHIMG-based codes from a repository agent who was not blind to the extraction. The lab results are
   verification only and are never pooled with S01 to S30.
 - **Coverage** [opinion on the mapping]. Three OWASP NHI risks have no primary card, and machine credentials that survive
   offboarding are not covered.
@@ -1035,14 +1049,15 @@ cards, the rules, the coding and the labels.
 ## 6. Conclusion
 
 On 30 synthetic development cards, six transparent models changed their decision in 23% to 34% of single missing-fact
-tests, against 82% for the earlier 18-signal model. The models differ in the direction of change, not mainly in its rate.
+tests, against 82% for the earlier 18-signal model on its own data (28% on the same inputs, post hoc). The models differ in the direction of change, not mainly in its rate.
 v3 softens urgent decisions into investigation and never drops below it; the additive models are lifted from low
 baselines and never reach an urgent decision; worst case escalates. In v3, two or three verified facts guaranteed at least
 the current priority on all 12 resolved cards and kept the decision on 11 of them. Those facts were mostly consequence and permission evidence, partly
 because of the model's own rules. The held priority itself rests on a convention that unmentioned facts are normal.
 Against two experts who rated the 30 scenarios without drafts, v3's lowest end agreed at QWK 0.43, less than
 the experts agreed with each other, and erred only downward; tentatively, it agreed better than the additive models,
-privilege only and, by a small, not robust margin, the NHIMG-based model, but no better than its own upper end. This is agreement with two
+privilege only and, by a small, not robust margin, the NHIMG-based model, but no better than its own upper end or,
+on the same inputs (post hoc), than v2. This is agreement with two
 experts on development scenarios, not validation. The next steps that could turn these exploratory results into
 evidence are a blind second coder, held-out cards written outside the design team, and more expert raters, independent
 of the design team, who rate risk and action on those cards. Blind coding of public incident disclosures, starting with
@@ -1052,27 +1067,85 @@ opinion for independence].
 
 ---
 
+## References
+
+Bradbury, D. (2023, November 3). *Unauthorized access to Okta's support case management system: Root cause and
+remediation*. Okta Security.
+https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/
+
+Cameron, A. C., Gelbach, J. B., & Miller, D. L. (2008). Bootstrap-based improvements for inference with clustered
+errors. *The Review of Economics and Statistics, 90*(3), 414–427. https://doi.org/10.1162/rest.90.3.414
+
+Cohen, J. (1968). Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit.
+*Psychological Bulletin, 70*(4), 213–220. https://doi.org/10.1037/h0026256
+
+Cox, L. A., Jr. (2008). What's wrong with risk matrices? *Risk Analysis, 28*(2), 497–512.
+https://doi.org/10.1111/j.1539-6924.2008.01030.x
+
+Cybersecurity and Infrastructure Security Agency. (2022). *CISA stakeholder-specific vulnerability categorization
+guide*. https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf
+
+FIRST. (2023). *Common Vulnerability Scoring System version 4.0: Specification document*. Forum of Incident Response
+and Security Teams. https://www.first.org/cvss/v4.0/specification-document
+
+Gwet, K. L. (2008). Computing inter-rater reliability and its variance in the presence of high agreement. *British
+Journal of Mathematical and Statistical Psychology, 61*(1), 29–48. https://doi.org/10.1348/000711006X126600
+
+Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*(2),
+65–70. https://www.jstor.org/stable/4615733
+
+Hubbard, D., & Evans, D. (2010). Problems with scoring methods and ordinal scales in risk assessment. *IBM Journal of
+Research and Development, 54*(3), Article 2, 2:1–2:10. https://doi.org/10.1147/JRD.2010.2042914
+
+Joint Task Force. (2020). *Security and privacy controls for information systems and organizations* (NIST Special
+Publication 800-53, Rev. 5). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-53r5
+
+Joint Task Force Transformation Initiative. (2012). *Guide for conducting risk assessments* (NIST Special Publication
+800-30, Rev. 1). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-30r1
+
+Kendall, M. G. (1945). The treatment of ties in ranking problems. *Biometrika, 33*(3), 239–251.
+https://doi.org/10.1093/biomet/33.3.239
+
+Krippendorff, K. (2004). *Content analysis: An introduction to its methodology* (2nd ed.). Sage.
+
+Masters, B. (2025, December 10; updated 2025, December 18). *Active exploitation of Gladinet CentreStack/Triofox
+insecure cryptography vulnerability*. Huntress.
+https://www.huntress.com/blog/active-exploitation-gladinet-centrestack-triofox-insecure-cryptography-vulnerability
+
+NHI Mgmt Group. (2026, October 24). *NHI risk scoring guide: Prioritising machine identity risk* (L. Choda, Ed.).
+https://nhimg.org/nhi-risk-scoring-guide
+
+OWASP Foundation. (2025). *OWASP Non-Human Identities Top 10 – 2025*.
+https://owasp.github.io/www-project-non-human-identities-top-10/2025/
+
+Zaman, S., Strubhart, C., & Bourzikas, G. (2025, September 2). *The impact of the Salesloft Drift breach on
+Cloudflare and our customers*. The Cloudflare Blog. https://blog.cloudflare.com/response-to-salesloft-drift-incident/
+
+"Report 5" is the project's own earlier work and is used in this paper as a label for that earlier model, protocol and
+data, not as a cited reference.
+
+---
+
 ## Appendix A. Assumptions and coding rules
 
-Status is copied from `docs/context/DECISIONS.md` as recorded on 2026-11-24 (section A.5 and rows D3, D4 and D15:
-2026-11-26; rows F7 to F43: 2026-11-27). **Accepted** = the log marks it Accepted.
+Status is copied from `docs/context/DECISIONS.md` as recorded on 2026-11-24 (section A.5, rows A2, A3, A7, A9, B10, D3, D4 and D15:
+2026-11-26; rows F23 to F41: 2026-11-25; rows F1 to F22, F42 and F43: 2026-11-28). **Accepted** = the log marks it Accepted.
 **Proposed** = the log does not mark it Accepted; this includes researcher rulings that the log records with "formal status
-to be marked by the researcher". **No decision entry** = the rule exists only in the model contract (`SPEC_v3.md`); the log
-neither accepts nor proposes it. No status was changed or upgraded.
+to be marked by the researcher". No status was changed or upgraded.
 
 ### A.1 Evidence codes and arms
 
 | # | Assumption or rule | Status | Source |
 |---|---|---|---|
 | A1 | Unknowns are ranges; an evidence gap gives at least INVESTIGATE; the upper bound sets priority | Accepted (D-008) | DECISIONS; SPEC_v3 4 |
-| A2 | Code S: a stated fact fixes the value (low = high = value) | No decision entry (SPEC_v3 4 table) | SPEC_v3 4 |
-| A3 | Code S0: explicit absence of the risky condition (0, 0) | No decision entry (SPEC_v3 4 table) | SPEC_v3 4 |
+| A2 | Code S: a stated fact fixes the value (low = high = value) | Accepted (researcher 2026-11-26, as specified in SPEC_v3) | SPEC_v3 4 |
+| A3 | Code S0: explicit absence of the risky condition (0, 0) | Accepted (researcher 2026-11-26, as specified in SPEC_v3) | SPEC_v3 4 |
 | A4 | Code A: an unmentioned fact is assumed normal (0, 0), kept unchanged for this study; the difference from the guide's "unknown, not low" is reported as a finding | Proposed (researcher choice 2026-11-13, recorded) | DECISIONS (P-044 rulings section) |
 | A5 | Code M: the card explicitly marks the fact unknown (0, 100) | Accepted as part of D-008 (ranges) | DECISIONS; SPEC_v3 4 |
 | A6 | Code R: a stated fact sets a floor, ceiling open (R15) | Accepted (D-011, flagged by the critique for re-examination) | DECISIONS |
-| A7 | Code NA: not applicable is excluded, not unknown (R10) | No decision entry (SPEC_v3 4, R10) | SPEC_v3 4 |
+| A7 | Code NA: not applicable is excluded, not unknown (R10) | Accepted (researcher 2026-11-26, as specified in SPEC_v3) | SPEC_v3 4 |
 | A8 | Least-privilege gap D4.3 added, scored 0/25/50/75/100 | Accepted (D-003) | DECISIONS |
-| A9 | Arm 1: D4.3 assumed normal (0) where "Access needed" is "Not stated"; Arm 2: D4.3 missing there; no other cell differs | No decision entry (SPEC_v3 2 and 7) | SPEC_v3 |
+| A9 | Arm 1: D4.3 assumed normal (0) where "Access needed" is "Not stated"; Arm 2: D4.3 missing there; no other cell differs | Accepted (researcher 2026-11-26, as specified in SPEC_v3) | SPEC_v3 |
 | A10 | Arm 2 as the comparator for expert data | Proposed (P-003) | DECISIONS |
 | A11 | Arm 2 primary for every reported result; Arm 1 as the side check | Proposed (researcher choice 2026-11-15, recorded) | DECISIONS |
 | A12 | D4.3 enters likelihood capped at 75 | Accepted (D-004) | DECISIONS |
@@ -1090,7 +1163,7 @@ neither accepts nor proposes it. No status was changed or upgraded.
 | B7 | Review cards are the single source of facts | Accepted (D-010) | DECISIONS |
 | B8 | Damage bounded by consequence (R14) | Accepted (D-011, flagged for re-examination) | DECISIONS |
 | B9 | Keep 30 development scenarios | Accepted (D-012) | DECISIONS |
-| B10 | **R11** (capability rule): if D4.1 and D4.2 are both A or NA and the low-vector likelihood is at least moderate, the high D4.1 becomes 100 | No decision entry for the rule itself (SPEC_v3 4.2; Report 6 register) | SPEC_v3 |
+| B10 | **R11** (capability rule): if D4.1 and D4.2 are both A or NA and the low-vector likelihood is at least moderate, the high D4.1 becomes 100 | Accepted (researcher 2026-11-26, as specified in SPEC_v3 4.2) | SPEC_v3 |
 | B11 | R11 wording fix (option A: "lowest and highest results under the evidence rules, including R11"); no behaviour change | Proposed (P-009; researcher chose option A 2026-11-11, recorded) | DECISIONS; SPEC_v3 4.3 |
 | B12 | Model scope: exposure conditions only; misuse wording neither scored nor coded unknown | Proposed (Q34 ruling, recorded; wording added to SPEC_v3) | DECISIONS |
 | B13 | Primary configuration frozen (tailored matrix, cap 75, floor on, bound on); sensitivities never chosen by agreement | Proposed (P-011, P-016) | DECISIONS |
@@ -1184,34 +1257,34 @@ neither accepts nor proposes it. No status was changed or upgraded.
   whose hash is in `run.json`.
 
 **Data statement.** Aggregate results and the per-scenario consensus are in this paper and the repository; the
-experts' raw ratings are not shared, and may be offered to a reviewer on request, subject to the experts' consent.
+experts' raw ratings are not shared, and may be offered to a reviewer on request.
 
 ### A.6 Azure lab
 
 | # | Rule | Status | Source |
 |---|---|---|---|
-| F1 | Lab protocol: observability map, pipeline verification, behaviour under real missingness; no ground truth; counts only; never pooled | Proposed (P-063) | DECISIONS |
-| F2 | Lab provenance convention: never A; R for floors; M for absent or short sources | Proposed (P-064); the short-source part is replaced on the lab cards by the accepted shortened-window rule (F26) | DECISIONS |
-| F3 | Minimal version first | Proposed (Q74, researcher said yes 2026-11-15, recorded) | DECISIONS |
-| F4 | Resource-group-only export; inherited access of allow-listed identities read as the one exception | Proposed (2026-11-19 rulings, recorded) | DECISIONS |
-| F5 | Generated traffic as its own evidence class; dormant-by-design identities left out | Proposed (2026-11-19 ruling, recorded) | DECISIONS |
-| F6 | Declared versus observed differences reported, not corrected | Proposed (2026-11-22 and 2026-11-23 entries, recorded) | DECISIONS |
-| F7 | Export coverage counts limited to the five allow-listed identities (sign-ins by their object IDs, audit records naming one of them); every Log Analytics query limited to the window; if none of them produced records near the cut-off, the source is coded missing, never normal. A call stopped by the time limit is recorded as failed and its source coded missing | Proposed (researcher instruction 2026-11-27, implemented, recorded) | DECISIONS |
-| F8 | Parser reads the text "None", "null" or blank as no timestamp, so a source with no records is coded missing by the existing coverage rule (input handling only, no rule change) | Proposed (parser fix 2026-11-27, recorded) | DECISIONS |
-| F9 | Declared-inputs file transcribed by the implementing agent from the committed register, kept outside the repository, research IDs only; the researcher fills only the catalog-check timing and checks the file before the parse | Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
-| F10 | Catalog-check timing: the researcher's database catalog query ran about 6 hours after the cut-off, not before it; offset recorded as -6 hours for NHI01, NHI02 and NHI10, on the card only, changing no score; no grant changes were made in between. Replaces "taken before the cut-off" in the 2026-11-25 ruling text | Proposed (fact found 2026-11-27; offset set on the researcher's request; wording confirmed by the researcher 2026-11-27, recorded) | DECISIONS |
-| F11 | Lab extraction rules final: version lab-rules-1.0, "final, frozen 2026-11-27", content otherwise unchanged; changed once afterwards to lab-rules-1.1 (F42, F43) | Proposed (researcher ruling 2026-11-27, recorded); the extraction rulings it freezes are marked Accepted (2026-11-25; rows F23 to F41) | DECISIONS |
-| F12 | NHI02 declared type set to service principal with a client secret, matching the export; the register's earlier credential-type entry is superseded for the lab cards | Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
-| F13 | Observed signals with no accepted scoring rule (Q78 and Q121 open) coded missing for model scoring; raw observed quantities kept; can only widen ranges; lab cards only | Proposed (main session's recommendation, accepted by the researcher 2026-11-27, recorded) | DECISIONS |
-| F14 | Lab run with all seven models, amending P-063(g) (five pre-specified signal models); the models added after the export, with no pre-export prediction, are the NHIMG-based model and v2 (reference) | Proposed (researcher ruling 2026-11-27, recorded; Q149 correction 2026-11-27) | DECISIONS |
-| F15 | NHIMG-based lab coding: a repository agent writes plain fact cards from the extraction output (no scores, levels or predictions); a separate agent codes them under frozen rubric v1 against the guide's factor definitions, without seeing model output or predictions; first-pass and provisional. Deviations: P-063(e) asked for a coder who is neither the researcher nor a repository agent; the coding is not blind to the extraction cells | Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
-| F16 | Before the coder receives the lab fact cards, correct them as critique 2026-11-27 lists (attribution and view membership; every numeric value already matches), apply Q145 to Q148, regenerate both files, run a scripted fact-to-raw check and record the new hashes; card text only | Proposed (P-080) | DECISIONS; applied (`results/2026-11-27-azure-lab-nhimg/README.md`, change log) |
-| F17 | v2 (reference) on the lab by a reverse mapping made after the export: v3 D1.2 copied to Report 5 D1.2 and D2.4; v3 D3.2 copied to D3.2 and D3.4; v3 D4.3 dropped; the other 15 signals one to one | Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
-| F18 | v2 (reference) on replay DG7: a known-range cell is passed as a degraded value, nominal score at the range's low end, with its explicit interval (a missing value would be the full range 0 to 100); post-export rule | Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
-| F19 | Q145: on the telemetry-only cards, the catalog record's "data is sensitive" flag (L01, L02, L10) is treated as declared and dropped; the telemetry-plus-declared view keeps it. Applied also to the parser's telemetry-only view (DG9) | Proposed (researcher ruling 2026-11-27, recorded; DG9 application by the main session) | DECISIONS |
-| F20 | Q146: telemetry-only L10 keeps the AI-agent label, marked as declared and kept by the 2026-11-25 identity-type ruling, with the agent notes | Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
-| F21 | Q147: telemetry-only cards show the grant action lists on all five cards, labelled with their source (catalog-observed for L01, L02, L10; built-in role actions for L06, L07); observed or configured, not declared | Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
-| F22 | Q148: lab cards keep "observed" for sign-in and key-vault activity; the README and the paper state that this activity was generated by the researcher's traffic script | Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
+| F1 | Lab protocol: observability map, pipeline verification, behaviour under real missingness; no ground truth; counts only; never pooled | Accepted by the researcher 2026-11-28, as amended by later rows; was Proposed (P-063) | DECISIONS |
+| F2 | Lab provenance convention: never A; R for floors; M for absent or short sources | Accepted by the researcher 2026-11-28, as amended by later rows; was Proposed (P-064); the short-source part is replaced on the lab cards by the accepted shortened-window rule (F26) | DECISIONS |
+| F3 | Minimal version first | Accepted by the researcher 2026-11-28; was Proposed (Q74, researcher said yes 2026-11-15, recorded) | DECISIONS |
+| F4 | Resource-group-only export; inherited access of allow-listed identities read as the one exception | Accepted by the researcher 2026-11-28; was Proposed (2026-11-19 rulings, recorded) | DECISIONS |
+| F5 | Generated traffic as its own evidence class; dormant-by-design identities left out | Accepted by the researcher 2026-11-28; was Proposed (2026-11-19 ruling, recorded) | DECISIONS |
+| F6 | Declared versus observed differences reported, not corrected | Accepted by the researcher 2026-11-28; was Proposed (2026-11-22 and 2026-11-23 entries, recorded) | DECISIONS |
+| F7 | Export coverage counts limited to the five allow-listed identities (sign-ins by their object IDs, audit records naming one of them); every Log Analytics query limited to the window; if none of them produced records near the cut-off, the source is coded missing, never normal. A call stopped by the time limit is recorded as failed and its source coded missing | Accepted by the researcher 2026-11-28; was Proposed (researcher instruction 2026-11-27, implemented, recorded) | DECISIONS |
+| F8 | Parser reads the text "None", "null" or blank as no timestamp, so a source with no records is coded missing by the existing coverage rule (input handling only, no rule change) | Accepted by the researcher 2026-11-28; was Proposed (parser fix 2026-11-27, recorded) | DECISIONS |
+| F9 | Declared-inputs file transcribed by the implementing agent from the committed register, kept outside the repository, research IDs only; the researcher fills only the catalog-check timing and checks the file before the parse | Accepted by the researcher 2026-11-28; was Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
+| F10 | Catalog-check timing: the researcher's database catalog query ran about 6 hours after the cut-off, not before it; offset recorded as -6 hours for NHI01, NHI02 and NHI10, on the card only, changing no score; no grant changes were made in between. Replaces "taken before the cut-off" in the 2026-11-25 ruling text | Accepted by the researcher 2026-11-28; was Proposed (fact found 2026-11-27; offset set on the researcher's request; wording confirmed by the researcher 2026-11-27, recorded) | DECISIONS |
+| F11 | Lab extraction rules final: version lab-rules-1.0, "final, frozen 2026-11-27", content otherwise unchanged; changed once afterwards to lab-rules-1.1 (F42, F43) | Accepted by the researcher 2026-11-28; was Proposed (researcher ruling 2026-11-27, recorded); the extraction rulings it freezes are marked Accepted (2026-11-25; rows F23 to F41) | DECISIONS |
+| F12 | NHI02 declared type set to service principal with a client secret, matching the export; the register's earlier credential-type entry is superseded for the lab cards | Accepted by the researcher 2026-11-28; was Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
+| F13 | Observed signals with no accepted scoring rule (Q78 and Q121 open) coded missing for model scoring; raw observed quantities kept; can only widen ranges; lab cards only | Accepted by the researcher 2026-11-28; was Proposed (main session's recommendation, accepted by the researcher 2026-11-27, recorded) | DECISIONS |
+| F14 | Lab run with all seven models, amending P-063(g) (five pre-specified signal models); the models added after the export, with no pre-export prediction, are the NHIMG-based model and v2 (reference) | Accepted by the researcher 2026-11-28; was Proposed (researcher ruling 2026-11-27, recorded; Q149 correction 2026-11-27) | DECISIONS |
+| F15 | NHIMG-based lab coding: a repository agent writes plain fact cards from the extraction output (no scores, levels or predictions); a separate agent codes them under frozen rubric v1 against the guide's factor definitions, without seeing model output or predictions; first-pass and provisional. Deviations: P-063(e) asked for a coder who is neither the researcher nor a repository agent; the coding is not blind to the extraction cells | Accepted by the researcher 2026-11-28; was Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
+| F16 | Before the coder receives the lab fact cards, correct them as critique 2026-11-27 lists (attribution and view membership; every numeric value already matches), apply Q145 to Q148, regenerate both files, run a scripted fact-to-raw check and record the new hashes; card text only | Accepted by the researcher 2026-11-28; was Proposed (P-080) | DECISIONS; applied (`results/2026-11-27-azure-lab-nhimg/README.md`, change log) |
+| F17 | v2 (reference) on the lab by a reverse mapping made after the export: v3 D1.2 copied to Report 5 D1.2 and D2.4; v3 D3.2 copied to D3.2 and D3.4; v3 D4.3 dropped; the other 15 signals one to one | Accepted by the researcher 2026-11-28; was Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
+| F18 | v2 (reference) on replay DG7: a known-range cell is passed as a degraded value, nominal score at the range's low end, with its explicit interval (a missing value would be the full range 0 to 100); post-export rule | Accepted by the researcher 2026-11-28; was Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
+| F19 | Q145: on the telemetry-only cards, the catalog record's "data is sensitive" flag (L01, L02, L10) is treated as declared and dropped; the telemetry-plus-declared view keeps it. Applied also to the parser's telemetry-only view (DG9) | Accepted by the researcher 2026-11-28; was Proposed (researcher ruling 2026-11-27, recorded; DG9 application by the main session) | DECISIONS |
+| F20 | Q146: telemetry-only L10 keeps the AI-agent label, marked as declared and kept by the 2026-11-25 identity-type ruling, with the agent notes | Accepted by the researcher 2026-11-28; was Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
+| F21 | Q147: telemetry-only cards show the grant action lists on all five cards, labelled with their source (catalog-observed for L01, L02, L10; built-in role actions for L06, L07); observed or configured, not declared | Accepted by the researcher 2026-11-28; was Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
+| F22 | Q148: lab cards keep "observed" for sign-in and key-vault activity; the README and the paper state that this activity was generated by the researcher's traffic script | Accepted by the researcher 2026-11-28; was Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
 | F23 | Credential mechanism (Q88a): D1.1 scored from Report 5 Appendix A8's D1.1 table on the credential type observed in the export (managed identity 0, client secret 50) | Accepted (2026-11-25; ruling of 2026-11-24, with its Report 5 correction) | DECISIONS |
 | F24 | Permission depth (Q88b, parts 1 and 2): D4.1 from Report 5 Appendix A8's D4.1 table as revised by SPEC_v3; data classification from the design-intent register, "confidential" counting as sensitive; NHI02 and NHI06 score 50, so every built identity scores 50 as declared; observed grants replace declared ones where they differ | Accepted (2026-11-25; rulings of 2026-11-24) | DECISIONS |
 | F25 | Least-privilege gap: needs from the design-intent register; declared gaps 0, except NHI06 = 25; the observed grants are compared with the declared need and any further surplus is scored from them; Arm 1 and Arm 2 give the same lab cards | Accepted (2026-11-25; ruling of 2026-11-24) | DECISIONS |
@@ -1231,5 +1304,5 @@ experts' raw ratings are not shared, and may be offered to a reviewer on request
 | F39 | Use of the database catalog check (option B; amends Q131): for NHI01, NHI02 and NHI10, D4.1 and D4.3 scored from the researcher's catalog query, evidence class "observed (researcher catalog query)", kept in the telemetry-only view; the declared stand-in is the fallback. Its timing wording is replaced by F10 | Accepted (2026-11-25, with the ruling) | DECISIONS |
 | F40 | Declared owner and activity zeros (Q132): on intent cards "has an owner" (D2.2) and "active" (D2.3) are coded assumed normal, not supported zero; "no owner" stays D2.2 = 50 (S, declared); export-based cards use the observed records | Accepted (2026-11-25, with the ruling) | DECISIONS |
 | F41 | Two readings of the shortened-window rule (Q133): (a) a table retained for less than the window is treated as starting late, its window being the retention period; (b) D2.3 inactivity counts as abnormal only where an expected cadence is declared (NHI07); otherwise an inactive stretch is left unscored, and a full-window absence stays an unscored floor | Accepted (2026-11-25, with the ruling) | DECISIONS |
-| F42 | Q130 not applied (option A): the accepted F38 rule (NHI01 D1.2 = 50) had not been implemented by the extraction (cell left unscored, then coded missing by F13); applied as an implementation correction: parser fixed, re-parse into a new extraction folder, the six signal models re-scored into a new results folder (NHIMG-based inputs unchanged, not re-run), paper lab numbers updated and re-checked by the critic | Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
-| F43 | NHI02 credential validity (option B): the Q130 band (secret valid over 90 days or possibly permanent = D1.2 50, Report 5 Appendix A8) applied to NHI02 (L02) as well; a new rule made after the export, disclosed as a post-export addition (lab-rules-1.1) | Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
+| F42 | Q130 not applied (option A): the accepted F38 rule (NHI01 D1.2 = 50) had not been implemented by the extraction (cell left unscored, then coded missing by F13); applied as an implementation correction: parser fixed, re-parse into a new extraction folder, the six signal models re-scored into a new results folder (NHIMG-based inputs unchanged, not re-run), paper lab numbers updated and re-checked by the critic | Accepted by the researcher 2026-11-28; was Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |
+| F43 | NHI02 credential validity (option B): the Q130 band (secret valid over 90 days or possibly permanent = D1.2 50, Report 5 Appendix A8) applied to NHI02 (L02) as well; a new rule made after the export, disclosed as a post-export addition (lab-rules-1.1) | Accepted by the researcher 2026-11-28; was Proposed (researcher ruling 2026-11-27, recorded) | DECISIONS |

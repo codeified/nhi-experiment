@@ -55,10 +55,11 @@ class V3PerturbationHarnessTest {
         V3ExperimentRunner.Summary summary = new V3ExperimentRunner().run(tempDir);
         V3PerturbationHarness.Result p = summary.perturbation();
         // Totals after the 2026-11-11 reissue (S29 D4.3 = R [25, 100]); previously 17; 50/81/37, 30/81/24, 31/142/31.
-        assertEquals(16, p.eligible());
-        assertEquals(List.of(47, 77, 34), totals(p.condition(Condition.MISSING)));
-        assertEquals(List.of(29, 77, 23), totals(p.condition(Condition.DEGRADED)));
-        assertEquals(List.of(30, 134, 30), totals(p.condition(Condition.INCORRECT)));
+        // Behavior recode 2026-12-05 (post hoc; D3.1-D3.3 missing on S05, S17, S22, S24): 10-card scope (S02 S03 S05 S08 S17 S19 S21 S22 S24 S30); S03 and S24 leave the set; previously 16; 47/77/34, 29/77/23, 30/134/30.
+        assertEquals(14, p.eligible());
+        assertEquals(List.of(37, 65, 32), totals(p.condition(Condition.MISSING)));
+        assertEquals(List.of(24, 65, 21), totals(p.condition(Condition.DEGRADED)));
+        assertEquals(List.of(24, 113, 24), totals(p.condition(Condition.INCORRECT)));
         for (String f : List.of("v3_baseline.csv", "v3_perturbation_runs.csv", "v3_perturbation_by_signal.csv", "v3_run_summary.txt"))
             assertTrue(Files.exists(tempDir.resolve(f)), f);
     }

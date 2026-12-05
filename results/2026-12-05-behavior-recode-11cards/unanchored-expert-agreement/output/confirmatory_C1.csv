@@ -1,0 +1,2 @@
+hypothesis,quantity,estimate_[95%_CI],note,label
+"C1","v3 QWK with consensus minus Expert A vs Expert B QWK","-0.28 [-0.44 to -0.04]","estimate with interval, no margin; never as good as an expert","agreement with two experts; development cards; exploratory; not validation"

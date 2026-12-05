@@ -1,0 +1,38 @@
+EQUAL     base nhimg_baseline.csv (180 rows)
+EQUAL     sw1 nhimg_baseline.csv (30 rows)
+EQUAL     sw2 nhimg_baseline.csv (30 rows)
+EQUAL     sw3 nhimg_baseline.csv (30 rows)
+EQUAL     coverage perturbation_runs.csv, model nhimg-based (1312 rows)
+EQUAL     coverage perturbation_summary.csv, model nhimg-based (60 rows)
+EQUAL     coverage mse_counts.csv, model nhimg-based (rows) (4 rows)
+EQUAL     coverage mse_cards.csv, model nhimg-based (rows) (120 rows)
+EQUAL     coverage mse_rates.csv, model nhimg-based (rows) (48 rows)
+EQUAL     anchored expert agreement model_vs_expert_consensus.csv, NHIMG rows (label column ignored) (3 rows)
+EQUAL     anchored expert agreement model_vs_consensus_and_researcher.csv, NHIMG rows (label column ignored) (3 rows)
+EQUAL     anchored expert agreement rank_agreement_kendall_tau_b.csv, NHIMG rows (label column ignored) (5 rows)
+EQUAL     anchored expert agreement partial_vs_full_by_group.csv, NHIMG rows (label column ignored) (8 rows)
+EQUAL     anchored expert agreement partial_vs_full_difference_EXPLORATORY.csv, NHIMG rows (label column ignored) (4 rows)
+EQUAL     anchored expert agreement model_reach.csv, NHIMG rows (label column ignored) (1 rows)
+EQUAL     anchored expert agreement evidence_gap_vs_expert_NEI.csv, NHIMG rows (label column ignored) (2 rows)
+EQUAL     anchored expert agreement alternative_range_reading_could_not_decide.csv, NHIMG rows (label column ignored) (1 rows)
+EQUAL     unanchored primary_and_secondary_by_model.csv, Guide-based (NHIMG) rows (2 rows)
+EQUAL     unanchored qwk_with_each_expert_separately.csv, Guide-based rows (1 rows)
+EQUAL     unanchored confirmatory_C2.csv, v3 minus Guide-based (NHIMG margin and Holm p) (1 rows)
+EQUAL     unanchored sensitivities.csv, Guide-based rows (S29 set excluded: label differs) (2 rows)
+EQUAL     incident-pattern floor check summary, NHIMG-based (1 rows)
+EQUAL     Table IX NHIMG column (table1_style_side_by_side_arm2_all30.md) (8 rows)
+Report 5 protocol, guide-based column (card sets are defined by v3-shared inputs, so the complete/gap split changes legitimately): old 114 rows, new 114 rows
+   (arm2, card set all) 19 rows old, 19 rows new
+   (arm2, card set complete) 19 rows old, 19 rows new
+   (arm2, card set gap) 19 rows old, 19 rows new
+EQUAL     Report 5 protocol guide-based, arm2, card set 'all' (all 30 cards) (19 rows)
+EQUAL     Report 5 protocol guide-based, arm2, complete and gap card sets (membership depends on other models' inputs; may differ legitimately) (38 rows)
+   (arm1, card set all) 19 rows old, 19 rows new
+   (arm1, card set complete) 19 rows old, 19 rows new
+   (arm1, card set gap) 19 rows old, 19 rows new
+DIFFERENT Report 5 protocol guide-based, arm1, card set 'all' (all 30 cards) (19 rows)
+    {'note': ('complete 7 / gap 23; guide-based split by the signal-model inputs of this arm', 'complete 5 / gap 25; guide-based split by the signal-model inputs of this arm')}
+DIFFERENT Report 5 protocol guide-based, arm1, complete and gap card sets (membership depends on other models' inputs; may differ legitimately) (38 rows)
+    {'k': ('7', '5'), 'note': ('complete 7 / gap 0; guide-based split by the signal-model inputs of this arm', 'complete 5 / gap 0; guide-based split by the signal-model inputs of this arm')}
+    {'n': ('7', '5'), 'rate': ('0.1429', '0.2')}
+    {'k': ('30', '20'), 'n': ('32', '22'), 'rate': ('0.9375', '0.9091')}

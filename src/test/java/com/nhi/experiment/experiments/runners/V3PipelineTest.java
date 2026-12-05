@@ -41,13 +41,13 @@ class V3PipelineTest {
     @Test void step2RemovesOnlyEvidencedSignalsOfOneDimension() {
         V3DimensionRemoval.Result d = new V3DimensionRemoval(MODEL).run(SCENARIOS);
         // 16 since the 2026-11-11 reissue: S29 (D4.3 = R [25, 100]) is no longer a single-level baseline.
-        assertEquals(16, d.eligibleScenarios().size());
+        assertEquals(14, d.eligibleScenarios().size()); // 2026-12-05 behavior recode: S24 leaves; previously 16
         for (V3DimensionRemoval.Run r : d.runs()) {
             assertFalse(r.removed().isEmpty());
             for (V3Signal s : r.removed()) assertEquals(r.dimension(), s.dimension());
         }
-        // Every scenario has consequence evidence (D6), so D6 is tested in all 16.
-        assertEquals(16, d.summaries().stream().filter(x -> x.dimension().equals("D6")).findFirst().orElseThrow().tests());
+        // Every scenario has consequence evidence (D6), so D6 is tested in all 14.
+        assertEquals(14, d.summaries().stream().filter(x -> x.dimension().equals("D6")).findFirst().orElseThrow().tests());
     }
 
     /** Hand-worked: only D5.1, D4.1, D6.1 apply, all at 100 → Very high; all three are needed. */
@@ -92,7 +92,7 @@ class V3PipelineTest {
     @Test void mseMinimumSizesMatchPythonCrossCheck() {
         Map<String, List<Integer>> expected = new LinkedHashMap<>();
         expected.put("S01", List.of(2, 2, -1, 15));
-        expected.put("S03", List.of(2, 2, -1, 15));
+        // S03 (previously 2, 2, -1, 15) left the eligible set with the 10-card behavior recode (D3.1-D3.3 missing).
         expected.put("S06", List.of(2, 2, 3, 3));
         expected.put("S10", List.of(2, 2, 3, 3));
         expected.put("S12", List.of(3, 3, 4, 4));
@@ -101,7 +101,7 @@ class V3PipelineTest {
         expected.put("S16", List.of(2, 2, -1, 15));
         expected.put("S17", List.of(3, 3, 3, 3));
         expected.put("S18", List.of(3, 3, 3, 3));
-        expected.put("S24", List.of(2, 2, -1, 14));
+        // S24 (previously 2, 2, -1, 14) left the eligible set with the 2026-12-05 behavior recode (D3.1-D3.3 missing).
         expected.put("S25", List.of(2, 2, -1, 15));
         expected.put("S26", List.of(2, 2, -1, 15));
         expected.put("S27", List.of(2, 2, -1, 15));

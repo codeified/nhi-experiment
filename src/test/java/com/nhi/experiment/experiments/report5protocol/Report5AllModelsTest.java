@@ -63,8 +63,8 @@ class Report5AllModelsTest {
         V3RiskModel m = new V3RiskModel();
         Set<String> resolved = new TreeSet<>();
         for (V3Scenario s : OLD_SCENARIOS) { var a = m.assess(s.vector(V3Arm.ARM1)); if (a.riskLow() == a.riskHigh()) resolved.add(s.scenarioId()); }
-        assertEquals(16, resolved.size());
-        int[][] expect = {{47, 77, 34}, {29, 77, 23}, {30, 134, 30}};
+        assertEquals(14, resolved.size()); // 2026-12-05 behavior recode (S24 leaves); previously 16 and {47,77,34},{29,77,23},{30,134,30}
+        int[][] expect = {{37, 65, 32}, {24, 65, 21}, {24, 113, 24}};
         String[] conds = {"missing", "degraded", "incorrect"};
         for (int i = 0; i < 3; i++) {
             List<TableRow> t = rows(OLD, "v3", "arm1", conds[i], r -> resolved.contains(r.scenarioId()) && r.tested());
@@ -102,11 +102,11 @@ class Report5AllModelsTest {
         }
     }
 
-    @Test void splitOnTheV2DataFileIsSevenAndThreeCompleteCards() {
-        assertEquals(List.of("S01", "S03", "S06", "S10", "S18", "S24", "S29"), NEW.complete().get(V3Arm.ARM1));
+    @Test void splitOnTheV2DataFileIsFiveAndThreeCompleteCards() {
+        assertEquals(List.of("S01", "S06", "S10", "S18", "S29"), NEW.complete().get(V3Arm.ARM1));
         assertEquals(List.of("S06", "S10", "S29"), NEW.complete().get(V3Arm.ARM2));
-        assertEquals("7", cell(NEW, "card set", "v3", "arm1", "complete").k());
-        assertEquals("23", cell(NEW, "card set", "v3", "arm1", "gap").k());
+        assertEquals("5", cell(NEW, "card set", "v3", "arm1", "complete").k());
+        assertEquals("25", cell(NEW, "card set", "v3", "arm1", "gap").k());
         assertEquals("27", cell(NEW, "card set", "guide-based", "arm2", "gap").k());
         // evidenced cells per arm: one F1 row per S/S0 cell for every signal model
         for (String arm : List.of("arm1", "arm2"))

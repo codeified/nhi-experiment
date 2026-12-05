@@ -1,0 +1,32 @@
+== tag22 (primary)
+v3: S02, S04, S07, S08, S09, S19, S20, S22, S23
+NHIMG-based: S02, S04, S07, S09, S18, S19, S20, S22, S23, S25, S26
+v1: S02, S03, S04, S05, S06, S07, S08, S09, S10, S14, S16, S17, S18, S19, S20, S21, S22, S23, S25, S26, S28, S30
+Equal-weight average: S02, S03, S04, S05, S06, S07, S08, S09, S10, S14, S16, S17, S18, S19, S20, S21, S22, S23, S25, S26, S28, S30
+Privilege only: S02, S03, S04, S05, S06, S07, S08, S09, S10, S19, S21, S22, S23, S26, S28
+Worst case: none
+expert consensus below High: S07, S09
+== main19 (secondary)
+v3: S02, S04, S07, S09, S20, S22, S23
+NHIMG-based: S02, S04, S07, S09, S18, S20, S22, S23, S25, S26
+v1: S02, S03, S04, S05, S07, S09, S10, S14, S16, S17, S18, S20, S21, S22, S23, S25, S26, S28, S30
+Equal-weight average: S02, S03, S04, S05, S07, S09, S10, S14, S16, S17, S18, S20, S21, S22, S23, S25, S26, S28, S30
+Privilege only: S02, S03, S04, S05, S07, S09, S10, S21, S22, S23, S26, S28
+Worst case: none
+expert consensus below High: S07, S09
+== strict7 (secondary)
+v3: S02, S23, S04
+NHIMG-based: S02, S25, S23, S26, S04
+v1: S21, S05, S02, S25, S23, S26, S04
+Equal-weight average: S21, S05, S02, S25, S23, S26, S04
+Privilege only: S21, S05, S02, S23, S26, S04
+Worst case: none
+expert consensus below High: none
+== untagged8 (descriptive only)
+v3: S01, S11, S15, S24, S29
+NHIMG-based: S01, S11, S12, S13, S15, S24, S27, S29
+v1: S01, S11, S12, S13, S15, S24, S27, S29
+Equal-weight average: S01, S11, S12, S13, S15, S24, S27, S29
+Privilege only: S01, S11, S12, S13, S15, S24, S29
+Worst case: S01, S29
+expert consensus below High: S01, S29

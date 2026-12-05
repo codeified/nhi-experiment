@@ -1,0 +1,5 @@
+v2 baseline rows checked: 180
+perturbation rows: java 20828, python 20828, only-java 0, only-python 0, differing 0 (levels, decision, gap, ranks, STATUS); flagRule notes differing 0
+summary groups checked: 872
+MSE card results checked: 1440; rate rows checked: 1016; bootstrap intervals checked: 426
+ALL MATCH

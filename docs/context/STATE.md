@@ -3,7 +3,9 @@
 _Last updated: 2026-11-08 (seeded from the research design sessions). Each agent updates only
 its own sections._
 
-> **2026-11-27 (late):** lab re-run on lab-rules-1.1 committed as `9018255`; paper updated (floor check, critic fixes, q130 lab numbers). Agent sections below were not updated today; current state and open queue are in `handoffs/2026-11-27-main-session-summary-2.md`.
+> **2026-11-28:** Model, Implementation and Latest critique sections refreshed by the main session from the 2026-11-27 and 2026-11-28 handoffs (entries marked "recorded by the main session"). Last commit `4a11834`. Current state and open queue: `handoffs/2026-11-28-main-session-summary-2.md`.
+>
+> **2026-11-27 (late):** lab re-run on lab-rules-1.1 committed as `9018255`; paper updated (floor check, critic fixes, q130 lab numbers).
 
 ## Research (owner: research-modeler)
 - **Question:** how does imperfect evidence (missing, degraded, incorrect) change NHI risk
@@ -382,6 +384,10 @@ its own sections._
 - **Update 2026-11-25:** no model, spec, data or default changed. The unanchored expert plan (P-076) reuses saved
   coding-rule-v2 outputs only (commit `b702eb8`; v2 (reference) from `a815c05`) and fixes models, arms and
   configurations before the run; nothing is re-run or tuned.
+- **Update 2026-11-28 (recorded by the main session):** no change to v3, SPEC_v3, the other five models or any
+  S01-S30 input since 2026-11-25. The 2026-11-27 lab changes (lab-rules-1.1: the Q130 credential-validity rule for
+  NHI01, D1.2 = 50, extended to NHI02 after the export) are lab extraction rules on the lab cards only, not model
+  rules. The researcher accepted 24 lab rows on 2026-11-28 (F1-F22, F42, F43; paper Appendix A.6).
 
 ## Implementation (owner: java-implementer)
 - Java v3 implemented in `com.nhi.experiment.model3`; 149 tests passing; 60/60 expected
@@ -528,6 +534,45 @@ its own sections._
 - **Update 2026-11-27 (v2 (reference) = Report 5 model on the Azure lab; nothing committed; added after export):** new `LabReport5Runner` applies the researcher's reverse mapping (D1.2 to D1.2 and D2.4; D3.2 to D3.2 and D3.4; D4.3 dropped; 15 one to one) and the documented migration statuses (inverse of `Report5SignalMerge.toCell`); **416 tests pass** (4 new). Both views: UNRESOLVED on all five cards (HIGH-CRITICAL plus-declared); intent cards: HIGH on all five (separate file). Replay DG7 not run: scored partial ranges (R) have no documented Report 5 status, awaiting the researcher. Folder `results/2026-11-27-azure-lab-scoring/v2-report5/`; handoff `handoffs/2026-11-27-java-implementer-lab-v2-report5.md`.
 - **Update 2026-11-27 (lab NHIMG codes exist; NHIMG run on the lab cards):** (a) Note recorded for the research-modeler, who could not update STATE.md: first-pass provisional NHIMG codes for the five lab cards in both views exist (`results/2026-11-27-azure-lab-nhimg/codes/lab_nhimg_codes.csv` and `.md`, rubric v1; coder not blind to the extraction cells, a deviation from P-063(e); hardest calls awaiting the researcher). (b) NHIMG (primary configuration, unchanged code path as for S01-S30) run on those codes in both views, plus an exploratory one-at-a-time sensitivity table and a seven-model table. New class `azure.LabNhimgRunner`, one wiring test `LabNhimgRunnerTest`, two public pass-through methods in `NhimgCardLoader` (no behaviour change). 420 tests pass (419 plus 1). Plus-declared: L01 and L02 High-Critical (HIGH); L06 and L10 Medium-Critical, L07 Medium-High (INVESTIGATE). Added after the export; no pre-export NHIMG prediction. Telemetry-only scores of the six signal models predate the Q145 re-parse and are marked to be re-run. Results: `results/2026-11-27-azure-lab-scoring/nhimg/`. Not committed. Handoff: `docs/context/handoffs/2026-11-27-java-implementer-lab-nhimg-run.md`.
 - **Update 2026-11-27 (six signal models re-scored on the Q145 re-parse; nothing committed):** `results/2026-11-27-azure-lab-scoring-q145/`. Plus-declared outputs byte-identical to the earlier scoring; telemetry-only changes only on L01 and L10 (D4.1 S 50 to M by the ruling): privilege-only low end Moderate to Very low, v2 (ref) L10 low end MONITOR_REMEDIATE to LOW; v3, v1, worst case, equal-weight ranges and decisions unchanged. Researcher ruling applied: Report 5 mapping of R to DEGRADED (nominal = low end, explicit interval) in `LabReport5Runner`, DG7 now run for v2 (all UNRESOLVED, HIGH-CRITICAL, no change from base). Final seven-model table: `seven_model_table.md` (NHIMG unchanged). 420 tests pass (one test replaced). Verification, not validation. Handoff `2026-11-27-java-implementer-lab-scoring-q145.md`.
+- **Update 2026-11-27 (Q130 correction, lab-rules-1.1, re-parse and re-score; recorded by the main session on 2026-11-28 from the handoffs):**
+  - Fix: the Accepted Q130 rule (NHI01 D1.2 = 50) had never been implemented. New rule keys in
+    `lab-rules-draft.json`, version lab-rules-1.0 to 1.1; extended to NHI02 by the researcher's later ruling
+    (post-export addition). **421 tests pass.** Handoff `2026-11-27-java-implementer-q130-fix.md`.
+  - Re-parse `results/2026-11-27-azure-lab-extraction-q130/`; re-score `results/2026-11-27-azure-lab-scoring-q130/`.
+    Only cell change against q145: D1.2 on L01 and L02, M to S 50. No range or decision of any signal model changes
+    on any card in either view. Ruling-coded M cells: 28 to 26 (plus-declared), 31 to 29 (telemetry only). The
+    extraction manifest keeps the older rules status wording (NHI01 only); the cells show NHI02 was applied.
+  - NHIMG-based lab scores not re-run: their inputs do not read extraction cells, the raw columns are identical, and
+    a re-run on the same codes is byte-identical (`2026-11-27-java-implementer-nhimg-q130-check.md`).
+  - NHI02 declared-type check: setting the declared type back to certificate changes no cell or score, only a label
+    and one mismatch finding (`2026-11-27-java-implementer-nhi02-declared-type-check.md`).
+  - The latest lab run is q130; the paper reports it and the seven-model analysis on it.
+- **Update 2026-11-27 (incident-pattern floor check; exploratory, post hoc; recorded by the main session on 2026-11-28):**
+  `scripts/incident_pattern_floor_check.py`, `results/2026-11-27-incident-pattern-floor-check/`. Primary set: the
+  22-card breach-analogue tag (plan section 12.2; researcher ruling). Misses (lowest end below High) of 22: v3 9,
+  NHIMG-based 11, v1 22, equal-weight 22, privilege only 15, worst case 0; consensus below High on 2 (S07, S09).
+  Reconciliation 12/12. No Java change. Handoff `2026-11-27-java-implementer-incident-floor-check.md`.
+- **Commit status (2026-11-28, fact):** the lab scoring, q145 and NHIMG lab folders are in `39c82ed`; the q130
+  extraction and scoring folders and the floor check are in `9018255`. Earlier "not committed" notes for those
+  folders are superseded. `results/2026-11-26-unanchored-expert-agreement/` (with its script) committed as
+  `05b8280` on the researcher's instruction (2026-11-28); `local-review/` stays gitignored.
+- **Update 2026-11-28 (v2 (reference) on the v3 inputs; post hoc, exploratory; recorded by the main session):**
+  `results/2026-11-28-v2-on-v3-inputs/`, new `V2RefOnV3Inputs` and test; **430 tests pass**; v3 60/60. Committed
+  `18063ab`. Same inputs via F17/F18: v2 missing decision changed 28% (own policy) / 29% (shared), against 82% on its
+  own data; lowest-end QWK 0.46 against v3 0.43 (paired +0.03 [-0.12, 0.15]). Card-level check (main session):
+  same lowest level on 21/30; of 9 differences, v2 higher and closer on 8 (risk matrix at low impact 6, permission
+  depth as likelihood 2), v3 on 1. Critic verified (`docs/critique/2026-11-28-critique-v2-on-v3-inputs.md`). Handoff
+  `2026-11-28-java-implementer-v2-on-v3-inputs.md`.
+- **Update 2026-12-05 (behavior recode rerun; POST HOC input recoding made after results existed; researcher ruling Q154 option 2 plus same-day consistency ruling; exploratory; verification, not validation; nothing committed):**
+  - Input data only. `scenarios_v3_signals_v2.json`: D3.1-D3.3 on S05, S17, S22, S24 (both arms) assumed normal to missing (24 cells). `nhimg_card_codes_first_pass_v2.json`: usage set to unknown on S05 (was 2p), S17 (was 4), S22 (was 2p); S24 already unknown. No model rule, parameter or default changed; no main Java changed.
+  - **442 tests pass** (441 + 1 new; five expected-value tests updated). v3 Java = Python reference 60/60 on the recoded data and on perturbation counts and totals; coverage-completion cross-check ALL MATCH (21,208 rows). The pre-recode contract file `scenarios_v3_signals.json` and the reference pack are unchanged (Python `--check` all match); this is a deviation from the brief ("start with both files") reported for the researcher's decision.
+  - v3 effect: only S24 changes (Moderate to Moderate-High, gap false to true); S05, S22, S17 unchanged. v3 resolves 11 of 30 (was 12), flagged 19 (was 18). Equal-weight S17 MONITOR_REMEDIATE to INVESTIGATE; worst case S24 INVESTIGATE to HIGH.
+  - Every reported run rerun (baselines, v3 detail, coverage completion, Report 5 protocol, swap runs, pattern tables, anchored and unanchored expert agreement, floor check, v2 on v3 inputs, v2 MSE and assumed-to-missing, S29-as-gap sensitivity). Results `results/2026-12-05-behavior-recode/` (run.json, before_after/, `paper_numbers_before_after.csv`). Base HEAD f1ce20c, tree dirty.
+  - Tooling note: `run-three-model-java.sh`, `run-coverage-completion-java.sh`, `run-report5-all-models-java.sh` do not compile since 2026-11-28 (V2RefOnV3Inputs needs the azure package); runners were run from `target/classes` instead.
+  - Handoff `2026-12-05-java-implementer-behavior-recode.md` (figure-by-figure old to new list).
+- **Update 2026-12-05 (7-card scope; supersedes the 4-card entry above; POST HOC; researcher rulings Q154, Q155; nothing committed):** behavior signals D3.1-D3.3 missing on S02, S05, S08, S17, S21, S22, S24 in both scenario files (the old contract file `scenarios_v3_signals.json` is now synced too); NHIMG usage unknown on S02, S05, S17, S21, S22 (S24 already; **S08 left at 7, it rests on the stated ended contract; researcher to decide**). Reference pack regenerated from the unchanged reference code (Python `--check` all match; eligible 15; 41/70, 26/70, 26/123). **442 tests pass.** Wrappers `run-three-model-java.sh`, `run-coverage-completion-java.sh`, `run-report5-all-models-java.sh` fixed (azure-dependent sources skipped) and used for all Java steps; v2-on-v3 script assertions restored; before/after diff row-keyed. Results `results/2026-12-05-behavior-recode-7cards/` (4-card folder kept, marked SUPERSEDED). v3 changes only on S24 (Moderate to Moderate-High, gap on); v3 resolves 11, flagged 19. Two-extremes coding sensitivity (post hoc): `results/2026-12-05-two-extremes-coding/`. Base HEAD f1ce20c, tree dirty. Handoff addendum 2 in `2026-12-05-java-implementer-behavior-recode.md`.
+- **Update 2026-12-05 (FINAL: 10-card scope, NHIMG usage codes restored; supersedes the 4-card and 7-card entries above; POST HOC; nothing committed):** D3.1-D3.3 missing (A to M) on S02, S03, S05, S08, S17, S19, S21, S22, S24, S30 in both scenario files; NHIMG usage codes at their original values in both files (P-085; status notes only: reviewed by the researcher, no codes changed; known difference S04 exposure 7 vs 7p). Reference pack regenerated from the unchanged reference code (Python `--check` all match; eligible 14; 37/65, 24/65, 24/113). **442 tests pass.** Wrappers fixed and used; v2-on-v3 assertions restored; row-keyed before/after diff. Results `results/2026-12-05-behavior-recode-10cards/` (4-card and 7-card folders kept, SUPERSEDED); `nhimg_equality_check.txt`: every NHIMG-only figure equals the original (only the Report 5 Arm 1 complete/gap split and v3-involving pairings differ). v3 changes on S03 and S24 only (gap on); resolved 10, flagged 20. Two-extremes coding rebuilt: `results/2026-12-05-two-extremes-coding/` (NHIMG counts 9/15/15/0). Base HEAD f1ce20c, tree dirty. Handoff addendum 3.
+- **Update 2026-12-05 (FINAL: 11-card scope, S23 added; supersedes the 10-card entry above; POST HOC; nothing committed):** D3.1-D3.3 missing on S02, S03, S05, S08, S17, S19, S21, S22, S23, S24, S30 in both scenario files (66 cells per file against the original); NHIMG files at their original usage codes. Contract regenerated (`--check` all match; eligible 14). **442 tests pass.** Results `results/2026-12-05-behavior-recode-11cards/` (earlier folders SUPERSEDED); `paper_figures_changed.md` and `figures_11_vs_10.md` are generated from saved outputs by script. NHIMG-only figures equal the original. Two-extremes rebuilt. Base HEAD f1ce20c, tree dirty. Handoff addendum 4.
 
 ## Latest critique (owner: independent-critic)
 - First critique (pre-agent) ranked C1–C13 and D1–D8. Top items: verification vs
@@ -721,6 +766,117 @@ its own sections._
   - Top items: (1) the paper never says that the rating tool showed the earlier scenario text, whose facts differ from the model inputs on 14 of 30 cards (DECISIONS 2026-11-26). Without those cards, v3 minus NHIMG-based is +0.05, Holm p 1.00. This bears on E1 "met". (2) "No evidence of a difference" also covers the breach-analogue groups, which have no interval. (3) The 47% alpha share rests on the critic's uncommitted script. (4) The consent sentence is gone from 2.5. (5) "No anchor in this round" overstates, given the earlier drafts.
   - Confirmed: 26/30 inside the range for v3 and for NHIMG-based; worst case 13/30 against v3 12/30 exact; alpha 0.009 above the gate.
   - Question Q151 added; no new decision proposal.
+- **2026-11-27: lab section and new paper sections** (`docs/critique/2026-11-27-critique-lab-and-new-sections.md`;
+  recorded by the main session on 2026-11-28 from the critic's handoff). Every headline lab number verified (85 cells;
+  Table 7; replays; Table 5a counts).
+  - Top items: (1) "disclosed as funding" contradicted the no-funding ruling; (2) the floor check used a post-hoc
+    19-card set instead of the pre-specified 22-card tag, and judged models with nhimg.org material; (3) wrong
+    cross-reference and unverified breach examples; (4) Limits said v3 has "weights" and named ATT&CK and KEV as
+    sources; (5) "IP empty on every sign-in row" wrong for NHI07; (6) NHI02's corrected declared type missing from
+    section 2.8; (7) "as the pre-export prediction said" only partly true.
+  - Follow-up: an addendum re-checked the paper's lab numbers against lab-rules-1.1 (q130). Critic questions Q-C1 to
+    Q-C5 and re-check items R1-R6 closed; R7 and R8 need no action (researcher, 2026-11-28).
+- **2026-11-28: final critic pass over the whole paper** (`docs/critique/2026-11-28-critique-final-paper.md`;
+  recorded by the main session). Every number recomputed from saved results matches; no arithmetic error. Measures
+  needing per-expert ratings were checked against saved outputs only. Standing constraints and references hold.
+  Must-fix 3, should-fix 6, minor 6. Must-fix: (1) Limits says v3's lead over NHIMG-based "is not rejected" (should
+  be "not significant after Holm"); (2) Appendix A rows A2, A3, A7, A9, B10 say "No decision entry" though Accepted
+  2026-11-26; (3) Conclusion's 82% for v2 lacks "on its own data".
+- **2026-11-29: round-2 tracked edits to main.docx checked** (`docs/critique/2026-11-29-critique-round2-tables.md`).
+  - All edits are tracked: rejecting them restores the pre-edit text word for word.
+  - Every number checked in the new Tables II, IV, V, VII, VIII, XVIII and XIX, the Arm 1 sentence and the NIST
+    Table I-2 note matches the data, results or sources. I used my own spec-based calculator, the CSVs and the NIST PDF.
+  - Captions I–XXI are in order and all 27 table references are correct.
+  - Should-fix: (F1) Table II note says the mapping is "carried over", but D4.3 and "agentic" are new and some Report 5
+    codes were dropped; (F2) the Table V gap-row action drops "if lowest is already High, act now and confirm";
+    (F3) "largest single assumption" (17 cells) contradicts the 331 assumed-normal cells; (F4) reference [22] covers
+    T1078 only.
+  - Six minor wording items (F5–F10). No model behaviour is affected.
+  - Items 1–3 of the 11-29 MSE critique are resolved in the text.
+- **2026-12-02: paper rounds 3-4 and the researcher's own edits checked** (`docs/critique/2026-12-02-critique-round3-4.md`).
+  - **Verified** [evidence-backed]:
+    - the arm removal: no Arm-1-dependent figure remains;
+    - the V-F rejected-model numbers;
+    - all 20 values in Table XXI and its row meanings (checked against `analysis_unanchored_v1.py`);
+    - the NHIMG matrix, bands, four overrides and anchors against the archived guide; overrides 2 and 4 never fire
+      (COMP no and HUMAN ns on all 30 cards);
+    - the equal-weight and privilege-only formulas against the code;
+    - 112 blurred tests and the Table X counts;
+    - the table renumbering and all references.
+  - **Top items:**
+    - (R1) "reviewed by the researcher" for the NHIMG codes has no record and contradicts the code file status and
+      Limitations (Q152);
+    - (R2) the deletion of IV-F leaves four disclosures stated nowhere: 38/510 recoded, S29 coded three times with its
+      label known, the post-hoc S01 choice, and a breach mapping that was not re-coded independently (Q153);
+    - (R2b) the AI-use dates say Oct.-Nov. 2026;
+    - (R3) the in-place post-hoc labels in V-F and V-G were deleted;
+    - (R4) the statistics paragraph says 10,000 resamples for every interval, but V-E uses 2,000;
+    - (R5) the seed range should read 0.04-0.06;
+    - (R7) the new worst-case and v2 descriptions are inaccurate, and v1 lost its crosswalk clause.
+  - Round 2 F1, F2, F5, F7 resolved; F4 ([22]) and F10(d) still open. Proposed P-081; questions Q152, Q153.
+- **2026-12-05: behavior recode and rerun checked** (`docs/critique/2026-12-05-critique-behavior-recode.md`; post hoc,
+  exploratory; verification only).
+  - **Verified with own code** (reference functions on `scenarios_v3_signals_v2.json`; own equal-weight and worst case;
+    own QWK point estimates):
+    - the input diff is exactly the ruling (24 v3 cells; NHIMG usage on S05, S17, S22);
+    - per-card v3 results for S05, S17, S22, S24; v3 resolves 11 of 30 and flags 19;
+    - Tables IV, IX, X, XI and XII, the minimum-evidence figures and the shift-test point estimates;
+    - QWK 0.47 (v3 upper end and worst case); consensus inside the v3 range on 27 of 30;
+    - V-G: 29/32 and 11/32.
+  - **No mismatch with the implementer.**
+  - **Resolved here (implementer had left them open):**
+    - "19% and 20%" is now 22% and 20%;
+    - "decision kept on 11 of 12" is now 10 of 11;
+    - the equal-weight Table X note still holds;
+    - figures the implementer missed: v1 S17 is now Low to High; worst case is at HIGH or above on 28 of 30; the abstract blurred range is now 10% to 31%; the flagged-out worst case is 0.62; the cross-check covers 21,208 rows.
+  - **Top items:**
+    - (B1) the paper's coding rule clause (4), the S17 worked example (Table VI, Table VII exposure row, its paragraph) and `arm-coding-rule-v2.md` T2 now contradict the data;
+    - (B2) S02 uses the same "does not establish whether ..." form as S24, and six more cards use counted unknown forms about misuse. A consistent extension would move v3's S29 to INVESTIGATE and drop resolved cards to 9 (Q155);
+    - (B3) 73 numbered paper locations need old → new changes;
+    - (B6) the run is uncommitted, three wrappers cited in Appendix A do not compile, and the parallel sync of the old contract file is not yet checked (Q156).
+  - **Earlier items:** 2026-12-02 R1 closed by ruling; R2 and R3 closed by ruling (not in substance); R2b accepted but not in `main.docx`.
+  - **Proposals and questions:** proposed P-082, P-083; questions Q155, Q156.
+- **2026-12-05 (later): 7-card behavior recode and two-extremes sensitivity checked** (`docs/critique/2026-12-05-critique-behavior-recode-7cards.md`; post hoc, exploratory; verification only; supersedes the 4-card numbers above).
+  - **Verified with own code, no mismatch with the implementer:**
+    - the input diff is exactly the ruling (42 cells per scenario file; NHIMG usage U on S02, S05, S17, S21, S22; S08 left at 7);
+    - Q156 resolved: every field of both regenerated contract files reproduces;
+    - per-card v3 (only S24 changes) and baselines;
+    - Tables IV, IX to XII, minimum evidence, QWK, consensus 27/30, shift test, floor check;
+    - two-extremes N/C/M for v3, equal-weight and worst case (90/90 each), and the group counts for all seven models;
+    - the NHIMG N extreme is the pre-declared F3-N-b operation (plan 11.2a); its use here is post hoc.
+  - **Top items:**
+    - (K1) the 7-card line splits the coding rule's own "activity record" class: S08 and S21 move to missing, S03, S19 and S30 stay assumed normal. S19 is the closest twin of S21; adding S03 would drop v3's resolved cards to 10;
+    - (K2) the NHIMG half of the consistency ruling has no basis in the 11.2a linkage (D3 maps to usage [anom], not [use]), and S08 is left halfway. U on S08 with DORM-ADM following its rule turns S08 from HIGH to INVESTIGATE and lowers the NHIMG QWK point from 0.257 to 0.216;
+    - (K3) III-B clause (4), the S17 worked example and `arm-coding-rule-v2.md` T2 and 2.4 still contradict the data;
+    - (K4) 82 numbered paper locations, new among them "23% to 34%" → "24% to 34%", "9% to 31%" now holding, and Table XII v3 at 20% and 14%.
+  - **Resolved:** B7 (assertions restored); B6 partly (wrappers fixed and byte-identical; keyed diff; sync checked); B2 partly (Q155 ruled). Self-correction: my 4-card "abstract 10% to 31%" item is withdrawn.
+  - **Proposals and questions:** proposed P-084 to P-086; questions Q157, Q158; Q156 marked resolved.
+- **2026-12-05 (final): 10-card behavior recode, NHIMG codes restored, two-extremes rebuilt, checked** (`docs/critique/2026-12-05-critique-behavior-recode-10cards.md`; post hoc, exploratory; verification only; supersedes the 4-card and 7-card numbers).
+  - **Verified with own code:**
+    - the input diff is exactly the ruling (60 cells per scenario file); both NHIMG files equal their pre-recode codes; every field of the regenerated contract;
+    - per-card v3 (only S03 and S24 change: the gap opens) and the baselines (v3 resolved 10, flagged 20, 7 at HIGH);
+    - Tables IV, IX to XII, minimum evidence 10/10 mean 2.50, all-at-once counts, V-G 24/27 and 10/27, QWK 0.50, tau-b 0.45, −0.08 (p 0.65), shift test, floor check 15/22;
+    - NHIMG equality, including +0.17 and Holm p 0.046;
+    - two-extremes v3, equal-weight and worst case 90/90 each; NHIMG 9/15/15/0.
+  - **Mismatches (implementer):** consensus inside v3's range is **28/30**, not 27; worst-case exact category is **25/30 (83%)**, not 24/30. The run's own CSVs give 28 and 25.
+  - **Top items:**
+    - (L1) applied to the card text, the one-sentence rule gives the ruled 10 plus S23 if "use" includes retrieval by others (as S02 and S05 need), or 8 without S02 and S05 if it does not. Adding S23 changes no v3 decision but lowers the v3 upper-end and worst-case QWK from 0.505 to 0.486;
+    - (L2) direction: the primary figures are unchanged by construction. The upper-end figures moved toward the experts (0.46 → 0.50; equal-weight and v1 upper ends too). The abstract's "exact level 58% → 70%" is a denominator effect (7/12 → 7/10). v3 minus worst case widened to −0.08;
+    - (L4) round 6a verified, but the table note "which the coding rule does not score (Section III-B)" now points to removed text;
+    - (L5) `arm-coding-rule-v2.md` still contradicts the data;
+    - (L6) 95 numbered locations (87 in the paper).
+  - **Resolved:** 7-card K1 (by the 10-card ruling); K2 (P-085 option A, verified); K3 partly (paper text done in round 6a; coding-rule document open). Self-critique: my 7-card blind-rule check missed S23.
+  - **Proposals and questions:** proposed P-087; question Q159; Q157 and Q158 marked answered.
+- **2026-12-05 (final, 11 cards, S23 added): checked** (`docs/critique/2026-12-05-critique-behavior-recode-11cards-addendum.md`; supersedes sections 5 and 6 of the 10-card critique).
+  - **Verified with own code, no mismatches:**
+    - the input diff (66 cells per file, S23 the only addition); the contract;
+    - S23 under v3 (Low–Very high, INVESTIGATE), worst case (CRITICAL), equal-weight (upper Moderate) and v1 (upper High);
+    - Table IV 298/93; Table XII 298/41/33/12; the worst-case figures (exact 26/30); QWK 0.49; tau-b 0.43; −0.06 (p 0.74); consensus in range 28/30; floor check 14/22;
+    - NHIMG equality; the two extremes.
+  - **Values the implementer did not report:** V-G 24/27 and 10/27 (unchanged); shift test v3 +0.24 [0.03, 0.45], equal-weight −0.06 [−0.20, 0.07], v1 −0.11 [−0.26, 0.03], worst case +0.10 [−0.07, 0.25].
+  - **Boundary:** exactly the 11 cards, apart from S14 (ruled out) and S12 (newly named; "does not establish ... a continuing attacker session"). Neither moves a reported figure.
+  - **Locations:** final list of 95 items (plus 34a and 86a) in section E of the addendum.
+  - **Resolved:** L1 (S23 ruling) and L3 (28 and 26/30 now in the outputs).
 1. Baseline comparison: privilege-only ranking, weighted additive score, worst-case-on-unknowns.
 2. Pre-registered analysis plan; blinded expert review with a no-draft group.
 3. Statistics: scenario-cluster bootstrap CIs, range width and upper bound as outcomes,

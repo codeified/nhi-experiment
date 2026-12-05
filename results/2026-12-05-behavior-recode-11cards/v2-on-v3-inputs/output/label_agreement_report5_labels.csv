@@ -1,0 +1,7 @@
+arm,model_and_policy,decision_equals_label,share,note,label
+arm1,"v2 (reference) on v3 inputs, own policy",11/30,37%,labels were adjudicated on the Report 5 model; S02 now scored on these inputs; descriptive only; not validation,"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+arm1,"v2 (reference) on v3 inputs, shared policy",20/30,67%,labels were adjudicated on the Report 5 model; S02 now scored on these inputs; descriptive only; not validation,"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+arm1,v3 (existing run),20/30,67%,labels were adjudicated on the Report 5 model; S02 now scored on these inputs; descriptive only; not validation,"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+arm2,"v2 (reference) on v3 inputs, own policy",11/30,37%,labels were adjudicated on the Report 5 model; S02 now scored on these inputs; descriptive only; not validation,"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+arm2,"v2 (reference) on v3 inputs, shared policy",20/30,67%,labels were adjudicated on the Report 5 model; S02 now scored on these inputs; descriptive only; not validation,"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+arm2,v3 (existing run),19/30,63%,labels were adjudicated on the Report 5 model; S02 now scored on these inputs; descriptive only; not validation,"EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"

@@ -1,0 +1,8 @@
+model,misses tag22 (primary) (n/22),upper end also below High tag22 (primary) (n/22),misses main19 (secondary) (n/19),upper end also below High main19 (secondary) (n/19),misses strict7 (secondary) (n/7),upper end also below High strict7 (secondary) (n/7),misses untagged8 (descriptive only) (n/8),upper end also below High untagged8 (descriptive only) (n/8)
+v3,9,0,7,0,3,0,5,2
+NHIMG-based,11,0,10,0,5,0,8,3
+v1,22,14,19,11,7,3,8,8
+Equal-weight average,22,22,19,19,7,7,8,8
+Privilege only,15,5,12,2,6,0,7,2
+Worst case,0,0,0,0,0,0,2,2
+"expert consensus (reference, cards below High)",2,n/a,2,n/a,0,n/a,2,n/a

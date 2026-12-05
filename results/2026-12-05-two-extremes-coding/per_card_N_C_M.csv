@@ -1,0 +1,211 @@
+model,card,N_range,N_decision,N_gap,C_range,C_decision,C_gap,M_range,M_decision,M_gap,note
+v3,S01,Low,MONITOR_REMEDIATE,false,Low to Moderate,INVESTIGATE,true,Low to High,INVESTIGATE,true,
+v3,S02,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+v3,S03,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,
+v3,S04,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,
+v3,S05,High to Very high,HIGH,true,High to Very high,HIGH,true,High to Very high,HIGH,true,
+v3,S06,High,HIGH,false,High,HIGH,false,High,HIGH,false,
+v3,S07,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+v3,S08,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,
+v3,S09,Low to High,INVESTIGATE,true,Low to High,INVESTIGATE,true,Low to High,INVESTIGATE,true,
+v3,S10,High,HIGH,false,High,HIGH,false,High,HIGH,false,
+v3,S11,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+v3,S12,High,HIGH,false,High,HIGH,false,High,HIGH,false,
+v3,S13,High,HIGH,false,High,HIGH,false,High to Very high,HIGH,true,
+v3,S14,Very high,CRITICAL,false,Very high,CRITICAL,false,Very high,CRITICAL,false,
+v3,S15,Very low,LOW,false,Very low to Very high,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+v3,S16,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,
+v3,S17,Very high,CRITICAL,false,Very high,CRITICAL,false,Very high,CRITICAL,false,
+v3,S18,Very high,CRITICAL,false,Very high,CRITICAL,false,Very high,CRITICAL,false,
+v3,S19,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,
+v3,S20,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+v3,S21,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,
+v3,S22,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+v3,S23,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+v3,S24,Moderate,INVESTIGATE,false,Moderate to High,INVESTIGATE,true,Moderate to High,INVESTIGATE,true,
+v3,S25,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,
+v3,S26,High,HIGH,false,High,HIGH,false,High to Very high,HIGH,true,
+v3,S27,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,
+v3,S28,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,
+v3,S29,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to High,INVESTIGATE,true,
+v3,S30,Very high,CRITICAL,false,Very high,CRITICAL,false,Very high,CRITICAL,false,
+NHIMG-based,S01,Note to Low,INVESTIGATE,true,Note to Low,INVESTIGATE,true,Note to Low,INVESTIGATE,true,U set to low anchor: ownership
+NHIMG-based,S02,Low to Medium,INVESTIGATE,true,Low to Critical,INVESTIGATE,true,Low to Critical,INVESTIGATE,true,U set to low anchor: ownership impact-U-parts
+NHIMG-based,S03,Medium to High,INVESTIGATE,true,High to Critical,HIGH,true,High to Critical,HIGH,true,U set to low anchor: age ownership
+NHIMG-based,S04,Note to Low,INVESTIGATE,true,Low to Critical,INVESTIGATE,true,Low to Critical,INVESTIGATE,true,U set to low anchor: age ownership impact-U-parts
+NHIMG-based,S05,Critical,CRITICAL,false,Critical,CRITICAL,false,Critical,CRITICAL,false,U set to low anchor: age ownership impact-U-parts
+NHIMG-based,S06,High,HIGH,false,High,HIGH,false,High,HIGH,false,U set to low anchor: impact-U-parts
+NHIMG-based,S07,Low,MONITOR_REMEDIATE,false,Low to Critical,INVESTIGATE,true,Low to Critical,INVESTIGATE,true,U set to low anchor: ownership usage impact-U-parts
+NHIMG-based,S08,High,HIGH,false,High to Critical,HIGH,true,High to Critical,HIGH,true,U set to low anchor: age impact-U-parts
+NHIMG-based,S09,Note to Medium,INVESTIGATE,true,Low to Critical,INVESTIGATE,true,Low to Critical,INVESTIGATE,true,U set to low anchor: ownership impact-U-parts
+NHIMG-based,S10,High,HIGH,false,High to Critical,HIGH,true,High to Critical,HIGH,true,U set to low anchor: exposure age impact-U-parts
+NHIMG-based,S11,Note to Low,INVESTIGATE,true,Note to Critical,INVESTIGATE,true,Note to Critical,INVESTIGATE,true,U set to low anchor: exposure age ownership impact-U-parts
+NHIMG-based,S12,Low,MONITOR_REMEDIATE,false,Medium to High,INVESTIGATE,true,Medium to High,INVESTIGATE,true,U set to low anchor: exposure age ownership
+NHIMG-based,S13,Note,LOW,false,Low to Medium,INVESTIGATE,true,Low to Medium,INVESTIGATE,true,U set to low anchor: ownership impact-U-parts
+NHIMG-based,S14,Medium,INVESTIGATE,false,High to Critical,HIGH,true,High to Critical,HIGH,true,U set to low anchor: exposure age ownership impact-U-parts
+NHIMG-based,S15,Low,MONITOR_REMEDIATE,false,Low to Critical,INVESTIGATE,true,Low to Critical,INVESTIGATE,true,U set to low anchor: age ownership impact-U-parts
+NHIMG-based,S16,Medium,INVESTIGATE,false,High to Critical,HIGH,true,High to Critical,HIGH,true,U set to low anchor: exposure age ownership impact-U-parts
+NHIMG-based,S17,Medium,INVESTIGATE,false,High to Critical,HIGH,true,High to Critical,HIGH,true,U set to low anchor: exposure age ownership impact-U-parts
+NHIMG-based,S18,Medium to High,INVESTIGATE,true,Medium to Critical,INVESTIGATE,true,Medium to Critical,INVESTIGATE,true,U set to low anchor: exposure age ownership impact-U-parts
+NHIMG-based,S19,Low,MONITOR_REMEDIATE,false,Low to Critical,INVESTIGATE,true,Low to Critical,INVESTIGATE,true,U set to low anchor: age ownership impact-U-parts
+NHIMG-based,S20,Note,LOW,false,Low to Critical,INVESTIGATE,true,Low to Critical,INVESTIGATE,true,U set to low anchor: exposure age ownership impact-U-parts
+NHIMG-based,S21,Critical,CRITICAL,false,Critical,CRITICAL,false,Critical,CRITICAL,false,U set to low anchor: age ownership impact-U-parts
+NHIMG-based,S22,Note to Medium,INVESTIGATE,true,Low to Critical,INVESTIGATE,true,Low to Critical,INVESTIGATE,true,U set to low anchor: ownership impact-U-parts
+NHIMG-based,S23,Low,MONITOR_REMEDIATE,false,Low to Critical,INVESTIGATE,true,Low to Critical,INVESTIGATE,true,U set to low anchor: age ownership impact-U-parts
+NHIMG-based,S24,Low,MONITOR_REMEDIATE,false,Low to Medium,INVESTIGATE,true,Low to Medium,INVESTIGATE,true,U set to low anchor: ownership usage
+NHIMG-based,S25,Medium to High,INVESTIGATE,true,Medium to Critical,INVESTIGATE,true,Medium to Critical,INVESTIGATE,true,U set to low anchor: exposure age ownership impact-U-parts
+NHIMG-based,S26,Note to Low,INVESTIGATE,true,Note to Critical,INVESTIGATE,true,Note to Critical,INVESTIGATE,true,U set to low anchor: exposure age ownership impact-U-parts
+NHIMG-based,S27,Medium to High,INVESTIGATE,true,Medium to Critical,INVESTIGATE,true,Medium to Critical,INVESTIGATE,true,U set to low anchor: exposure age ownership impact-U-parts
+NHIMG-based,S28,Medium,INVESTIGATE,false,High to Critical,HIGH,true,High to Critical,HIGH,true,U set to low anchor: exposure age ownership
+NHIMG-based,S29,Low,MONITOR_REMEDIATE,false,Medium to High,INVESTIGATE,true,Medium to High,INVESTIGATE,true,U set to low anchor: exposure age ownership impact-U-parts
+NHIMG-based,S30,Medium,INVESTIGATE,false,High to Critical,HIGH,true,High to Critical,HIGH,true,U set to low anchor: exposure age ownership impact-U-parts
+v1,S01,Very low,LOW,false,Very low,LOW,false,Very low to High,INVESTIGATE,true,
+v1,S02,Very low,LOW,false,Very low to High,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+v1,S03,Low,MONITOR_REMEDIATE,false,Low to High,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+v1,S04,Very low,LOW,false,Very low to Moderate,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+v1,S05,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+v1,S06,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,
+v1,S07,Very low,LOW,false,Very low to Moderate,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+v1,S08,Very low,LOW,false,Very low to Moderate,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+v1,S09,Very low to Low,INVESTIGATE,true,Very low to Low,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+v1,S10,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to High,INVESTIGATE,true,
+v1,S11,Low,MONITOR_REMEDIATE,false,Low to Moderate,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+v1,S12,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to High,INVESTIGATE,true,
+v1,S13,Low to Moderate,INVESTIGATE,true,Low to Moderate,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+v1,S14,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,
+v1,S15,Very low,LOW,false,Very low to Moderate,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+v1,S16,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,
+v1,S17,Low,MONITOR_REMEDIATE,false,Low to High,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+v1,S18,Moderate,INVESTIGATE,false,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,
+v1,S19,Very low,LOW,false,Very low to Moderate,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+v1,S20,Very low,LOW,false,Very low to Low,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+v1,S21,Low,MONITOR_REMEDIATE,false,Low to High,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+v1,S22,Very low,LOW,false,Very low to Very high,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+v1,S23,Very low,LOW,false,Very low to High,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+v1,S24,Very low,LOW,false,Very low to Moderate,INVESTIGATE,true,Very low to Moderate,INVESTIGATE,true,
+v1,S25,Very low,LOW,false,Very low to Low,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+v1,S26,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,
+v1,S27,Very low,LOW,false,Very low to Moderate,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+v1,S28,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,
+v1,S29,Very low,LOW,false,Very low,LOW,false,Very low to High,INVESTIGATE,true,
+v1,S30,Low,MONITOR_REMEDIATE,false,Low to High,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+equal-weight,S01,Very low,LOW,false,Very low,LOW,false,Very low to Moderate,INVESTIGATE,true,
+equal-weight,S02,Very low,LOW,false,Very low to Moderate,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+equal-weight,S03,Low,MONITOR_REMEDIATE,false,Low to Moderate,INVESTIGATE,true,Low to High,INVESTIGATE,true,
+equal-weight,S04,Very low,LOW,false,Very low to Low,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+equal-weight,S05,Very low to Low,INVESTIGATE,true,Very low to Moderate,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+equal-weight,S06,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to High,INVESTIGATE,true,
+equal-weight,S07,Very low,LOW,false,Very low to Low,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+equal-weight,S08,Low,MONITOR_REMEDIATE,false,Low to Moderate,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+equal-weight,S09,Very low to Low,INVESTIGATE,true,Very low to Low,INVESTIGATE,true,Very low to High,INVESTIGATE,true,
+equal-weight,S10,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to High,INVESTIGATE,true,
+equal-weight,S11,Very low,LOW,false,Very low to Low,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+equal-weight,S12,Very low,LOW,false,Very low to Low,INVESTIGATE,true,Very low to High,INVESTIGATE,true,
+equal-weight,S13,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to High,INVESTIGATE,true,
+equal-weight,S14,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,
+equal-weight,S15,Very low,LOW,false,Very low to Low,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+equal-weight,S16,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,
+equal-weight,S17,Low,MONITOR_REMEDIATE,false,Low to Moderate,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+equal-weight,S18,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,
+equal-weight,S19,Very low,LOW,false,Very low to Moderate,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+equal-weight,S20,Very low,LOW,false,Very low to Low,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+equal-weight,S21,Low,MONITOR_REMEDIATE,false,Low to Moderate,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+equal-weight,S22,Very low,LOW,false,Very low to Moderate,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+equal-weight,S23,Very low,LOW,false,Very low to Moderate,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+equal-weight,S24,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Moderate,INVESTIGATE,true,
+equal-weight,S25,Very low,LOW,false,Very low to Low,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+equal-weight,S26,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,
+equal-weight,S27,Very low,LOW,false,Very low to Low,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+equal-weight,S28,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,
+equal-weight,S29,Very low,LOW,false,Very low,LOW,false,Very low to High,INVESTIGATE,true,
+equal-weight,S30,Low,MONITOR_REMEDIATE,false,Low to Moderate,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+privilege only,S01,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+privilege only,S02,Very low,LOW,false,Very low to Very high,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+privilege only,S03,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,
+privilege only,S04,Very low,LOW,false,Very low to Very high,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+privilege only,S05,Very low,LOW,false,Very low to Very high,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+privilege only,S06,Moderate,INVESTIGATE,false,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,
+privilege only,S07,Very low,LOW,false,Very low to Very high,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+privilege only,S08,Moderate,INVESTIGATE,false,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,
+privilege only,S09,Very low,LOW,false,Very low to Very high,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+privilege only,S10,Moderate,INVESTIGATE,false,Moderate,INVESTIGATE,false,Moderate,INVESTIGATE,false,
+privilege only,S11,Very low,LOW,false,Very low to Very high,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+privilege only,S12,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,
+privilege only,S13,Low to Very high,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,
+privilege only,S14,High,HIGH,false,High,HIGH,false,High to Very high,HIGH,true,
+privilege only,S15,Very low,LOW,false,Very low to Very high,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+privilege only,S16,Very high,CRITICAL,false,Very high,CRITICAL,false,Very high,CRITICAL,false,
+privilege only,S17,Very high,CRITICAL,false,Very high,CRITICAL,false,Very high,CRITICAL,false,
+privilege only,S18,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,
+privilege only,S19,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,
+privilege only,S20,Very high,CRITICAL,false,Very high,CRITICAL,false,Very high,CRITICAL,false,
+privilege only,S21,Very low,LOW,false,Very low to Very high,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+privilege only,S22,Very low,LOW,false,Very low to Very high,INVESTIGATE,true,Very low to Very high,INVESTIGATE,true,
+privilege only,S23,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,
+privilege only,S24,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,
+privilege only,S25,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,
+privilege only,S26,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,
+privilege only,S27,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,
+privilege only,S28,Moderate,INVESTIGATE,false,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,
+privilege only,S29,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,
+privilege only,S30,High,HIGH,false,High,HIGH,false,High to Very high,HIGH,true,
+worst case,S01,Low,MONITOR_REMEDIATE,n/a (single level),Moderate,INVESTIGATE,n/a (single level),High,HIGH,n/a (single level),
+worst case,S02,Low,MONITOR_REMEDIATE,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S03,High,HIGH,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S04,Moderate,INVESTIGATE,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S05,Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S06,High,HIGH,n/a (single level),High,HIGH,n/a (single level),High,HIGH,n/a (single level),
+worst case,S07,Low,MONITOR_REMEDIATE,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S08,Moderate,INVESTIGATE,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S09,High,HIGH,n/a (single level),High,HIGH,n/a (single level),High,HIGH,n/a (single level),
+worst case,S10,High,HIGH,n/a (single level),High,HIGH,n/a (single level),High,HIGH,n/a (single level),
+worst case,S11,Low,MONITOR_REMEDIATE,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S12,High,HIGH,n/a (single level),High,HIGH,n/a (single level),High,HIGH,n/a (single level),
+worst case,S13,High,HIGH,n/a (single level),High,HIGH,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S14,Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S15,Very low,LOW,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S16,High,HIGH,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S17,Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S18,Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S19,Moderate,INVESTIGATE,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S20,Low,MONITOR_REMEDIATE,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S21,High,HIGH,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S22,Low,MONITOR_REMEDIATE,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S23,Low,MONITOR_REMEDIATE,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S24,Moderate,INVESTIGATE,n/a (single level),High,HIGH,n/a (single level),High,HIGH,n/a (single level),
+worst case,S25,High,HIGH,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S26,High,HIGH,n/a (single level),High,HIGH,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S27,High,HIGH,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S28,High,HIGH,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+worst case,S29,Low,MONITOR_REMEDIATE,n/a (single level),Low,MONITOR_REMEDIATE,n/a (single level),High,HIGH,n/a (single level),
+worst case,S30,Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),Very high,CRITICAL,n/a (single level),
+v2 (reference) on v3 inputs,S01,Low,MONITOR_REMEDIATE,false,Low,MONITOR_REMEDIATE,false,Low to High,INVESTIGATE,true,native MONITOR_REMEDIATE
+v2 (reference) on v3 inputs,S02,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S03,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,native HIGH
+v2 (reference) on v3 inputs,S04,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S05,High to Very high,HIGH,true,High to Very high,HIGH,true,High to Very high,HIGH,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S06,High,HIGH,false,High,HIGH,false,High,HIGH,false,native HIGH
+v2 (reference) on v3 inputs,S07,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S08,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S09,Moderate to High,INVESTIGATE,true,Moderate to High,INVESTIGATE,true,Moderate to High,INVESTIGATE,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S10,High,HIGH,false,High,HIGH,false,High,HIGH,false,native HIGH
+v2 (reference) on v3 inputs,S11,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S12,Moderate,INVESTIGATE,false,Moderate to High,INVESTIGATE,true,Moderate to High,INVESTIGATE,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S13,High to Very high,HIGH,true,High to Very high,HIGH,true,High to Very high,HIGH,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S14,Very high,CRITICAL,false,Very high,CRITICAL,false,Very high,CRITICAL,false,native CRITICAL
+v2 (reference) on v3 inputs,S15,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,native MONITOR_REMEDIATE
+v2 (reference) on v3 inputs,S16,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,native HIGH
+v2 (reference) on v3 inputs,S17,Very high,CRITICAL,false,Very high,CRITICAL,false,Very high,CRITICAL,false,native CRITICAL
+v2 (reference) on v3 inputs,S18,Very high,CRITICAL,false,Very high,CRITICAL,false,Very high,CRITICAL,false,native CRITICAL
+v2 (reference) on v3 inputs,S19,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S20,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S21,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,native HIGH
+v2 (reference) on v3 inputs,S22,Low,MONITOR_REMEDIATE,false,Low to Very high,INVESTIGATE,true,Low to Very high,INVESTIGATE,true,native MONITOR_REMEDIATE
+v2 (reference) on v3 inputs,S23,Moderate,INVESTIGATE,false,Moderate to Very high,INVESTIGATE,true,Moderate to Very high,INVESTIGATE,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S24,Moderate,INVESTIGATE,false,Moderate to High,INVESTIGATE,true,Moderate to High,INVESTIGATE,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S25,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,native HIGH
+v2 (reference) on v3 inputs,S26,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,native HIGH
+v2 (reference) on v3 inputs,S27,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,native HIGH
+v2 (reference) on v3 inputs,S28,High,HIGH,false,High to Very high,HIGH,true,High to Very high,HIGH,true,native HIGH
+v2 (reference) on v3 inputs,S29,Moderate,INVESTIGATE,false,Moderate,INVESTIGATE,false,Moderate to High,INVESTIGATE,true,native INVESTIGATE
+v2 (reference) on v3 inputs,S30,Very high,CRITICAL,false,Very high,CRITICAL,false,Very high,CRITICAL,false,native CRITICAL

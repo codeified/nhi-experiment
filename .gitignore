@@ -64,3 +64,9 @@ __pycache__/
 
 # Local-only review files (expert-round rows that could identify individual ratings)
 results/*/local-review/
+
+# 2026-12-05 behavior recode: superseded runs and row-level diffs kept locally, not tracked
+results/2026-12-05-behavior-recode/
+results/2026-12-05-behavior-recode-7cards/
+results/2026-12-05-behavior-recode-10cards/
+results/**/before_after/diff_rows.csv

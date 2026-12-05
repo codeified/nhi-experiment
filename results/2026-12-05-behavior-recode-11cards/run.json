@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-05",
+ "environment": {
+  "java": "openjdk 27 (javac --release 21)",
+  "python": "Python 3.9.6"
+ },
+ "run": "2026-12-05-behavior-recode-11cards",
+ "supersedes": [
+  "results/2026-12-05-behavior-recode-10cards",
+  "results/2026-12-05-behavior-recode-7cards",
+  "results/2026-12-05-behavior-recode"
+ ],
+ "status": "Input recoding made by the researcher's rulings of 2026-12-05 (Q154, Q155, extended to 11 cards (S23 added); P-085 restores the NHIMG usage codes) after results existed. Input data only; no model rule, parameter or default changed. Verification of implementations and description of model behaviour on synthetic development cards S01-S30; not validation.",
+ "code_commit": "f1ce20c3915d5ec7971e6593660a4e22860860af (HEAD). Working tree DIRTY. NOT committed (instruction); no SHA for the code exists yet.",
+ "tests": "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -o -q clean test   # 442 tests, 0 failures, 0 errors, 0 skipped",
+ "change": {
+  "scenario_data": "scenarios_v3_signals_v2.json and scenarios_v3_signals.json: D3.1, D3.2, D3.3 A/0 to M/0, both arms, on S02, S03, S05, S08, S17, S19, S21, S22, S23, S24, S30 (66 cells per file against the original; scripts/apply_behavior_recode_11cards.py adds S23 = 6 cells per file, all coded A, no other cell; the ten earlier cards asserted already M). Diff against the original: only D3.1-D3.3, only A to M, only those eleven cards, nothing else (checked by JSON diff). S14 and S01, S06, S07, S11, S18, S26, S28, S29 unchanged.",
+  "nhimg_codes": "NO NET CHANGE: both NHIMG files have their original usage codes (restored on 2026-12-05 by ruling P-085); the v2 file's cards equal its pre-recode copy in every code (checked by JSON comparison), the older file equals its pre-change copy. Only the status notes changed: reviewed by the researcher, no codes changed; the known difference S04 exposure 7 (older file) vs 7p (v2, Q105) is stated in both.",
+  "contract": "expected_outputs.json and perturbation_expected.json regenerated from the unchanged reference code (self-check on the pre-recode file reproduces the pre-recode contract byte for byte). Python --check all match. Eligible 14; missing 37/65 (dec 32), degraded 24/65 (21), incorrect 24/113 (24); identical to the 10-card contract (S23 is a gap card in Arm 1). Originally 16; 47/77 (34), 29/77 (23), 30/134 (30).",
+  "wrappers": "All Java steps run through the three fixed wrappers; a target/classes rerun of baselines, coverage completion and Report 5 protocol is byte-identical."
+ },
+ "inputs_sha256": {
+  "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json": "217903afb9b5cd21ce49d37448fec1feccfbe6e0488cfd6ce79df0ea498bcd6a",
+  "docs/nhi-v3-reference/data/scenarios_v3_signals.json": "8c0396cdefc81976aead2e9b75b2c3513c8608cc9ce29e8108260e050945dd21",
+  "src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json": "ba2f4f22a205e606872367787822c11e3a7f52570e720434bd3db1486e91b233",
+  "src/main/resources/threemodel/nhimg_card_codes_first_pass.json": "a5ab1eee0aafc97078767be14e21bce5331606941f696f6850633f888e342360",
+  "docs/nhi-v3-reference/data/expected_outputs.json": "a75e3ca65616bc2c457e3f171d177315c765594d75c4b51224399fb48a5a39af",
+  "docs/nhi-v3-reference/data/perturbation_expected.json": "7af5a9b85343634439471bd09391c014d0223510624938e2136928477a19a5a5",
+  "results/2026-12-05-behavior-recode-11cards/s29-gap-sensitivity/inputs/scenarios_v3_signals_v2_s29gap.json": "1237100a92821bd3a6cfe6a7c80bae8a7f03ec6a949640cd10d24a6361ed905c",
+  "scripts/expert-extract/out/unanchored_extract.csv (gitignored; read only)": "266126e6440b99395b4505c5e21cb64764b7f8534a4eb12bd24344c4e082278f",
+  "results/2026-11-13-expert-agreement-analysis/inputs/nhi_calibration_answers_v5.csv (gitignored; read only)": "22ce3f2a9d9b5e6aebdd999d4a45aa672e2492cde78262ae8b1cefff98b91621",
+  "docs/research/evidence-labels-ai.md": "4c9476cbbaa51b08a63c1c795ec5f333550f87c7c54a53e28b5459561ed56660",
+  "experiment-results/nhi5-java-run/nhi5_run_summary.txt": "2a23d4984ec32fafa70c6e89ae15242745a046b2a593f26eb1be8c13c165e32b",
+  "before copy: results/2026-12-05-behavior-recode-11cards/before_inputs/expected_outputs_pre-2026-12-05.json": "f6d123396ad5e1fa9703c39e153b552edb1b0f3a7d1bfdc94f2a162547793f84",
+  "before copy: results/2026-12-05-behavior-recode-11cards/before_inputs/nhimg_card_codes_first_pass_pre-2026-12-05.json": "c3d08f2d5a44372009e7f92c273a919a635f83908c6be5728533d735dccec16e",
+  "before copy: results/2026-12-05-behavior-recode-11cards/before_inputs/nhimg_card_codes_first_pass_v2_pre-2026-12-05.json": "7ab683d189aa4cf739da7f435316b20f10ceec8ef8192b52572ea3c8e2cbdec7",
+  "before copy: results/2026-12-05-behavior-recode-11cards/before_inputs/perturbation_expected_pre-2026-12-05.json": "8cc3856f1bb8f9eb65ca97ff80eaeaf7e38493484f21e11eaa50ca161f964d11",
+  "before copy: results/2026-12-05-behavior-recode-11cards/before_inputs/scenarios_v3_signals_pre-2026-12-05.json": "9bba3e7e4c154cac08d60979b78841ab2bbd824c7fb6be0d1ee0c5328a5632fd",
+  "before copy: results/2026-12-05-behavior-recode-11cards/before_inputs/scenarios_v3_signals_v2_pre-2026-12-05.json": "cdf2f0087368e4b7bb7294a69007f3ec65738b4456a2830a325097a7802c1e33"
+ },
+ "commands": [
+  "python3 -I results/2026-12-05-behavior-recode-11cards/scripts/apply_behavior_recode_11cards.py \"$PWD\"   # S23 (earlier cards asserted)",
+  "python3 -I results/2026-12-05-behavior-recode-11cards/regenerate_contract.py <scenario file> <out dir>   # v2 file -> results/2026-12-05-behavior-recode-11cards/v3-detail/reference; old file -> results/2026-12-05-behavior-recode-11cards/pack_regenerated, copied into docs/nhi-v3-reference/data/; --check all match",
+  "results/2026-12-05-behavior-recode-11cards/scripts/run_java_steps.sh   # baselines, v3 detail (+ Python check), coverage completion, Report 5 protocol, swap runs 1-3, through the wrappers",
+  "python3 -I results/2026-12-05-behavior-recode-11cards/coverage-completion/scripts/crosscheck_coverage_completion_v2.py ...   # ALL MATCH: 20,828 perturbation rows, 180 v1 baseline rows, 872 summary groups, 1,440 MSE card results, 1,016 rate rows, 426 bootstrap intervals",
+  "pattern tables, anchored expert agreement (crosscheck mismatches 0), S29-as-gap sensitivity (v3 Java = Python: ALL MATCH), unanchored expert agreement (0 mismatches), incident floor check, v2-on-v3 analysis (four regression assertions with the new values), v2 MSE and assumed-to-missing (recount ALL MATCH): see the 7-card folder's command list; same scripts with this folder's paths",
+  "python3 -I results/2026-12-05-behavior-recode-11cards/scripts/before_after.py; paper_numbers.py; eleven_card_before_after.py; nhimg_equality_check.py; make_figures_md.py (paper_figures_changed.md and figures_11_vs_10.md are generated from saved outputs by script, nothing typed)"
+ ],
+ "verification": {
+  "v3 Java vs Python reference": "60/60 expected outputs; per-signal perturbation counts and totals equal: Java step 1: Step 1 validation against expected_outputs.json: 60/60 match ; totals (Python): eligible 11; missing 37/53 dec 27 down 20 up 20; degraded 23/53 dec 18 down 17 up 6; incorrect 20/93 dec 20 down 17 up 3 ; totals missing Java (37, 53, 20, 20, 27) Python (37, 53, 20, 20, 27) MATCH",
+  "NHIMG equality": "nhimg_equality_check.txt: every NHIMG-only figure equals the original pre-recode value (baselines of all configurations, 1,312 stress rows, 60 summary rows, anchored and unanchored expert rows, NHIMG margin and Holm p, floor check, Table IX NHIMG column, Report 5 Arm 2). The only NHIMG-column differences are the Arm 1 complete/gap card-set splits of the Report 5 table (membership defined by the other models' inputs).",
+  "tests": "442 pass"
+ },
+ "deviations": [
+  "diff_rows.csv is large because ADDED/REMOVED rows are listed individually.",
+  "Not rerun: 2026-11-14-v2-q67-rule-old-data, 2026-11-14-v2-data-recode, 2026-11-14-v2-before-after (old inputs); Azure lab (does not read S01-S30 cards).",
+  "Expert inputs are gitignored and read in place.",
+  "The 4-card, 7-card and 10-card folders are kept, marked SUPERSEDED.",
+  "Two-extremes run rebuilt on these inputs (its N and M inputs do not depend on the recode; only the C column and the NHIMG N column changed)."
+ ]
+}

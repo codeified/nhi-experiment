@@ -1,0 +1,14 @@
+EXPLORATORY, post hoc; agreement with two experts on development cards; not validation
+crosscheck mismatches: 0 | resamples dropped: 277
+v3 (Arm 2)                                           lowest end                                                     QWK 0.43 [0.25 to 0.62] | below 18 eq 12 above 0
+v3 (Arm 2)                                           upper end                                                      QWK 0.49 [0.08 to 0.69] | below 2 eq 14 above 14
+v3 (Arm 2)                                           decision (shared policy; v3 own)                               QWK 0.52 [0.30 to 0.69] | below 16 eq 13 above 1
+v2 (reference) on v3 inputs (Arm 2)                  lowest end of risk range                                       QWK 0.46 [0.20 to 0.69] | below 15 eq 15 above 0
+v2 (reference) on v3 inputs (Arm 2)                  upper end of risk range                                        QWK 0.50 [0.03 to 0.76] | below 1 eq 14 above 15
+v2 (reference) on v3 inputs (Arm 2)                  decision, shared policy (SPEC_v3 section 5)                    QWK 0.51 [0.22 to 0.74] | below 15 eq 15 above 0
+v2 (reference) on v3 inputs (Arm 2)                  decision, own policy as level (E7: LOW=Very low ... CRITICAL=Very high) QWK 0.12 [-0.03 to 0.32] | below 23 eq 7 above 0
+v3 (Arm 1, side check)                               lowest end                                                     QWK 0.43 [0.25 to 0.62] | below 18 eq 12 above 0
+v2 (reference) on v3 inputs (Arm 1, side check)      lowest end of risk range                                       QWK 0.46 [0.20 to 0.69] | below 15 eq 15 above 0
+v2 (reference) on v3 inputs (Arm 1, side check)      decision, own policy as level (E7)                             QWK 0.12 [-0.03 to 0.32] | below 23 eq 7 above 0
+paired v2ref minus v3, lowest end: 0.03 [-0.12 to 0.15] | upper end: 0.02 [-0.15 to 0.12]
+own data vs v2ref on v3 inputs, output level: {'cards': 29, 'v2ref_single_level_equals_own_level': 8, 'native_decision_equals_own_action': 10}

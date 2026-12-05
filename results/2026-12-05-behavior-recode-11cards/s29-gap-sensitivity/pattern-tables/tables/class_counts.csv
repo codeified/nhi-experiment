@@ -1,0 +1,181 @@
+source,arm,view,rule,pattern,class,count
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,CI excludes 0,G1 (15 dimension pairs),model-specific,8
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,CI excludes 0,G1 (15 dimension pairs),not shown in any model,3
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,CI excludes 0,G1 (15 dimension pairs),partial,4
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,CI excludes 0,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,CI excludes 0,G2d F1 detail (up minus down),contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,CI excludes 0,G3 F3-dim minus F2 (same unit),partial,1
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,CI excludes 0,G5 F2 minus F4-dim (same unit and card),partial,1
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,CI excludes 0,G6 under- minus over-reporting (F4-dim),model-specific,1
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,direction of point estimate,G1 (15 dimension pairs),contradicted,7
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,direction of point estimate,G1 (15 dimension pairs),generic,3
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,direction of point estimate,G1 (15 dimension pairs),model-specific,1
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,direction of point estimate,G1 (15 dimension pairs),partial,4
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,direction of point estimate,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,direction of point estimate,G2d F1 detail (up minus down),contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,direction of point estimate,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,direction of point estimate,G5 F2 minus F4-dim (same unit and card),generic,1
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,direction of point estimate,G6 under- minus over-reporting (F4-dim),contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm1,four-model,"lowest tau-b (single number per unit, no interval)",G4 F2-fleet: unit whose absence lowers queue tau-b most,partial,1
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),CI excludes 0,G1 (15 dimension pairs),model-specific,9
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),CI excludes 0,G1 (15 dimension pairs),not shown in any model,6
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),CI excludes 0,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),CI excludes 0,G2d F1 detail (up minus down),contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),CI excludes 0,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),CI excludes 0,G5 F2 minus F4-dim (same unit and card),generic,1
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),CI excludes 0,G6 under- minus over-reporting (F4-dim),model-specific,1
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),direction of point estimate,G1 (15 dimension pairs),contradicted,7
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),direction of point estimate,G1 (15 dimension pairs),generic,3
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),direction of point estimate,G1 (15 dimension pairs),not shown in any model,1
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),direction of point estimate,G1 (15 dimension pairs),partial,4
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),direction of point estimate,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),direction of point estimate,G2d F1 detail (up minus down),contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),direction of point estimate,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),direction of point estimate,G5 F2 minus F4-dim (same unit and card),generic,1
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),direction of point estimate,G6 under- minus over-reporting (F4-dim),contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm1,three-model (original),"lowest tau-b (single number per unit, no interval)",G4 F2-fleet: unit whose absence lowers queue tau-b most,model-specific (no two models share the lowest-tau unit),1
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,CI excludes 0,G1 (15 dimension pairs),model-specific,8
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,CI excludes 0,G1 (15 dimension pairs),not shown in any model,3
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,CI excludes 0,G1 (15 dimension pairs),partial,4
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,CI excludes 0,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,CI excludes 0,G2d F1 detail (up minus down),contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,CI excludes 0,G3 F3-dim minus F2 (same unit),partial,1
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,CI excludes 0,G5 F2 minus F4-dim (same unit and card),generic,1
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,CI excludes 0,G6 under- minus over-reporting (F4-dim),model-specific,1
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,direction of point estimate,G1 (15 dimension pairs),contradicted,7
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,direction of point estimate,G1 (15 dimension pairs),generic,1
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,direction of point estimate,G1 (15 dimension pairs),model-specific,1
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,direction of point estimate,G1 (15 dimension pairs),partial,6
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,direction of point estimate,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,direction of point estimate,G2d F1 detail (up minus down),contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,direction of point estimate,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,direction of point estimate,G5 F2 minus F4-dim (same unit and card),generic,1
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,direction of point estimate,G6 under- minus over-reporting (F4-dim),contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm2,four-model,"lowest tau-b (single number per unit, no interval)",G4 F2-fleet: unit whose absence lowers queue tau-b most,partial,1
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),CI excludes 0,G1 (15 dimension pairs),model-specific,9
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),CI excludes 0,G1 (15 dimension pairs),not shown in any model,6
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),CI excludes 0,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),CI excludes 0,G2d F1 detail (up minus down),contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),CI excludes 0,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),CI excludes 0,G5 F2 minus F4-dim (same unit and card),generic,1
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),CI excludes 0,G6 under- minus over-reporting (F4-dim),model-specific,1
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),direction of point estimate,G1 (15 dimension pairs),contradicted,6
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),direction of point estimate,G1 (15 dimension pairs),generic,2
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),direction of point estimate,G1 (15 dimension pairs),model-specific,1
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),direction of point estimate,G1 (15 dimension pairs),not shown in any model,1
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),direction of point estimate,G1 (15 dimension pairs),partial,5
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),direction of point estimate,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),direction of point estimate,G2d F1 detail (up minus down),contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),direction of point estimate,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),direction of point estimate,G5 F2 minus F4-dim (same unit and card),generic,1
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),direction of point estimate,G6 under- minus over-reporting (F4-dim),contradicted,1
+"primary (coverage completion, T rows, flag rule)",arm2,three-model (original),"lowest tau-b (single number per unit, no interval)",G4 F2-fleet: unit whose absence lowers queue tau-b most,model-specific (no two models share the lowest-tau unit),1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),model-specific,9
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),not shown in any model,6
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),CI excludes 0,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),CI excludes 0,G2d F1 detail (up minus down),contradicted,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),CI excludes 0,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),CI excludes 0,G5 F2 minus F4-dim (same unit and card),generic,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),CI excludes 0,G6 under- minus over-reporting (F4-dim),model-specific,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),contradicted,6
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),generic,2
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),model-specific,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),not shown in any model,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),partial,5
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),direction of point estimate,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),direction of point estimate,G2d F1 detail (up minus down),contradicted,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),direction of point estimate,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),direction of point estimate,G5 F2 minus F4-dim (same unit and card),generic,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),direction of point estimate,G6 under- minus over-reporting (F4-dim),contradicted,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm1,three-model (swap set),"lowest tau-b (single number per unit, no interval)",G4 F2-fleet: unit whose absence lowers queue tau-b most,model-specific (no two models share the lowest-tau unit),1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),model-specific,9
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),not shown in any model,6
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),CI excludes 0,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),CI excludes 0,G2d F1 detail (up minus down),contradicted,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),CI excludes 0,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),CI excludes 0,G5 F2 minus F4-dim (same unit and card),generic,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),CI excludes 0,G6 under- minus over-reporting (F4-dim),model-specific,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),contradicted,6
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),generic,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),model-specific,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),not shown in any model,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),partial,6
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),direction of point estimate,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),direction of point estimate,G2d F1 detail (up minus down),contradicted,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),direction of point estimate,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),direction of point estimate,G5 F2 minus F4-dim (same unit and card),generic,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),direction of point estimate,G6 under- minus over-reporting (F4-dim),contradicted,1
+"swap comparator: each model under its own rule (first-pass generation, T status joined)",arm2,three-model (swap set),"lowest tau-b (single number per unit, no interval)",G4 F2-fleet: unit whose absence lowers queue tau-b most,model-specific (no two models share the lowest-tau unit),1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),model-specific,7
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),not shown in any model,6
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),partial,2
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),CI excludes 0,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),CI excludes 0,G2d F1 detail (up minus down),contradicted,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),CI excludes 0,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),CI excludes 0,G5 F2 minus F4-dim (same unit and card),generic,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),CI excludes 0,G6 under- minus over-reporting (F4-dim),model-specific,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),contradicted,7
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),generic,2
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),not shown in any model,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),partial,5
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),direction of point estimate,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),direction of point estimate,G2d F1 detail (up minus down),contradicted,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),direction of point estimate,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),direction of point estimate,G5 F2 minus F4-dim (same unit and card),generic,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),direction of point estimate,G6 under- minus over-reporting (F4-dim),contradicted,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm1,three-model (swap set),"lowest tau-b (single number per unit, no interval)",G4 F2-fleet: unit whose absence lowers queue tau-b most,model-specific (no two models share the lowest-tau unit),1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),model-specific,7
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),not shown in any model,6
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),partial,2
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),CI excludes 0,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),CI excludes 0,G2d F1 detail (up minus down),contradicted,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),CI excludes 0,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),CI excludes 0,G5 F2 minus F4-dim (same unit and card),generic,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),CI excludes 0,G6 under- minus over-reporting (F4-dim),model-specific,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),contradicted,7
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),generic,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),model-specific,2
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),not shown in any model,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),partial,4
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),direction of point estimate,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),direction of point estimate,G2d F1 detail (up minus down),contradicted,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),direction of point estimate,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),direction of point estimate,G5 F2 minus F4-dim (same unit and card),generic,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),direction of point estimate,G6 under- minus over-reporting (F4-dim),contradicted,1
+swap pairing: v3 swapped vs guide-based N-S3 (run 3),arm2,three-model (swap set),"lowest tau-b (single number per unit, no interval)",G4 F2-fleet: unit whose absence lowers queue tau-b most,model-specific (no two models share the lowest-tau unit),1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),model-specific,9
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),not shown in any model,6
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),CI excludes 0,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),CI excludes 0,G2d F1 detail (up minus down),contradicted,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),CI excludes 0,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),CI excludes 0,G5 F2 minus F4-dim (same unit and card),partial,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),CI excludes 0,G6 under- minus over-reporting (F4-dim),model-specific,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),contradicted,6
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),generic,3
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),model-specific,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),not shown in any model,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),partial,4
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),direction of point estimate,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),direction of point estimate,G2d F1 detail (up minus down),contradicted,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),direction of point estimate,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),direction of point estimate,G5 F2 minus F4-dim (same unit and card),generic,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),direction of point estimate,G6 under- minus over-reporting (F4-dim),contradicted,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm1,three-model (swap set),"lowest tau-b (single number per unit, no interval)",G4 F2-fleet: unit whose absence lowers queue tau-b most,model-specific (no two models share the lowest-tau unit),1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),model-specific,9
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),CI excludes 0,G1 (15 dimension pairs),not shown in any model,6
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),CI excludes 0,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),CI excludes 0,G2d F1 detail (up minus down),contradicted,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),CI excludes 0,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),CI excludes 0,G5 F2 minus F4-dim (same unit and card),partial,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),CI excludes 0,G6 under- minus over-reporting (F4-dim),model-specific,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),contradicted,6
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),generic,2
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),model-specific,2
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),not shown in any model,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),direction of point estimate,G1 (15 dimension pairs),partial,4
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),direction of point estimate,"G2 F2 (up minus down, share of tested rows)",contradicted,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),direction of point estimate,G2d F1 detail (up minus down),contradicted,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),direction of point estimate,G3 F3-dim minus F2 (same unit),partial (capped: at most partial by pre-declaration),1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),direction of point estimate,G5 F2 minus F4-dim (same unit and card),generic,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),direction of point estimate,G6 under- minus over-reporting (F4-dim),contradicted,1
+"swap: v3 with guide-based rule (run 1), guide-based with v3 rule N-S2 (run 2)",arm2,three-model (swap set),"lowest tau-b (single number per unit, no interval)",G4 F2-fleet: unit whose absence lowers queue tau-b most,model-specific (no two models share the lowest-tau unit),1

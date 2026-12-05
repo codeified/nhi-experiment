@@ -111,6 +111,17 @@ class UiRunByteIdentityTest {
                 RunnerInvoker.SWAP_RUN1.outputSubdir(), Path.of("results/2026-11-13-unknown-rule-swap/run1-v3-unknown-rule-nhimg/java/output"),
                 RunnerInvoker.SWAP_RUN2.outputSubdir(), Path.of("results/2026-11-13-unknown-rule-swap/run2-nhimg-unknown-rule-v3/java/output"),
                 RunnerInvoker.SWAP_RUN3.outputSubdir(), Path.of("results/2026-11-13-unknown-rule-swap-ns3-pairing/run3-v3-swap-vs-nhimg-NS3/java/output"));
+        // The recorded folders were made on the pre-2026-12-05-recode inputs; run the UI on the kept pre-recode copy.
+        Path res2 = tmp.resolve("results-pre-recode");
+        UiPaths paths2 = new UiPaths("", res2.toString());
+        SavedRuns saved2 = new SavedRuns(paths2);
+        RunService service2 = new RunService(paths2, saved2, new Views(saved2));
+        String id2 = service2.submit(new RunService.RunRequest(new ArrayList<>(Views.TESTS.keySet()), Views.MODEL_KEYS, List.of("arm2", "arm1"),
+                "results/2026-12-05-behavior-recode-11cards/before_inputs/scenarios_v3_signals_pre-2026-12-05.json", ""));
+        Map<String, Object> job2 = service2.await(id2, 15, TimeUnit.MINUTES);
+        assertEquals("COMPLETED", job2.get("state"), String.valueOf(job2.get("error")));
+        service2.stop();
+        Path uiDir = res2.resolve(id2);
         int compared = 0;
         for (Map.Entry<String, Path> e : recorded.entrySet()) {
             if (!Files.isDirectory(e.getValue())) continue;

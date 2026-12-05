@@ -219,7 +219,7 @@ class UiControllerTest {
     void swapOnlyRunThroughTheControllerIsRecordedAndEqualsTheRecordedCliFolders() throws Exception {
         assumeTrue(recorded && Files.isDirectory(Path.of("results", NS3)));
         MvcResult r = mvc.perform(post("/api/runs").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"tests\":[\"swap\"],\"models\":[\"v3\",\"nhimg-based\"],\"arms\":[\"arm2\"]}"))
+                .content("{\"tests\":[\"swap\"],\"models\":[\"v3\",\"nhimg-based\"],\"arms\":[\"arm2\"],\"dataFile\":\"results/2026-12-05-behavior-recode-11cards/before_inputs/scenarios_v3_signals_pre-2026-12-05.json\"}"))  // recorded folders were made on the pre-2026-12-05-recode inputs
                 .andExpect(status().isAccepted()).andReturn();
         String id = json.readTree(r.getResponse().getContentAsString()).get("id").asText();
         assertTrue(id.matches("\\d{4}-\\d{2}-\\d{2}-ui-[0-9a-f]{6}"), id);

@@ -1,0 +1,946 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\renewcommand{\arraystretch}{1.1}
+
+\begin{document}
+
+\title{Prioritizing Non-Human Identity Risk Under Imperfect Evidence: An Exploratory Comparison of Seven Risk Models}
+
+\author{\IEEEauthorblockN{Vinit Khera}
+\IEEEauthorblockA{\textcolor{red}{[Program / course name and number]} \\
+\textcolor{red}{[University]} \\
+\textcolor{red}{[Email address]} \\
+Practicum report, November 2026}}
+
+\maketitle
+
+\begin{abstract}
+Software uses non-human identities (NHIs), such as service accounts, API keys, managed identities and AI-agent
+identities, to act on its own. They often outnumber human accounts and hold standing privilege. Security teams must
+decide which ones to fix first, but the facts they need are often missing. We ask how missing, blurred or wrong facts
+change that decision, and which facts matter most. We built v3, a transparent model that reports a risk range, a
+decision and a flag that says when more evidence is needed. We compared it on 30 synthetic scenarios with five
+alternatives (a model based on a practitioner guide, two averaging scorecards, a privilege-only baseline and a
+worst-case baseline) and with the project's earlier 18-signal model. When one fact went missing, the six models changed
+their decision in 23\% to 34\% of tests. They differed mainly in which way the decision moved, not in how often: v3 softened
+urgent decisions into ``investigate'' and never went lower, while the averaging models never reached an urgent decision
+at all. In v3, two or three verified facts, always including what the identity can reach, guaranteed at least the
+current priority on every scenario it resolved. Against two experts, v3's lowest level agreed at a quadratic-weighted
+kappa of 0.43 (95\% CI 0.25--0.62), below the experts' agreement with each other (0.70), and it erred only downward.
+Tentatively (expert reliability alpha 0.68), it agreed better than the averaging models and privilege only, but not
+better than its own upper end or, in a post-hoc check on the same inputs, than its predecessor. In a small cloud lab,
+42 of 85 evidence inputs could not be scored, 26 of them because no scoring rule existed for an observed fact, and v3
+rated all five identities alike. All results are exploratory, on development scenarios, and are not validation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+non-human identity, machine identity, AI agents, risk assessment, missing evidence, risk matrix, sensitivity analysis
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+\subsection{The problem}
+Non-human identities (NHIs) are the credentials that software uses to act: service principals, managed identities,
+tokens, keys and, increasingly, the identities of AI agents. They often outnumber human accounts and carry standing
+privilege. The OWASP Non-Human Identities Top~10~\cite{owasp2025nhi} lists overprivilege (NHI5), secret leakage
+(NHI2) and long-lived secrets (NHI7) among the main risks. Public incident reports describe compromises that started
+from a single machine credential~\cite{bradbury2023okta,zaman2025cloudflare,masters2025huntress}.
+
+A security team must decide which of thousands of such identities to fix first. NIST SP 800-30~\cite{nist80030r1}
+frames risk as likelihood combined with impact, on ordinal levels, and asks assessors to state their uncertainty. In
+practice, the facts behind a ranking are rarely complete. A permission set may be known while the need behind it is
+not. An owner may be recorded while the data the identity can reach is not. Logs may cover two days instead of thirty.
+
+Every ranking method therefore decides, often silently, what to do with facts it does not have. Most scorecards treat
+an unknown as ``normal'', which can hide risk, or average it with other scores, which lets clean signals dilute a
+severe one. Risk matrices themselves can rank risks wrongly because their categories are coarse~\cite{cox2008matrices,
+hubbard2010scoring}.
+
+\subsection{Our idea}
+Keep the unknowns visible. Instead of one score, a model can report the lowest and highest risk the evidence allows,
+and say when the gap between them is large enough to need more evidence. We built such a model, v3, and a method to
+test any model in the same way: remove, blur or falsify one fact at a time and watch what the decision does.
+
+\subsection{Research questions}
+\begin{itemize}
+\item \textbf{RQ1.} How do missing, blurred or wrong facts change the risk priority of NHIs and AI-agent identities,
+and which facts decide the action?
+\item \textbf{RQ2.} How do models that combine evidence in different ways compare with each other and with experts'
+ratings?
+\end{itemize}
+
+\subsection{Contribution}
+We contribute a repeatable method in four steps: (1) write each scenario as a structured card and record, for every
+fact, whether it was stated, explicitly unknown or not mentioned; (2) score the cards with transparent models that read
+the same coded facts; (3) change the facts one at a time; and (4) find the smallest set of facts on which each decision
+depends. We apply the method to v3 and five alternatives, and we report the results that do not favour v3 as well as
+those that do.
+
+\subsection{What we do not claim}
+No ground truth exists for the risk of these scenarios. They are synthetic, and the study team wrote, coded and labelled
+them. The study shows how models behave and that the code matches its written specification (\emph{verification}).
+It does not show that any model is right (\emph{validation}). Every result is exploratory.
+
+\subsection{How the paper is organized}
+Section~II gives the background. Section~III explains what we built: the scenario cards, the coding of facts, the v3
+model, one worked example and the comparison models. Section~IV explains how we tested them, using the same example.
+Section~V reports the results, first for RQ1, then for RQ2, then for a small cloud lab. Sections~VI to X discuss the
+results, their practical use, their limits, future work and our conclusion. Appendix~A describes the code base.
+
+%=====================================================================
+\section{Background}
+%=====================================================================
+\textbf{Risk frameworks.} NIST SP 800-30 Rev.~1~\cite{nist80030r1} combines likelihood and impact through an ordinal
+matrix (its Table I-2). NIST SP 800-53 control AC-6~\cite{nist80053r5} and OWASP NHI5~\cite{owasp2025nhi} make least
+privilege the central control for NHIs. CISA's Stakeholder-Specific Vulnerability Categorization~\cite{cisa2022ssvc}
+keeps the decision separate from the severity score. CVSS v4.0~\cite{first2023cvss4} keeps exploitability separate
+from impact. v3 borrows each of these ideas.
+
+\textbf{Practitioner scoring.} The NHI Mgmt Group scoring guide~\cite{nhimg2026guide} scores four likelihood factors
+(exposure, age, ownership, usage) and a privilege-based impact on a 0--9 scale. It averages the likelihood factors and
+says to score an unknown as ``at least Medium likelihood''. It is practitioner content and, by its own statement, was
+written with AI tools, so we use it as a comparison model rather than as a method source.
+
+\textbf{Critique of matrices and scores.} Cox~\cite{cox2008matrices} shows that risk matrices can give higher ratings
+to smaller risks and lose information at category boundaries. Hubbard and Evans~\cite{hubbard2010scoring} criticize
+averaging ordinal scores. We respond only in part: v3 reports ranges rather than single points, we compare it with
+averaging and worst-case alternatives on the same inputs, and we treat levels as ordered categories, never as
+probabilities. Without outcome data, no study of this kind can show that a matrix ranks better than a numerical model.
+
+%=====================================================================
+\section{Approach: What We Built}
+%=====================================================================
+This section builds the approach in five steps: the terms we use, the scenario cards and how their facts are coded,
+the v3 model, a worked example, and the models we compare v3 with.
+
+\subsection{Key terms}
+Table~\ref{tab:terms} defines the terms used in the rest of the paper.
+
+\begin{table}[t]
+\caption{Key terms}
+\label{tab:terms}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{1.9cm}p{6.3cm}@{}}
+\toprule
+Term & Meaning \\
+\midrule
+Signal & One fact about an identity, scored 0, 25, 50, 75 or 100 (higher is riskier). There are 17. \\
+Level & Risk on five ordered levels: Very low, Low, Moderate, High, Very high. \\
+Range & The lowest and highest level a model gives when some facts are unknown. \\
+Resolved & The model gives a single level (no range). \\
+Gap flag & Set when the lowest and highest levels differ; it means ``collect more evidence''. \\
+Decision & The action: LOW, MONITOR\_REMEDIATE, INVESTIGATE, HIGH (fix now) or CRITICAL. \\
+Assumed normal & A fact the card does not mention, treated as safe. \\
+Missing & A fact the card says is unknown (in the lab, also an observed fact with no scoring rule). \\
+Minimum evidence set & The smallest set of verified facts that still guarantees at least the current risk level. \\
+Arm 1 / Arm 2 & Two codings that differ only in one signal (Section~III-B); Arm~2 is primary. \\
+QWK & Quadratic-weighted kappa, an agreement score for ordered ratings: 1 is perfect, 0 is chance level. \\
+Rejected & A paired test, corrected for multiple comparisons (Holm), rejects ``no difference'' at 0.05. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scenario cards and how facts are coded}
+Thirty synthetic cards (S01--S30) describe service accounts, workload identities, tokens, keys and AI-agent
+identities in cloud and enterprise settings. Each card has eight fields: identity and workload; credentials and
+lifecycle; access granted; access needed; exposure and trust; observed behaviour; business consequence; and evidence
+limits.
+
+Each card is coded into 17 signals in six groups (dimensions):
+\begin{itemize}
+\item \emph{credentials}: mechanism, validity, sharing;
+\item \emph{lifecycle}: workload binding, ownership, dormancy;
+\item \emph{behaviour}: volume, sequence and tool use, network location;
+\item \emph{capability}: permission depth, boundary crossing, and the \emph{least-privilege gap} between the access
+granted and the access needed;
+\item \emph{exposure}: network exposure, credential leakage, federation;
+\item \emph{consequence}: target criticality, asset consequence.
+\end{itemize}
+
+Every coded signal also records where its value came from (Table~\ref{tab:codes}). This is the central design choice:
+we keep apart a fact the card states, a fact the card says is unknown, and a fact the card does not mention. Each
+signal then has a low value and a high value. A stated fact has the same value in both. An unknown fact is 0 in the low
+case and 100 in the high case. A fact that is not mentioned is assumed normal and counts as 0 in both.
+
+\begin{table}[t]
+\caption{Where a signal's value comes from, and its low and high values}
+\label{tab:codes}
+\centering
+\footnotesize
+\begin{tabular}{@{}lp{4.2cm}ll@{}}
+\toprule
+Code & Meaning & Low & High \\
+\midrule
+S  & Supported: a stated fact fixes the value & value & value \\
+S0 & Supported zero: the risky condition is stated absent & 0 & 0 \\
+A  & Assumed normal: fact not mentioned & 0 & 0 \\
+M  & Missing: fact explicitly unknown & 0 & 100 \\
+R  & Partial range: a stated fact sets a floor & floor & 100 \\
+NA & Not applicable & excluded & excluded \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The coding rule.} One written rule decides the code of every signal. (1) A stated fact that fixes the value is
+supported at that value. (2) An explicit ``unknown'' or ``not stated'' about the scored fact is missing, or a partial
+range when another stated fact sets a floor. (3) A fact that is not mentioned is assumed normal. (4) Wording about
+whether misuse or another event happened is neither scored nor treated as unknown. The guiding principle is that a
+phrase like ``is not specified'' opens only the signal it names. Section~III-D shows the rule on one of the cards.
+
+\textbf{Two arms.} Seventeen cards say ``access needed: not stated''. On those cards, the least-privilege gap cannot be
+judged. Arm~1 treats it as assumed normal; Arm~2 treats it as missing. Nothing else differs. Arm~2 is the primary
+analysis.
+
+\textbf{How much is assumed.} After coding, 65\% (331/510) of Arm~2 signals are assumed normal, and only 3 of the 30
+cards have no missing or partial fact. Most of what any model ``knows'' about these identities is an assumption. Because
+an assumed-normal fact counts as safe, the low and high values bound the risk only under the coding rules, not for the
+real identity.
+
+\subsection{The v3 model}
+v3 lets the worst signal dominate instead of averaging. It is evaluated twice, once on the low values and once on the
+high values, and each pass works in four steps:
+\begin{enumerate}
+\item \emph{Impact.} Capability is the level of the higher of permission depth and boundary crossing. Consequence is
+the level of the higher of target criticality and asset consequence. Impact is
+$\min(\lceil(\text{capability}+\text{consequence})/2\rceil, \text{consequence})$, so damage can never exceed what the
+target can suffer.
+\item \emph{Likelihood.} Hygiene is the worst credential or lifecycle signal, or the least-privilege gap capped at 75.
+Exposure is the worst exposure signal, or behaviour raised one step when it is 50 or more. Likelihood is the level of
+the worse of hygiene and exposure.
+\item \emph{Risk.} A 5$\times$5 likelihood-by-impact matrix, tailored from NIST SP 800-30 Table I-2 (Appendix~A),
+gives the risk level. A \emph{damage floor} applies: if impact is High or above, risk is at least High.
+\item \emph{Missing permissions.} If both permission signals are assumed normal or not applicable and likelihood is at
+least Moderate, the high pass assumes full permission depth.
+\end{enumerate}
+The two passes give the lowest and highest risk level. A shared decision policy turns them into a decision. Very low
+gives LOW, Low gives MONITOR\_REMEDIATE, Moderate gives INVESTIGATE, High gives HIGH and Very high gives CRITICAL. If the
+two levels differ, the decision follows the lower level but is never below INVESTIGATE, and the gap flag is set; the
+upper level orders the queue of flagged identities. As SSVC recommends~\cite{cisa2022ssvc}, the risk level and the
+decision are kept separate. We apply the same policy to every comparison model except worst case and the earlier
+model, so that differences come from scoring, not from policy.
+
+\subsection{A worked example: an over-privileged booking application}\label{sec:example}
+Scenario S17 describes an internal room-booking application that only needs to look up user profiles. Its
+registration, however, holds application-level Directory.ReadWrite.All and RoleManagement.ReadWrite.Directory
+permissions, with no approved exception. The permissions reach the authoritative production directory that downstream
+authentication services use. The card adds that the credential configuration and the actual use of the permissions
+are not specified. Table~\ref{tab:s17} shows the coding.
+
+\begin{table}[t]
+\caption{Scenario S17: card evidence and its coding (Arm 2)}
+\label{tab:s17}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.1cm}p{4.3cm}l@{}}
+\toprule
+Signal & Card evidence & Code \\
+\midrule
+Permission depth & Directory and role-management write scopes & S 75 \\
+Least-privilege gap & Role-granting writes granted, no approved exception; only profile lookup needed & S 100 \\
+Target criticality & Authoritative production directory & S 100 \\
+Asset consequence & From the same consequence statement & S 50 \\
+Credential mechanism, validity & ``Application credential configuration is not specified'' & M \\
+Behaviour (3 signals) & Event wording only (``no unauthorized modification is described''; ``actual usage \dots\ is
+not specified'') & A \\
+8 other signals & Not mentioned & A \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The coding rule is visible here. ``Credential configuration is not specified'' names the credential, so the credential
+mechanism and validity signals are missing. ``No unauthorized modification is described'' and ``actual usage is not
+specified'' are about whether something happened, so they are event wording, and behaviour stays assumed normal.
+
+\textbf{v3's result.} Capability is High (75) and consequence is Very high (100), so impact is
+$\min(\lceil(3+4)/2\rceil, 4)$, which is Very high. The least-privilege gap, capped at 75, sets hygiene to High. In the
+high pass, the two unknown credential signals reach 100, so likelihood ranges from High to Very high. In the matrix,
+both High$\times$Very high and Very high$\times$Very high give Very high. v3 therefore resolves S17 to a single level,
+Very high, and decides CRITICAL with no gap flag. The two unknown credential facts do not change this card. Nor does
+the reading of the usage sentence: treating every assumed-normal signal of S17 as unknown leaves it CRITICAL.
+
+The experts' consensus for this scenario, rated without any codes or model output, was also Very high. On the same
+coded facts, the additive scorecard v1 gave Low to Moderate, and the equal-weight average gave Low: the severe
+privilege and consequence signals were averaged with eleven assumed-normal ones. Section~IV uses S17 again to show each
+test.
+
+\subsection{The models we compare}
+All models return a lowest and highest level, a decision and a gap flag.
+\begin{itemize}
+\item \textbf{NHIMG-based model}~\cite{nhimg2026guide}. Likelihood is the equal-weight mean of four factors
+(exposure, age, ownership, usage) on a 0--9 scale. Impact is the largest of: criticality where the identity has
+control capability; the smaller of write capability and criticality; and the smaller of read capability and data
+sensitivity. The guide's 3$\times$3 matrix is mapped to five levels, and its overrides can only raise risk. An unknown
+likelihood factor takes 3 in the low pass (the guide's ``at least Medium'') and 9 in the high pass. There is no
+assumed-normal code. Its inputs were coded directly from the card text against the guide's own definitions, so that
+it would not inherit v3's reading of the cards. The codes are a provisional first pass by an AI agent that was not
+blind to v3 material.
+\item \textbf{v1}. The project's earliest model, an additive weighted scorecard with unchanged weights (its eight
+inputs are filled from the 17 signals by a fixed crosswalk). Threat $=$ 0.25 authentication $+$ 0.50 behaviour $+$
+0.25 misconfiguration. Exposure $=$ 0.25 privilege $+$ 0.375 sensitive access $+$ 0.375 observed exposure. Impact $=$
+0.70 criticality $+$ 0.30 asset sensitivity. Risk $=$ 0.40 Threat $+$ 0.35 Exposure $+$ 0.25 Impact, with level
+cut-points at 80, 60, 40 and 20.
+\item \textbf{Equal-weight average}. Each dimension is the mean of its signals; the total is the mean of the six
+dimensions; the level is the total divided by 25, rounded. This is the practice criticized
+in~\cite{hubbard2010scoring}.
+\item \textbf{Privilege only}. The worst of permission depth, boundary crossing and the least-privilege gap, with no
+likelihood, consequence or matrix (motivated by AC-6 and NHI5).
+\item \textbf{Worst case}. v3 on its high pass only. It tests whether the range adds anything over assuming the worst.
+\item \textbf{v2 (reference)}. The project's earlier 18-signal model, which also lets the worst signal dominate but
+uses its own matrix and sends any uncertain card to an evidence-gap action. It was first run on its own earlier data;
+Section~V-G reports a run on the same inputs as the others.
+\end{itemize}
+
+%=====================================================================
+\section{Methodology: How We Tested the Models}
+%=====================================================================
+This section defines each test and shows it on S17 first. Section~V then reports the same tests on all 30 cards.
+
+\subsection{Changing one fact at a time}
+Each model is tested on every stated fact of every card, one fact at a time. The result is always compared with the
+same model's own result before the change, never with a label. There are four kinds of change:
+\begin{itemize}
+\item \textbf{Missing}: the fact becomes unknown (low 0, high 100).
+\item \textbf{Blurred (degraded)}: the value $v$ becomes the range $[v-25, v+25]$ (two points on the NHIMG-based
+model's 0--9 scale).
+\item \textbf{Wrong (incorrect)}: the value is off by one step, $+25$ (over-reported) or $-25$ (under-reported), within 0--100. A
+lower risk level after under-reporting is \emph{false reassurance}; a higher level after over-reporting is
+\emph{unnecessary escalation}.
+\item \textbf{Assumed normal to missing}: a fact that was not mentioned is treated as unknown instead.
+\end{itemize}
+We record whether the decision changed and in which direction, and whether a single level opened into a range. A card
+that already has a range is sensitive by construction, so range-opening rates use only the cards each model resolves.
+A change that touches no input a model reads (for example, a credential signal for privilege only) is not counted.
+
+\textbf{On S17.} Removing permission depth, the least-privilege gap or target criticality each moves v3 from CRITICAL
+to HIGH, with the range now High to Very high and a gap flag. Removing asset consequence changes nothing, because
+target criticality already sets consequence. Under-reporting permission depth or target criticality by one step also
+gives HIGH; over-reporting changes nothing. (Permission depth is coded 75; a plain reading of the role-management scope
+could justify 100, and at 100 neither blurring nor under-reporting it would change the decision.)
+
+\subsection{Finding the minimum evidence}
+For each card a model resolves, an exhaustive search keeps only some of the stated facts and makes every other input
+unknown. It finds the smallest sets of facts that still guarantee (a) at least the current level (the \emph{priority
+floor}) or (b) exactly the current level (the \emph{exact category}). Because v3's risk never falls when an input
+rises, a priority floor found this way holds whatever the other inputs turn out to be.
+
+\textbf{On S17.} The single smallest set is three facts: permission depth, the least-privilege gap and target
+criticality. Together they pin CRITICAL exactly. A team that verifies those three can act on this identity without
+resolving the rest.
+
+\textbf{Statistics.} Cards are the unit of resampling. Intervals are 95\% card-cluster (pairs) percentile bootstrap
+intervals with 10,000 resamples~\cite{cameron2008bootstrap}, given only when a group has at least 8 cards; smaller
+groups are reported as counts. The stress tests use no hypothesis tests between models: they describe behaviour and
+do not rank models.
+
+\subsection{Comparing with two experts}
+Two IAM and security practitioners, Expert~A and Expert~B, each rated the overall risk of the 30 scenarios on the five
+levels. They saw no model output, draft value or score. The analysis plan was fixed and committed before any rating
+was read (one accidental structure check of the response files, for completeness and flag counts, came before the
+plan; no rating was compared). The reference is the consensus: the median of the two ratings, with ties going to the
+higher level.
+
+The main measure is the QWK between v3's lowest level and the consensus~\cite{cohen1968kappa}, with a bootstrap
+interval. Expert reliability is checked first with Krippendorff's ordinal alpha: below 0.667 all comparisons are only
+descriptive, and from 0.667 to 0.800 they are tentative~\cite[p.~241]{krippendorff2004content}. Each other model is
+compared with v3 in a paired test, corrected with Holm's method~\cite{holm1979} across the five comparisons. Secondary
+measures include Kendall's tau-b~\cite{kendall1945ties}, which measures ordering, and Gwet's AC2~\cite{gwet2008ac2}.
+Both experts share the researcher's employer and had seen draft values aligned with v3 in an earlier round, which is
+not used here.
+
+\subsection{A small cloud lab}
+To see what real evidence looks like, the researcher exported one 30-day snapshot from a personal Azure lab tenant. It
+held five synthetic identities: two service principals with client secrets (L01, L02) and three managed identities
+(L06, L07, L10; L10 serves an AI agent). A script coded each identity into the same 17 signals under written rules
+(some set after the export; Section~VIII), and never assumed a fact normal. There were two views: telemetry plus the
+declared design inputs (primary), and telemetry only. Replays removed one source at a time (sign-in, audit, resource
+and activity logs; directory and resource configuration) or shortened the window. We recorded predictions for five
+models before the export. Sign-in and key-vault activity came from a traffic script, not natural use. The lab is
+reported separately and never pooled with S01--S30.
+
+\subsection{Implementation and verification}
+The models and tests are written in Java, with 430 automated tests. A separate Python implementation of the written v3
+specification produces the expected outputs, and the Java matches it on all 60 card-arm rows and all per-signal test
+rows. A second Python implementation by the implementing agent (not independent) matched all 21,444 test rows, and an
+AI critic agent recomputed the main figures with its own code. Three AI agents (modeller, implementer, critic) worked
+under the researcher's direction; only the researcher accepted decisions. Every run is stored with its configuration,
+inputs and commit (Appendix~A).
+
+\subsection{Disclosures}
+The inputs were recoded once, under the single written rule, after first results existed (38 of 510 signals per arm),
+by a team that was not blind. One card (S29) was coded three times with its label known. Arm~2 was made primary after
+results existed. The breach-pattern check (Section~V-F) and the same-input run of the earlier model (Section~V-G) were
+chosen after the results were known. No blind second coder has coded the cards yet.
+
+%=====================================================================
+\section{Results}
+%=====================================================================
+Sections V-A to V-E answer RQ1; Sections V-F and V-G, with the model comparisons in V-A and V-B, answer RQ2;
+and Section V-H turns to the cloud lab. All figures are
+for Arm~2 and all 30 development cards unless stated.
+
+\subsection{Starting point: what each model resolves}
+\emph{Question: before any change, how certain is each model?} v3 resolves 12 of 30 cards to a single level, the
+NHIMG-based model 3, v1 10, the equal-weight average 16 and privilege only 12. v3's decisions are MONITOR\_REMEDIATE~1,
+INVESTIGATE~13, HIGH~12 and CRITICAL~4; six of its 18 flagged cards are already at HIGH. The two averaging models never
+issue HIGH or CRITICAL on any card, before or after any change; the equal-weight average's baseline never exceeds Low
+at either end. \emph{Takeaway:} resolving a card means a single level under the coding rules, not accuracy, and the
+averaging models did not reach an urgent decision on these cards.
+
+\subsection{How often, and in which direction, decisions change}
+\emph{Question: when one fact changes, how often does the decision move, and which way?}
+
+\begin{table*}[t]
+\caption{Changing one fact at a time (Arm 2, all 30 cards). Decision rows give the rate with (up, down) moves; $n$ =
+112 tests for v3, v1, equal-weight and worst case, 106 NHIMG-based, 32 privilege only, 130 v2 (own data: its own 29
+cards and policy), 103 v2 (same inputs; post hoc, shared policy). ``Range opens'' uses only cards the model resolves.}
+\label{tab:stress}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.6cm}*{8}{>{\centering\arraybackslash}p{1.6cm}}@{}}
+\toprule
+Measure & v3 & NHIMG-based & v1 & Equal-weight average & Privilege only & Worst case & v2 (own data) & v2 (same inputs) \\
+\midrule
+Missing, range opens & 72\% (43/60) & 6/14 & 77\% (36/47) & 42\% (32/77) & 86\% (19/22) & n/a & 72\% (94/130) & 72\% (36/50) \\
+\textbf{Missing, decision changed} & \textbf{29\%} (3, 29) & \textbf{23\%} (3, 21) & \textbf{28\%} (31, 0) & \textbf{29\%} (32, 0) & \textbf{34\%} (6, 5) & \textbf{33\%} (37, 0) & \textbf{82\%} (9, 97) & \textbf{29\%} (7, 23) \\
+Blurred, decision changed & 21\% (1, 23) & 11\% (0, 12) & 13\% (14, 0) & 9\% (10, 0) & 31\% (5, 5) & same as +25 wrong & 82\% (9, 97) & 17\% (3, 15) \\
+Wrong, level changed & 23\% & 19\% & 11\% & 10\% & 63\% & 13\% & 22\% & 24\% \\
+False reassurance & 31\% (31/99) & 24\% (22/93) & 9\% (9/99) & 7\% (7/99) & 43\% (13/30) & 11\% (11/99) & 23\% & 24\% (22/91) \\
+Unnecessary escalation & 14\% (14/98) & 12\% (9/74) & 12\% (12/98) & 13\% (13/98) & 83\% (24/29) & 14\% (14/98) & 20\% & 24\% (22/92) \\
+Exact category from evidence alone & 58\% (7/12) & 3/3 & 0\% (0/10) & 0\% (0/16) & 33\% (4/12) & 77\% (23/30) & 48\% (14/29) & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{Which way decisions move under one missing fact, and under one wrong value (Arm 2)}
+\label{tab:direction}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.4cm}>{\centering\arraybackslash}p{1.1cm}p{3.5cm}>{\centering\arraybackslash}p{1.1cm}@{}}
+\toprule
+Model & Missing (up, down) & Main moves under missing & Wrong (up, down) \\
+\midrule
+v3 & 3, 29 & HIGH$\to$INV 18; CRIT$\to$HIGH 9; MON$\to$INV 3; CRIT$\to$INV 2 & 9, 24 \\
+NHIMG-based & 3, 21 & HIGH$\to$INV 19; INV$\to$HIGH 3; CRIT$\to$INV 2 & 4, 12 \\
+v1 & 31, 0 & MON$\to$INV 21; LOW$\to$INV 10 & 17, 8 \\
+Equal-weight & 32, 0 & MON$\to$INV 21; LOW$\to$INV 11 & 10, 12 \\
+Privilege only & 6, 5 & MON$\to$INV 6; CRIT$\to$HIGH 3; HIGH$\to$INV 2 & 23, 8 \\
+Worst case & 37, 0 & HIGH$\to$CRIT 21; INV$\to$HIGH 13; MON$\to$HIGH 3 & 14, 11 \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\raggedright\scriptsize INV INVESTIGATE; MON MONITOR\_REMEDIATE; CRIT CRITICAL. Wrong (up, down) are
+decision moves, not error direction: for the equal-weight average all 12 downward moves came from over-reported
+values, because a raised value closed a range and removed the shared lift to INVESTIGATE.
+\end{table}
+
+\textbf{How often.} When one stated fact went missing, the six compared models changed their decision in 23\% to 34\%
+of tests (Table~\ref{tab:stress}); for v3 it was 29\%, 32 of 112. The rates are similar.
+
+\textbf{Which way.} The directions are not similar (Table~\ref{tab:direction}). v3 moved down in 29 of its 32 changes,
+and never below INVESTIGATE: 20 changes ended at INVESTIGATE, and 9 went from CRITICAL to HIGH. It kept its upper level
+in 27 of the 29. All three upward moves were on S29, its only card below INVESTIGATE. S17 shows the second most common move (9 of 32): a
+missing key fact turns CRITICAL into HIGH with a gap flag. v1 and the equal-weight average moved only up, and only to
+INVESTIGATE. Their starting decisions sit at LOW or MONITOR\_REMEDIATE, and the shared range rule lifts them. Worst case
+moved only up, because it reads the upper level alone. So the direction is set mainly by where each model's decisions
+start relative to INVESTIGATE, together with the shared range rule; a different policy would change it.
+
+\textbf{v3 against v1 by kind of change.} Between v3 and v1, which both read every signal, the order depends on the
+test. v1 opens a range more often when a fact goes missing (77\% against 72\%). v3 opens one more often when a fact is
+blurred (43\% against 30\%). Under wrong values, v3's level changed more often (23\% against 11\%, all cards), although
+on resolved cards the two opened a range equally often (19\% and 20\%). The table shows how close each model's
+results sit to a category boundary. It does not rank the models, because units and resolved cards differ by column.
+
+\textbf{The earlier model.} v2's 82\% reflects its own data as well as its rule: on its own data every card it scored
+was complete, so any removal sent the card to its evidence-gap action. On the same inputs as the others, it changed
+28\% (own policy) to 29\% (shared policy) of decisions, inside the six models' band (Section~V-G).
+
+\emph{Takeaway:} on these cards and under the shared policy, imperfect evidence changes which way a decision moves
+more than how often it moves. When a fact goes missing, v3 softens urgent decisions to ``investigate'' but never lower.
+
+\subsection{Which facts decide}
+\emph{Question: which facts, when they change, move v3's decision?}
+
+\begin{table}[t]
+\caption{v3 decision changes per signal on its 12 resolved cards (missing, blurred and wrong tests)}
+\label{tab:signals}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Signal & Cards & Miss. & Blur. & Wrong & Total \\
+\midrule
+Target criticality & 12 & 6/12 & 5/12 & 7/20 & 41\% (18/44) \\
+Permission depth & 10 & 5/10 & 5/10 & 5/20 & 38\% (15/40) \\
+Asset consequence & 12 & 3/12 & 2/12 & 4/23 & 19\% (9/47) \\
+Least-privilege gap & 5 & 4/5 & 3/5 & 3/9 & 10/19 \\
+Credential leakage & 3 & 1/3 & 1/3 & 2/6 & 4/12 \\
+Boundary crossing & 4 & 1/4 & 1/4 & 1/7 & 3/15 \\
+Credential mechanism & 4 & 0/4 & 0/4 & 0/5 & 0/13 \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\raggedright\scriptsize Other signals were stated on at most two resolved cards. Groups under 8 cards
+are counts only.
+\end{table}
+
+\textbf{Per signal.} Across v3's tests on its 12 resolved cards, 29\% (65/226) changed the decision. Target criticality
+and permission depth lead by count (Table~\ref{tab:signals}). Per test, the consequence dimension (30\%, 27/91) is not
+ahead of capability (38\%, 28/74). Credential signals changed the decision in 0 of 16 tests.
+
+\textbf{Minimum evidence.} On all 12 resolved cards, two or three verified facts (mean 2.4) guaranteed at least v3's
+current priority, whatever the other inputs were. They kept the decision itself on 11 of 12; on S29 the level held but
+a gap opened. Consequence evidence was in every minimum set, and capability evidence in 8 of 12. Target criticality
+was essential on 6 cards and permission depth on 5; S17's set has three facts; the mean was 2.4. Pinning the exact category was
+harder: it was possible from evidence alone on 7 of 12 cards, with 3 or 4 facts. On the other 5 it needed 14 or 15
+inputs once assumed-normal facts were allowed. For v1 and the equal-weight average, the exact category was never
+possible from evidence alone.
+
+\textbf{A caution.} Part of this restates v3's design rather than discovering something about NHI risk. Cards without
+consequence evidence never resolve, so consequence is stated on every card in this analysis, and impact is bounded by
+consequence. We read ``verify consequence first'' as a property of the model, not as a law. The earlier model also
+ranks target criticality first on its own data, but it shares the design team, so this is not independent support.
+
+\emph{Takeaway:} in v3, what the identity can reach and how much it can do there decide the action, largely by design,
+and two or three verified facts guaranteed at least the current priority on every resolved card.
+
+\subsection{Assumptions show up as flags, not decisions}
+\emph{Question: what happens when a fact we assumed normal turns out to be unknown?}
+
+\begin{table}[t]
+\caption{Assumed normal to missing, one fact at a time (Arm 2)}
+\label{tab:assume}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\centering\arraybackslash}p{0.8cm}*{3}{>{\centering\arraybackslash}p{1.35cm}}@{}}
+\toprule
+Model & Tests & Upper level raised & Gap flag opened & Decision changed \\
+\midrule
+v3 & 331 & 21\% & 15\% & 4\% (all S29) \\
+v1 & 331 & 56\% & 24\% & 22\% \\
+Equal-weight & 331 & 39\% & 13\% & 13\% \\
+Privilege only & 27 & 8/27 & 8/27 & 3/27 \\
+Worst case & 331 & 21\% & n/a & 21\% \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\raggedright\scriptsize Every decision change in this test was upward.
+\end{table}
+
+For v3, this change raised the upper level in 21\% of 331 tests and opened a gap flag in 15\%, but changed the decision
+in only 4\% (12 tests, all on S29; Table~\ref{tab:assume}). v3's lower level never moves in this test, because assumed
+normal and missing both count 0 in the low pass. Turning all assumed-normal facts of a card into unknowns at once
+changed 1 of 30 v3 decisions, against 16 of 30 for the equal-weight average and 9 of 30 for v1. On S17 it changed
+nothing.
+
+\emph{Takeaway:} v3 keeps risk and decision apart as designed. On cards already at INVESTIGATE or above, the flag is the
+only visible trace of an assumption. With 65\% of facts assumed normal, that flag carries much of the uncertainty that
+the practitioner guide's ``unknown, not low'' rule would put into the score.
+
+\subsection{Under-reporting is the more damaging error for v3}
+\emph{Question: is it worse when a fact is reported too low or too high?} In v3, an under-reported value caused false
+reassurance in 31\% of tests, against 14\% unnecessary escalation from an over-reported value (Table~\ref{tab:stress}).
+When a whole dimension was shifted, the difference in decision-change rate (under minus over) was $+0.25$ [0.06, 0.46]
+for v3, the only model whose interval excluded zero (card-cluster bootstrap with 2,000 resamples; the planned
+effect-size threshold, Holm correction and policy-free check were not applied).
+
+The likely reason is that v3 takes the worst signal and bounds impact by consequence. Lowering the signal that sets the
+maximum moves the result; raising a signal that is not the maximum does not. For v1 and the equal-weight average the
+pattern reverses in the point estimates (both intervals include zero), partly because many of their starting levels
+are already the lowest, where no fall is possible. \emph{Takeaway:} for v3, a fact that understates risk is the more
+damaging error (exploratory).
+
+\subsection{Agreement with two experts}\label{sec:expert}
+\emph{Question: how close are the models to two experts' ratings?}
+
+\begin{table}[t]
+\caption{Lowest-level agreement with the expert consensus (30 scenarios, Arm 2). Difference: v3 minus model, with the
+Holm-adjusted $p$ across five.}
+\label{tab:expert}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & QWK [95\% CI] & Below/above & Difference; Holm $p$ \\
+\midrule
+v3 & 0.43 [0.25, 0.62] & 18/0 & -- \\
+NHIMG-based & 0.26 [0.11, 0.42] & 23/1 & +0.17; 0.046 \\
+v1 & 0.05 [0.01, 0.09] & 30/0 & +0.38; $<$0.0001 \\
+Equal-weight & 0.04 [0.01, 0.07] & 30/0 & +0.39; $<$0.0001 \\
+Privilege only & 0.18 [0.06, 0.32] & 26/2 & +0.25; $<$0.0001 \\
+Worst case & 0.46 [0.05, 0.67] & 4/13 & $-$0.03; 0.89 \\
+\midrule
+v2, same inputs$^\dagger$ & 0.46 [0.20, 0.69] & 15/0 & $-$0.03$^\ddagger$ \\
+Expert A vs.\ B & 0.70 [0.39, 0.88] & -- & -- \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\raggedright\scriptsize $^\dagger$Post hoc. $^\ddagger$v3 minus v2, paired [$-$0.15, 0.12];
+descriptive, not in the Holm set.
+\end{table}
+
+\textbf{The reference.} Expert reliability was borderline: ordinal alpha 0.68 (95\% CI 0.35--0.89), just above the
+0.667 gate, so every comparison is tentative. The experts gave identical ratings on 21 scenarios, were one level apart
+on 8, and two or more apart on 1. The consensus was High or Very high on 26 of 30, and no one used Very low.
+
+\textbf{v3.} v3's lowest level agreed with the consensus at QWK 0.43 [0.25, 0.62], below the experts' agreement with
+each other (0.70; difference $-0.28$ [$-0.44$, $-0.04$]). If split ratings are rounded down instead of up, v3 reaches
+0.60 and the difference shrinks to $-0.11$ [$-0.32$, 0.15], so this gap depends on the tie rule. v3 was below the
+consensus on 18 scenarios and above it on none: its lowest level is a floor, not an estimate. The consensus fell inside
+v3's range on 26 of 30 scenarios.
+
+\textbf{The other models.} The comparisons with v1, the equal-weight average and privilege only are rejected in the
+primary analysis and in every pre-specified sensitivity check (Table~\ref{tab:expert}). The margin over the NHIMG-based
+model is small and not robust: its Holm-adjusted $p$ is 0.046, ranges from about 0.04 to 0.05 with other bootstrap
+seeds in the critic's re-runs, and exceeds 0.05 in two sensitivity checks (Appendix~B). v3's own upper end (worst case)
+agreed slightly better (0.46), with no evidence of a difference, although v3 ordered the scenarios more like the experts
+(tau-b 0.63 against 0.36).
+
+\textbf{Breach-like scenarios.} On the 22 scenarios that share a pattern with a reported kind of breach, v3's lowest
+level fell below High on 9, and the averaging models' on all 22. v3's upper end reached High on all of them, while
+v1's stayed below High on 20 and the equal-weight average's on 22. This check was added after the results. The breach
+mapping is our own and was not re-coded independently, and v3's lowest level was also below High on 5 of the 8 other
+scenarios, so the check largely restates its general downward offset.
+
+\emph{Takeaway:} tentatively, the experts' ratings look closer to a ``worst signal'' view than to averaging, and v3's
+lowest level sits at or below them (below on 18 of 30).
+
+\subsection{The earlier model on the same inputs}\label{sec:v2}
+\emph{Question: does v3 do better than its predecessor when both read the same facts?} In a post-hoc check, v2 was run
+on the same 30 coded cards through a fixed signal mapping. Two v3 signals were copied into two v2 signals each, which
+changes no result because likelihood takes the worst signal; the least-privilege gap was dropped, so its tests do not
+count for v2. v2's decision-change rates fell into the six models' band (Table~\ref{tab:stress}). On the 7 cards it
+resolves, its own rule still changed 71\% (29/41) of missing tests, against 27\% (11/41) under the shared rule.
+
+v2's lowest level agreed with the experts at 0.46, against v3's 0.43 (v2 minus v3 $+0.03$ [$-0.12$, 0.15]). The two gave
+the same lowest level on 21 of 30 cards. Where they differed, v2 was higher and closer to the consensus on 8, and v3 on
+1. On 6 of those 8, the cause was the risk matrix at low impact (lowest-end impact Very low on four of them, Low or
+Moderate on two), where the earlier matrix gives one level more than v3's tailored matrix. On the other 2, it was v2's
+reading of permission depth as part of likelihood rather than impact.
+
+\emph{Takeaway:} on the same inputs, v3 is not shown to agree better with the experts than its predecessor; where they
+differ, the matrix cells at low impact are the main reason.
+
+\subsection{Cloud lab: what real evidence looks like}
+\emph{Question: on real telemetry, how much evidence can be scored, and do the models separate the identities?}
+
+\begin{table}[t]
+\caption{Why lab evidence was missing (primary view, 42 of 85 signals)}
+\label{tab:labmissing}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{7.2cm}c@{}}
+\toprule
+Cause & Signals \\
+\midrule
+Observed, but no accepted scoring rule (sharing, workload binding, ownership, dormancy, network location, network
+exposure) & 26 \\
+Behaviour history shorter than the baseline period (all five identities) & 10 \\
+Workload binding: none by design for service principals & 2 \\
+Network location: IP field empty on every sign-in row (L07, L10) & 2 \\
+Credential leakage: no leaked-credential feed in the export & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Lab decisions, seven models (telemetry plus declared inputs)}
+\label{tab:lab}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Card & v3 & NHIMG & v1 & EW & PO & WC & v2 \\
+\midrule
+L01 (SP) & HIGH & HIGH & INV & INV & INV & CRIT & gap \\
+L02 (SP) & HIGH & HIGH & INV & INV & INV & CRIT & gap \\
+L06 (MI) & HIGH & INV & INV & INV & INV & CRIT & gap \\
+L07 (MI) & HIGH & INV & INV & INV & INV & CRIT & gap \\
+L10 (MI, AI) & HIGH & INV & INV & INV & INV & CRIT & gap \\
+\midrule
+Predicted & HIGH & -- & MON & MON & INV & HIGH & -- \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\raggedright\scriptsize SP service principal; MI managed identity; INV INVESTIGATE; MON
+MONITOR\_REMEDIATE; CRIT CRITICAL; gap: evidence-gap action. EW equal-weight; PO privilege only; WC worst case.
+\end{table}
+
+\textbf{How much could be scored.} Of 85 coded signals in the primary view (5 identities $\times$ 17 signals), 20 were
+supported, 23 supported zero and 42 missing (Table~\ref{tab:labmissing}). With telemetry only, 60 of 85 were missing.
+The largest cause was not missing telemetry but a missing rule: 26 signals were observed, yet there was no accepted way
+to turn the observation into a score. Storage logs had no rows in the window, and the last database audit record was
+two days before the cut-off.
+
+\textbf{What the models did.} v3 rated all five identities HIGH, as predicted before the export, so it did not separate
+them (Table~\ref{tab:lab}); its ranges were High to Very high where High had been predicted. On two identities (L07,
+L10) the HIGH came from declared consequence through the damage floor alone, with likelihood anywhere from Very low to
+Very high. v1, the equal-weight average and worst case all missed their predictions on all five, each moved upward by
+missing evidence; privilege only matched. The only model whose decision separated the identities was the NHIMG-based
+model (static secrets HIGH, managed identities INVESTIGATE), and it did so on provisional codes that two of three
+alternative coding choices undo.
+
+\textbf{Replays.} Removing any log source, shortening the window to 7 days or delaying the snapshot changed no replayed
+model's output (the NHIMG-based model was not replayed). That result is close to automatic, because behaviour history
+was only 0 to 1 day against the 14 required, so behaviour was already missing (most log sources began 0 to 2 days
+before the cut-off; Key Vault logs 27 days). Removing directory configuration widened upper levels but changed no
+decision. Removing resource configuration moved v3 from HIGH to INVESTIGATE on all five. With telemetry only, every
+model except worst case gave INVESTIGATE on all five.
+
+\emph{Takeaway:} in this lab, configuration evidence, not log evidence, moved v3's decision, and half the inputs could
+not be scored.
+
+%=====================================================================
+\section{Discussion}
+%=====================================================================
+\textbf{Answer to RQ1.} On these cards, imperfect evidence changes \emph{which way} a decision moves more than
+\emph{how often}. In v3 the deciding facts are what the identity can reach (consequence) and how much it can do there
+(permission depth and the least-privilege gap), although much of this follows from v3's own rules. The largest single
+influence was not a model rule but the convention that an unmentioned fact is normal: about two-thirds of inputs rest
+on it. Because v3's risk never falls when an input rises, the error those assumptions can cause runs one way: if any
+assumed fact is worse, v3's priority could only be the same or higher.
+
+\textbf{Answer to RQ2.} How a model combines evidence matters less to how often its decision changes than to which way
+it changes, and to whether it can reach an urgent decision at all. The averaging models never did on these cards.
+Their lowest levels sat below the experts' consensus on all 30 scenarios (QWK 0.05 and 0.04), although they ordered the
+scenarios moderately (tau-b 0.40). S17 shows why: the severe privilege and consequence signals were averaged with
+eleven assumed-normal ones. The models that let the worst signal dominate (v3, its upper end, and the earlier v2) had
+the highest agreement point estimates (0.43 to 0.46, tentatively), and we could not separate them. v3's added rules
+did not, on these cards, buy better agreement than its predecessor. What v3 adds over v2 is its decision policy, which
+never falls below INVESTIGATE under missing evidence and keeps a separate gap flag (we applied it to every comparison
+model), and a range that the minimum-evidence search can use. Where v3 and v2 disagreed, the matrix cells at low
+impact, not the placement of permission depth, were the main cause. Those cells are the next thing to
+examine~\cite{cox2008matrices}.
+
+\textbf{The lab.} On real telemetry from a small tenant, missing evidence was large and structural, and its largest
+part was a missing scoring rule rather than missing data. Coding those observed facts as missing widens every range and
+may hide differences that scored evidence would show. Declared inputs set v3's level: without them, v3 gave
+INVESTIGATE on all five identities.
+
+\textbf{Criticism of the approach.} A one-step change on a five-level scale measures how close a result is to a
+category boundary as much as how robust it is. The shared policy, the 25-point scale and the range construction are
+common to all models, so no pattern here is robust to them. Comparing the bottom of a range with an expert's single
+rating favours models that resolve high and penalizes wide ranges.
+
+%=====================================================================
+\section{Practical Application}
+%=====================================================================
+These are suggestions from 30 synthetic cards and one small lab, not tested practice.
+\begin{enumerate}
+\item \textbf{Record where each fact came from.} An NHI inventory that separates ``stated'', ``explicitly unknown'' and
+``not mentioned'' shows how much of a ranking rests on assumption; on our cards it was two-thirds.
+\item \textbf{Verify the facts that decide the action first.} In v3, two or three facts, always including consequence
+evidence and, on 8 of 12 cards, capability evidence, guaranteed at least the current priority. For S17 they were the permission grant, the
+gap against the stated need, and the criticality of the directory. A team using another model should compute its own
+minimum sets.
+\item \textbf{Treat a gap flag as a work item.} ``INVESTIGATE with a gap'' means ``collect these facts'', not ``low
+risk''. The lowest level is a floor, and the experts rated many scenarios higher.
+\item \textbf{Check claims that lower risk.} In v3, under-reported values (``read-only'', ``non-production'') caused
+false reassurance twice as often as over-reported values caused escalation.
+\item \textbf{Be cautious with averaging scorecards for NHIs.} They let clean signals dilute severe ones, as on
+S17, and never reached an urgent decision here.
+\item \textbf{In our lab, configuration, not logs, drove the decision.} Behaviour history covered only 0 to 1 day, so
+removing logs could hardly change anything, and missing scoring rules left half the inputs unusable. Scoring rules for
+observed facts such as ownership and dormancy are needed before telemetry can drive a ranking.
+\end{enumerate}
+For AI-agent identities, the method applies without change in the scenario cards, where tool-use deviation is part of
+behaviour. In the lab, the agent's behaviour signals were all missing, because agent tool-call logs are not in
+platform telemetry and history was too short, so the lab does not test the agent-specific signal.
+
+%=====================================================================
+\section{Limitations}\label{sec:limits}
+%=====================================================================
+\begin{itemize}
+\item \textbf{No ground truth; development data only.} Every figure describes behaviour on cards the study team wrote,
+coded and labelled. Nothing is held out.
+\item \textbf{A weak expert reference.} Two raters, who share the researcher's employer and had earlier seen drafts
+aligned with v3; borderline reliability; and a narrow range (no Very low ratings). Any carry-over from the drafts would
+flatter v3.
+\item \textbf{Coding after results.} The inputs were recoded after results existed, by a team that was not blind, and
+the NHIMG-based codes are a provisional AI first pass. No blind second coder has measured how ambiguous the coding is.
+\item \textbf{Assumed-normal share.} 65\% of inputs are assumed normal, so ranges bound the identity only under the
+coding rules.
+\item \textbf{Design and selection effects.} The influence of consequence, the direction of change and the split
+between flags and decisions largely follow from v3's rules and the shared range rule. The per-signal and minimum
+evidence results use resolved cards only.
+\item \textbf{Post-hoc analyses.} The breach-pattern check, the same-input v2 run and several test extensions were
+chosen after results were known.
+\item \textbf{Small samples.} Thirty clustered cards give wide intervals; with two raters, the variation between
+experts cannot be estimated.
+\item \textbf{Lab scope.} One tenant, one snapshot, and five identities built by the researcher, with generated
+traffic. Several lab rules were set after the export: observed facts without a scoring rule were coded missing, two
+models were added with a new signal mapping, and a credential-validity rule was extended to a second identity.
+\item \textbf{Coverage.} Three OWASP NHI risks (NHI3, NHI4, NHI10) have no primary card.
+\item \textbf{One AI system.} The cross-checks were made by agents of one AI system; the critic's code is independent,
+but its model family is not.
+\end{itemize}
+
+%=====================================================================
+\section{Future Work}
+%=====================================================================
+\begin{itemize}
+\item \textbf{A blind second coder} applying the written coding rule to all cards, to measure how ambiguous the coding
+is.
+\item \textbf{Held-out cards} written outside the design team, in a structured one-row-per-signal format.
+\item \textbf{A larger, blind expert panel} rating risk and action on those cards, to move from agreement toward
+validation.
+\item \textbf{Public incident cards.} Code and run the three cards already written from public
+disclosures~\cite{bradbury2023okta,zaman2025cloudflare,masters2025huntress}. They are positives only, so they test
+whether a model rates known incidents high, not whether it rates harmless cases low.
+\item \textbf{Matrix cells at low impact.} Elicit the matrix values where v3 and v2 disagree, since that is where the
+models differ.
+\item \textbf{Scoring rules for observed telemetry} (ownership, dormancy, network location), and a repeat of the lab on
+a larger tenant with natural traffic and agent tool-call logs.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+On 30 synthetic development cards, six transparent models changed their decision in 23\% to 34\% of single
+missing-fact tests; the earlier model's 82\% on its own data fell to 28\% on the same inputs (post hoc). The models
+differ in which way the decision moves, not mainly in how often. v3 softens urgent decisions into investigation and
+never drops below it under missing evidence. The averaging models are lifted from low starting points and never reach
+an urgent decision. Worst case escalates. In v3, two or three verified facts guaranteed at least the current priority
+on every resolved card. Against two experts, v3's lowest level agreed at QWK 0.43, below the experts' agreement with
+each other, and erred only downward. Tentatively, it agreed better than the averaging models and privilege only, but
+no better than its own upper end or its predecessor on the same inputs. We offer the method, more than v3 itself, as
+the part most likely to be useful elsewhere: record where each fact came from, change the facts one at a time, and
+find the facts a decision depends on. Turning these exploratory results into evidence needs a blind second coder,
+held-out cards and a larger independent expert panel.
+
+\section*{Data and Code Availability}
+Aggregate results, the per-scenario consensus, all code and every run record are in the project repository
+(Appendix~A). The experts' raw ratings are not shared and may be offered to a reviewer on request.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+%=====================================================================
+\appendices
+%=====================================================================
+
+\section{Technical Project: Code Base and Model Specification}
+
+\subsection{Repository}
+\textcolor{red}{[Repository URL, or ``available to the graders on request'']}. The repository contains:
+\begin{itemize}
+\item \texttt{docs/nhi-v3-reference/}: the model contract (\texttt{SPEC\_v3.md}), the coded scenario data
+(\texttt{scenarios\_v3\_signals\_v2.json}, both arms), expected outputs and a Python reference implementation.
+\item \texttt{src/main/java/com/nhi/experiment/}: Java code in layers: \texttt{models} (v3, NHIMG-based, v1,
+equal-weight average, privilege only, worst case, v2), \texttt{experiments} (baselines, one-fact changes, the stress
+test protocol, minimum-evidence search, aggregation, runners), \texttt{data}, \texttt{azure} (lab export parser,
+pseudonymization, extraction rules, replays) and a loopback-only local web UI.
+\item \texttt{src/test/}: 430 automated tests, including the 60-row v3 contract check.
+\item \texttt{results/}: one folder per run with \texttt{run.json} (configuration, command, input hashes, commit),
+outputs and analysis scripts.
+\item \texttt{scripts/}: the read-only lab export script and analysis scripts.
+\end{itemize}
+Build and run: \texttt{mvn test}; \texttt{./run-v3-java.sh} reproduces the v3 contract;
+\texttt{./run-report5-all-models-java.sh} and \texttt{./run-coverage-completion-java.sh} reproduce the tests.
+
+\subsection{Key run records}
+\begin{table}[!ht]
+\caption{Run records cited in this paper}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.62\columnwidth}l@{}}
+\toprule
+Run & Commit \\
+\midrule
+Recoded inputs & \texttt{fac5b58} \\
+One-fact tests and minimum evidence, all models & \texttt{b702eb8} \\
+S29 sensitivity & \texttt{c764007} \\
+Expert plan (committed before ratings) & \texttt{4ec33b6} \\
+Expert agreement analysis & \texttt{05b8280} \\
+Azure lab extraction and scoring; breach-pattern check & \texttt{9018255} \\
+v2 on the v3 inputs (post hoc) & \texttt{18063ab} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{v3 specification summary}
+Signals are scored 0--100 in steps of 25; level $=$ score$/25$ (0 Very low to 4 Very high). For each of the low and high
+passes:
+\begin{align*}
+\text{Cap} &= \lfloor\max(D4.1, D4.2)/25\rfloor, \quad \text{Con} = \lfloor\max(D6.1, D6.2)/25\rfloor\\
+\text{Impact} &= \min(\lceil(\text{Cap}+\text{Con})/2\rceil, \text{Con})\\
+\text{Hyg} &= \max(D1.\ast, D2.\ast, \min(D4.3, 75))\\
+\text{Beh} &= \max(D3.\ast) + 25\cdot[\max(D3.\ast)\ge 50] \ (\le 100)\\
+\text{Lik} &= \lfloor\max(\text{Hyg}, D5.\ast, \text{Beh})/25\rfloor\\
+\text{Risk} &= \text{Matrix}[\text{Lik}][\text{Impact}], \quad \text{Impact}\ge 3 \Rightarrow \text{Risk}\ge 3
+\end{align*}
+Missing-permission rule: if D4.1 and D4.2 are both assumed normal or not applicable and the low-pass likelihood is at
+least Moderate, the high pass sets D4.1 to 100. A gap exists only when the two passes give different risk levels.
+Decision policy: Very low $\to$ LOW, Low $\to$ MONITOR\_REMEDIATE, Moderate $\to$ INVESTIGATE, High $\to$ HIGH, Very
+high $\to$ CRITICAL; with a gap, the lower level but at least INVESTIGATE.
+
+\begin{table}[!ht]
+\caption{v3 risk matrix, tailored from NIST SP 800-30 Table I-2 (levels 0--4)}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Likelihood / Impact & VL & L & M & H & VH \\
+\midrule
+Very low & 0 & 0 & 1 & 1 & 1 \\
+Low & 0 & 1 & 1 & 2 & 2 \\
+Moderate & 1 & 1 & 2 & 3 & 3 \\
+High & 1 & 2 & 3 & 3 & 4 \\
+Very high & 2 & 3 & 3 & 4 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Coding rule: remaining clauses}
+In addition to the clauses in Section~III-B: the least-privilege gap under ``access needed: not stated'' follows the
+arm; ``no current owner is specified'' states the orphaned condition, a fact; and not-applicable signals follow the
+specification. The rule was applied to every signal of both arms with a script that checks each old code before
+changing it.
+
+\section{Supporting Results}
+
+\subsection{Expert-agreement sensitivity checks}
+\begin{table}[!ht]
+\caption{Pre-specified sensitivity checks (lowest level against consensus)}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Check & v3 & Worst case & A vs.\ B & v3 $-$ NHIMG; Holm $p$ \\
+\midrule
+Primary & 0.43 & 0.46 & 0.70 & +0.17; 0.046 \\
+Ties to lower level & 0.60 & 0.35 & 0.70 & +0.33; $<$0.0001 \\
+S29 as a gap card & 0.43 & 0.38 & 0.70 & +0.17; 0.046 \\
+2+ levels apart left out (1) & 0.43 & 0.46 & 0.79 & +0.17; 0.056 \\
+Flagged cards left out (7) & 0.49 & 0.61 & 0.71 & +0.19; 0.076 \\
+\bottomrule
+\end{tabular}
+\end{table}
+In every row the comparisons with v1, the equal-weight average and privilege only are rejected, and in no row the
+comparison with worst case. The last two checks are reported as aggregates only.
+
+\subsection{Breach-pattern check (post hoc)}
+Lowest level below High on the 22 tagged cards: v3 9, NHIMG-based 11, v1 22, equal-weight 22, privilege only 15, worst
+case 0; expert consensus 2. Upper level also below High: v3 0, NHIMG-based 0, v1 20, equal-weight 22, privilege only
+5. On the 8 other cards: v3 5, NHIMG-based 8, v1 8, equal-weight 8, privilege only 7, worst case 3, consensus 2. The
+cards share a pattern with a reported kind of breach; they are not the breaches, so ``should be High'' is our
+assumption.
+
+\subsection{NHIMG-based lab codes}
+The NHIMG-based split of the lab identities falls to INVESTIGATE on L01 and L02 if read reach is coded unknown or data
+sensitivity one step lower; with target criticality coded from the declared tier, L06 joins L01 and L02 at HIGH.
+
+\end{document}

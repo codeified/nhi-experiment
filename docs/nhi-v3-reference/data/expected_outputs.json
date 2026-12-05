@@ -84,7 +84,7 @@
    "arm1": {
     "likelihood": [
      "Moderate",
-     "Moderate"
+     "Very high"
     ],
     "inherent_impact": [
      "High",
@@ -92,10 +92,10 @@
     ],
     "risk": [
      "High",
-     "High"
+     "Very high"
     ],
     "decision": "HIGH",
-    "evidence_gap": false,
+    "evidence_gap": true,
     "damage_floor_applied": false,
     "driver": "Exposure",
     "d43": "A"
@@ -103,7 +103,7 @@
    "arm2": {
     "likelihood": [
      "Moderate",
-     "High"
+     "Very high"
     ],
     "inherent_impact": [
      "High",
@@ -111,10 +111,10 @@
     ],
     "risk": [
      "High",
-     "High"
+     "Very high"
     ],
     "decision": "HIGH",
-    "evidence_gap": false,
+    "evidence_gap": true,
     "damage_floor_applied": false,
     "driver": "Exposure",
     "d43": "A"
@@ -644,7 +644,7 @@
    "arm1": {
     "likelihood": [
      "High",
-     "High"
+     "Very high"
     ],
     "inherent_impact": [
      "Very high",
@@ -663,7 +663,7 @@
    "arm2": {
     "likelihood": [
      "High",
-     "High"
+     "Very high"
     ],
     "inherent_impact": [
      "Very high",
@@ -844,7 +844,7 @@
    "arm1": {
     "likelihood": [
      "Moderate",
-     "Moderate"
+     "Very high"
     ],
     "inherent_impact": [
      "Very low",
@@ -852,7 +852,7 @@
     ],
     "risk": [
      "Low",
-     "High"
+     "Very high"
     ],
     "decision": "INVESTIGATE",
     "evidence_gap": true,
@@ -863,7 +863,7 @@
    "arm2": {
     "likelihood": [
      "Moderate",
-     "High"
+     "Very high"
     ],
     "inherent_impact": [
      "Very low",
@@ -884,7 +884,7 @@
    "arm1": {
     "likelihood": [
      "High",
-     "High"
+     "Very high"
     ],
     "inherent_impact": [
      "Very low",
@@ -903,7 +903,7 @@
    "arm2": {
     "likelihood": [
      "High",
-     "High"
+     "Very high"
     ],
     "inherent_impact": [
      "Very low",
@@ -924,7 +924,7 @@
    "arm1": {
     "likelihood": [
      "High",
-     "High"
+     "Very high"
     ],
     "inherent_impact": [
      "Low",
@@ -932,10 +932,10 @@
     ],
     "risk": [
      "Moderate",
-     "Moderate"
+     "High"
     ],
     "decision": "INVESTIGATE",
-    "evidence_gap": false,
+    "evidence_gap": true,
     "damage_floor_applied": false,
     "driver": "Exposure",
     "d43": "A"
@@ -943,7 +943,7 @@
    "arm2": {
     "likelihood": [
      "High",
-     "High"
+     "Very high"
     ],
     "inherent_impact": [
      "Low",
@@ -951,10 +951,10 @@
     ],
     "risk": [
      "Moderate",
-     "Moderate"
+     "High"
     ],
     "decision": "INVESTIGATE",
-    "evidence_gap": false,
+    "evidence_gap": true,
     "damage_floor_applied": false,
     "driver": "Exposure",
     "d43": "A"
@@ -1170,7 +1170,7 @@
    "arm1": {
     "likelihood": [
      "High",
-     "High"
+     "Very high"
     ],
     "inherent_impact": [
      "Very high",
@@ -1189,7 +1189,7 @@
    "arm2": {
     "likelihood": [
      "High",
-     "High"
+     "Very high"
     ],
     "inherent_impact": [
      "Very high",

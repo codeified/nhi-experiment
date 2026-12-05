@@ -1,0 +1,129 @@
+Coverage completion run (verification and model behaviour on synthetic development cards S01-S30; not validation).
+Added after first results were seen (dated post-hoc amendment, 2026-11-13). No parameter was tuned; nothing was compared with labels or experts.
+NHIMG inputs are FIRST-PASS AI codes (research-modeler, P-029); provisional; await the researcher's re-coding (R-3, Q21).
+
+STEP 1 - baseline decision counts (LOW/MONITOR_REMEDIATE/INVESTIGATE/HIGH/CRITICAL):
+  v2 crosswalk=X1 policy=SHARED(D-a) arm2: 1/7/22/0/0; gaps 21
+  v2 crosswalk=X1 policy=SHARED(D-a) arm1: 1/8/21/0/0; gaps 20
+  v2 crosswalk=X2 policy=SHARED(D-a) arm2: 2/5/23/0/0; gaps 22
+  v2 crosswalk=X2 policy=SHARED(D-a) arm1: 2/5/23/0/0; gaps 22
+  v2 crosswalk=X1 policy=NATIVE(D-c) arm2: 1/7/22/0/0; gaps 21; lowConfidence 9
+  v2 crosswalk=X1 policy=NATIVE(D-c) arm1: 1/8/21/0/0; gaps 20; lowConfidence 8
+  (all models: decision_distribution_all_models.csv)
+
+STEPS 2-3, 5-6 - perturbation rows: 20688 (all models, after view); fleet runs: 91. Rates use T rows only. NO = not read by the model; DG = duplicate test (B3 F4a); NA = not defined (B3 gap outcomes).
+  B1-privilege-only arm1                   T   315  NO  1079  DG     0
+  B1-privilege-only arm2                   T   292  NO  1082  DG     0
+  B3-worst-case arm1                       T  1256  NO    28  DG   110
+  B3-worst-case arm2                       T  1236  NO    28  DG   110
+  nhimg-based cards                        T  1018  NO   294  DG     0
+  v2 arm1                                  T  1366  NO    28  DG     0
+  v2 arm2                                  T  1346  NO    28  DG     0
+  v2-Dc-native-policy arm1                 T  1366  NO    28  DG     0
+  v2-Dc-native-policy arm2                 T  1346  NO    28  DG     0
+  v2-X2-sensitivity arm1                   T  1366  NO    28  DG     0
+  v2-X2-sensitivity arm2                   T  1346  NO    28  DG     0
+  v3 arm1                                  T  1366  NO    28  DG     0
+  v3 arm2                                  T  1346  NO    28  DG     0
+  weighted-average arm1                    T  1366  NO    28  DG     0
+  weighted-average arm2                    T  1346  NO    28  DG     0
+  B3 F4a degenerate check: 220 rows; 0 differ from their F4b +25 twin (or baseline).
+  Guide-based shift rule Q67 (researcher 2026-11-14): 2-point steps on each unit's own scale, control never shifted; wrong-value steps whose full step does not fit are skipped, not clipped: 77 skipped (F4-N-b 51, F4-dim-N 26).
+
+Headline decision-change rates (T rows; Arm 2 primary for signal models), with before-relabelling rates where defined:
+  v3                           arm2     F1          T  110  decisionChanged   29 (0.2636)   before: 110 rows, 29 (0.2636)
+  v3                           arm2     F2          T  166  decisionChanged   34 (0.2048)   before: 180 rows, 34 (0.1889)
+  v3                           arm2     F2-fleet    T  166  decisionChanged   34 (0.2048)   before: 180 rows, 34 (0.1889)
+  weighted-average             arm2     F1          T  110  decisionChanged   25 (0.2273)   before: 110 rows, 25 (0.2273)
+  weighted-average             arm2     F2          T  166  decisionChanged   45 (0.2711)   before: 180 rows, 45 (0.25)
+  weighted-average             arm2     F2-fleet    T  166  decisionChanged   45 (0.2711)   before: 180 rows, 45 (0.25)
+  v2                           arm2     F1          T  110  decisionChanged   27 (0.2455)
+  v2                           arm2     F2          T  166  decisionChanged   36 (0.2169)
+  v2                           arm2     F2-fleet    T  166  decisionChanged   36 (0.2169)
+  v2-X2-sensitivity            arm2     F1          T  110  decisionChanged   19 (0.1727)
+  v2-X2-sensitivity            arm2     F2          T  166  decisionChanged   38 (0.2289)
+  v2-X2-sensitivity            arm2     F2-fleet    T  166  decisionChanged   38 (0.2289)
+  v2-Dc-native-policy          arm2     F1          T  110  decisionChanged   27 (0.2455)
+  v2-Dc-native-policy          arm2     F2          T  166  decisionChanged   36 (0.2169)
+  v2-Dc-native-policy          arm2     F2-fleet    T  166  decisionChanged   36 (0.2169)
+  B1-privilege-only            arm2     F1          T   30  decisionChanged    9 (0.3)
+  B1-privilege-only            arm2     F2          T   30  decisionChanged   10 (0.3333)
+  B1-privilege-only            arm2     F2-fleet    T   30  decisionChanged   10 (0.3333)
+  B3-worst-case                arm2     F1          T  110  decisionChanged   25 (0.2273)
+  B3-worst-case                arm2     F2          T  166  decisionChanged   22 (0.1325)
+  B3-worst-case                arm2     F2-fleet    T  166  decisionChanged   22 (0.1325)
+  v3                           arm1     F1          T  110  decisionChanged   35 (0.3182)   before: 110 rows, 35 (0.3182)
+  v3                           arm1     F2          T  166  decisionChanged   40 (0.241)   before: 180 rows, 40 (0.2222)
+  v3                           arm1     F2-fleet    T  166  decisionChanged   40 (0.241)   before: 180 rows, 40 (0.2222)
+  weighted-average             arm1     F1          T  110  decisionChanged   18 (0.1636)   before: 110 rows, 18 (0.1636)
+  weighted-average             arm1     F2          T  166  decisionChanged   45 (0.2711)   before: 180 rows, 45 (0.25)
+  weighted-average             arm1     F2-fleet    T  166  decisionChanged   45 (0.2711)   before: 180 rows, 45 (0.25)
+  v2                           arm1     F1          T  110  decisionChanged   25 (0.2273)
+  v2                           arm1     F2          T  166  decisionChanged   38 (0.2289)
+  v2                           arm1     F2-fleet    T  166  decisionChanged   38 (0.2289)
+  v2-X2-sensitivity            arm1     F1          T  110  decisionChanged   14 (0.1273)
+  v2-X2-sensitivity            arm1     F2          T  166  decisionChanged   36 (0.2169)
+  v2-X2-sensitivity            arm1     F2-fleet    T  166  decisionChanged   36 (0.2169)
+  v2-Dc-native-policy          arm1     F1          T  110  decisionChanged   25 (0.2273)
+  v2-Dc-native-policy          arm1     F2          T  166  decisionChanged   38 (0.2289)
+  v2-Dc-native-policy          arm1     F2-fleet    T  166  decisionChanged   38 (0.2289)
+  B1-privilege-only            arm1     F1          T   30  decisionChanged   10 (0.3333)
+  B1-privilege-only            arm1     F2          T   30  decisionChanged   12 (0.4)
+  B1-privilege-only            arm1     F2-fleet    T   30  decisionChanged   12 (0.4)
+  B3-worst-case                arm1     F1          T  110  decisionChanged   23 (0.2091)
+  B3-worst-case                arm1     F2          T  166  decisionChanged   22 (0.1325)
+  B3-worst-case                arm1     F2-fleet    T  166  decisionChanged   22 (0.1325)
+  nhimg-based                  cards    F1-N        T  106  decisionChanged   24 (0.2264)   before: 106 rows, 20 (0.1887)
+  nhimg-based                  cards    F2-N        T   87  decisionChanged   26 (0.2989)   before: 180 rows, 22 (0.1222)
+  nhimg-based                  cards    F2-fleet-N  T  108  decisionChanged   30 (0.2778)   before: 210 rows, 25 (0.119)
+
+STEP 4 - MSE regression: v3 Arm 1 via the generalised engine vs V3MseAnalysis: 40 card x definition results, 0 mismatches; eligible 10 (V3MseAnalysis 10).
+MSE counts per model (eligible / trivial / not achievable / solved): mse_counts.csv; rates: mse_rates.csv; orderings: mse_ordering.csv.
+  v3,arm2,priority-floor,evidence-only,30,9,21,0,,0,,9,2,3,3,4.8889,
+  v3,arm2,priority-floor,assumption-inclusive,30,9,21,0,,0,,9,2,3,3,15.2222,
+  v3,arm2,exact-category,evidence-only,30,9,21,0,,2,S13 S26,7,3,3,4,4.8571,
+  v3,arm2,exact-category,assumption-inclusive,30,9,21,0,,0,,9,3,3,15,15.2222,
+  weighted-average,arm2,priority-floor,evidence-only,30,10,20,1,S01,0,,9,2,3,4,5.2222,
+  weighted-average,arm2,priority-floor,assumption-inclusive,30,10,20,1,S01,0,,9,2,3,4,15.5556,
+  weighted-average,arm2,exact-category,evidence-only,30,10,20,0,,10,S01 S06 S10 S13 S14 S16 S18 S24 S26 S28,0,,,,,
+  weighted-average,arm2,exact-category,assumption-inclusive,30,10,20,0,,0,,10,12,13,16,15.6,
+  v2,arm2,priority-floor,evidence-only,30,9,21,1,S01,0,,8,2,3,4,4.5,
+  v2,arm2,priority-floor,assumption-inclusive,30,9,21,1,S01,0,,8,2,3,4,15.75,
+  v2,arm2,exact-category,evidence-only,30,9,21,0,,9,S01 S06 S10 S12 S14 S16 S18 S26 S28,0,,,,,
+  v2,arm2,exact-category,assumption-inclusive,30,9,21,0,,0,,9,10,11,14,15.7778,
+  B1-privilege-only,arm2,priority-floor,evidence-only,30,11,19,0,,0,,11,1,1,1,4.0909,
+  B1-privilege-only,arm2,priority-floor,assumption-inclusive,30,11,19,0,,0,,11,1,1,1,14.5455,
+  B1-privilege-only,arm2,exact-category,evidence-only,30,11,19,0,,7,S06 S08 S12 S14 S19 S28 S30,4,1,1,2,3.75,
+  B1-privilege-only,arm2,exact-category,assumption-inclusive,30,11,19,0,,0,,11,1,2,3,14.5455,
+  B3-worst-case,arm2,priority-floor,evidence-only,30,30,0,30,S01 S02 S03 S04 S05 S06 S07 S08 S09 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24 S25 S26 S27 S28 S29 S30,0,,0,,,,,
+  B3-worst-case,arm2,priority-floor,assumption-inclusive,30,30,0,30,S01 S02 S03 S04 S05 S06 S07 S08 S09 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24 S25 S26 S27 S28 S29 S30,0,,0,,,,,
+  B3-worst-case,arm2,exact-category,evidence-only,30,30,0,21,S02 S03 S04 S05 S07 S08 S11 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S25 S27 S28 S30,3,S01 S13 S26,6,2,2,2,5.6667,
+  B3-worst-case,arm2,exact-category,assumption-inclusive,30,30,0,21,S02 S03 S04 S05 S07 S08 S11 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S25 S27 S28 S30,0,,9,2,2,14,15.6667,
+  v3,arm1,priority-floor,evidence-only,30,10,20,0,,0,,10,2,2.5,3,5.1,
+  v3,arm1,priority-floor,assumption-inclusive,30,10,20,0,,0,,10,2,2.5,3,15.6,
+  v3,arm1,exact-category,evidence-only,30,10,20,0,,3,S01 S13 S26,7,3,3,4,4.8571,
+  v3,arm1,exact-category,assumption-inclusive,30,10,20,0,,0,,10,3,3,15,15.6,
+  weighted-average,arm1,priority-floor,evidence-only,30,11,19,1,S01,0,,10,2,3,4,5.2,
+  weighted-average,arm1,priority-floor,assumption-inclusive,30,11,19,1,S01,0,,10,2,3,4,15.7,
+  weighted-average,arm1,exact-category,evidence-only,30,11,19,0,,11,S01 S03 S06 S10 S13 S14 S16 S18 S24 S26 S28,0,,,,,
+  weighted-average,arm1,exact-category,assumption-inclusive,30,11,19,0,,0,,11,12,13,16,15.8182,
+  v2,arm1,priority-floor,evidence-only,30,10,20,1,S01,0,,9,2,3,4,4.3333,
+  v2,arm1,priority-floor,assumption-inclusive,30,10,20,1,S01,0,,9,2,3,4,15.7778,
+  v2,arm1,exact-category,evidence-only,30,10,20,0,,10,S01 S06 S10 S11 S12 S14 S16 S18 S26 S28,0,,,,,
+  v2,arm1,exact-category,assumption-inclusive,30,10,20,0,,0,,10,10,11.5,14,15.9,
+  B1-privilege-only,arm1,priority-floor,evidence-only,30,19,11,1,S04,0,,18,1,1,1,4.3889,
+  B1-privilege-only,arm1,priority-floor,assumption-inclusive,30,19,11,1,S04,0,,18,1,1,1,14.6667,
+  B1-privilege-only,arm1,exact-category,evidence-only,30,19,11,0,,15,S01 S03 S04 S06 S08 S12 S14 S18 S19 S23 S24 S25 S27 S28 S30,4,1,1,2,3.75,
+  B1-privilege-only,arm1,exact-category,assumption-inclusive,30,19,11,0,,0,,19,1,3,3,14.6316,
+  B3-worst-case,arm1,priority-floor,evidence-only,30,30,0,30,S01 S02 S03 S04 S05 S06 S07 S08 S09 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24 S25 S26 S27 S28 S29 S30,0,,0,,,,,
+  B3-worst-case,arm1,priority-floor,assumption-inclusive,30,30,0,30,S01 S02 S03 S04 S05 S06 S07 S08 S09 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24 S25 S26 S27 S28 S29 S30,0,,0,,,,,
+  B3-worst-case,arm1,exact-category,evidence-only,30,30,0,21,S02 S03 S04 S05 S07 S08 S11 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S25 S27 S28 S30,3,S01 S13 S26,6,2,2,2,5.6667,
+  B3-worst-case,arm1,exact-category,assumption-inclusive,30,30,0,21,S02 S03 S04 S05 S07 S08 S11 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S25 S27 S28 S30,0,,9,2,2,15,16.1111,
+  nhimg-based,cards (first-pass),priority-floor,evidence-only,30,3,27,0,,0,,3,1,1,2,4.6667,NHIMG: evidence only and assumption inclusive are identical by construction (no assumed-normal code); run once
+  nhimg-based,cards (first-pass),priority-floor,assumption-inclusive,30,3,27,0,,0,,3,1,1,2,4.6667,NHIMG: evidence only and assumption inclusive are identical by construction (no assumed-normal code); run once
+  nhimg-based,cards (first-pass),exact-category,evidence-only,30,3,27,0,,0,,3,1,1,5,4.6667,NHIMG: evidence only and assumption inclusive are identical by construction (no assumed-normal code); run once
+  nhimg-based,cards (first-pass),exact-category,assumption-inclusive,30,3,27,0,,0,,3,1,1,5,4.6667,NHIMG: evidence only and assumption inclusive are identical by construction (no assumed-normal code); run once
+  nhimg-based N-S2 companion (unknown low 0),cards (first-pass),priority-floor,evidence-only,30,3,27,0,,0,,3,1,1,4,4.6667,NHIMG: evidence only and assumption inclusive are identical by construction (no assumed-normal code); run once
+  nhimg-based N-S2 companion (unknown low 0),cards (first-pass),priority-floor,assumption-inclusive,30,3,27,0,,0,,3,1,1,4,4.6667,NHIMG: evidence only and assumption inclusive are identical by construction (no assumed-normal code); run once
+  nhimg-based N-S2 companion (unknown low 0),cards (first-pass),exact-category,evidence-only,30,3,27,0,,0,,3,1,1,6,4.6667,NHIMG: evidence only and assumption inclusive are identical by construction (no assumed-normal code); run once
+  nhimg-based N-S2 companion (unknown low 0),cards (first-pass),exact-category,assumption-inclusive,30,3,27,0,,0,,3,1,1,6,4.6667,NHIMG: evidence only and assumption inclusive are identical by construction (no assumed-normal code); run once

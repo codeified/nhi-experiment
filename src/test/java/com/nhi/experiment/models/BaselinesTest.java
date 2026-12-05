@@ -193,8 +193,8 @@ class BaselinesTest {
         for (WorstCaseBaseline.Variant variant : WorstCaseBaseline.Variant.values())
             for (V3Arm arm : V3Arm.values())
                 counts.put(variant + " " + arm, (int) SCENARIOS.stream().filter(s -> b3.assess(s.vector(arm), variant).level() >= 3).count());
-        assertEquals(27, counts.get("B3 ARM1"));
-        assertEquals(28, counts.get("B3 ARM2"));
+        assertEquals(28, counts.get("B3 ARM1")); // 27 before the 2026-12-05 behavior recode (S24 now HIGH)
+        assertEquals(29, counts.get("B3 ARM2")); // 28 before the 2026-12-05 behavior recode
         assertEquals(30, counts.get("B3_A ARM1"));
         assertEquals(30, counts.get("B3_A ARM2"));
     }

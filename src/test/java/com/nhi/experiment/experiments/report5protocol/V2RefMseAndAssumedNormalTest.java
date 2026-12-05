@@ -146,14 +146,14 @@ class V2RefMseAndAssumedNormalTest {
                 for (Rule r : Rule.values()) {
                     List<CardResult> res = OUT.mse().get(arm.key() + "|" + t.key() + "|" + r.key());
                     assertEquals(30, res.size());
-                    assertEquals(10, res.stream().filter(CardResult::eligible).count());
+                    assertEquals(8, res.stream().filter(CardResult::eligible).count());
                     assertEquals(0, res.stream().filter(c -> c.status() == CardStatus.TRIVIAL).count());
                 }
             List<CardResult> floor = OUT.mse().get(arm.key() + "|priority-floor|evidence-only");
-            assertEquals(10, floor.stream().filter(c -> c.status() == CardStatus.SOLVED).count());
+            assertEquals(8, floor.stream().filter(c -> c.status() == CardStatus.SOLVED).count());
             List<CardResult> exact = OUT.mse().get(arm.key() + "|exact-category|evidence-only");
             assertEquals(6, exact.stream().filter(c -> c.status() == CardStatus.SOLVED).count());
-            assertEquals(Set.of("S01", "S03", "S24", "S29"), new TreeSet<>(exact.stream().filter(c -> c.status() == CardStatus.NOT_ACHIEVABLE).map(CardResult::id).toList()));
+            assertEquals(Set.of("S01", "S29"), new TreeSet<>(exact.stream().filter(c -> c.status() == CardStatus.NOT_ACHIEVABLE).map(CardResult::id).toList()));
         }
     }
 
@@ -181,11 +181,11 @@ class V2RefMseAndAssumedNormalTest {
         }
         // columns: policy,arm,family,rowsTotal,testsT,excludedNO,upperRaised,...,gapOpened(10),...,decisionChanged(12),...,up(14),down(15)
         String[] s2 = byKey.get("shared|arm2|F3a"), s1 = byKey.get("shared|arm1|F3a"), n2 = byKey.get("native|arm2|F3a");
-        assertEquals("331", s2[4]); assertEquals("0", s2[5]); assertEquals("40", s2[6]); assertEquals("40", s2[10]); assertEquals("9", s2[12]); assertEquals("9", s2[14]);
-        assertEquals("348", s1[3]); assertEquals("331", s1[4]); assertEquals("17", s1[5]); assertEquals("40", s1[6]); assertEquals("9", s1[12]);
-        assertEquals("71", n2[10]); assertEquals("51", n2[12]); assertEquals("9", n2[14]); assertEquals("42", n2[15]);
+        assertEquals("298", s2[4]); assertEquals("0", s2[5]); assertEquals("22", s2[6]); assertEquals("22", s2[10]); assertEquals("9", s2[12]); assertEquals("9", s2[14]);
+        assertEquals("315", s1[3]); assertEquals("298", s1[4]); assertEquals("17", s1[5]); assertEquals("22", s1[6]); assertEquals("9", s1[12]);
+        assertEquals("53", n2[10]); assertEquals("40", n2[12]); assertEquals("9", n2[14]); assertEquals("31", n2[15]);
         assertEquals("1", byKey.get("shared|arm2|F3b")[12]);
-        assertEquals("5", byKey.get("native|arm2|F3b")[12]);
+        assertEquals("4", byKey.get("native|arm2|F3b")[12]);
         for (String[] c : byKey.values()) assertEquals("0", c[8], "no upper level lowered"); // upperLowered
     }
 }

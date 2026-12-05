@@ -203,9 +203,9 @@ class MseAnalysisTest {
         for (Target t : Target.values())
             for (Rule r : Rule.values())
                 neu.put(t + "|" + r, MseAnalysis.run(vectors(V3Arm.ARM1), v3f, MseAnalysis.SIGNALS, t, r));
-        assertEquals(16, old.eligibleScenarios().size());
+        assertEquals(14, old.eligibleScenarios().size());
         assertEquals(old.eligibleScenarios(), neu.get("PRIORITY_FLOOR|EVIDENCE_ONLY").stream().filter(CardResult::eligible).map(CardResult::id).toList());
-        assertEquals(64, old.results().size());
+        assertEquals(56, old.results().size()); // 15 cards x 4 definitions (2026-12-05 behavior recode; previously 16 x 4)
         for (V3MseAnalysis.ScenarioResult o : old.results()) {
             Target t = o.definition().exact() ? Target.EXACT_CATEGORY : Target.PRIORITY_FLOOR;
             Rule r = o.definition().assumptionInclusive() ? Rule.ASSUMPTION_INCLUSIVE : Rule.EVIDENCE_ONLY;

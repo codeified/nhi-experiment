@@ -1,0 +1,189 @@
+group,item,before,after,status
+Table IV inputs,Arm 2 provenance counts (A S S0 M R NA),A 331 S 100 S0 12 M 60 R 4 NA 3,A 298 S 100 S0 12 M 93 R 4 NA 3,CHANGED
+Table IV inputs,Arm 1 provenance counts,A 348 S 100 S0 12 M 43 R 4 NA 3,A 315 S 100 S0 12 M 76 R 4 NA 3,CHANGED
+Baseline (V-A),v3 Arm 2,"resolved 12; decisions {'CRITICAL': 4, 'HIGH': 12, 'INVESTIGATE': 13, 'MONITOR_REMEDIATE': 1}; flagged 18 (at HIGH 6)","resolved 10; decisions {'CRITICAL': 4, 'HIGH': 12, 'INVESTIGATE': 13, 'MONITOR_REMEDIATE': 1}; flagged 20 (at HIGH 7)",CHANGED
+Baseline (V-A),equal-weight average Arm 2,"resolved 16; decisions {'INVESTIGATE': 14, 'LOW': 2, 'MONITOR_REMEDIATE': 14}; max level high end 1","resolved 11; decisions {'INVESTIGATE': 19, 'LOW': 2, 'MONITOR_REMEDIATE': 9}; max level high end 2",CHANGED
+Baseline (V-A),privilege only Arm 2,"resolved 12; decisions {'CRITICAL': 3, 'HIGH': 5, 'INVESTIGATE': 19, 'MONITOR_REMEDIATE': 3}","resolved 12; decisions {'CRITICAL': 3, 'HIGH': 5, 'INVESTIGATE': 19, 'MONITOR_REMEDIATE': 3}",same
+Baseline (V-A),worst case Arm 2,"decisions {'CRITICAL': 19, 'HIGH': 8, 'INVESTIGATE': 2, 'MONITOR_REMEDIATE': 1}","decisions {'CRITICAL': 21, 'HIGH': 7, 'INVESTIGATE': 1, 'MONITOR_REMEDIATE': 1}",CHANGED
+Baseline (V-A),"v1 (code v2, X1, shared) Arm 2","resolved 10; decisions {'INVESTIGATE': 21, 'LOW': 2, 'MONITOR_REMEDIATE': 7}; flagged 20","resolved 10; decisions {'INVESTIGATE': 21, 'LOW': 2, 'MONITOR_REMEDIATE': 7}; flagged 20",same
+Baseline (V-A),NHIMG-based primary,"resolved 3; decisions {'CRITICAL': 2, 'HIGH': 9, 'INVESTIGATE': 19}","resolved 3; decisions {'CRITICAL': 2, 'HIGH': 9, 'INVESTIGATE': 19}",same
+Table IX/XII decision changed,"v3 Missing: T, changed, up, down","112 tests, 32 changed (28.6%), up 3, down 29","112 tests, 32 changed (28.6%), up 3, down 29",same
+Table IX/XII decision changed,"v3 Blurred (+/-25 degrade): T, changed, up, down","112 tests, 24 changed (21.4%), up 1, down 23","112 tests, 24 changed (21.4%), up 1, down 23",same
+Table IX/XII decision changed,"v3 Wrong value: T, changed, up, down","197 tests, 33 changed (16.8%), up 9, down 24","197 tests, 32 changed (16.2%), up 9, down 23",CHANGED
+Table IX/XII decision changed,"v3 Assumed normal to missing, one at a time: T, changed, up, down","331 tests, 12 changed (3.6%), up 12, down 0","298 tests, 12 changed (4.0%), up 12, down 0",CHANGED
+Table IX/XII decision changed,"v3 Assumed normal to missing, all at once: T, changed, up, down","30 tests, 1 changed (3.3%), up 1, down 0","30 tests, 1 changed (3.3%), up 1, down 0",same
+Table IX/XII decision changed,"nhimg-based Missing: T, changed, up, down","106 tests, 24 changed (22.6%), up 3, down 21","106 tests, 24 changed (22.6%), up 3, down 21",same
+Table IX/XII decision changed,"nhimg-based Blurred (+/-25 degrade): T, changed, up, down","109 tests, 12 changed (11.0%), up 0, down 12","109 tests, 12 changed (11.0%), up 0, down 12",same
+Table IX/XII decision changed,"nhimg-based Wrong value: T, changed, up, down","167 tests, 16 changed (9.6%), up 4, down 12","167 tests, 16 changed (9.6%), up 4, down 12",same
+Table IX/XII decision changed,"nhimg-based Assumed normal to missing, one at a time: T, changed, up, down","110 tests, 18 changed (16.4%), up 0, down 18","110 tests, 18 changed (16.4%), up 0, down 18",same
+Table IX/XII decision changed,"nhimg-based Assumed normal to missing, all at once: T, changed, up, down","30 tests, 15 changed (50.0%), up 0, down 15","30 tests, 15 changed (50.0%), up 0, down 15",same
+Table IX/XII decision changed,"v2 Missing: T, changed, up, down","112 tests, 31 changed (27.7%), up 31, down 0","112 tests, 31 changed (27.7%), up 31, down 0",same
+Table IX/XII decision changed,"v2 Blurred (+/-25 degrade): T, changed, up, down","112 tests, 14 changed (12.5%), up 14, down 0","112 tests, 14 changed (12.5%), up 14, down 0",same
+Table IX/XII decision changed,"v2 Wrong value: T, changed, up, down","197 tests, 25 changed (12.7%), up 17, down 8","197 tests, 17 changed (8.6%), up 17, down 0",CHANGED
+Table IX/XII decision changed,"v2 Assumed normal to missing, one at a time: T, changed, up, down","331 tests, 72 changed (21.8%), up 72, down 0","298 tests, 72 changed (24.2%), up 72, down 0",CHANGED
+Table IX/XII decision changed,"v2 Assumed normal to missing, all at once: T, changed, up, down","30 tests, 9 changed (30.0%), up 9, down 0","30 tests, 9 changed (30.0%), up 9, down 0",same
+Table IX/XII decision changed,"weighted-average Missing: T, changed, up, down","112 tests, 32 changed (28.6%), up 32, down 0","112 tests, 29 changed (25.9%), up 29, down 0",CHANGED
+Table IX/XII decision changed,"weighted-average Blurred (+/-25 degrade): T, changed, up, down","112 tests, 10 changed (8.9%), up 10, down 0","112 tests, 10 changed (8.9%), up 10, down 0",same
+Table IX/XII decision changed,"weighted-average Wrong value: T, changed, up, down","197 tests, 22 changed (11.2%), up 10, down 12","197 tests, 19 changed (9.6%), up 11, down 8",CHANGED
+Table IX/XII decision changed,"weighted-average Assumed normal to missing, one at a time: T, changed, up, down","331 tests, 43 changed (13.0%), up 43, down 0","298 tests, 26 changed (8.7%), up 26, down 0",CHANGED
+Table IX/XII decision changed,"weighted-average Assumed normal to missing, all at once: T, changed, up, down","30 tests, 16 changed (53.3%), up 16, down 0","30 tests, 11 changed (36.7%), up 11, down 0",CHANGED
+Table IX/XII decision changed,"B1-privilege-only Missing: T, changed, up, down","32 tests, 11 changed (34.4%), up 6, down 5","32 tests, 11 changed (34.4%), up 6, down 5",same
+Table IX/XII decision changed,"B1-privilege-only Blurred (+/-25 degrade): T, changed, up, down","32 tests, 10 changed (31.2%), up 5, down 5","32 tests, 10 changed (31.2%), up 5, down 5",same
+Table IX/XII decision changed,"B1-privilege-only Wrong value: T, changed, up, down","59 tests, 31 changed (52.5%), up 23, down 8","59 tests, 31 changed (52.5%), up 23, down 8",same
+Table IX/XII decision changed,"B1-privilege-only Assumed normal to missing, one at a time: T, changed, up, down","27 tests, 3 changed (11.1%), up 3, down 0","27 tests, 3 changed (11.1%), up 3, down 0",same
+Table IX/XII decision changed,"B1-privilege-only Assumed normal to missing, all at once: T, changed, up, down","26 tests, 3 changed (11.5%), up 3, down 0","26 tests, 3 changed (11.5%), up 3, down 0",same
+Table IX/XII decision changed,"B3-worst-case Missing: T, changed, up, down","112 tests, 37 changed (33.0%), up 37, down 0","112 tests, 26 changed (23.2%), up 26, down 0",CHANGED
+Table IX/XII decision changed,"B3-worst-case Blurred (+/-25 degrade): T, changed, up, down","0 tests, 0 changed (-1.0%), up 0, down 0","0 tests, 0 changed (-1.0%), up 0, down 0",same
+Table IX/XII decision changed,"B3-worst-case Wrong value: T, changed, up, down","197 tests, 25 changed (12.7%), up 14, down 11","197 tests, 21 changed (10.7%), up 9, down 12",CHANGED
+Table IX/XII decision changed,"B3-worst-case Assumed normal to missing, one at a time: T, changed, up, down","331 tests, 68 changed (20.5%), up 68, down 0","298 tests, 41 changed (13.8%), up 41, down 0",CHANGED
+Table IX/XII decision changed,"B3-worst-case Assumed normal to missing, all at once: T, changed, up, down","30 tests, 7 changed (23.3%), up 7, down 0","30 tests, 4 changed (13.3%), up 4, down 0",CHANGED
+Table X moves,v3 Missing main moves (Arm 2),"{'HIGH>INVESTIGATE': 18, 'CRITICAL>HIGH': 9, 'MONITOR_REMEDIATE>INVESTIGATE': 3, 'CRITICAL>INVESTIGATE': 2}; S17 3","{'HIGH>INVESTIGATE': 18, 'CRITICAL>HIGH': 9, 'MONITOR_REMEDIATE>INVESTIGATE': 3, 'CRITICAL>INVESTIGATE': 2}; S17 3",same
+Table X moves,weighted-average Missing main moves,"{'MONITOR_REMEDIATE>INVESTIGATE': 21, 'LOW>INVESTIGATE': 11}; S17 1","{'MONITOR_REMEDIATE>INVESTIGATE': 18, 'LOW>INVESTIGATE': 11}; S17 0",CHANGED
+Table X moves,B3-worst-case Missing main moves,"{'HIGH>CRITICAL': 21, 'INVESTIGATE>HIGH': 13, 'MONITOR_REMEDIATE>HIGH': 3}; S17 0","{'HIGH>CRITICAL': 17, 'INVESTIGATE>HIGH': 6, 'MONITOR_REMEDIATE>HIGH': 3}; S17 0",CHANGED
+Table X moves,B1-privilege-only Missing main moves,"{'MONITOR_REMEDIATE>INVESTIGATE': 6, 'CRITICAL>HIGH': 3, 'HIGH>INVESTIGATE': 2}; S17 1","{'MONITOR_REMEDIATE>INVESTIGATE': 6, 'CRITICAL>HIGH': 3, 'HIGH>INVESTIGATE': 2}; S17 1",same
+Table X moves,v2 Missing main moves,"{'MONITOR_REMEDIATE>INVESTIGATE': 21, 'LOW>INVESTIGATE': 10}; S17 0","{'MONITOR_REMEDIATE>INVESTIGATE': 21, 'LOW>INVESTIGATE': 10}; S17 0",same
+Table X moves,v3 Missing: down moves and upper level kept,down moves 29; upper level kept 27,down moves 29; upper level kept 27,same
+Table XI per signal,v3 resolved cards (Arm 2),12,10,CHANGED
+Table XI per signal,v3 total decision changes / tests,65/226,55/175,CHANGED
+Table XI per signal,D6.1 Miss. (changed/tests; cards),6/12; 12 cards,5/10; 10 cards,CHANGED
+Table XI per signal,D6.1 Blur. (changed/tests; cards),5/12; 12 cards,4/10; 10 cards,CHANGED
+Table XI per signal,D6.1 Wrong (changed/tests; cards),7/20; 12 cards,6/17; 10 cards,CHANGED
+Table XI per signal,D6.1 Total (changed/tests; cards),18/44; 12 cards,15/37; 10 cards,CHANGED
+Table XI per signal,D4.1 Miss. (changed/tests; cards),5/10; 10 cards,4/8; 8 cards,CHANGED
+Table XI per signal,D4.1 Blur. (changed/tests; cards),5/10; 10 cards,4/8; 8 cards,CHANGED
+Table XI per signal,D4.1 Wrong (changed/tests; cards),5/20; 10 cards,4/16; 8 cards,CHANGED
+Table XI per signal,D4.1 Total (changed/tests; cards),15/40; 10 cards,12/32; 8 cards,CHANGED
+Table XI per signal,D6.2 Miss. (changed/tests; cards),3/12; 12 cards,3/10; 10 cards,CHANGED
+Table XI per signal,D6.2 Blur. (changed/tests; cards),2/12; 12 cards,2/10; 10 cards,CHANGED
+Table XI per signal,D6.2 Wrong (changed/tests; cards),4/23; 12 cards,2/19; 10 cards,CHANGED
+Table XI per signal,D6.2 Total (changed/tests; cards),9/47; 12 cards,7/39; 10 cards,CHANGED
+Table XI per signal,D4.3 Miss. (changed/tests; cards),4/5; 5 cards,4/5; 5 cards,same
+Table XI per signal,D4.3 Blur. (changed/tests; cards),3/5; 5 cards,3/5; 5 cards,same
+Table XI per signal,D4.3 Wrong (changed/tests; cards),3/9; 5 cards,3/9; 5 cards,same
+Table XI per signal,D4.3 Total (changed/tests; cards),10/19; 5 cards,10/19; 5 cards,same
+Table XI per signal,D5.2 Miss. (changed/tests; cards),1/3; 3 cards,1/1; 1 cards,CHANGED
+Table XI per signal,D5.2 Blur. (changed/tests; cards),1/3; 3 cards,1/1; 1 cards,CHANGED
+Table XI per signal,D5.2 Wrong (changed/tests; cards),2/6; 3 cards,1/2; 1 cards,CHANGED
+Table XI per signal,D5.2 Total (changed/tests; cards),4/12; 3 cards,3/4; 1 cards,CHANGED
+Table XI per signal,D4.2 Miss. (changed/tests; cards),1/4; 4 cards,1/3; 3 cards,CHANGED
+Table XI per signal,D4.2 Blur. (changed/tests; cards),1/4; 4 cards,1/3; 3 cards,CHANGED
+Table XI per signal,D4.2 Wrong (changed/tests; cards),1/7; 4 cards,1/6; 3 cards,CHANGED
+Table XI per signal,D4.2 Total (changed/tests; cards),3/15; 4 cards,3/12; 3 cards,CHANGED
+Table XI per signal,D1.1 Miss. (changed/tests; cards),0/4; 4 cards,0/2; 2 cards,CHANGED
+Table XI per signal,D1.1 Blur. (changed/tests; cards),0/4; 4 cards,0/2; 2 cards,CHANGED
+Table XI per signal,D1.1 Wrong (changed/tests; cards),0/5; 4 cards,0/2; 2 cards,CHANGED
+Table XI per signal,D1.1 Total (changed/tests; cards),0/13; 4 cards,0/6; 2 cards,CHANGED
+Table XI per signal,D1.2 Miss. (changed/tests; cards),0/1; 1 cards,0/0; 0 cards,CHANGED
+Table XI per signal,D1.2 Blur. (changed/tests; cards),0/1; 1 cards,0/0; 0 cards,CHANGED
+Table XI per signal,D1.2 Wrong (changed/tests; cards),0/1; 1 cards,0/0; 0 cards,CHANGED
+Table XI per signal,D1.2 Total (changed/tests; cards),0/3; 1 cards,0/0; 0 cards,CHANGED
+Table XI per signal,D1.3 Miss. (changed/tests; cards),0/0; 0 cards,0/0; 0 cards,same
+Table XI per signal,D1.3 Blur. (changed/tests; cards),0/0; 0 cards,0/0; 0 cards,same
+Table XI per signal,D1.3 Wrong (changed/tests; cards),0/0; 0 cards,0/0; 0 cards,same
+Table XI per signal,D1.3 Total (changed/tests; cards),0/0; 0 cards,0/0; 0 cards,same
+Table XI per signal,D2.1 Miss. (changed/tests; cards),1/2; 2 cards,1/2; 2 cards,same
+Table XI per signal,D2.1 Blur. (changed/tests; cards),0/2; 2 cards,0/2; 2 cards,same
+Table XI per signal,D2.1 Wrong (changed/tests; cards),0/3; 2 cards,0/3; 2 cards,same
+Table XI per signal,D2.1 Total (changed/tests; cards),1/7; 2 cards,1/7; 2 cards,same
+Table XI per signal,D2.2 Miss. (changed/tests; cards),0/1; 1 cards,0/1; 1 cards,same
+Table XI per signal,D2.2 Blur. (changed/tests; cards),0/1; 1 cards,0/1; 1 cards,same
+Table XI per signal,D2.2 Wrong (changed/tests; cards),0/2; 1 cards,0/2; 1 cards,same
+Table XI per signal,D2.2 Total (changed/tests; cards),0/4; 1 cards,0/4; 1 cards,same
+Table XI per signal,D2.3 Miss. (changed/tests; cards),1/1; 1 cards,1/1; 1 cards,same
+Table XI per signal,D2.3 Blur. (changed/tests; cards),0/1; 1 cards,0/1; 1 cards,same
+Table XI per signal,D2.3 Wrong (changed/tests; cards),0/1; 1 cards,0/1; 1 cards,same
+Table XI per signal,D2.3 Total (changed/tests; cards),1/3; 1 cards,1/3; 1 cards,same
+Table XI per signal,D3.1 Miss. (changed/tests; cards),0/1; 1 cards,0/1; 1 cards,same
+Table XI per signal,D3.1 Blur. (changed/tests; cards),0/1; 1 cards,0/1; 1 cards,same
+Table XI per signal,D3.1 Wrong (changed/tests; cards),0/2; 1 cards,0/2; 1 cards,same
+Table XI per signal,D3.1 Total (changed/tests; cards),0/4; 1 cards,0/4; 1 cards,same
+Table XI per signal,D3.2 Miss. (changed/tests; cards),1/2; 2 cards,1/2; 2 cards,same
+Table XI per signal,D3.2 Blur. (changed/tests; cards),1/2; 2 cards,1/2; 2 cards,same
+Table XI per signal,D3.2 Wrong (changed/tests; cards),1/4; 2 cards,1/4; 2 cards,same
+Table XI per signal,D3.2 Total (changed/tests; cards),3/8; 2 cards,3/8; 2 cards,same
+Table XI per signal,D3.3 Miss. (changed/tests; cards),0/0; 0 cards,0/0; 0 cards,same
+Table XI per signal,D3.3 Blur. (changed/tests; cards),0/0; 0 cards,0/0; 0 cards,same
+Table XI per signal,D3.3 Wrong (changed/tests; cards),0/0; 0 cards,0/0; 0 cards,same
+Table XI per signal,D3.3 Total (changed/tests; cards),0/0; 0 cards,0/0; 0 cards,same
+Table XI per signal,D5.1 Miss. (changed/tests; cards),0/1; 1 cards,0/0; 0 cards,CHANGED
+Table XI per signal,D5.1 Blur. (changed/tests; cards),0/1; 1 cards,0/0; 0 cards,CHANGED
+Table XI per signal,D5.1 Wrong (changed/tests; cards),1/2; 1 cards,0/0; 0 cards,CHANGED
+Table XI per signal,D5.1 Total (changed/tests; cards),1/4; 1 cards,0/0; 0 cards,CHANGED
+Table XI per signal,D5.3 Miss. (changed/tests; cards),0/1; 1 cards,0/0; 0 cards,CHANGED
+Table XI per signal,D5.3 Blur. (changed/tests; cards),0/1; 1 cards,0/0; 0 cards,CHANGED
+Table XI per signal,D5.3 Wrong (changed/tests; cards),0/1; 1 cards,0/0; 0 cards,CHANGED
+Table XI per signal,D5.3 Total (changed/tests; cards),0/3; 1 cards,0/0; 0 cards,CHANGED
+Table XI per signal,D6.1 Miss. (changed/tests; cards),6/12; 12 cards,5/10; 10 cards,CHANGED
+Table XI per signal,D6.1 Blur. (changed/tests; cards),5/12; 12 cards,4/10; 10 cards,CHANGED
+Table XI per signal,D6.1 Wrong (changed/tests; cards),7/20; 12 cards,6/17; 10 cards,CHANGED
+Table XI per signal,D6.1 Total (changed/tests; cards),18/44; 12 cards,15/37; 10 cards,CHANGED
+Table XI per signal,category consequence: changed/tests,27/91,22/76,CHANGED
+Table XI per signal,category capability: changed/tests,28/74,25/63,CHANGED
+Table XI per signal,category credential: changed/tests,0/16,0/6,CHANGED
+MSE (Arm 2),v3 priority-floor evidence-only,"eligible 12, solved 12, mean size 2.42, range 2-3","eligible 10, solved 10, mean size 2.50, range 2-3",CHANGED
+MSE (Arm 2),v3 priority-floor assumption-inclusive,"eligible 12, solved 12, mean size 2.42, range 2-3","eligible 10, solved 10, mean size 2.50, range 2-3",CHANGED
+MSE (Arm 2),v3 exact-category evidence-only,"eligible 12, solved 7, mean size 3.14, range 3-4","eligible 10, solved 7, mean size 3.14, range 3-4",CHANGED
+MSE (Arm 2),v3 exact-category assumption-inclusive,"eligible 12, solved 12, mean size 7.92, range 3-15","eligible 10, solved 10, mean size 6.60, range 3-15",CHANGED
+MSE (Arm 2),weighted-average priority-floor evidence-only,"eligible 16, solved 14, mean size 2.79, range 2-4","eligible 11, solved 9, mean size 2.89, range 2-4",CHANGED
+MSE (Arm 2),weighted-average priority-floor assumption-inclusive,"eligible 16, solved 14, mean size 2.79, range 2-4","eligible 11, solved 9, mean size 2.89, range 2-4",CHANGED
+MSE (Arm 2),weighted-average exact-category evidence-only,"eligible 16, solved 0, mean size nan, range ---","eligible 11, solved 0, mean size nan, range ---",CHANGED
+MSE (Arm 2),weighted-average exact-category assumption-inclusive,"eligible 16, solved 16, mean size 13.44, range 12-17","eligible 11, solved 11, mean size 13.55, range 12-17",CHANGED
+MSE (Arm 2),v2 priority-floor evidence-only,"eligible 10, solved 8, mean size 3.12, range 2-4","eligible 10, solved 8, mean size 3.12, range 2-4",same
+MSE (Arm 2),v2 priority-floor assumption-inclusive,"eligible 10, solved 8, mean size 3.12, range 2-4","eligible 10, solved 8, mean size 3.12, range 2-4",same
+MSE (Arm 2),v2 exact-category evidence-only,"eligible 10, solved 0, mean size nan, range ---","eligible 10, solved 0, mean size nan, range ---",same
+MSE (Arm 2),v2 exact-category assumption-inclusive,"eligible 10, solved 10, mean size 12.30, range 10-17","eligible 10, solved 10, mean size 12.30, range 10-17",same
+MSE (Arm 2),B1-privilege-only priority-floor evidence-only,"eligible 12, solved 12, mean size 1.00, range 1-1","eligible 12, solved 12, mean size 1.00, range 1-1",same
+MSE (Arm 2),B1-privilege-only priority-floor assumption-inclusive,"eligible 12, solved 12, mean size 1.00, range 1-1","eligible 12, solved 12, mean size 1.00, range 1-1",same
+MSE (Arm 2),B1-privilege-only exact-category evidence-only,"eligible 12, solved 4, mean size 1.25, range 1-2","eligible 12, solved 4, mean size 1.25, range 1-2",same
+MSE (Arm 2),B1-privilege-only exact-category assumption-inclusive,"eligible 12, solved 12, mean size 2.25, range 1-3","eligible 12, solved 12, mean size 2.25, range 1-3",same
+MSE (Arm 2),B3-worst-case priority-floor evidence-only,"eligible 30, solved 0, mean size nan, range ---","eligible 30, solved 0, mean size nan, range ---",same
+MSE (Arm 2),B3-worst-case priority-floor assumption-inclusive,"eligible 30, solved 0, mean size nan, range ---","eligible 30, solved 0, mean size nan, range ---",same
+MSE (Arm 2),B3-worst-case exact-category evidence-only,"eligible 30, solved 4, mean size 2.00, range 2-2","eligible 30, solved 5, mean size 2.00, range 2-2",CHANGED
+MSE (Arm 2),B3-worst-case exact-category assumption-inclusive,"eligible 30, solved 11, mean size 9.73, range 2-15","eligible 30, solved 9, mean size 7.44, range 2-15",CHANGED
+MSE (Arm 2),v3 priority floor: groups and essential signals,cards 12; consequence in a minimum set on 12; capability on 8; D6.1 essential on 6; D4.1 essential on 5,cards 10; consequence in a minimum set on 10; capability on 7; D6.1 essential on 5; D4.1 essential on 4,CHANGED
+MSE (Arm 2),v3 exact category evidence only: not achievable cards,S03 S13 S24 S26 S29,S13 S26 S29,CHANGED
+v2 (ref) on v3 inputs: assumed normal to missing,shared Arm 2 F3a,"tests 331, upperRaised 40 (12.1%), gapOpened 40 (12.1%), decisionChanged 9 (2.7%)","tests 298, upperRaised 22 (7.4%), gapOpened 22 (7.4%), decisionChanged 9 (3.0%)",CHANGED
+v2 (ref) on v3 inputs: assumed normal to missing,shared Arm 2 F3b,"tests 30, upperRaised 4 (13.3%), gapOpened 4 (13.3%), decisionChanged 1 (3.3%)","tests 30, upperRaised 2 (6.7%), gapOpened 2 (6.7%), decisionChanged 1 (3.3%)",CHANGED
+v2 (ref) on v3 inputs: assumed normal to missing,native Arm 2 F3a,"tests 331, upperRaised 40 (12.1%), gapOpened 71 (21.4%), decisionChanged 51 (15.4%)","tests 298, upperRaised 22 (7.4%), gapOpened 53 (17.8%), decisionChanged 40 (13.4%)",CHANGED
+v2 (ref) on v3 inputs: assumed normal to missing,native Arm 2 F3b,"tests 30, upperRaised 4 (13.3%), gapOpened 7 (23.3%), decisionChanged 5 (16.7%)","tests 30, upperRaised 2 (6.7%), gapOpened 5 (16.7%), decisionChanged 4 (13.3%)",CHANGED
+v2 (ref) on v3 inputs: MSE,Arm 2,priority-floor evidence-only: eligible 10 solved 10 mean 1.8; priority-floor assumption-inclusive: eligible 10 solved 10 mean 1.8; exact-category evidence-only: eligible 10 solved 6 mean 2.3333; exact-category assumption-inclusive: eligible 10 solved 10 mean 7.7,priority-floor evidence-only: eligible 8 solved 8 mean 1.875; priority-floor assumption-inclusive: eligible 8 solved 8 mean 1.875; exact-category evidence-only: eligible 8 solved 6 mean 2.3333; exact-category assumption-inclusive: eligible 8 solved 8 mean 5.75,CHANGED
+v2 (ref) on v3 inputs: Report 5 protocol,NATIVE arm2 all Missing: decision changed,29/103 (28.2%) up 7 down 22,24/103 (23.3%) up 7 down 17,CHANGED
+v2 (ref) on v3 inputs: Report 5 protocol,NATIVE arm2 all Degraded: decision changed,29/103 (28.2%) up 7 down 22,24/103 (23.3%) up 7 down 17,CHANGED
+v2 (ref) on v3 inputs: Report 5 protocol,NATIVE arm2 all Incorrect: decision changed,12/183 (6.6%) up 8 down 4,8/183 (4.4%) up 5 down 3,CHANGED
+v2 (ref) on v3 inputs: Report 5 protocol,"NATIVE arm2 all Missing: category-sensitive, point",36/50 (72.0%) up  down ,23/36 (63.9%) up  down ,CHANGED
+v2 (ref) on v3 inputs: Report 5 protocol,"NATIVE arm2 all Degraded: category-sensitive, point",18/50 (36.0%) up  down ,14/36 (38.9%) up  down ,CHANGED
+v2 (ref) on v3 inputs: Report 5 protocol,NATIVE arm2 complete Missing: decision changed,12/15 (80.0%) up 0 down 12,12/15 (80.0%) up 0 down 12,same
+v2 (ref) on v3 inputs: Report 5 protocol,NATIVE arm2 complete Degraded: decision changed,12/15 (80.0%) up 0 down 12,12/15 (80.0%) up 0 down 12,same
+v2 (ref) on v3 inputs: Report 5 protocol,NATIVE arm2 complete Incorrect: decision changed,4/27 (14.8%) up 2 down 2,4/27 (14.8%) up 2 down 2,same
+v2 (ref) on v3 inputs: Report 5 protocol,"NATIVE arm2 complete Missing: category-sensitive, point",9/15 (60.0%) up  down ,9/15 (60.0%) up  down ,same
+v2 (ref) on v3 inputs: Report 5 protocol,"NATIVE arm2 complete Degraded: category-sensitive, point",4/15 (26.7%) up  down ,4/15 (26.7%) up  down ,same
+v2 (ref) on v3 inputs: Report 5 protocol,SHARED arm2 all Missing: decision changed,30/103 (29.1%) up 7 down 23,30/103 (29.1%) up 7 down 23,same
+v2 (ref) on v3 inputs: Report 5 protocol,SHARED arm2 all Degraded: decision changed,18/103 (17.5%) up 3 down 15,18/103 (17.5%) up 3 down 15,same
+v2 (ref) on v3 inputs: Report 5 protocol,SHARED arm2 all Incorrect: decision changed,38/183 (20.8%) up 21 down 17,38/183 (20.8%) up 21 down 17,same
+v2 (ref) on v3 inputs: Report 5 protocol,"SHARED arm2 all Missing: category-sensitive, point",36/50 (72.0%) up  down ,23/36 (63.9%) up  down ,CHANGED
+v2 (ref) on v3 inputs: Report 5 protocol,"SHARED arm2 all Degraded: category-sensitive, point",18/50 (36.0%) up  down ,14/36 (38.9%) up  down ,CHANGED
+v2 (ref) on v3 inputs: Report 5 protocol,SHARED arm2 complete Missing: decision changed,2/15 (13.3%) up 0 down 2,2/15 (13.3%) up 0 down 2,same
+v2 (ref) on v3 inputs: Report 5 protocol,SHARED arm2 complete Degraded: decision changed,0/15 (0.0%) up 0 down 0,0/15 (0.0%) up 0 down 0,same
+v2 (ref) on v3 inputs: Report 5 protocol,SHARED arm2 complete Incorrect: decision changed,4/27 (14.8%) up 2 down 2,4/27 (14.8%) up 2 down 2,same
+v2 (ref) on v3 inputs: Report 5 protocol,"SHARED arm2 complete Missing: category-sensitive, point",9/15 (60.0%) up  down ,9/15 (60.0%) up  down ,same
+v2 (ref) on v3 inputs: Report 5 protocol,"SHARED arm2 complete Degraded: category-sensitive, point",4/15 (26.7%) up  down ,4/15 (26.7%) up  down ,same
+Expert agreement (unanchored),v3 lowest end,QWK 0.43 [0.25 to 0.62]; exact 0.40 [0.23 to 0.57]; under 0.60 [0.43 to 0.77]; over 0.00 [0.00 to 0.00]; tau-b 0.63 [0.46 to 0.76],QWK 0.43 [0.25 to 0.62]; exact 0.40 [0.23 to 0.57]; under 0.60 [0.43 to 0.77]; over 0.00 [0.00 to 0.00]; tau-b 0.63 [0.46 to 0.76],same
+Expert agreement (unanchored),v3 upper end,QWK 0.46 [0.05 to 0.67]; exact 0.43 [0.27 to 0.60]; under 0.13 [0.03 to 0.27]; over 0.43 [0.27 to 0.60]; tau-b 0.36 [0.02 to 0.63],QWK 0.49 [0.08 to 0.69]; exact 0.47 [0.30 to 0.63]; under 0.07 [0.00 to 0.17]; over 0.47 [0.30 to 0.63]; tau-b 0.43 [0.09 to 0.67],CHANGED
+Expert agreement (unanchored),Guide-based lowest end,QWK 0.26 [0.11 to 0.42]; exact 0.20 [0.07 to 0.37]; under 0.77 [0.60 to 0.90]; over 0.03 [0.00 to 0.10]; tau-b 0.48 [0.25 to 0.69],QWK 0.26 [0.11 to 0.42]; exact 0.20 [0.07 to 0.37]; under 0.77 [0.60 to 0.90]; over 0.03 [0.00 to 0.10]; tau-b 0.48 [0.25 to 0.69],same
+Expert agreement (unanchored),Guide-based upper end,QWK 0.38 [-0.03 to 0.67]; exact 0.37 [0.20 to 0.53]; under 0.10 [0.00 to 0.20]; over 0.53 [0.37 to 0.70]; tau-b 0.28 [-0.09 to 0.57],QWK 0.38 [-0.03 to 0.67]; exact 0.37 [0.20 to 0.53]; under 0.10 [0.00 to 0.20]; over 0.53 [0.37 to 0.70]; tau-b 0.28 [-0.09 to 0.57],same
+Expert agreement (unanchored),v1 lowest end,QWK 0.05 [0.01 to 0.09]; exact 0.00 [0.00 to 0.00]; under 1.00 [1.00 to 1.00]; over 0.00 [0.00 to 0.00]; tau-b 0.40 [0.09 to 0.63],QWK 0.05 [0.01 to 0.09]; exact 0.00 [0.00 to 0.00]; under 1.00 [1.00 to 1.00]; over 0.00 [0.00 to 0.00]; tau-b 0.40 [0.09 to 0.63],same
+Expert agreement (unanchored),v1 upper end,QWK 0.10 [-0.03 to 0.22]; exact 0.10 [0.00 to 0.23]; under 0.90 [0.77 to 1.00]; over 0.00 [0.00 to 0.00]; tau-b 0.23 [-0.15 to 0.56],QWK 0.18 [-0.01 to 0.36]; exact 0.10 [0.00 to 0.23]; under 0.83 [0.70 to 0.97]; over 0.07 [0.00 to 0.17]; tau-b 0.29 [-0.06 to 0.59],CHANGED
+Expert agreement (unanchored),Equal-weight average lowest end,QWK 0.04 [0.01 to 0.07]; exact 0.00 [0.00 to 0.00]; under 1.00 [1.00 to 1.00]; over 0.00 [0.00 to 0.00]; tau-b 0.40 [0.10 to 0.65],QWK 0.04 [0.01 to 0.07]; exact 0.00 [0.00 to 0.00]; under 1.00 [1.00 to 1.00]; over 0.00 [0.00 to 0.00]; tau-b 0.40 [0.10 to 0.65],same
+Expert agreement (unanchored),Equal-weight average upper end,QWK 0.04 [0.00 to 0.10]; exact 0.00 [0.00 to 0.00]; under 1.00 [1.00 to 1.00]; over 0.00 [0.00 to 0.00]; tau-b 0.44 [0.29 to 0.66],QWK 0.10 [0.01 to 0.20]; exact 0.00 [0.00 to 0.00]; under 1.00 [1.00 to 1.00]; over 0.00 [0.00 to 0.00]; tau-b 0.41 [0.06 to 0.69],CHANGED
+Expert agreement (unanchored),Privilege only lowest end,QWK 0.18 [0.06 to 0.32]; exact 0.07 [0.00 to 0.17]; under 0.87 [0.73 to 0.97]; over 0.07 [0.00 to 0.17]; tau-b 0.42 [0.16 to 0.65],QWK 0.18 [0.06 to 0.32]; exact 0.07 [0.00 to 0.17]; under 0.87 [0.73 to 0.97]; over 0.07 [0.00 to 0.17]; tau-b 0.42 [0.16 to 0.65],same
+Expert agreement (unanchored),Privilege only upper end,QWK -0.03 [-0.34 to 0.30]; exact 0.20 [0.07 to 0.37]; under 0.30 [0.13 to 0.47]; over 0.50 [0.33 to 0.67]; tau-b -0.08 [-0.42 to 0.28],QWK -0.03 [-0.34 to 0.30]; exact 0.20 [0.07 to 0.37]; under 0.30 [0.13 to 0.47]; over 0.50 [0.33 to 0.67]; tau-b -0.08 [-0.42 to 0.28],same
+Expert agreement (unanchored),Worst case lowest end,QWK 0.46 [0.05 to 0.67]; exact 0.43 [0.27 to 0.60]; under 0.13 [0.03 to 0.27]; over 0.43 [0.27 to 0.60]; tau-b 0.36 [0.02 to 0.63],QWK 0.49 [0.08 to 0.69]; exact 0.47 [0.30 to 0.63]; under 0.07 [0.00 to 0.17]; over 0.47 [0.30 to 0.63]; tau-b 0.43 [0.09 to 0.67],CHANGED
+Expert agreement (unanchored),Worst case upper end,QWK 0.46 [0.05 to 0.67]; exact 0.43 [0.27 to 0.60]; under 0.13 [0.03 to 0.27]; over 0.43 [0.27 to 0.60]; tau-b 0.36 [0.02 to 0.63],QWK 0.49 [0.08 to 0.69]; exact 0.47 [0.30 to 0.63]; under 0.07 [0.00 to 0.17]; over 0.47 [0.30 to 0.63]; tau-b 0.43 [0.09 to 0.67],CHANGED
+Expert agreement (unanchored),v3 Arm 1 (side check) lowest end,QWK 0.43 [0.25 to 0.62]; exact 0.40 [0.23 to 0.57]; under 0.60 [0.43 to 0.77]; over 0.00 [0.00 to 0.00]; tau-b 0.63 [0.46 to 0.76],QWK 0.43 [0.25 to 0.62]; exact 0.40 [0.23 to 0.57]; under 0.60 [0.43 to 0.77]; over 0.00 [0.00 to 0.00]; tau-b 0.63 [0.46 to 0.76],same
+Expert agreement (unanchored),v3 Arm 1 (side check) upper end,QWK 0.53 [0.05 to 0.76]; exact 0.47 [0.30 to 0.63]; under 0.13 [0.03 to 0.27]; over 0.40 [0.23 to 0.57]; tau-b 0.37 [0.02 to 0.65],QWK 0.55 [0.09 to 0.78]; exact 0.50 [0.33 to 0.67]; under 0.07 [0.00 to 0.17]; over 0.43 [0.27 to 0.60]; tau-b 0.44 [0.09 to 0.69],CHANGED
+Expert agreement (unanchored),C2 v3 minus Guide-based,"C2, v3 minus Guide-based, 0.17 [0.02 to 0.34], 0.0228, 0.0456, yes, v3 agreed with the two experts better than this model on the 30 development cards (tentative: alpha below 0.800), agreement with two experts; development cards; exploratory; not validation","C2, v3 minus Guide-based, 0.17 [0.02 to 0.34], 0.0228, 0.0456, yes, v3 agreed with the two experts better than this model on the 30 development cards (tentative: alpha below 0.800), agreement with two experts; development cards; exploratory; not validation",same
+Expert agreement (unanchored),C2 v3 minus v1,"C2, v3 minus v1, 0.38 [0.22 to 0.55], <0.0001 (no resample at or beyond 0), <0.0001 (no resample at or beyond 0), yes, v3 agreed with the two experts better than this model on the 30 development cards (tentative: alpha below 0.800), agreement with two experts; development cards; exploratory; not validation","C2, v3 minus v1, 0.38 [0.22 to 0.55], <0.0001 (no resample at or beyond 0), <0.0001 (no resample at or beyond 0), yes, v3 agreed with the two experts better than this model on the 30 development cards (tentative: alpha below 0.800), agreement with two experts; development cards; exploratory; not validation",same
+Expert agreement (unanchored),C2 v3 minus Equal-weight average,"C2, v3 minus Equal-weight average, 0.39 [0.22 to 0.57], <0.0001 (no resample at or beyond 0), <0.0001 (no resample at or beyond 0), yes, v3 agreed with the two experts better than this model on the 30 development cards (tentative: alpha below 0.800), agreement with two experts; development cards; exploratory; not validation","C2, v3 minus Equal-weight average, 0.39 [0.22 to 0.57], <0.0001 (no resample at or beyond 0), <0.0001 (no resample at or beyond 0), yes, v3 agreed with the two experts better than this model on the 30 development cards (tentative: alpha below 0.800), agreement with two experts; development cards; exploratory; not validation",same
+Expert agreement (unanchored),C2 v3 minus Privilege only,"C2, v3 minus Privilege only, 0.25 [0.11 to 0.41], <0.0001 (no resample at or beyond 0), <0.0001 (no resample at or beyond 0), yes, v3 agreed with the two experts better than this model on the 30 development cards (tentative: alpha below 0.800), agreement with two experts; development cards; exploratory; not validation","C2, v3 minus Privilege only, 0.25 [0.11 to 0.41], <0.0001 (no resample at or beyond 0), <0.0001 (no resample at or beyond 0), yes, v3 agreed with the two experts better than this model on the 30 development cards (tentative: alpha below 0.800), agreement with two experts; development cards; exploratory; not validation",same
+Expert agreement (unanchored),C2 v3 minus Worst case,"C2, v3 minus Worst case, -0.03 [-0.24 to 0.32], 0.8920, 0.8920, no, No evidence that v3 agrees better with the two experts than this model (tentative: alpha below 0.800); this model is above v3 on the point estimate and is reported prominently with the same test, agreement with two experts; development cards; exploratory; not validation","C2, v3 minus Worst case, -0.06 [-0.26 to 0.29], 0.7392, 0.7392, no, No evidence that v3 agrees better with the two experts than this model (tentative: alpha below 0.800); this model is above v3 on the point estimate and is reported prominently with the same test, agreement with two experts; development cards; exploratory; not validation",CHANGED
+Incident-pattern floor check,"summary_by_model.csv rows (model, misses of 22, ...)","v3,9,0,7,0,3,0,5,3; NHIMG-based,11,0,10,0,5,0,8,3; v1,22,20,19,17,7,6,8,8; Equal-weight average,22,22,19,19,7,7,8,8; Privilege only,15,5,12,2,6,0,7,2; Worst case,0,0,0,0,0,0,3,3; expert consensus (reference, cards below High),2,n/a,2,n/a,0,n/a,2,n/a","v3,9,0,7,0,3,0,5,2; NHIMG-based,11,0,10,0,5,0,8,3; v1,22,14,19,11,7,3,8,8; Equal-weight average,22,22,19,19,7,7,8,8; Privilege only,15,5,12,2,6,0,7,2; Worst case,0,0,0,0,0,0,2,2; expert consensus (reference, cards below High),2,n/a,2,n/a,0,n/a,2,n/a",CHANGED

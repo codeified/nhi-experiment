@@ -1,6 +1,6 @@
 {
   "version": "nhimg-card-codes-first-pass-v2 (v1 with one recorded coding fix: S04 exposure 7 -> 7p, researcher ruling Q105, 2026-11-14; arm-coding-rule-v2.md section 4; previous file kept unchanged)",
-  "status": "FIRST-PASS AI CODING (research-modeler). Provisional: for pipeline build and testing only (P-029). Awaits the researcher's re-coding and adjudication (R-3, Q21). Not a researcher-approved data addition.",
+  "status": "FIRST-PASS AI CODING (research-modeler), reviewed by the researcher with no codes changed (researcher statement, 2026-12-05; Q152). This is a review, not an independent re-coding. Differs from nhimg_card_codes_first_pass.json only in S04 exposure (7p here, 7 there; Q105).",
   "transcribed_from": "docs/research/nhimg-card-scores.md sections 3.1 (impact parts), 3.2 (likelihood factors), 3.3 (override flags)",
   "transcribed_from_sha256": "0a2ea0c728e8c863849da204c5abdf75a973a85cbc659ad56ff4ca6fd1a29000",
   "rubric_sha256": "1b22fd17570f52ddf6be60f68d8405530ed41e33cf9a2ae4843d173aa0b8bb6c",
