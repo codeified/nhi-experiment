@@ -1,0 +1,13 @@
+state,run,model,cardsLevelsChanged_vs_switch_off,cardsDecisionChanged_vs_switch_off
+before,run1 v3 floor,v3 arm1,1,0
+before,run1 v3 floor,v3 arm2,3,0
+before,run2 guide U low 0,guide-based,17,6
+before,run3 v3 floor + guide N-S3,v3 arm1,1,0
+before,run3 v3 floor + guide N-S3,v3 arm2,3,0
+before,run3 v3 floor + guide N-S3,guide-based,6,4
+after,run1 v3 floor,v3 arm1,2,0
+after,run1 v3 floor,v3 arm2,2,0
+after,run2 guide U low 0,guide-based,17,6
+after,run3 v3 floor + guide N-S3,v3 arm1,2,0
+after,run3 v3 floor + guide N-S3,v3 arm2,2,0
+after,run3 v3 floor + guide N-S3,guide-based,6,4

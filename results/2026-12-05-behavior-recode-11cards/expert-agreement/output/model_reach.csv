@@ -1,0 +1,14 @@
+model,role,min_level_reached,max_level_reached_by_high_end,cards_with_low_end_High_or_above,cards_with_high_end_High_or_above,consensus_cards_High_or_above(risk lowest),label
+v3 Arm 2,primary,0,4,16,27,15,coding-rule-v2 inputs plus 11-card behavior recode 2026-12-05 (post hoc); anchored, v3-aggregated responses; exploratory; not validation
+NHIMG-based (first-pass AI codes),primary,0,4,11,27,15,coding-rule-v2 inputs plus 11-card behavior recode 2026-12-05 (post hoc); anchored, v3-aggregated responses; exploratory; not validation
+Weighted-average Arm 2,primary,0,2,0,0,15,coding-rule-v2 inputs plus 11-card behavior recode 2026-12-05 (post hoc); anchored, v3-aggregated responses; exploratory; not validation
+B1 privilege-only Arm 2,primary,0,4,8,22,15,coding-rule-v2 inputs plus 11-card behavior recode 2026-12-05 (post hoc); anchored, v3-aggregated responses; exploratory; not validation
+B3 worst-case Arm 2,primary,1,4,27,27,15,coding-rule-v2 inputs plus 11-card behavior recode 2026-12-05 (post hoc); anchored, v3-aggregated responses; exploratory; not validation
+v2 X1/D-a Arm 2 (primary),primary,0,4,0,8,15,coding-rule-v2 inputs plus 11-card behavior recode 2026-12-05 (post hoc); anchored, v3-aggregated responses; exploratory; not validation
+v3 Arm 1,sensitivity,0,4,16,27,15,coding-rule-v2 inputs plus 11-card behavior recode 2026-12-05 (post hoc); anchored, v3-aggregated responses; exploratory; not validation
+Weighted-average Arm 1,sensitivity,0,2,0,0,15,coding-rule-v2 inputs plus 11-card behavior recode 2026-12-05 (post hoc); anchored, v3-aggregated responses; exploratory; not validation
+B1 privilege-only Arm 1,sensitivity,0,4,8,18,15,coding-rule-v2 inputs plus 11-card behavior recode 2026-12-05 (post hoc); anchored, v3-aggregated responses; exploratory; not validation
+B3 worst-case Arm 1,sensitivity,1,4,27,27,15,coding-rule-v2 inputs plus 11-card behavior recode 2026-12-05 (post hoc); anchored, v3-aggregated responses; exploratory; not validation
+v2 X1/D-a Arm 1 (sensitivity),sensitivity,0,3,0,6,15,coding-rule-v2 inputs plus 11-card behavior recode 2026-12-05 (post hoc); anchored, v3-aggregated responses; exploratory; not validation
+v2 X2/D-a Arm 2 (appendix),appendix,0,3,0,5,15,coding-rule-v2 inputs plus 11-card behavior recode 2026-12-05 (post hoc); anchored, v3-aggregated responses; exploratory; not validation
+v2 X1/D-c Arm 2 (appendix),appendix,0,4,0,8,15,coding-rule-v2 inputs plus 11-card behavior recode 2026-12-05 (post hoc); anchored, v3-aggregated responses; exploratory; not validation

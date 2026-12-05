@@ -1,0 +1,181 @@
+arm,weights,scenarioId,TLow,THigh,TLowDecimal,THighDecimal,lowLevel,highLevel,lowLabel,highLabel,decision,evidenceGap,worstCaseViewDecision
+arm1,equal-dimension,S01,175/36,175/36,4.8611,4.8611,0,0,Very low,Very low,LOW,false,LOW
+arm1,equal-dimension,S02,125/18,775/18,6.9444,43.0556,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,equal-dimension,S03,625/36,1225/36,17.3611,34.0278,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,equal-dimension,S04,325/36,1025/36,9.0278,28.4722,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,equal-dimension,S05,125/12,425/9,10.4167,47.2222,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,equal-dimension,S06,75/4,75/4,18.75,18.75,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,equal-dimension,S07,25/6,475/18,4.1667,26.3889,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,equal-dimension,S08,275/18,725/18,15.2778,40.2778,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,equal-dimension,S09,125/12,75/4,10.4167,18.75,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,equal-dimension,S10,275/12,275/12,22.9167,22.9167,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,equal-dimension,S11,175/18,475/18,9.7222,26.3889,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,equal-dimension,S12,425/36,625/36,11.8056,17.3611,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,equal-dimension,S13,75/4,325/12,18.75,27.0833,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,equal-dimension,S14,75/4,875/36,18.75,24.3056,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,equal-dimension,S15,25/18,125/6,1.3889,20.8333,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,equal-dimension,S16,575/36,325/12,15.9722,27.0833,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,equal-dimension,S17,200/9,50,22.2222,50,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,equal-dimension,S18,275/12,275/12,22.9167,22.9167,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,equal-dimension,S19,125/18,75/2,6.9444,37.5,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,equal-dimension,S20,175/18,325/18,9.7222,18.0556,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,equal-dimension,S21,575/36,1675/36,15.9722,46.5278,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,equal-dimension,S22,25/9,425/9,2.7778,47.2222,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,equal-dimension,S23,100/9,400/9,11.1111,44.4444,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,equal-dimension,S24,475/36,1075/36,13.1944,29.8611,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,equal-dimension,S25,125/12,575/36,10.4167,15.9722,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,equal-dimension,S26,475/36,75/4,13.1944,18.75,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,equal-dimension,S27,125/12,1075/36,10.4167,29.8611,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,equal-dimension,S28,575/36,775/36,15.9722,21.5278,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,equal-dimension,S29,325/36,325/36,9.0278,9.0278,0,0,Very low,Very low,LOW,false,LOW
+arm1,equal-dimension,S30,125/6,775/18,20.8333,43.0556,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,equal-dimension,S01,175/36,125/12,4.8611,10.4167,0,0,Very low,Very low,LOW,false,LOW
+arm2,equal-dimension,S02,125/18,875/18,6.9444,48.6111,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,equal-dimension,S03,625/36,475/12,17.3611,39.5833,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,equal-dimension,S04,325/36,1225/36,9.0278,34.0278,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,equal-dimension,S05,125/12,475/9,10.4167,52.7778,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,equal-dimension,S06,75/4,75/4,18.75,18.75,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,equal-dimension,S07,25/6,575/18,4.1667,31.9444,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,equal-dimension,S08,275/18,725/18,15.2778,40.2778,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,equal-dimension,S09,125/12,875/36,10.4167,24.3056,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,equal-dimension,S10,275/12,275/12,22.9167,22.9167,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,equal-dimension,S11,175/18,575/18,9.7222,31.9444,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,equal-dimension,S12,425/36,625/36,11.8056,17.3611,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,equal-dimension,S13,75/4,325/12,18.75,27.0833,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,equal-dimension,S14,75/4,875/36,18.75,24.3056,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,equal-dimension,S15,25/18,475/18,1.3889,26.3889,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,equal-dimension,S16,575/36,325/12,15.9722,27.0833,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,equal-dimension,S17,200/9,50,22.2222,50,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,equal-dimension,S18,275/12,1025/36,22.9167,28.4722,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,equal-dimension,S19,125/18,75/2,6.9444,37.5,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,equal-dimension,S20,175/18,325/18,9.7222,18.0556,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,equal-dimension,S21,575/36,625/12,15.9722,52.0833,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,equal-dimension,S22,25/9,475/9,2.7778,52.7778,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,equal-dimension,S23,100/9,50,11.1111,50,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,equal-dimension,S24,475/36,425/12,13.1944,35.4167,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,equal-dimension,S25,125/12,775/36,10.4167,21.5278,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,equal-dimension,S26,475/36,875/36,13.1944,24.3056,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,equal-dimension,S27,125/12,425/12,10.4167,35.4167,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,equal-dimension,S28,575/36,775/36,15.9722,21.5278,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,equal-dimension,S29,325/36,325/36,9.0278,9.0278,0,0,Very low,Very low,LOW,false,LOW
+arm2,equal-dimension,S30,125/6,775/18,20.8333,43.0556,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-a-likelihood50-impact50,S01,25/4,25/4,6.25,6.25,0,0,Very low,Very low,LOW,false,LOW
+arm1,variant-a-likelihood50-impact50,S02,125/24,1025/24,5.2083,42.7083,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-a-likelihood50-impact50,S03,275/12,425/12,22.9167,35.4167,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S04,25/3,175/6,8.3333,29.1667,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S05,75/8,625/12,9.375,52.0833,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-a-likelihood50-impact50,S06,175/8,175/8,21.875,21.875,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S07,25/8,875/24,3.125,36.4583,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S08,175/12,475/12,14.5833,39.5833,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-a-likelihood50-impact50,S09,25/2,275/12,12.5,22.9167,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S10,225/8,225/8,28.125,28.125,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S11,325/24,725/24,13.5417,30.2083,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S12,125/8,475/24,15.625,19.7917,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S13,575/24,875/24,23.9583,36.4583,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S14,225/8,775/24,28.125,32.2917,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S15,25/24,625/24,1.0417,26.0417,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S16,575/24,775/24,23.9583,32.2917,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S17,100/3,325/6,33.3333,54.1667,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-a-likelihood50-impact50,S18,125/4,125/4,31.25,31.25,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S19,25/4,425/12,6.25,35.4167,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S20,175/12,325/12,14.5833,27.0833,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S21,325/24,375/8,13.5417,46.875,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-a-likelihood50-impact50,S22,25/12,625/12,2.0833,52.0833,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-a-likelihood50-impact50,S23,125/12,575/12,10.4167,47.9167,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-a-likelihood50-impact50,S24,325/24,625/24,13.5417,26.0417,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S25,125/8,475/24,15.625,19.7917,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S26,475/24,225/8,19.7917,28.125,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S27,125/8,875/24,15.625,36.4583,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S28,575/24,225/8,23.9583,28.125,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S29,325/24,325/24,13.5417,13.5417,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-a-likelihood50-impact50,S30,125/4,575/12,31.25,47.9167,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S01,25/4,175/12,6.25,14.5833,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S02,125/24,1225/24,5.2083,51.0417,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S03,275/12,175/4,22.9167,43.75,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S04,25/3,75/2,8.3333,37.5,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S05,75/8,725/12,9.375,60.4167,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S06,175/8,175/8,21.875,21.875,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S07,25/8,1075/24,3.125,44.7917,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S08,175/12,475/12,14.5833,39.5833,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S09,25/2,125/4,12.5,31.25,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S10,225/8,225/8,28.125,28.125,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S11,325/24,925/24,13.5417,38.5417,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S12,125/8,475/24,15.625,19.7917,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S13,575/24,875/24,23.9583,36.4583,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S14,225/8,775/24,28.125,32.2917,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S15,25/24,275/8,1.0417,34.375,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S16,575/24,775/24,23.9583,32.2917,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S17,100/3,325/6,33.3333,54.1667,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S18,125/4,475/12,31.25,39.5833,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S19,25/4,425/12,6.25,35.4167,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S20,175/12,325/12,14.5833,27.0833,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S21,325/24,1325/24,13.5417,55.2083,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S22,25/12,725/12,2.0833,60.4167,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S23,125/12,225/4,10.4167,56.25,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S24,325/24,275/8,13.5417,34.375,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S25,125/8,225/8,15.625,28.125,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S26,475/24,875/24,19.7917,36.4583,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S27,125/8,1075/24,15.625,44.7917,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-a-likelihood50-impact50,S28,575/24,225/8,23.9583,28.125,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S29,325/24,325/24,13.5417,13.5417,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-a-likelihood50-impact50,S30,125/4,575/12,31.25,47.9167,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-b-per-signal,S01,75/17,75/17,4.4118,4.4118,0,0,Very low,Very low,LOW,false,LOW
+arm1,variant-b-per-signal,S02,125/17,725/17,7.3529,42.6471,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-b-per-signal,S03,250/17,550/17,14.7059,32.3529,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S04,150/17,450/17,8.8235,26.4706,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S05,175/17,750/17,10.2941,44.1176,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-b-per-signal,S06,275/16,275/16,17.1875,17.1875,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S07,75/17,375/17,4.4118,22.0588,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S08,125/8,325/8,15.625,40.625,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-b-per-signal,S09,150/17,300/17,8.8235,17.6471,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S10,325/16,325/16,20.3125,20.3125,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S11,125/17,25,7.3529,25,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S12,175/17,275/17,10.2941,16.1765,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S13,275/17,25,16.1765,25,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S14,275/17,375/17,16.1765,22.0588,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S15,25/17,325/17,1.4706,19.1176,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S16,250/17,450/17,14.7059,26.4706,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S17,325/17,825/17,19.1176,48.5294,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-b-per-signal,S18,350/17,350/17,20.5882,20.5882,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S19,125/17,625/17,7.3529,36.7647,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S20,175/17,275/17,10.2941,16.1765,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S21,275/17,775/17,16.1765,45.5882,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-b-per-signal,S22,50/17,750/17,2.9412,44.1176,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-b-per-signal,S23,200/17,700/17,11.7647,41.1765,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm1,variant-b-per-signal,S24,225/17,525/17,13.2353,30.8824,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S25,150/17,250/17,8.8235,14.7059,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S26,175/17,275/17,10.2941,16.1765,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S27,150/17,450/17,8.8235,26.4706,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S28,225/17,325/17,13.2353,19.1176,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm1,variant-b-per-signal,S29,125/17,125/17,7.3529,7.3529,0,0,Very low,Very low,LOW,false,LOW
+arm1,variant-b-per-signal,S30,300/17,700/17,17.6471,41.1765,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-b-per-signal,S01,75/17,175/17,4.4118,10.2941,0,0,Very low,Very low,LOW,false,LOW
+arm2,variant-b-per-signal,S02,125/17,825/17,7.3529,48.5294,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-b-per-signal,S03,250/17,650/17,14.7059,38.2353,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-b-per-signal,S04,150/17,550/17,8.8235,32.3529,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S05,175/17,50,10.2941,50,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-b-per-signal,S06,275/16,275/16,17.1875,17.1875,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S07,75/17,475/17,4.4118,27.9412,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S08,125/8,325/8,15.625,40.625,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-b-per-signal,S09,150/17,400/17,8.8235,23.5294,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S10,325/16,325/16,20.3125,20.3125,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S11,125/17,525/17,7.3529,30.8824,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S12,175/17,275/17,10.2941,16.1765,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S13,275/17,25,16.1765,25,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S14,275/17,375/17,16.1765,22.0588,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S15,25/17,25,1.4706,25,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S16,250/17,450/17,14.7059,26.4706,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S17,325/17,825/17,19.1176,48.5294,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-b-per-signal,S18,350/17,450/17,20.5882,26.4706,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S19,125/17,625/17,7.3529,36.7647,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S20,175/17,275/17,10.2941,16.1765,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S21,275/17,875/17,16.1765,51.4706,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-b-per-signal,S22,50/17,50,2.9412,50,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-b-per-signal,S23,200/17,800/17,11.7647,47.0588,0,2,Very low,Moderate,INVESTIGATE,true,INVESTIGATE
+arm2,variant-b-per-signal,S24,225/17,625/17,13.2353,36.7647,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S25,150/17,350/17,8.8235,20.5882,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S26,175/17,375/17,10.2941,22.0588,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S27,150/17,550/17,8.8235,32.3529,0,1,Very low,Low,INVESTIGATE,true,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S28,225/17,325/17,13.2353,19.1176,1,1,Low,Low,MONITOR_REMEDIATE,false,MONITOR_REMEDIATE
+arm2,variant-b-per-signal,S29,125/17,125/17,7.3529,7.3529,0,0,Very low,Very low,LOW,false,LOW
+arm2,variant-b-per-signal,S30,300/17,700/17,17.6471,41.1765,1,2,Low,Moderate,INVESTIGATE,true,INVESTIGATE

@@ -1,0 +1,26 @@
+{
+ "run": "2026-11-29-v2-on-v3-inputs-mse-a2m",
+ "date": "2026-11-29",
+ "status": "EXPLORATORY, post hoc. Verification of model behaviour on synthetic development cards S01-S30; not validation. Researcher instruction recorded in docs/context/DECISIONS.md (2026-11-29), completing the 2026-11-28 run results/2026-11-28-v2-on-v3-inputs.",
+ "model_change": "none. Report 5 model (models.report5) unchanged; translation by azure/LabReport5Runner.map (rules F17, F18) unchanged; MseAnalysis and PerturbationProtocol unchanged and reused. Nothing tuned.",
+ "configuration": {
+  "model": "v2 (reference) = Report 5 18-signal model on the translated coding-rule-v2 v3 cards",
+  "arms": "Arm 2 primary; Arm 1 side check",
+  "mse": "MseAnalysis.run, SIGNALS units (17 v3 signals; selectable = S, S0, R; A selectable only in the assumption-inclusive variant), targets priority floor and exact category, both rules, exhaustive by size, all tied minimum sets kept; eligible = v2 baseline low = high (level, policy independent; shared policy function used); D4.3 selectable when evidenced but never read by v2",
+  "assumed_normal_to_missing": "common protocol F3a (one A cell to M) and F3b (all A cells of a card to M); row status via CoverageRules.signalRowStatus with the 16 read signals (D4.3-only rows NO, excluded); policies own (Report 5 action, evidence gap = any uncertain signal) and shared (SPEC_v3 section 5); upper level raised = perturbed high level > base high level",
+  "bootstrap": "MseAnalysis B 10,000 seed 20261113, intervals only when N >= 8"
+ },
+ "commands": [
+  "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -o -q clean test   # 441 tests, 0 failures, 0 errors, 0 skipped (430 + 11 new in V2RefMseAndAssumedNormalTest)",
+  "./run-v3-java.sh   # step 1: 60/60 match",
+  "java -cp target/classes com.nhi.experiment.experiments.report5protocol.V2RefMseAndAssumedNormal docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json results/2026-11-29-v2-on-v3-inputs-mse-a2m/java/output > results/2026-11-29-v2-on-v3-inputs-mse-a2m/java_stdout.txt",
+  "python3 -I -B results/2026-11-29-v2-on-v3-inputs-mse-a2m/scripts/recount_a2m_and_mse.py results/2026-11-29-v2-on-v3-inputs-mse-a2m/java/output > results/2026-11-29-v2-on-v3-inputs-mse-a2m/recount_stdout.txt   # ALL MATCH (same author)"
+ ],
+ "code_commit": "NOT COMMITTED (task instruction: do not commit). Base commit at run time: 18063ab1cf7101232513c4f8a24d6b91357b774f. New untracked files: V2RefMseAndAssumedNormal.java, V2RefMseAndAssumedNormalTest.java and this folder; no tracked Java file was modified.",
+ "working_tree": "dirty: the new untracked files above plus other agents' and the researcher's uncommitted files (see git status). The run reads only the input file below.",
+ "environment": {"java": "openjdk (javac --release 21)", "python": "3.9.6"},
+ "inputs_sha256": {
+  "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json": "cdf2f0087368e4b7bb7294a69007f3ec65738b4456a2830a325097a7802c1e33"
+ },
+ "comparison_sources": "results/2026-11-14-v2-coverage-completion/java/output/mse_counts.csv and perturbation_summary.csv (read only; the 'v2' label in those files is the paper's v1, V2CrosswalkModel)"
+}

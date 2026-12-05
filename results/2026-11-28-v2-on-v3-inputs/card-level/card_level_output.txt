@@ -1,0 +1,36 @@
+card cons | v3 lo-hi (lik lo, imp lo) | v2 lo-hi | v2 noD4-in-lik lo | v2 access-as-v3-impact lo | v2 lik lo from D1-3,5 / D4 lo
+ S01 Low  | Low-Moderate (L Low, I Low, floor False) | Low-Low | Low | Low | 1/1
+*S02 High | Low-Very high (L High, I Very low, floor False) | Moderate-Very high | Moderate | Moderate | 3/0
+ S03 Very high | High-High (L Moderate, I High, floor False) | High-High | High | High | 2/2
+ S04 High | Moderate-Very high (L High, I Low, floor False) | Moderate-Very high | Moderate | Moderate | 3/0
+ S05 High | High-Very high (L Very high, I Low, floor False) | High-Very high | High | High | 4/0
+ S06 High | High-High (L Very high, I Moderate, floor False) | High-High | High | High | 4/2
+*S07 Moderate | Low-Very high (L High, I Very low, floor False) | Moderate-Very high | Moderate | Moderate | 3/0
+ S08 Very high | Moderate-Very high (L Very high, I Very low, floor False) | Moderate-Very high | Moderate | Moderate | 4/2
+*S09 Moderate | Low-High (L Moderate, I Low, floor False) | Moderate-High | Moderate | Moderate | 2/0
+ S10 High | High-High (L Very high, I Moderate, floor False) | High-High | High | High | 4/2
+*S11 High | Low-Very high (L Low, I Moderate, floor False) | Moderate-Very high | Moderate | Moderate | 1/0
+*S12 Very high | High-High (L High, I Moderate, floor False) | Moderate-High | Moderate | Moderate | 2/1
+ S13 High | High-High (L High, I Moderate, floor False) | High-Very high | High | Moderate | 2/1
+ S14 Very high | Very high-Very high (L High, I Very high, floor False) | Very high-Very high | Moderate | Moderate | 0/3
+*S15 High | Very low-Very high (L Low, I Very low, floor False) | Low-Very high | Low | Low | 1/0
+ S16 High | High-Very high (L High, I High, floor False) | High-Very high | Moderate | Moderate | 0/3
+ S17 Very high | Very high-Very high (L High, I Very high, floor False) | Very high-Very high | Moderate | Moderate | 0/3
+ S18 Very high | Very high-Very high (L High, I Very high, floor False) | Very high-Very high | Very high | Very high | 3/3
+ S19 High | Moderate-Very high (L Very high, I Very low, floor False) | Moderate-Very high | Moderate | Moderate | 4/1
+*S20 High | Low-Very high (L High, I Very low, floor False) | Moderate-Very high | Very low | Very low | 0/3
+ S21 Very high | High-Very high (L Very high, I Low, floor False) | High-Very high | High | High | 4/0
+ S22 High | Low-Very high (L Moderate, I Very low, floor False) | Low-Very high | Low | Low | 2/0
+*S23 High | Low-High (L High, I Very low, floor False) | Moderate-Very high | Moderate | Moderate | 3/2
+ S24 High | Moderate-Moderate (L High, I Low, floor False) | Moderate-Moderate | Moderate | Moderate | 3/2
+ S25 Very high | High-Very high (L Very low, I High, floor True) | High-Very high | Moderate | Moderate | 0/3
+ S26 High | High-High (L Very low, I High, floor True) | High-Very high | Moderate | Moderate | 0/2
+ S27 Very high | High-Very high (L Very low, I High, floor True) | High-Very high | Moderate | Moderate | 0/3
+ S28 High | High-Very high (L Moderate, I High, floor False) | High-Very high | Moderate | Moderate | 0/2
+*S29 Moderate | Low-Low (L Low, I Moderate, floor False) | Moderate-Moderate | Low | Low | 0/1
+ S30 Very high | Very high-Very high (L High, I Very high, floor False) | Very high-Very high | Moderate | Moderate | 0/3
+QWK lowest vs consensus: v3 0.429 {'base': 0.456, 'nod4': 0.19, 'v3impact': 0.191}
+base below/eq/above 15 15 0 equal to v3 lowest 21
+nod4 below/eq/above 22 8 0 equal to v3 lowest 14
+v3impact below/eq/above 23 7 0 equal to v3 lowest 13
+v3 below/eq/above 18 12 0

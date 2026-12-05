@@ -1,0 +1,33 @@
+file,card,arm_or_signal,model,field,q145,q130
+v2-report5/v2_report5_predictions_telemetry_only.csv,L01,arm1,,missing_report5_cells,15,13
+v2-report5/v2_report5_predictions_telemetry_only.csv,L01,arm1,,uncertain_signals,D1.2 D1.3 D2.1 D2.2 D2.3 D2.4 D3.1 D3.2 D3.3 D3.4 D4.1 D5.1 D5.2 D6.1 D6.2,D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D3.4 D4.1 D5.1 D5.2 D6.1 D6.2
+v2-report5/v2_report5_predictions_telemetry_only.csv,L01,arm2,,missing_report5_cells,15,13
+v2-report5/v2_report5_predictions_telemetry_only.csv,L01,arm2,,uncertain_signals,D1.2 D1.3 D2.1 D2.2 D2.3 D2.4 D3.1 D3.2 D3.3 D3.4 D4.1 D5.1 D5.2 D6.1 D6.2,D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D3.4 D4.1 D5.1 D5.2 D6.1 D6.2
+v2-report5/v2_report5_predictions_telemetry_only.csv,L02,arm1,,missing_report5_cells,14,12
+v2-report5/v2_report5_predictions_telemetry_only.csv,L02,arm1,,uncertain_signals,D1.2 D1.3 D2.1 D2.2 D2.3 D2.4 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2 D6.1 D6.2,D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2 D6.1 D6.2
+v2-report5/v2_report5_predictions_telemetry_only.csv,L02,arm2,,missing_report5_cells,14,12
+v2-report5/v2_report5_predictions_telemetry_only.csv,L02,arm2,,uncertain_signals,D1.2 D1.3 D2.1 D2.2 D2.3 D2.4 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2 D6.1 D6.2,D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2 D6.1 D6.2
+v2-report5/v2_report5_predictions_telemetry_plus_declared.csv,L01,arm1,,missing_report5_cells,12,10
+v2-report5/v2_report5_predictions_telemetry_plus_declared.csv,L01,arm1,,uncertain_signals,D1.2 D1.3 D2.1 D2.2 D2.3 D2.4 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2,D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2
+v2-report5/v2_report5_predictions_telemetry_plus_declared.csv,L01,arm2,,missing_report5_cells,12,10
+v2-report5/v2_report5_predictions_telemetry_plus_declared.csv,L01,arm2,,uncertain_signals,D1.2 D1.3 D2.1 D2.2 D2.3 D2.4 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2,D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2
+v2-report5/v2_report5_predictions_telemetry_plus_declared.csv,L02,arm1,,missing_report5_cells,12,10
+v2-report5/v2_report5_predictions_telemetry_plus_declared.csv,L02,arm1,,uncertain_signals,D1.2 D1.3 D2.1 D2.2 D2.3 D2.4 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2,D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2
+v2-report5/v2_report5_predictions_telemetry_plus_declared.csv,L02,arm2,,missing_report5_cells,12,10
+v2-report5/v2_report5_predictions_telemetry_plus_declared.csv,L02,arm2,,uncertain_signals,D1.2 D1.3 D2.1 D2.2 D2.3 D2.4 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2,D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2
+telemetry_only/card_cells.csv,L01,D1.2,,cell prov,M,S
+telemetry_only/card_cells.csv,L01,D1.2,,cell value,0,50
+telemetry_only/card_cells.csv,L01,D1.2,,cell note,"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling",
+telemetry_only/card_cells.csv,L02,D1.2,,cell prov,M,S
+telemetry_only/card_cells.csv,L02,D1.2,,cell value,0,50
+telemetry_only/card_cells.csv,L02,D1.2,,cell note,"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling",
+telemetry_plus_declared/card_cells.csv,L01,D1.2,,cell prov,M,S
+telemetry_plus_declared/card_cells.csv,L01,D1.2,,cell value,0,50
+telemetry_plus_declared/card_cells.csv,L01,D1.2,,cell note,"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling",
+telemetry_plus_declared/card_cells.csv,L02,D1.2,,cell prov,M,S
+telemetry_plus_declared/card_cells.csv,L02,D1.2,,cell value,0,50
+telemetry_plus_declared/card_cells.csv,L02,D1.2,,cell note,"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling",
+telemetry_only/ruling_coded_m_cells.csv,L01,D1.2,,row removed,listed,not listed
+telemetry_only/ruling_coded_m_cells.csv,L02,D1.2,,row removed,listed,not listed
+telemetry_plus_declared/ruling_coded_m_cells.csv,L01,D1.2,,row removed,listed,not listed
+telemetry_plus_declared/ruling_coded_m_cells.csv,L02,D1.2,,row removed,listed,not listed

@@ -1,0 +1,9 @@
+model,S24_risk_lowest,S24_risk_upper,S24_decision,vs_single_expert_risk_lowest,vs_single_expert_risk_upper,vs_single_expert_decision
+v3,Moderate,Moderate,INVESTIGATE,same,same,same
+guide-based (code: NHIMG-based; AI first-pass codes),Low,Moderate,INVESTIGATE,model lower,same,same
+equal-weight average (code: weighted-average),Low,Low,MONITOR_REMEDIATE,model lower,model lower,model lower
+privilege only (code: B1),Moderate,Very high,INVESTIGATE,same,model higher,same
+worst case (code: B3),Moderate,Moderate,INVESTIGATE,same,same,same
+v1 weighted scorecard (code: v2 X1/D-a),Very low,Low,INVESTIGATE,model lower,model lower,same
+Expert B (single qualifying expert; the reference on S24 in this run),Moderate,Moderate,INVESTIGATE,,,
+researcher (context only; not part of the reference),Moderate,Moderate,INVESTIGATE,,,

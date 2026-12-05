@@ -1,0 +1,12 @@
+{
+ "schema": "nhi-lab-export-v1",
+ "cutoff_utc": "2026-12-01T00:00:00Z",
+ "window_days": 30,
+ "identities": 7,
+ "targets": 5,
+ "devops": true,
+ "idp": false,
+ "kv_table": "AzureDiagnostics",
+ "sql_table": "AzureDiagnostics",
+ "export_script_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

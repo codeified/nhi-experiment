@@ -1,0 +1,157 @@
+policy,arm,card_set,measure,k,n,rate,ci_low,ci_high,up,down,note
+NATIVE,arm1,all,"Missing: rows not tested (NO; the D4.3 rows)",9,112,0.0804,,,,,
+NATIVE,arm1,all,"Missing: category-sensitive, point rows (baseline a single level)",36,50,0.72,0.5319,0.88,,,
+NATIVE,arm1,all,"Missing: category-sensitive, all rows (reading aid; rises with range cards)",89,103,0.8641,0.7593,0.9556,,,
+NATIVE,arm1,all,"Missing: decision changed (up, down)",29,103,0.2816,0.0723,0.4803,7,22,
+NATIVE,arm1,all,"Degraded: rows not tested (NO; the D4.3 rows)",9,112,0.0804,,,,,
+NATIVE,arm1,all,"Degraded: category-sensitive, point rows (baseline a single level)",18,50,0.36,0.2642,0.4872,,,
+NATIVE,arm1,all,"Degraded: category-sensitive, all rows (reading aid; rises with range cards)",71,103,0.6893,0.5508,0.8489,,,
+NATIVE,arm1,all,"Degraded: decision changed (up, down)",29,103,0.2816,0.0723,0.4803,7,22,
+NATIVE,arm1,all,"Incorrect: rows not tested (NO; the D4.3 rows)",14,197,0.0711,,,,,
+NATIVE,arm1,all,"Incorrect: category changed",44,183,0.2404,0.1929,0.2948,,,
+NATIVE,arm1,all,"  of which under-reporting: false reassurance",22,91,0.2418,0.1461,0.3505,,,
+NATIVE,arm1,all,"  of which over-reporting: unnecessary escalation",22,92,0.2391,0.1372,0.3438,,,
+NATIVE,arm1,all,"Incorrect: decision changed (up, down)",12,183,0.0656,0.0235,0.1089,8,4,
+NATIVE,arm1,complete,"Missing: rows not tested (NO; the D4.3 rows)",1,42,0.0238,,,,,
+NATIVE,arm1,complete,"Missing: category-sensitive, point rows (baseline a single level)",30,41,0.7317,,,,,fewer than 8 cards: counts only
+NATIVE,arm1,complete,"Missing: category-sensitive, all rows (reading aid; rises with range cards)",30,41,0.7317,,,,,fewer than 8 cards: counts only
+NATIVE,arm1,complete,"Missing: decision changed (up, down)",29,41,0.7073,,,7,22,fewer than 8 cards: counts only
+NATIVE,arm1,complete,"Degraded: rows not tested (NO; the D4.3 rows)",1,42,0.0238,,,,,
+NATIVE,arm1,complete,"Degraded: category-sensitive, point rows (baseline a single level)",12,41,0.2927,,,,,fewer than 8 cards: counts only
+NATIVE,arm1,complete,"Degraded: category-sensitive, all rows (reading aid; rises with range cards)",12,41,0.2927,,,,,fewer than 8 cards: counts only
+NATIVE,arm1,complete,"Degraded: decision changed (up, down)",29,41,0.7073,,,7,22,fewer than 8 cards: counts only
+NATIVE,arm1,complete,"Incorrect: rows not tested (NO; the D4.3 rows)",2,71,0.0282,,,,,
+NATIVE,arm1,complete,"Incorrect: category changed",12,69,0.1739,,,,,fewer than 8 cards: counts only
+NATIVE,arm1,complete,"  of which under-reporting: false reassurance",4,31,0.129,,,,,fewer than 8 cards: counts only
+NATIVE,arm1,complete,"  of which over-reporting: unnecessary escalation",8,38,0.2105,,,,,fewer than 8 cards: counts only
+NATIVE,arm1,complete,"Incorrect: decision changed (up, down)",12,69,0.1739,,,8,4,fewer than 8 cards: counts only
+NATIVE,arm1,gap,"Missing: rows not tested (NO; the D4.3 rows)",8,70,0.1143,,,,,
+NATIVE,arm1,gap,"Missing: category-sensitive, point rows (baseline a single level)",6,9,0.6667,,,,,fewer than 8 cards: counts only
+NATIVE,arm1,gap,"Missing: category-sensitive, all rows (reading aid; rises with range cards)",59,62,0.9516,0.8947,1,,,
+NATIVE,arm1,gap,"Missing: decision changed (up, down)",0,62,0,0,0,0,0,
+NATIVE,arm1,gap,"Degraded: rows not tested (NO; the D4.3 rows)",8,70,0.1143,,,,,
+NATIVE,arm1,gap,"Degraded: category-sensitive, point rows (baseline a single level)",6,9,0.6667,,,,,fewer than 8 cards: counts only
+NATIVE,arm1,gap,"Degraded: category-sensitive, all rows (reading aid; rises with range cards)",59,62,0.9516,0.8947,1,,,
+NATIVE,arm1,gap,"Degraded: decision changed (up, down)",0,62,0,0,0,0,0,
+NATIVE,arm1,gap,"Incorrect: rows not tested (NO; the D4.3 rows)",12,126,0.0952,,,,,
+NATIVE,arm1,gap,"Incorrect: category changed",32,114,0.2807,0.2199,0.3469,,,
+NATIVE,arm1,gap,"  of which under-reporting: false reassurance",18,60,0.3,0.1791,0.4286,,,
+NATIVE,arm1,gap,"  of which over-reporting: unnecessary escalation",14,54,0.2593,0.12,0.4151,,,
+NATIVE,arm1,gap,"Incorrect: decision changed (up, down)",0,114,0,0,0,0,0,
+NATIVE,arm2,all,"Missing: rows not tested (NO; the D4.3 rows)",9,112,0.0804,,,,,
+NATIVE,arm2,all,"Missing: category-sensitive, point rows (baseline a single level)",36,50,0.72,0.5319,0.88,,,
+NATIVE,arm2,all,"Missing: category-sensitive, all rows (reading aid; rises with range cards)",89,103,0.8641,0.7593,0.9556,,,
+NATIVE,arm2,all,"Missing: decision changed (up, down)",29,103,0.2816,0.0723,0.4803,7,22,
+NATIVE,arm2,all,"Degraded: rows not tested (NO; the D4.3 rows)",9,112,0.0804,,,,,
+NATIVE,arm2,all,"Degraded: category-sensitive, point rows (baseline a single level)",18,50,0.36,0.2642,0.4872,,,
+NATIVE,arm2,all,"Degraded: category-sensitive, all rows (reading aid; rises with range cards)",71,103,0.6893,0.5508,0.8489,,,
+NATIVE,arm2,all,"Degraded: decision changed (up, down)",29,103,0.2816,0.0723,0.4803,7,22,
+NATIVE,arm2,all,"Incorrect: rows not tested (NO; the D4.3 rows)",14,197,0.0711,,,,,
+NATIVE,arm2,all,"Incorrect: category changed",44,183,0.2404,0.1929,0.2948,,,
+NATIVE,arm2,all,"  of which under-reporting: false reassurance",22,91,0.2418,0.1461,0.3505,,,
+NATIVE,arm2,all,"  of which over-reporting: unnecessary escalation",22,92,0.2391,0.1372,0.3438,,,
+NATIVE,arm2,all,"Incorrect: decision changed (up, down)",12,183,0.0656,0.0235,0.1089,8,4,
+NATIVE,arm2,complete,"Missing: rows not tested (NO; the D4.3 rows)",1,16,0.0625,,,,,
+NATIVE,arm2,complete,"Missing: category-sensitive, point rows (baseline a single level)",9,15,0.6,,,,,fewer than 8 cards: counts only
+NATIVE,arm2,complete,"Missing: category-sensitive, all rows (reading aid; rises with range cards)",9,15,0.6,,,,,fewer than 8 cards: counts only
+NATIVE,arm2,complete,"Missing: decision changed (up, down)",12,15,0.8,,,0,12,fewer than 8 cards: counts only
+NATIVE,arm2,complete,"Degraded: rows not tested (NO; the D4.3 rows)",1,16,0.0625,,,,,
+NATIVE,arm2,complete,"Degraded: category-sensitive, point rows (baseline a single level)",4,15,0.2667,,,,,fewer than 8 cards: counts only
+NATIVE,arm2,complete,"Degraded: category-sensitive, all rows (reading aid; rises with range cards)",4,15,0.2667,,,,,fewer than 8 cards: counts only
+NATIVE,arm2,complete,"Degraded: decision changed (up, down)",12,15,0.8,,,0,12,fewer than 8 cards: counts only
+NATIVE,arm2,complete,"Incorrect: rows not tested (NO; the D4.3 rows)",2,29,0.069,,,,,
+NATIVE,arm2,complete,"Incorrect: category changed",4,27,0.1481,,,,,fewer than 8 cards: counts only
+NATIVE,arm2,complete,"  of which under-reporting: false reassurance",2,14,0.1429,,,,,fewer than 8 cards: counts only
+NATIVE,arm2,complete,"  of which over-reporting: unnecessary escalation",2,13,0.1538,,,,,fewer than 8 cards: counts only
+NATIVE,arm2,complete,"Incorrect: decision changed (up, down)",4,27,0.1481,,,2,2,fewer than 8 cards: counts only
+NATIVE,arm2,gap,"Missing: rows not tested (NO; the D4.3 rows)",8,96,0.0833,,,,,
+NATIVE,arm2,gap,"Missing: category-sensitive, point rows (baseline a single level)",27,35,0.7714,,,,,fewer than 8 cards: counts only
+NATIVE,arm2,gap,"Missing: category-sensitive, all rows (reading aid; rises with range cards)",80,88,0.9091,0.8068,0.9802,,,
+NATIVE,arm2,gap,"Missing: decision changed (up, down)",17,88,0.1932,0,0.3902,7,10,
+NATIVE,arm2,gap,"Degraded: rows not tested (NO; the D4.3 rows)",8,96,0.0833,,,,,
+NATIVE,arm2,gap,"Degraded: category-sensitive, point rows (baseline a single level)",14,35,0.4,,,,,fewer than 8 cards: counts only
+NATIVE,arm2,gap,"Degraded: category-sensitive, all rows (reading aid; rises with range cards)",67,88,0.7614,0.6224,0.9176,,,
+NATIVE,arm2,gap,"Degraded: decision changed (up, down)",17,88,0.1932,0,0.3902,7,10,
+NATIVE,arm2,gap,"Incorrect: rows not tested (NO; the D4.3 rows)",12,168,0.0714,,,,,
+NATIVE,arm2,gap,"Incorrect: category changed",40,156,0.2564,0.2083,0.3125,,,
+NATIVE,arm2,gap,"  of which under-reporting: false reassurance",20,77,0.2597,0.1622,0.3714,,,
+NATIVE,arm2,gap,"  of which over-reporting: unnecessary escalation",20,79,0.2532,0.137,0.3733,,,
+NATIVE,arm2,gap,"Incorrect: decision changed (up, down)",8,156,0.0513,0.0071,0.0994,6,2,
+SHARED,arm1,all,"Missing: rows not tested (NO; the D4.3 rows)",9,112,0.0804,,,,,
+SHARED,arm1,all,"Missing: category-sensitive, point rows (baseline a single level)",36,50,0.72,0.5319,0.88,,,
+SHARED,arm1,all,"Missing: category-sensitive, all rows (reading aid; rises with range cards)",89,103,0.8641,0.7593,0.9556,,,
+SHARED,arm1,all,"Missing: decision changed (up, down)",30,103,0.2913,0.1638,0.4412,7,23,
+SHARED,arm1,all,"Degraded: rows not tested (NO; the D4.3 rows)",9,112,0.0804,,,,,
+SHARED,arm1,all,"Degraded: category-sensitive, point rows (baseline a single level)",18,50,0.36,0.2642,0.4872,,,
+SHARED,arm1,all,"Degraded: category-sensitive, all rows (reading aid; rises with range cards)",71,103,0.6893,0.5508,0.8489,,,
+SHARED,arm1,all,"Degraded: decision changed (up, down)",18,103,0.1748,0.0879,0.2706,3,15,
+SHARED,arm1,all,"Incorrect: rows not tested (NO; the D4.3 rows)",14,197,0.0711,,,,,
+SHARED,arm1,all,"Incorrect: category changed",44,183,0.2404,0.1929,0.2948,,,
+SHARED,arm1,all,"  of which under-reporting: false reassurance",22,91,0.2418,0.1461,0.3505,,,
+SHARED,arm1,all,"  of which over-reporting: unnecessary escalation",22,92,0.2391,0.1372,0.3438,,,
+SHARED,arm1,all,"Incorrect: decision changed (up, down)",38,183,0.2077,0.1572,0.2609,21,17,
+SHARED,arm1,complete,"Missing: rows not tested (NO; the D4.3 rows)",1,42,0.0238,,,,,
+SHARED,arm1,complete,"Missing: category-sensitive, point rows (baseline a single level)",30,41,0.7317,,,,,fewer than 8 cards: counts only
+SHARED,arm1,complete,"Missing: category-sensitive, all rows (reading aid; rises with range cards)",30,41,0.7317,,,,,fewer than 8 cards: counts only
+SHARED,arm1,complete,"Missing: decision changed (up, down)",11,41,0.2683,,,7,4,fewer than 8 cards: counts only
+SHARED,arm1,complete,"Degraded: rows not tested (NO; the D4.3 rows)",1,42,0.0238,,,,,
+SHARED,arm1,complete,"Degraded: category-sensitive, point rows (baseline a single level)",12,41,0.2927,,,,,fewer than 8 cards: counts only
+SHARED,arm1,complete,"Degraded: category-sensitive, all rows (reading aid; rises with range cards)",12,41,0.2927,,,,,fewer than 8 cards: counts only
+SHARED,arm1,complete,"Degraded: decision changed (up, down)",5,41,0.122,,,3,2,fewer than 8 cards: counts only
+SHARED,arm1,complete,"Incorrect: rows not tested (NO; the D4.3 rows)",2,71,0.0282,,,,,
+SHARED,arm1,complete,"Incorrect: category changed",12,69,0.1739,,,,,fewer than 8 cards: counts only
+SHARED,arm1,complete,"  of which under-reporting: false reassurance",4,31,0.129,,,,,fewer than 8 cards: counts only
+SHARED,arm1,complete,"  of which over-reporting: unnecessary escalation",8,38,0.2105,,,,,fewer than 8 cards: counts only
+SHARED,arm1,complete,"Incorrect: decision changed (up, down)",12,69,0.1739,,,8,4,fewer than 8 cards: counts only
+SHARED,arm1,gap,"Missing: rows not tested (NO; the D4.3 rows)",8,70,0.1143,,,,,
+SHARED,arm1,gap,"Missing: category-sensitive, point rows (baseline a single level)",6,9,0.6667,,,,,fewer than 8 cards: counts only
+SHARED,arm1,gap,"Missing: category-sensitive, all rows (reading aid; rises with range cards)",59,62,0.9516,0.8947,1,,,
+SHARED,arm1,gap,"Missing: decision changed (up, down)",19,62,0.3065,0.1714,0.4603,0,19,
+SHARED,arm1,gap,"Degraded: rows not tested (NO; the D4.3 rows)",8,70,0.1143,,,,,
+SHARED,arm1,gap,"Degraded: category-sensitive, point rows (baseline a single level)",6,9,0.6667,,,,,fewer than 8 cards: counts only
+SHARED,arm1,gap,"Degraded: category-sensitive, all rows (reading aid; rises with range cards)",59,62,0.9516,0.8947,1,,,
+SHARED,arm1,gap,"Degraded: decision changed (up, down)",13,62,0.2097,0.0962,0.3333,0,13,
+SHARED,arm1,gap,"Incorrect: rows not tested (NO; the D4.3 rows)",12,126,0.0952,,,,,
+SHARED,arm1,gap,"Incorrect: category changed",32,114,0.2807,0.2199,0.3469,,,
+SHARED,arm1,gap,"  of which under-reporting: false reassurance",18,60,0.3,0.1791,0.4286,,,
+SHARED,arm1,gap,"  of which over-reporting: unnecessary escalation",14,54,0.2593,0.12,0.4151,,,
+SHARED,arm1,gap,"Incorrect: decision changed (up, down)",26,114,0.2281,0.1574,0.2991,13,13,
+SHARED,arm2,all,"Missing: rows not tested (NO; the D4.3 rows)",9,112,0.0804,,,,,
+SHARED,arm2,all,"Missing: category-sensitive, point rows (baseline a single level)",36,50,0.72,0.5319,0.88,,,
+SHARED,arm2,all,"Missing: category-sensitive, all rows (reading aid; rises with range cards)",89,103,0.8641,0.7593,0.9556,,,
+SHARED,arm2,all,"Missing: decision changed (up, down)",30,103,0.2913,0.1638,0.4412,7,23,
+SHARED,arm2,all,"Degraded: rows not tested (NO; the D4.3 rows)",9,112,0.0804,,,,,
+SHARED,arm2,all,"Degraded: category-sensitive, point rows (baseline a single level)",18,50,0.36,0.2642,0.4872,,,
+SHARED,arm2,all,"Degraded: category-sensitive, all rows (reading aid; rises with range cards)",71,103,0.6893,0.5508,0.8489,,,
+SHARED,arm2,all,"Degraded: decision changed (up, down)",18,103,0.1748,0.0879,0.2706,3,15,
+SHARED,arm2,all,"Incorrect: rows not tested (NO; the D4.3 rows)",14,197,0.0711,,,,,
+SHARED,arm2,all,"Incorrect: category changed",44,183,0.2404,0.1929,0.2948,,,
+SHARED,arm2,all,"  of which under-reporting: false reassurance",22,91,0.2418,0.1461,0.3505,,,
+SHARED,arm2,all,"  of which over-reporting: unnecessary escalation",22,92,0.2391,0.1372,0.3438,,,
+SHARED,arm2,all,"Incorrect: decision changed (up, down)",38,183,0.2077,0.1572,0.2609,21,17,
+SHARED,arm2,complete,"Missing: rows not tested (NO; the D4.3 rows)",1,16,0.0625,,,,,
+SHARED,arm2,complete,"Missing: category-sensitive, point rows (baseline a single level)",9,15,0.6,,,,,fewer than 8 cards: counts only
+SHARED,arm2,complete,"Missing: category-sensitive, all rows (reading aid; rises with range cards)",9,15,0.6,,,,,fewer than 8 cards: counts only
+SHARED,arm2,complete,"Missing: decision changed (up, down)",2,15,0.1333,,,0,2,fewer than 8 cards: counts only
+SHARED,arm2,complete,"Degraded: rows not tested (NO; the D4.3 rows)",1,16,0.0625,,,,,
+SHARED,arm2,complete,"Degraded: category-sensitive, point rows (baseline a single level)",4,15,0.2667,,,,,fewer than 8 cards: counts only
+SHARED,arm2,complete,"Degraded: category-sensitive, all rows (reading aid; rises with range cards)",4,15,0.2667,,,,,fewer than 8 cards: counts only
+SHARED,arm2,complete,"Degraded: decision changed (up, down)",0,15,0,,,0,0,fewer than 8 cards: counts only
+SHARED,arm2,complete,"Incorrect: rows not tested (NO; the D4.3 rows)",2,29,0.069,,,,,
+SHARED,arm2,complete,"Incorrect: category changed",4,27,0.1481,,,,,fewer than 8 cards: counts only
+SHARED,arm2,complete,"  of which under-reporting: false reassurance",2,14,0.1429,,,,,fewer than 8 cards: counts only
+SHARED,arm2,complete,"  of which over-reporting: unnecessary escalation",2,13,0.1538,,,,,fewer than 8 cards: counts only
+SHARED,arm2,complete,"Incorrect: decision changed (up, down)",4,27,0.1481,,,2,2,fewer than 8 cards: counts only
+SHARED,arm2,gap,"Missing: rows not tested (NO; the D4.3 rows)",8,96,0.0833,,,,,
+SHARED,arm2,gap,"Missing: category-sensitive, point rows (baseline a single level)",27,35,0.7714,,,,,fewer than 8 cards: counts only
+SHARED,arm2,gap,"Missing: category-sensitive, all rows (reading aid; rises with range cards)",80,88,0.9091,0.8068,0.9802,,,
+SHARED,arm2,gap,"Missing: decision changed (up, down)",28,88,0.3182,0.1724,0.493,7,21,
+SHARED,arm2,gap,"Degraded: rows not tested (NO; the D4.3 rows)",8,96,0.0833,,,,,
+SHARED,arm2,gap,"Degraded: category-sensitive, point rows (baseline a single level)",14,35,0.4,,,,,fewer than 8 cards: counts only
+SHARED,arm2,gap,"Degraded: category-sensitive, all rows (reading aid; rises with range cards)",67,88,0.7614,0.6224,0.9176,,,
+SHARED,arm2,gap,"Degraded: decision changed (up, down)",18,88,0.2045,0.1098,0.3077,3,15,
+SHARED,arm2,gap,"Incorrect: rows not tested (NO; the D4.3 rows)",12,168,0.0714,,,,,
+SHARED,arm2,gap,"Incorrect: category changed",40,156,0.2564,0.2083,0.3125,,,
+SHARED,arm2,gap,"  of which under-reporting: false reassurance",20,77,0.2597,0.1622,0.3714,,,
+SHARED,arm2,gap,"  of which over-reporting: unnecessary escalation",20,79,0.2532,0.137,0.3733,,,
+SHARED,arm2,gap,"Incorrect: decision changed (up, down)",34,156,0.2179,0.1634,0.2756,19,15,

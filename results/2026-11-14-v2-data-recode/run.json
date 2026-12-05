@@ -1,0 +1,37 @@
+{
+  "run": "2026-11-14-v2-data-recode",
+  "date": "2026-11-14",
+  "purpose": "Write new versioned input files: (1) the v3 scenario-signal file under signal coding rule v2 (docs/research/arm-coding-rule-v2.md section 2.2, 38 cells, identical in both arms); (2) the guide-based card codes with the one recorded coding fix S04 exposure 7 -> 7p (arm-coding-rule-v2.md section 4; researcher ruling Q105). The old files are kept unchanged. Recode made after an audit and after results existed; the coder and the researcher are not blind (arm-coding-rule-v2.md section 0).",
+  "authority": "Researcher rulings Q94-Q113 and the block acceptance of Q99-Q107 (docs/context/DECISIONS.md, end, 2026-11-14). Status of P-067/P-068 is the researcher's; this run does not mark anything Accepted.",
+  "command": "python3 -I results/2026-11-14-v2-data-recode/recode_v2.py   # from the repository root; stdout in recode_stdout.txt",
+  "code_commit_before": "39f256c (practicum-work); the script and its outputs are committed together in one commit",
+  "inputs_sha256": {
+    "docs/nhi-v3-reference/data/scenarios_v3_signals.json (old, unchanged)": "9bba3e7e4c154cac08d60979b78841ab2bbd824c7fb6be0d1ee0c5328a5632fd",
+    "src/main/resources/threemodel/nhimg_card_codes_first_pass.json (old, unchanged)": "c3d08f2d5a44372009e7f92c273a919a635f83908c6be5728533d735dccec16e"
+  },
+  "outputs_sha256": {
+    "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json": "cdf2f0087368e4b7bb7294a69007f3ec65738b4456a2830a325097a7802c1e33",
+    "src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json": "7ab683d189aa4cf739da7f435316b20f10ceec8ef8192b52572ea3c8e2cbdec7"
+  },
+  "checks_passed": [
+    "old file hash equals the hash recorded in arm-coding-rule-v2.md",
+    "old counts A/S/S0/M/R/NA: arm1 362/100/14/28/3/3, arm2 345/100/14/45/3/3; old complete cards 14 / 9",
+    "every old code of the 38 listed cells asserted in both arms (76 checks); 10 kept cells of section 2.2a asserted in both arms (20 checks)",
+    "new counts: arm1 348/100/12/43/4/3, arm2 331/100/12/60/4/3; evidenced 112 per arm",
+    "complete cards: arm1 S01 S03 S06 S10 S18 S24 S29 (7; gap 23); arm2 S06 S10 S29 (3; gap 27)",
+    "R cells S05 D6.1, S09 D1.2, S13 D4.1, S13 D4.3; S23 D4.1 = S:50",
+    "capability-rule (R11) precondition on S04 only, both arms",
+    "arms differ only in D4.3 on the 17 'Access needed: Not stated' cards, before and after",
+    "cell diff old vs new = exactly the 38 listed cells per arm; titles and expected actions unchanged",
+    "guide-based file differs from the old one only in S04 exposure code 7 -> 7p and the version line"
+  ],
+  "non_cell_changes": [
+    "scenarios_v3_signals_v2.json: provenance legend of A changed from 'assumed normal (Arm 1 baseline convention)' to 'assumed normal (used in both arms)', as requested in arm-coding-rule-v2.md section 6 step 1. 'version' field unchanged.",
+    "nhimg_card_codes_first_pass_v2.json: 'version' line names the fix. The markdown it was transcribed from (docs/research/nhimg-card-scores.md) is not edited (research document), so the S04 exposure code in the markdown still reads 7; a test checks that the v2 file equals the v1 file except this code."
+  ],
+  "not_done_here": [
+    "The reference pack's expected_outputs.json and perturbation_expected.json are NOT regenerated in docs/nhi-v3-reference/data/ (the implementer does not edit the reference pack). v2-data targets are generated from the unchanged reference code into results/2026-11-14-v2-v3-detail/reference/ instead. The current pack files remain old-data targets.",
+    "The old file is not moved to docs/nhi-v3-reference/data/previous/ (instruction: old file untouched; new file beside it)."
+  ],
+  "working_tree": "clean at HEAD 39f256c before this run"
+}

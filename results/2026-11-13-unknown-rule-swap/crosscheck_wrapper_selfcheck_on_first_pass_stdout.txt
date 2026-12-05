@@ -1,0 +1,5 @@
+fleet runs checked: 31; queue positions checked: 150
+baseline rows checked: B2 180, B1 60, B3 120, v3 60, NHIMG 180
+perturbation rows: java 7163, python 7163, only-java 0, only-python 0, differing 0
+swap settings: v3-floor=none nhimg-ulow=3; extra v3 swap rows checked: 0
+ALL MATCH

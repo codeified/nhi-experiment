@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-05",
+ "status": "EXPLORATORY and POST HOC. Input recoding made by the researcher's rulings of 2026-12-05 (Q154, Q155) after results existed. Input data only; no model rule, parameter or default changed. Verification of implementations and description of model behaviour on synthetic development cards S01-S30; not validation.",
+ "code_commit": "f1ce20c3915d5ec7971e6593660a4e22860860af (HEAD). Working tree DIRTY. NOT committed.",
+ "tests": "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -o -q clean test   # 442 tests, 0 failures, 0 errors, 0 skipped",
+ "environment": {
+  "java": "openjdk 27 (javac --release 21)",
+  "python": "Python 3.9.6"
+ },
+ "run": "2026-12-05-two-extremes-coding",
+ "purpose": "Two-extremes coding sensitivity, seven models, 30 cards, Arm 2 coding, on the synced 11-card behavior-recode inputs (researcher request 2026-12-05; post hoc, exploratory). C as coded; N every M signal becomes A (value 0); M every A signal becomes M. S, S0, R, NA unchanged.",
+ "inputs_sha256": {
+  "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json": "217903afb9b5cd21ce49d37448fec1feccfbe6e0488cfd6ce79df0ea498bcd6a",
+  "src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json": "ba2f4f22a205e606872367787822c11e3a7f52570e720434bd3db1486e91b233",
+  "results/2026-12-05-two-extremes-coding/inputs/scenarios_v3_signals_v2_extreme_N.json": "e9af638ea9accaf6a98e173da36973fafc6907d6c5f04a5aeb43af04303e3e0f",
+  "results/2026-12-05-two-extremes-coding/inputs/scenarios_v3_signals_v2_extreme_M.json": "90a72d540a7a16c463716fadf5140f9297c43ccd108e169d0fc5cd03e0e676c8",
+  "C outputs read from results/2026-12-05-behavior-recode-11cards": "see results/2026-12-05-behavior-recode-11cards/run.json"
+ },
+ "commands": [
+  "python3 -I results/2026-12-05-two-extremes-coding/scripts/make_extremes_inputs.py",
+  "for X in N M: ./run-three-model-java.sh results/2026-12-05-two-extremes-coding/$X/baselines/java/output --data=<X file> --nhimg=src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json; ./run-coverage-completion-java.sh results/2026-12-05-two-extremes-coding/$X/coverage/java/output ...; java -cp target/classes com.nhi.experiment.experiments.report5protocol.V2RefOnV3Inputs <X file> results/2026-12-05-two-extremes-coding/$X/v2ref/java/output",
+  "./run-v3-java.sh results/2026-12-05-two-extremes-coding/N/v3 --data=<N file>   # leftover v3 detail run (step 1 reports 22/60 against the as-coded contract, as expected for an extreme input)",
+  "python3 -I results/2026-12-05-two-extremes-coding/scripts/analysis_extremes.py"
+ ],
+ "model_definitions": {
+  "v3": "v3_baseline.csv Arm 2 (risk range, decision, gap flag)",
+  "NHIMG-based": "C and M from nhimg_baseline.csv (primary). N = the pre-declared reverse operation F3-N-b of analysis plan 11.2a already in the protocol (every U factor set to its Low point: exposure 1, age 1, ownership 1, usage 2; every U impact part to its lowest value: W 0, R 1, C 1, S 1), rows read from the coverage-completion run. The model has no assumed-normal code (N9), so M = C. The control channel and override flags are not changed. Levels are Note, Low, Medium, High, Critical.",
+  "v1": "code v2, crosswalk X1, shared policy D-a, Arm 2",
+  "equal-weight": "equal-dimension weights, Arm 2",
+  "privilege only": "B1, Arm 2",
+  "worst case": "B3, Arm 2 (single level; no gap flag)",
+  "v2 (reference) on v3 inputs": "V2RefOnV3Inputs, Arm 2; decision = shared policy (own-policy counts also given); gap = lowest level differs from upper level"
+ },
+ "verification": {
+  "v3 Java vs Python reference": "90 results (30 cards x C, N, M): 0 mismatches (v3_python_crosscheck.txt)",
+  "M reproduces the existing all-at-once test": "v3 1, equal-weight 11, worst case 4, v1 9, privilege only 3, v2 (ref) 1 shared and 4 own policy: equal to the existing F3b counts of the 11-card run, per-card decisions equal (m_reproduction_check.txt)",
+  "S17 v3": "N, C and M: Very high, CRITICAL, no gap (equals the coordinator's own reference-code check)"
+ },
+ "deviations": [
+  "The N extreme for the NHIMG-based model uses the existing pre-declared F3-N-b reverse operation (U to Low point); no new code was invented. With the usage codes restored (P-085) its counts differ from the earlier build (10/16/14/0 became 9/15/15/0).",
+  "v2 (reference) own policy gives N higher than M on 13 cards (policy reads any incomplete card as the evidence-gap action INVESTIGATE); reported, not a v2 shared-policy result.",
+  "Rebuilt on the 11-card inputs; the N and M scenario inputs are identical to every earlier build (they do not depend on the recode), so the group counts and lists equal the 10-card run; only the as-coded (C) column and the M-reproduction counts (worst case 5 to 4) changed."
+ ]
+}

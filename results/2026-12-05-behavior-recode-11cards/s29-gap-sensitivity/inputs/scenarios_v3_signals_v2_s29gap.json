@@ -1,0 +1,4388 @@
+{
+ "version": "v3 (Report 6, card-aligned)",
+ "signals": [
+  "D1.1",
+  "D1.2",
+  "D1.3",
+  "D2.1",
+  "D2.2",
+  "D2.3",
+  "D3.1",
+  "D3.2",
+  "D3.3",
+  "D4.1",
+  "D4.2",
+  "D4.3",
+  "D5.1",
+  "D5.2",
+  "D5.3",
+  "D6.1",
+  "D6.2"
+ ],
+ "provenance_codes": {
+  "S": "supported value",
+  "S0": "supported zero",
+  "A": "assumed normal (used in both arms)",
+  "M": "missing: any value 0-100",
+  "NA": "not applicable",
+  "R": "partial range [low, high]: stated fact sets a floor, ceiling open"
+ },
+ "scenarios": {
+  "S01": {
+   "title": "Standard Managed Identity Baseline",
+   "expected_action_report5": "MONITOR_REMEDIATE",
+   "arm1": {
+    "D4.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D5.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D5.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S02": {
+   "title": "Long-Lived Infrastructure Secrets",
+   "expected_action_report5": "INVESTIGATE",
+   "arm1": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S03": {
+   "title": "Asymmetric Private Key in Internal Source Control",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D1.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D5.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D1.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D5.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S04": {
+   "title": "Cross-Pipeline Shared Legacy Credential",
+   "expected_action_report5": "INVESTIGATE",
+   "arm1": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.3": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.3": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S05": {
+   "title": "Exposed Secret in Container Image Layer",
+   "expected_action_report5": "CRITICAL",
+   "arm1": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "S",
+     "value": 100
+    },
+    "D6.1": {
+     "prov": "R",
+     "value": [
+      25,
+      100
+     ]
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "S",
+     "value": 100
+    },
+    "D6.1": {
+     "prov": "R",
+     "value": [
+      25,
+      100
+     ]
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S06": {
+   "title": "Orphaned Managed Identity Post-Decommissioning",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D2.1": {
+     "prov": "S",
+     "value": 100
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "NA",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D2.1": {
+     "prov": "S",
+     "value": 100
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "NA",
+     "value": 0
+    }
+   }
+  },
+  "S07": {
+   "title": "Silent Automation Failure with Stale Credential",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D1.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D1.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S08": {
+   "title": "Retained Access Following Vendor Contract Termination",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "S",
+     "value": 100
+    },
+    "D2.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "NA",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "S",
+     "value": 100
+    },
+    "D2.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "NA",
+     "value": 0
+    }
+   }
+  },
+  "S09": {
+   "title": "Certificate Renewal Failure",
+   "expected_action_report5": "INVESTIGATE",
+   "arm1": {
+    "D1.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.2": {
+     "prov": "R",
+     "value": [
+      50,
+      100
+     ]
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D1.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.2": {
+     "prov": "R",
+     "value": [
+      50,
+      100
+     ]
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S10": {
+   "title": "Dormant Dev Identity with Retained Production Rights",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D2.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D2.3": {
+     "prov": "S",
+     "value": 100
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D4.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "NA",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D2.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D2.3": {
+     "prov": "S",
+     "value": 100
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D4.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "NA",
+     "value": 0
+    }
+   }
+  },
+  "S11": {
+   "title": "Volumetric Token Request Anomaly",
+   "expected_action_report5": "INVESTIGATE",
+   "arm1": {
+    "D3.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D3.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S12": {
+   "title": "Autonomous AI-Agent API Execution & Tool-Authority Deviation",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D4.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 25
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 25
+    }
+   }
+  },
+  "S13": {
+   "title": "Non-Linear Key Vault Secret Harvesting Anomaly",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D3.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D3.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D4.1": {
+     "prov": "R",
+     "value": [
+      25,
+      100
+     ]
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.1": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "R",
+     "value": [
+      25,
+      100
+     ]
+    }
+   },
+   "arm2": {
+    "D3.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D3.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D4.1": {
+     "prov": "R",
+     "value": [
+      25,
+      100
+     ]
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.1": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "R",
+     "value": [
+      25,
+      100
+     ]
+    }
+   }
+  },
+  "S14": {
+   "title": "Erroneous Bulk Object Storage Deletion",
+   "expected_action_report5": "CRITICAL",
+   "arm1": {
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 100
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 75
+    }
+   },
+   "arm2": {
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 100
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 75
+    }
+   }
+  },
+  "S15": {
+   "title": "Outbound Machine Credential Egress Transmission",
+   "expected_action_report5": "INVESTIGATE",
+   "arm1": {
+    "D5.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D5.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S16": {
+   "title": "Subscription-Wide Over-Scoped Administrative Entitlement",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 100
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 100
+    }
+   }
+  },
+  "S17": {
+   "title": "Excessive Tenant-Wide Graph API Permission Scopes",
+   "expected_action_report5": "CRITICAL",
+   "arm1": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 100
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 100
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 100
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 100
+    }
+   }
+  },
+  "S18": {
+   "title": "Privileged Domain Admin Execution Context inside Shared Build Runners",
+   "expected_action_report5": "CRITICAL",
+   "arm1": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D4.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 100
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D4.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 100
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S19": {
+   "title": "Excessive Cross-Account Cloud Trust Configuration",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D4.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D5.3": {
+     "prov": "S",
+     "value": 100
+    },
+    "D6.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D5.3": {
+     "prov": "S",
+     "value": 100
+    },
+    "D6.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 0
+    }
+   }
+  },
+  "S20": {
+   "title": "Over-Privileged Cluster-Wide Orchestrator Agent Entitlement",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 100
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 100
+    }
+   }
+  },
+  "S21": {
+   "title": "Public Internet Retrieval Pathway of Usable Database Credentials",
+   "expected_action_report5": "CRITICAL",
+   "arm1": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D5.1": {
+     "prov": "S",
+     "value": 100
+    },
+    "D5.2": {
+     "prov": "S",
+     "value": 100
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D5.1": {
+     "prov": "S",
+     "value": 100
+    },
+    "D5.2": {
+     "prov": "S",
+     "value": 100
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S22": {
+   "title": "Active Authentication Material Ingestion into Operations Logs",
+   "expected_action_report5": "INVESTIGATE",
+   "arm1": {
+    "D5.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D5.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S23": {
+   "title": "Untrusted Code Access Route to Pipeline Deployment Secrets",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D5.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D5.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D5.1": {
+     "prov": "S",
+     "value": 25
+    },
+    "D5.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S24": {
+   "title": "Validated Host Metadata Token Extraction via App SSRF",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D5.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D5.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D5.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D5.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "S0",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S25": {
+   "title": "Identity Control-Plane Privilege Escalation Loop",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S26": {
+   "title": "Cross-Lifecycle Environment Lateral Database Traversal",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D1.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D1.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S27": {
+   "title": "Backup Lifecycle Purge Capability over Ransomware-Protected Copies",
+   "expected_action_report5": "CRITICAL",
+   "arm1": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "A",
+     "value": 0
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "M",
+     "value": 0
+    }
+   }
+  },
+  "S28": {
+   "title": "Reporting Identity Unmasked Payment Data Access Violation",
+   "expected_action_report5": "HIGH",
+   "arm1": {
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 50
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 75
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 50
+    }
+   }
+  },
+  "S29": {
+   "title": "Cryptographic Key Material Extraction Overreach",
+   "expected_action_report5": "INVESTIGATE",
+   "arm1": {
+    "D4.1": {
+     "prov": "R",
+     "value": [
+      25,
+      100
+     ]
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "R",
+     "value": [
+      25,
+      100
+     ]
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "R",
+     "value": [
+      25,
+      100
+     ]
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 50
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 25
+    },
+    "D1.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "R",
+     "value": [
+      25,
+      100
+     ]
+    }
+   }
+  },
+  "S30": {
+   "title": "Authoritative DNS Routing Manipulation Control",
+   "expected_action_report5": "CRITICAL",
+   "arm1": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 100
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 75
+    }
+   },
+   "arm2": {
+    "D4.1": {
+     "prov": "S",
+     "value": 75
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 100
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 50
+    },
+    "D1.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D3.1": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.2": {
+     "prov": "M",
+     "value": 0
+    },
+    "D3.3": {
+     "prov": "M",
+     "value": 0
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 75
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "id": "11111111-1111-4111-8111-000000000005",
+ "appId": "a1111111-1111-4111-8111-000000000005",
+ "servicePrincipalType": "ManagedIdentity",
+ "accountEnabled": true,
+ "alternativeNames": [
+  "isExplicit=True",
+  "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.ManagedIdentity/userAssignedIdentities/umi05"
+ ],
+ "signInAudience": null,
+ "passwordCredentials": [],
+ "keyCredentials": []
+}

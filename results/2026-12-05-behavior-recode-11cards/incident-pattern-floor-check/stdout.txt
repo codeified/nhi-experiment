@@ -1,0 +1,51 @@
+['v3', 9, 0, 7, 0, 3, 0, 5, 2]
+['NHIMG-based', 11, 0, 10, 0, 5, 0, 8, 3]
+['v1', 22, 14, 19, 11, 7, 3, 8, 8]
+['Equal-weight average', 22, 22, 19, 19, 7, 7, 8, 8]
+['Privilege only', 15, 5, 12, 2, 6, 0, 7, 2]
+['Worst case', 0, 0, 0, 0, 0, 0, 2, 2]
+('v3', 'lowest end', '0.60', '0.60', '0.00', '0.00', 'OK')
+('v3', 'upper end', '0.07', '0.07', '0.47', '0.47', 'OK')
+('NHIMG-based', 'lowest end', '0.77', '0.77', '0.03', '0.03', 'OK')
+('NHIMG-based', 'upper end', '0.10', '0.10', '0.53', '0.53', 'OK')
+('v1', 'lowest end', '1.00', '1.00', '0.00', '0.00', 'OK')
+('v1', 'upper end', '0.83', '0.83', '0.07', '0.07', 'OK')
+('Equal-weight average', 'lowest end', '1.00', '1.00', '0.00', '0.00', 'OK')
+('Equal-weight average', 'upper end', '1.00', '1.00', '0.00', '0.00', 'OK')
+('Privilege only', 'lowest end', '0.87', '0.87', '0.07', '0.07', 'OK')
+('Privilege only', 'upper end', '0.30', '0.30', '0.50', '0.50', 'OK')
+('Worst case', 'lowest end', '0.07', '0.07', '0.47', '0.47', 'OK')
+('Worst case', 'upper end', '0.07', '0.07', '0.47', '0.47', 'OK')
+== tag22 (primary)
+v3: S02, S04, S07, S08, S09, S19, S20, S22, S23
+NHIMG-based: S02, S04, S07, S09, S18, S19, S20, S22, S23, S25, S26
+v1: S02, S03, S04, S05, S06, S07, S08, S09, S10, S14, S16, S17, S18, S19, S20, S21, S22, S23, S25, S26, S28, S30
+Equal-weight average: S02, S03, S04, S05, S06, S07, S08, S09, S10, S14, S16, S17, S18, S19, S20, S21, S22, S23, S25, S26, S28, S30
+Privilege only: S02, S03, S04, S05, S06, S07, S08, S09, S10, S19, S21, S22, S23, S26, S28
+Worst case: none
+expert consensus below High: S07, S09
+== main19 (secondary)
+v3: S02, S04, S07, S09, S20, S22, S23
+NHIMG-based: S02, S04, S07, S09, S18, S20, S22, S23, S25, S26
+v1: S02, S03, S04, S05, S07, S09, S10, S14, S16, S17, S18, S20, S21, S22, S23, S25, S26, S28, S30
+Equal-weight average: S02, S03, S04, S05, S07, S09, S10, S14, S16, S17, S18, S20, S21, S22, S23, S25, S26, S28, S30
+Privilege only: S02, S03, S04, S05, S07, S09, S10, S21, S22, S23, S26, S28
+Worst case: none
+expert consensus below High: S07, S09
+== strict7 (secondary)
+v3: S02, S23, S04
+NHIMG-based: S02, S25, S23, S26, S04
+v1: S21, S05, S02, S25, S23, S26, S04
+Equal-weight average: S21, S05, S02, S25, S23, S26, S04
+Privilege only: S21, S05, S02, S23, S26, S04
+Worst case: none
+expert consensus below High: none
+== untagged8 (descriptive only)
+v3: S01, S11, S15, S24, S29
+NHIMG-based: S01, S11, S12, S13, S15, S24, S27, S29
+v1: S01, S11, S12, S13, S15, S24, S27, S29
+Equal-weight average: S01, S11, S12, S13, S15, S24, S27, S29
+Privilege only: S01, S11, S12, S13, S15, S24, S29
+Worst case: S01, S29
+expert consensus below High: S01, S29
+

@@ -1,0 +1,33 @@
+{
+ "label": "EXPLORATORY, post hoc; agreement with two experts on development cards; not validation",
+ "bootstrap": {
+  "B": 10000,
+  "seed": 20261125,
+  "tag": "set of all 30 cards (same resamples as the unanchored analysis)"
+ },
+ "resamples_dropped_total": 277,
+ "resamples_dropped_by_statistic": {
+  "v2 (reference) on v3 inputs (Arm 2)upper end of risk range tau": 3,
+  "v2 (reference) on v3 inputs (Arm 2)decision, own policy as level (E7: LOW=Very low ... CRITICAL=Very high) tau": 137,
+  "v2 (reference) on v3 inputs (Arm 1, side check)decision, own policy as level (E7) tau": 137
+ },
+ "crosscheck_mismatches": 0,
+ "own_data_vs_v3_input_output_level": {
+  "cards": 29,
+  "v2ref_single_level_equals_own_level": 8,
+  "native_decision_equals_own_action": 10
+ },
+ "paired_lowest_end_v2ref_minus_v3": "0.03 [-0.12 to 0.15]",
+ "inputs_sha256": {
+  "results/2026-12-05-behavior-recode-11cards/unanchored-expert-agreement/output/card_by_card_consensus_and_models.csv": "61e36af6603caca4e667e9909365db94dba3553f5f867063456bc940291f229d",
+  "results/2026-12-05-behavior-recode-11cards/unanchored-expert-agreement/output/primary_and_secondary_by_model.csv": "b8dc5ef0088268da556a3f1b040b78c8630a207361e12304587f7fe0e4d1013d",
+  "results/2026-12-05-behavior-recode-11cards/baselines/java/output/v3_baseline.csv": "831cc6eb5daaa328afa4c0c436b55f3a205e85f7604b01358aabdd4ca500b14e",
+  "results/2026-12-05-behavior-recode-11cards/report5-protocol-all-models/java/output/report5_rows.csv": "8356312e6598f9814659be42e24e4c459b5cda78c421bcb8eab85fac0ab35d54",
+  "results/2026-12-05-behavior-recode-11cards/report5-protocol-all-models/java/output/report5_table_long.csv": "49e5b314c0a63ebb34304054d768a2a2722506e57e48e8c8f668cc632728e70e",
+  "experiment-results/nhi5-java-run/nhi5_baseline.csv": "1bc9243d27cd0e71fdc0f66eda7c64905182d1b41d1dc38c58886470e40e14db",
+  "results/2026-12-05-behavior-recode-11cards/v2-on-v3-inputs/java/output/v2ref_baseline_both_arms.csv": "8b0af992c2dfa3f996c3c453b3f79c62f27941b63cce95f86da290adb71d2faf",
+  "results/2026-12-05-behavior-recode-11cards/v2-on-v3-inputs/java/output/v2ref_translated_cells.csv": "aa8f427e789ec05a78b4bb110fbf0e00c01a96e83691ee008f8a2ec39104d778",
+  "results/2026-12-05-behavior-recode-11cards/v2-on-v3-inputs/java/output/v2ref_report5_protocol_rows.csv": "115fac752531e0ee3757be5107892fa041d79e6e110d75bdc0211576c2951361",
+  "results/2026-12-05-behavior-recode-11cards/v2-on-v3-inputs/java/output/v2ref_report5_protocol_rates.csv": "f9a58d9e46d665a4b05b3292cdca0716871b27ffb03b4087fb024ab6a9a05471"
+ }
+}

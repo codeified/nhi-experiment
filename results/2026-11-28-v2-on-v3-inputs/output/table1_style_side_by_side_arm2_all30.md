@@ -1,0 +1,14 @@
+# Table 1-style rows, Arm 2, all 30 cards (EXPLORATORY, post hoc; verification of model behaviour; not validation)
+
+| Measure | v3 | NHIMG-based | v1 | Equal-weight | Privilege only | Worst case | v2 (reference, own data) | v2 on v3 inputs, own policy | v2 on v3 inputs, shared policy |
+|---|---|---|---|---|---|---|---|---|---|
+| Missing, category-sensitive, point | 72% (43/60) | 6/14 | 77% (36/47) | 42% (32/77) | 86% (19/22) | not applicable | 72% (94/130) | 72% (36/50) | 72% (36/50) |
+| Missing, decision changed (up, down) | 29% (32/112) (3, 29) | 23% (24/106) (3, 21) | 28% (31/112) (31, 0) | 29% (32/112) (32, 0) | 34% (11/32) (6, 5) | 33% (37/112) (37, 0) | 82% (106/130) (9, 97) | 28% (29/103) (7, 22) | 29% (30/103) (7, 23) |
+| Degraded, category-sensitive, point | 43% (26/60) | 2/13 | 30% (14/47) | 13% (10/77) | 82% (18/22) | not applicable | 39% (51/130) | 36% (18/50) | 36% (18/50) |
+| Degraded, decision changed (up, down) | 21% (24/112) (1, 23) | 11% (12/109) (0, 12) | 13% (14/112) (14, 0) | 9% (10/112) (10, 0) | 31% (10/32) (5, 5) | degenerate | 82% (106/130) (9, 97) | 28% (29/103) (7, 22) | 17% (18/103) (3, 15) |
+| Incorrect, category changed | 23% (45/197) | 19% (31/167) | 11% (21/197) | 10% (20/197) | 63% (37/59) | 13% (25/197) | 22% (51/235) | 24% (44/183) | 24% (44/183) |
+|   of which false reassurance (under-reporting) | 31% (31/99) | 24% (22/93) | 9% (9/99) | 7% (7/99) | 43% (13/30) | 11% (11/99) | 23% (27/117) | 24% (22/91) | 24% (22/91) |
+|   of which unnecessary escalation (over-reporting) | 14% (14/98) | 12% (9/74) | 12% (12/98) | 13% (13/98) | 83% (24/29) | 14% (14/98) | 20% (24/118) | 24% (22/92) | 24% (22/92) |
+| Incorrect, decision changed (up, down) | 17% (33/197) (9, 24) | 10% (16/167) (4, 12) | 13% (25/197) (17, 8) | 11% (22/197) (10, 12) | 53% (31/59) (23, 8) | 13% (25/197) (14, 11) | 22% (51/235) (24, 27) | 7% (12/183) (8, 4) | 21% (38/183) (21, 17) |
+
+Notes. Six-model columns and v2 (own data) are recounted from the saved 2026-11-14 run (the recount reproduces the paper's Table 1 figures, asserted in the script). v2 on v3 inputs: the v3 cell is perturbed, then translated (rule F17, F18). v3 D4.3 reaches no Report 5 signal, so its rows are not tested (9 per missing and degraded condition, 14 for incorrect, per arm); the 'tested rows' denominators are therefore 103 / 103 / 183 where other models have 112 / 112 / 197. Arm 1 and Arm 2 are identical for this model (the arms differ only in D4.3). Own policy: any uncertain signal gives INVESTIGATE (evidence gap), so removing or widening a signal on a complete card moves its action to INVESTIGATE (up from LOW or MONITOR_REMEDIATE, down from HIGH or CRITICAL) and leaves a gap card's action unchanged. Shared policy: SPEC_v3 section 5. MSE rows are not computed for v2 on v3 inputs. Own-data v2 column uses its own policy and 29 cards; it is a reference, not a comparison.

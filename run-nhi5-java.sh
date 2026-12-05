@@ -18,8 +18,8 @@ while IFS= read -r -d '' source_file; do
   esac
   SOURCES[${#SOURCES[@]}]="$source_file"
 done < <(
-  find src/main/java/com/nhi/experiment/revised src/main/java/com/nhi/experiment/nhi5 \
-    -type f -name '*.java' -print0
+  # models/report5 = former revised/ (calculator); models/report5/pipeline = former nhi5/ (package restructure 2026-11-14)
+  find src/main/java/com/nhi/experiment/models/report5 -type f -name '*.java' -print0
 )
 
 if [ "${#SOURCES[@]}" -eq 0 ]; then
@@ -29,4 +29,4 @@ fi
 
 javac --release 21 -d "$BUILD_DIR" "${SOURCES[@]}"
 java -cp "$BUILD_DIR:src/main/resources" \
-  com.nhi.experiment.nhi5.Nhi5ExperimentRunner "$@"
+  com.nhi.experiment.models.report5.pipeline.Nhi5ExperimentRunner "$@"

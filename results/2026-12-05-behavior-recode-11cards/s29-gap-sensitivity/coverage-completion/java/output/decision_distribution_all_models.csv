@@ -1,0 +1,16 @@
+model,configuration,patternSet,arm,LOW,MONITOR_REMEDIATE,INVESTIGATE,HIGH,CRITICAL,evidenceGaps,scenarios
+v2,v2 crosswalk=X1 policy=SHARED(D-a),4-model-only,arm2,1,7,22,0,0,21,30
+v2,v2 crosswalk=X1 policy=SHARED(D-a),4-model-only,arm1,1,8,21,0,0,20,30
+v2-X2-sensitivity,v2 crosswalk=X2 policy=SHARED(D-a),appendix (sensitivity),arm2,2,5,23,0,0,22,30
+v2-X2-sensitivity,v2 crosswalk=X2 policy=SHARED(D-a),appendix (sensitivity),arm1,2,5,23,0,0,22,30
+v2-Dc-native-policy,v2 crosswalk=X1 policy=NATIVE(D-c),appendix (sensitivity),arm2,1,7,22,0,0,21,30
+v2-Dc-native-policy,v2 crosswalk=X1 policy=NATIVE(D-c),appendix (sensitivity),arm1,1,8,21,0,0,20,30
+v3,matrix=tailored cap=75 floor=on bound=on,3-model+4-model,arm2,0,0,14,12,4,21,30
+weighted-average,,3-model+4-model,arm2,1,9,20,0,0,20,30
+B1-privilege-only,,outside (baseline comparator),arm2,0,2,20,5,3,19,30
+B3-worst-case,,outside (baseline comparator),arm2,0,0,1,8,21,0,30
+v3,matrix=tailored cap=75 floor=on bound=on,3-model+4-model,arm1,0,1,13,12,4,20,30
+weighted-average,,3-model+4-model,arm1,1,10,19,0,0,19,30
+B1-privilege-only,,outside (baseline comparator),arm1,1,3,18,5,3,11,30
+B3-worst-case,,outside (baseline comparator),arm1,0,1,0,8,21,0,30
+nhimg-based,primary,3-model+4-model,cards (first-pass),0,0,19,9,2,27,30

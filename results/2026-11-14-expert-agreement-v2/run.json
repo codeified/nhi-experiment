@@ -1,0 +1,82 @@
+{
+  "run": "2026-11-14-expert-agreement-v2",
+  "date": "2026-11-14",
+  "label_for_every_v2_figure": "anchored, v3-aggregated draft; exploratory; not validation",
+  "kind": "Agreement of models with the anchored, v3-aggregated expert responses (the tool showed v3-aligned drafts and derived risk and action from the components with v3's matrix, floor and range logic; critique 2026-11-13 items 1-2). Description of agreement only. Not validation. v2 was added after first results were seen.",
+  "authority": "Researcher instruction, docs/context/DECISIONS.md end, 2026-11-14 ('yes start both', item 1): add v2 (X1/D-a primary; X2 and D-c appendix) to the expert-agreement analysis with the existing rules and labels. v2 contract: P-051, P-052 researcher responses (formal status is the researcher's).",
+  "configuration": {
+    "models_new": {
+      "v2 X1/D-a Arm 2": "primary",
+      "v2 X2/D-a Arm 2": "appendix",
+      "v2 X1/D-c Arm 2": "appendix",
+      "v2 X1/D-a Arm 1": "sensitivity (every existing model also has an Arm 1 sensitivity row)"
+    },
+    "v2_source": "results/2026-11-13-coverage-completion/java/output/v2_baseline.csv (lowLevel, highLevel, decision, evidenceGap, riskLowExact, riskHighExact) and v2_baseline_queues.csv (models v2, v2-X2-sensitivity, v2-Dc-native-policy). No model was rerun.",
+    "models_existing": "v3 Arm 2/Arm 1, NHIMG-based primary (first-pass AI codes), weighted-average equal-dimension Arm 2/Arm 1, B1 Arm 2/Arm 1, B3 Arm 2/Arm 1, read from results/2026-11-11-three-model-first-pass (as in the earlier run). Swap and NHIMG-variant appendix rows and B3-A are not repeated.",
+    "rules_unchanged_from_earlier_run": "submitted rows only; researcher excluded; skip rows are not ratings; 29 scenarios with 2 expert ratings (S24 left out); consensus = ceil(mean of the two expert values), ties to the higher level; expert risk ranges compared at the lowest end (primary) and upper end (sensitivity); decision = 5 levels from the action text; card-level evidence-gap rule ('all experts have a risk range' primary, 'any' sensitivity); Kendall tau-b with the same score candidates (v2 continuous score = riskLowExact / riskHighExact, as the weighted-average model's T score); AI evidence labels v3",
+    "added_sensitivity": "critic's alternative reading (critique 2026-11-13 item 4, 'range = could not decide'): per card, only point (single-level) expert risk ratings are used, consensus = ceil(mean of the points); cards where every expert gave a range are undecidable for experts and left out (15 of 29); 14 cards remain, 1 resting on a single point rating; model compared at its lowest end. Applied to every model so the table is consistent",
+    "added_reporting_rule": "partial vs full: a group with fewer than 8 cards is descriptive only and no interval is quoted (Q33; critique item 6). Applies to the 5-card full group in the 'excluding ambiguous' split, for every model. Point estimates are unchanged from the earlier run",
+    "NEI_handling_note": "critique item 5 (one-NEI components; component-level H4) concerns expert-vs-expert component statistics and a component-level gap test. No model-vs-expert component statistic is computed in either run, and v2 has no damage/hygiene/exposure components, so this run does not change NEI handling; the earlier expert-vs-expert component figures are not repeated",
+    "statistics": "quadratic-weighted kappa, Gwet AC2, exact agreement, Kendall tau-b, Cohen kappa and Gwet AC1 for the gap indicator; scenario-cluster percentile bootstrap, 10,000 resamples, seed 20261113, streams numpy SeedSequence([20261113, crc32(tag)]) with the earlier run's tags; one new tag 'alt_range_undecidable' for the 14-card alternative reading",
+    "participants": "Expert A and Expert B (alphabetical order of the reviewer field). No participant name is written in this folder. The researcher's reviewer string is read at run time from the earlier hashed analysis.py; the expert input is the unchanged hashed copy in the earlier folder and is referenced, not copied",
+    "deferred_numbers_NOT_set": ["non-inferiority margin delta", "expert reliability (alpha) threshold", "generic-pattern size e"],
+    "tuning": "none; no parameter, weight, cut-point or rule of any model was read, chosen or changed"
+  },
+  "commands": {
+    "analysis": "python3 -B results/2026-11-14-expert-agreement-v2/scripts/analysis_v2.py \"$PWD\" \"$PWD/results/2026-11-14-expert-agreement-v2\" > results/2026-11-14-expert-agreement-v2/analysis_stdout.txt",
+    "regression_check": "python3 -I -B results/2026-11-14-expert-agreement-v2/scripts/regression_check.py \"$PWD\" > results/2026-11-14-expert-agreement-v2/regression_check_stdout.txt",
+    "tests": "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -q clean test",
+    "note": "run from the repository root; python3 -I is not used for analysis_v2.py because numpy is installed in the user site (the earlier run also used python3 -B)"
+  },
+  "verification_results": {
+    "maven": "278 tests, 0 failures, 0 errors, 0 skipped. No Java source changed in this task",
+    "regression": "646 checks, 0 mismatches (regression_check_stdout.txt): every existing-model figure in this run (model vs consensus 27 rows, tau-b 51, gap 10, reach 9, partial/full 28 incl. intervals where both groups have >= 8 cards) equals results/2026-11-13-expert-agreement-analysis/output; the alternative reading reproduces the critic's point estimates (v3 0.96, B3 0.67, NHIMG-based 0.44, B1 0.42, weighted-average 0.09; 14 cards). Interval ends differ slightly from the critic's because the critic used another seed",
+    "crosscheck": "pure-Python point estimates for every model and outcome and for v2 tau-b: 0 mismatches (same author, not independent)",
+    "reproducibility": "a second run into the session scratchpad gave byte-identical output and stdout"
+  },
+  "git": {
+    "head": "229883b28e9c73250abc00e2868bbfaa107f3b2d",
+    "working_tree": "DIRTY. Nothing committed (researcher instruction: do not commit). HEAD does not contain the model code that produced the model outputs (model3, threemodel, tests, docs, results and run scripts are untracked; .gitignore and nhi5/Nhi5DatasetLoader.java carry earlier uncommitted modifications). Code is identified by the SHA-256 values below and in the earlier run records"
+  },
+  "environment": {"python": "Python 3.9.6, numpy 2.0.2"},
+  "sha256": {
+    "inputs": {
+      "results/2026-11-13-expert-agreement-analysis/inputs/nhi_calibration_answers_v5.csv (referenced, not copied)": "22ce3f2a9d9b5e6aebdd999d4a45aa672e2492cde78262ae8b1cefff98b91621",
+      "results/2026-11-13-expert-agreement-analysis/scripts/analysis.py (rules reused; researcher string read from it)": "f0195c04bb6236d7273dc965c26b947b0e62f1a82a97164584919fb31d838691",
+      "results/2026-11-13-coverage-completion/java/output/v2_baseline.csv": "0cff7a61e3cfa63ba21c592e8593ed6fb481b19bc80e23fbe566d94ccab4ade6",
+      "results/2026-11-13-coverage-completion/java/output/v2_baseline_queues.csv": "57b023659c84dbc1f0e098ae57562ab85673398149d010dcb9349744180353c0",
+      "results/2026-11-13-coverage-completion/run.json": "95d34a6d9feadf3764c33ba864570f44129061f8140b9028bf38030d5a23db43",
+      "results/2026-11-11-three-model-first-pass/java/output/v3_baseline.csv": "c6cef28445db643412c1da34243be4c781685fb0504ac83eeb9fa79d25578e62",
+      "results/2026-11-11-three-model-first-pass/java/output/nhimg_baseline.csv": "54c82fe4fb891d8834e75849145a5d0558ff3cc9078ef16e1fac5d0e9385c3d7",
+      "results/2026-11-11-three-model-first-pass/java/output/weighted_average_baseline.csv": "83618812ba609dc81ad838b1ee210aa0e298535ecf66295fb42ffc40e82abf6d",
+      "results/2026-11-11-three-model-first-pass/java/output/b1_privilege_only.csv": "36745456459cd4aa87ad5fcab4e6cba5f5ed5c304a5fda9bc00e4e71a859ec7e",
+      "results/2026-11-11-three-model-first-pass/java/output/b3_worst_case.csv": "05f5ec25da48941e8fcc72015111f4310b7badb6fbb096276ecab16d52fe8fcf",
+      "results/2026-11-11-three-model-first-pass/java/output/baseline_queues.csv": "c3975e3f4c6a45685382015b0e71352271ac03d54c2419c1017c9b13c39557c0",
+      "docs/research/evidence-labels-ai.md (AI labels v3)": "4c9476cbbaa51b08a63c1c795ec5f333550f87c7c54a53e28b5459561ed56660",
+      "docs/critique/2026-11-13-critique-expert-agreement-and-q48.md (source of the alternative reading)": "91c902e5cc472565634c079e9bc3d95788b56ed808b9bdd0a8de3252a5639f28"
+    },
+    "code": {
+      "scripts/analysis_v2.py": "709060777106faf95bec4124310a3cf7baf0f26a0c19402ccfd7fa91b9d95e3e",
+      "scripts/regression_check.py": "47a9f083f4899b7d9593f3fcd0960eb8489d0c693ec89f6ac932711bd8549a6b"
+    },
+    "outputs": {
+      "output/model_vs_expert_consensus.csv": "7595ce442d12b6eba7acde83b78d04f7d91b03deb33cdcbff1f1e89b3700bf03",
+      "output/alternative_range_reading_could_not_decide.csv": "f617adc8aaf7117fab427c3b9d9516087efed5cee1abf7599f81308ac1be3fd6",
+      "output/evidence_gap_vs_expert_NEI.csv": "b4a9ad5b042af862c2a58394dad47b9d05b4a842f0e518c8a4131f4b4d6877ce",
+      "output/rank_agreement_kendall_tau_b.csv": "5a5f5462d1a9f0a749d9a62394020d22f729cefe737d492647db5e9dfe14ce67",
+      "output/partial_vs_full_by_group.csv": "62c6dc3e7c3f4bc854be748e54f33c4fff9079a26318a04f585ce9e07ffd327b",
+      "output/partial_vs_full_difference_EXPLORATORY.csv": "ecc732eaff2a83501c9514c184c2c678037ee772f1cdf6623ffc5260861b945e",
+      "output/model_reach.csv": "f85a8127d359e583322ab4c31ee478e8f4d8766c482d02b40313e72630e92c36",
+      "output/facts.json": "eeb093c1b26451f504a5c22ede1e4215757c2d55e974457917663aba4d490c41",
+      "output/crosscheck_pure_python_point_estimates.txt": "8fb84bd945a8dc7d8ce9be4ed0dda361365ee3579416557788689da34fae89d8"
+    }
+  },
+  "deviations_and_notes": [
+    "Only 2 experts and 29 cards, with drafts shown and risk/action derived by the tool (as in the earlier run). Every figure is agreement with anchored, v3-aggregated responses.",
+    "v2 cannot output HIGH or CRITICAL on S01-S30 (structural fact from the coverage run): its low end never reaches High (0 of 29), against 15 consensus cards at High or above. Its level kappa therefore mostly measures scale compression, as for the weighted-average model.",
+    "On the 29 cards, v2 D-c gives the same decisions and gap flags as D-a; every D-c figure here equals the D-a figure.",
+    "The alternative reading is a sensitivity added after results were seen (critic's proposal P-050, Proposed). Which reading is primary is open (Q52).",
+    "Partial vs full: in the earlier run the 5-card full group carried bootstrap intervals; here they are withheld for every model (descriptive only). Point estimates unchanged.",
+    "Kendall tau-b for v2 uses riskLowExact/riskHighExact (exact score, the coverage run's reading 3, open for the researcher); checked: on the 29 cards the two-decimal score gives the same pairwise order for every v2 configuration and arm used here (0 differing pairs), so tau-b is unaffected by that reading."
+  ]
+}

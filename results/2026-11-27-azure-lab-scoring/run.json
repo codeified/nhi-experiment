@@ -1,0 +1,85 @@
+{
+ "run": "azure-lab-scoring",
+ "date": "2026-11-27",
+ "status": "complete (verification of the pipeline; exploratory; not validation)",
+ "what": "Five lab cards, both views, scored by v3, v2 (reference, crosswalk X1, shared policy), equal-weight average, privilege only, worst case. Arm 2 primary, Arm 1 side check (arms identical on every card). Observed cells without an accepted scoring rule coded M per the 2026-11-27 ruling.",
+ "model_version": "v3 default config; v2 reference X1/shared",
+ "extraction_rule_set": "lab-rules-1.0 (final, frozen 2026-11-27)",
+ "ruling": "DECISIONS.md 2026-11-27: lab cards, observed signals without a scoring rule",
+ "commands": [
+  "java -cp target/classes com.nhi.experiment.azure.LabModelRunner results/2026-11-27-azure-lab-extraction/lab_cards_<view>.json results/2026-11-27-azure-lab-scoring/<view>",
+  "same per replay file in results/2026-11-27-azure-lab-extraction/replay/ (outputs not stored; changes in replay_level_changes.csv)"
+ ],
+ "code_base_commit": "4ec33b6726423519c35b3abca0163da68523b622",
+ "working_tree": "DIRTY: LabModelRunner.java and LabModelRunnerTest.java changed for this task, plus other uncommitted researcher/agent changes; nothing committed by this task (per instruction). The SHA is the base commit only.",
+ "tests": "411 pass, 0 fail (mvn -q -o test)",
+ "input_sha256": {
+  "results/2026-11-27-azure-lab-extraction/run_manifest.json": "b04414c04759dfc3fce686cf0d1d29e084e5f9782c7bbd938bc65293563f81a2",
+  "results/2026-11-27-azure-lab-extraction/lab_cards_telemetry_plus_declared.json": "a9ad75143599863bc34cba3e1a8b61c86bded167016ab8599a19dee27677767d",
+  "results/2026-11-27-azure-lab-extraction/lab_cards_telemetry_only.json": "bba544a7e94258fcd82610089fed708ad20751c72347737082c0bf0f6f405d21",
+  "results/2026-11-27-azure-lab-extraction/extraction_cells.csv": "2fb5ee514609a480921c69695dea94cba227c96eb09b4aa6ff9af00574aa3605",
+  "results/2026-11-27-azure-lab-extraction/replay_changes.csv": "b7fa8e9833624ad7a989c7b1b8a22b0c7a8162516ed37bd690269d6e263a8b31",
+  "results/2026-11-25-azure-lab-intent-predictions/lab_predictions.csv": "6e001fc083a05af7255091bb2e8b5c5c00966248a437868e832d7c99e6cf311b",
+  "results/2026-11-25-azure-lab-intent-predictions/card_cells.csv": "9ebdd4f382a66136a594211968ae8ed6bc306e6abc37a12ac05837c8cff736ff",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG1.json": "b85cc93b29710d42c1edbad15e2af33b12aae2cdca418feaa6c5a5864acc8434",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG2.json": "bf786b267c4f23fe7aadbad7b418fa35ff76c69c4bace85d5aea92937c58f34c",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG3a.json": "fbed669286ae36eb193fc421efda9239e68bcdc33ce28530fe0630ef83c10f7f",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG3b.json": "8159bf8d7a2c312e3e89fd4d41e90b89fa03814fd71c47e59596b6899353dade",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG3c.json": "382bb52c0ced1b9de7edd75d28844909d1ceae12a0f3990ffb9b8361e2102b42",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG4.json": "04319db21a572499950f28ccb39839bb5a731148dab9744fdd4fbfe1efcadd9a",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG5-30.json": "100ad66756c7286f833c4af9f8ce212011f2626a3dbc02c21da868096b92f908",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG5-7.json": "643401c2df072b8c83a0074bc6f036f92a7f4c7fc66c85f3d69fa7d5155f9fd8",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG6.json": "e80f61c449acb9a484f4cdfca27012fc383a79e6e553882025d95e36ab297023",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG7.json": "8f3c78ecd4f23f5de0465520bf7200a3b5c60681858e77afff2e37d5f3c0c301",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG8.json": "751a5ea5ad751e13126058b5179002bfd3cbe45ed15a41f27d6fb804bd754f14",
+  "~/nhi-lab-private/declared.json (outside repo)": "36717dbb39de9ce4857ddf4802a4d323633be130bb89e3af0e55bf6a055ab327"
+ },
+ "checks": [
+  "intent cards: lab_predictions.csv, card_cells.csv, not_designed_cells.csv, model_configurations.txt byte-identical to results/2026-11-25-azure-lab-intent-predictions",
+  "S01-S30: v3 60/60 vs expected_outputs.json (LabModelRunnerTest)"
+ ],
+ "outputs": [
+  "telemetry_plus_declared/",
+  "telemetry_only/",
+  "comparison_with_predictions.csv",
+  "replay_level_changes.csv",
+  "README.md",
+  "runner_attempt_before_ruling.txt",
+  "v1/"
+ ],
+ "addendum_v1": {
+  "date": "2026-11-27",
+  "what": "v1 (weighted scorecard; code models.v2 / V2CrosswalkModel X1, shared policy D-a, the 2026-11-14 configuration) scored in both views, both arms, replay change list, and on the 2026-11-25 intent cards (added after the export, not a pre-export prediction). The column labelled v2 in the five-model outputs is this same model; those outputs were not regenerated.",
+  "commands": [
+   "java -cp target/classes 'com.nhi.experiment.azure.LabModelRunner$V1Main' <cards.json> <out.csv>   (per view, per replay file, and results/2026-11-25-azure-lab-intent-predictions/lab-intent-cards.json)"
+  ],
+  "tests": "412 pass, 0 fail (mvn -q -o test); new test v1WiringEqualsTheRunnersWeightedScorecardColumnAndTheNov14Configuration",
+  "code_base_commit": "4ec33b6726423519c35b3abca0163da68523b622 (working tree dirty, nothing committed per instruction)",
+  "output_sha256": {
+   "results/2026-11-27-azure-lab-scoring/v1/v1_intent_cards_added_after_export.csv": "4bf4b06e6a057d6520c8375c2a92d14050044a5c136f4a1fe454288df066152d",
+   "results/2026-11-27-azure-lab-scoring/v1/v1_predictions_telemetry_only.csv": "cda0cadecc763af936e3feb6793e5ecacdee32974343fde6bd0e637fbdbf96bb",
+   "results/2026-11-27-azure-lab-scoring/v1/v1_predictions_telemetry_plus_declared.csv": "04466987008c5e19a958892b048319a3f2819f5e77f118034011298b4abd36e0",
+   "results/2026-11-27-azure-lab-scoring/v1/v1_replay_level_changes.csv": "9ff969dd79a76816122a2166f05a04d908bbc1ed70d02727709075615355f0e2"
+  }
+ },
+ "addendum_v2_report5": {
+  "date": "2026-11-27",
+  "label": "ADDED AFTER THE EXPORT; not a pre-export prediction",
+  "what": "v2 (reference) = Report 5 model (models.report5, 18 signals) on the same lab cards, both views, via the researcher's reverse mapping (DECISIONS.md 2026-11-27, option 2): D1.2 to D1.2 and D2.4; D3.2 to D3.2 and D3.4; D4.3 dropped; others one to one. Status mapping = inverse of Report5SignalMerge.toCell. R has no documented mapping: replay DG7 not run. Also run on the 2026-11-25 intent cards into a separate file.",
+  "commands": [
+   "java -cp target/classes com.nhi.experiment.azure.LabReport5Runner <cards.json> <out.csv>  (per view and on results/2026-11-25-azure-lab-intent-predictions/lab-intent-cards.json)",
+   "java -cp target/classes 'com.nhi.experiment.azure.LabReport5Runner$ReplayMain' results/2026-11-27-azure-lab-extraction/lab_cards_telemetry_plus_declared.json results/2026-11-27-azure-lab-extraction/replay <out.csv>",
+   "java -cp target/classes 'com.nhi.experiment.azure.LabReport5Runner$TableMain' <out.txt>"
+  ],
+  "tests": "416 pass, 0 fail (mvn -q -o test); 4 new in LabReport5RunnerTest",
+  "code_base_commit": "4ec33b6726423519c35b3abca0163da68523b622 (working tree dirty, nothing committed per instruction)",
+  "output_sha256": {
+   "results/2026-11-27-azure-lab-scoring/v2-report5/README.md": "e117df5030a9ab4259252ed7c17651ffb71503696079e3eccc9f71c8be6cda8f",
+   "results/2026-11-27-azure-lab-scoring/v2-report5/mapping_table_applied.txt": "3a93abcb6fef44b8cc0cb8350039ce51003eee3749aea03f890d8f2568f86fe3",
+   "results/2026-11-27-azure-lab-scoring/v2-report5/v2_report5_intent_cards_added_after_export.csv": "60149d8740c7650bdc85cd16ef66f5c11a54baa51391ec7c838d6c1d46a340da",
+   "results/2026-11-27-azure-lab-scoring/v2-report5/v2_report5_predictions_telemetry_only.csv": "1cc694a5b114d5da0704165aa6df1f3d34695dfd516aaca36d609b1c11b77b24",
+   "results/2026-11-27-azure-lab-scoring/v2-report5/v2_report5_predictions_telemetry_plus_declared.csv": "ac1cca2ef6b187e9c8718106620510446c9f822d3348e841ca52ebb4931d6539",
+   "results/2026-11-27-azure-lab-scoring/v2-report5/v2_report5_replay_level_changes.csv": "614322a02897dffc9e72d006a89243a878d0932842d469e4697d7f1cebe6c1a2"
+  }
+ }
+}

@@ -1,0 +1,3 @@
+Negative control for the cross-check (it must fail when given the wrong settings):
+  run1 output checked with v3-floor=none: exit code 1 (1 = problems reported, as expected)
+  run2 output checked with nhimg-ulow=3: exit code 1 (1 = problems reported, as expected)

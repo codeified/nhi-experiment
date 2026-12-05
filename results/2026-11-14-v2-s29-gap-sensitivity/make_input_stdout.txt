@@ -1,0 +1,9 @@
+v2 codes asserted: S29 D4.1 and D4.3 are S:25 in both arms
+old-file codes (for the record) arm1: D4.1 {"prov": "S", "value": 25}, D4.3 {"prov": "R", "value": [25, 100]}
+old-file codes (for the record) arm2: D4.1 {"prov": "S", "value": 25}, D4.3 {"prov": "R", "value": [25, 100]}
+cells differing from v2: 4 (S29 arm1 D4.1, S29 arm1 D4.3, S29 arm2 D4.1, S29 arm2 D4.3)
+arm1 v2       A/S/S0/M/R/NA 348/100/12/43/4/3 evidenced 112 complete 7 (S01 S03 S06 S10 S18 S24 S29)
+arm1 s29-gap  A/S/S0/M/R/NA 348/98/12/43/6/3 evidenced 110 complete 6 (S01 S03 S06 S10 S18 S24)
+arm2 v2       A/S/S0/M/R/NA 331/100/12/60/4/3 evidenced 112 complete 3 (S06 S10 S29)
+arm2 s29-gap  A/S/S0/M/R/NA 331/98/12/60/6/3 evidenced 110 complete 2 (S06 S10)
+wrote results/2026-11-14-v2-s29-gap-sensitivity/inputs/scenarios_v3_signals_v2_s29gap.json sha256 14ce862492beabc87cd2c443eeac33509bf0e593f70eb9b8ca78d40d121ad390

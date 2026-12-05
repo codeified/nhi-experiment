@@ -1,0 +1,47 @@
+scenarioId,dimension,dimensionName,removedSignals,baselineRisk,baselineDecision,riskLow,riskHigh,decision,rangeOpened,decisionChanged
+S01,D1,Credential security,D1.1; D1.3,Low,MONITOR_REMEDIATE,Low,High,INVESTIGATE,true,true
+S01,D2,Lifecycle,D2.1,Low,MONITOR_REMEDIATE,Low,High,INVESTIGATE,true,true
+S01,D4,Capability and privilege gap,D4.1; D4.2,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D5,Exposure,D5.1; D5.3,Low,MONITOR_REMEDIATE,Very low,High,INVESTIGATE,true,true
+S01,D6,Consequence,D6.1; D6.2,Low,MONITOR_REMEDIATE,Very low,High,INVESTIGATE,true,true
+S03,D1,Credential security,D1.1,High,HIGH,High,Very high,HIGH,true,false
+S03,D4,Capability and privilege gap,D4.1,High,HIGH,Moderate,High,INVESTIGATE,true,true
+S03,D5,Exposure,D5.2,High,HIGH,High,Very high,HIGH,true,false
+S03,D6,Consequence,D6.1; D6.2,High,HIGH,Low,High,INVESTIGATE,true,true
+S06,D1,Credential security,D1.1,High,HIGH,High,High,HIGH,false,false
+S06,D2,Lifecycle,D2.1,High,HIGH,Low,High,INVESTIGATE,true,true
+S06,D4,Capability and privilege gap,D4.1,High,HIGH,High,High,HIGH,false,false
+S06,D6,Consequence,D6.1; D6.2,High,HIGH,Moderate,Very high,INVESTIGATE,true,true
+S10,D2,Lifecycle,D2.1; D2.3,High,HIGH,Low,High,INVESTIGATE,true,true
+S10,D4,Capability and privilege gap,D4.1; D4.2,High,HIGH,High,High,HIGH,false,false
+S10,D6,Consequence,D6.1; D6.2,High,HIGH,Moderate,Very high,INVESTIGATE,true,true
+S12,D3,Behavior,D3.2,High,HIGH,Low,High,INVESTIGATE,true,true
+S12,D4,Capability and privilege gap,D4.1; D4.3,High,HIGH,Moderate,High,INVESTIGATE,true,true
+S12,D6,Consequence,D6.1; D6.2,High,HIGH,Low,High,INVESTIGATE,true,true
+S13,D1,Credential security,D1.1,High,HIGH,High,High,HIGH,false,false
+S13,D3,Behavior,D3.1; D3.2,High,HIGH,Low,High,INVESTIGATE,true,true
+S13,D4,Capability and privilege gap,D4.1; D4.3,High,HIGH,High,High,HIGH,false,false
+S13,D6,Consequence,D6.1; D6.2,High,HIGH,Low,High,INVESTIGATE,true,true
+S14,D4,Capability and privilege gap,D4.1; D4.3,Very high,CRITICAL,Low,Very high,INVESTIGATE,true,true
+S14,D6,Consequence,D6.1; D6.2,Very high,CRITICAL,Low,Very high,INVESTIGATE,true,true
+S16,D4,Capability and privilege gap,D4.1; D4.3,High,HIGH,Low,High,INVESTIGATE,true,true
+S16,D6,Consequence,D6.1; D6.2,High,HIGH,Low,Very high,INVESTIGATE,true,true
+S17,D4,Capability and privilege gap,D4.1; D4.3,Very high,CRITICAL,Low,Very high,INVESTIGATE,true,true
+S17,D6,Consequence,D6.1; D6.2,Very high,CRITICAL,Low,Very high,INVESTIGATE,true,true
+S18,D4,Capability and privilege gap,D4.1; D4.2,Very high,CRITICAL,High,Very high,HIGH,true,true
+S18,D5,Exposure,D5.2,Very high,CRITICAL,High,Very high,HIGH,true,true
+S18,D6,Consequence,D6.1; D6.2,Very high,CRITICAL,Low,Very high,INVESTIGATE,true,true
+S24,D1,Credential security,D1.1; D1.2,Moderate,INVESTIGATE,Moderate,High,INVESTIGATE,true,false
+S24,D4,Capability and privilege gap,D4.1,Moderate,INVESTIGATE,Moderate,Moderate,INVESTIGATE,false,false
+S24,D5,Exposure,D5.1; D5.2,Moderate,INVESTIGATE,Very low,High,INVESTIGATE,true,false
+S24,D6,Consequence,D6.1; D6.2,Moderate,INVESTIGATE,Low,High,INVESTIGATE,true,false
+S25,D4,Capability and privilege gap,D4.1; D4.2,High,HIGH,Low,High,INVESTIGATE,true,true
+S25,D6,Consequence,D6.1,High,HIGH,Very low,High,INVESTIGATE,true,true
+S26,D4,Capability and privilege gap,D4.2,High,HIGH,Low,High,INVESTIGATE,true,true
+S26,D6,Consequence,D6.1; D6.2,High,HIGH,Very low,High,INVESTIGATE,true,true
+S27,D4,Capability and privilege gap,D4.1,High,HIGH,Low,High,INVESTIGATE,true,true
+S27,D6,Consequence,D6.1,High,HIGH,Very low,High,INVESTIGATE,true,true
+S28,D4,Capability and privilege gap,D4.1; D4.3,High,HIGH,Low,High,INVESTIGATE,true,true
+S28,D6,Consequence,D6.1; D6.2,High,HIGH,Low,High,INVESTIGATE,true,true
+S30,D4,Capability and privilege gap,D4.1; D4.3,Very high,CRITICAL,Low,Very high,INVESTIGATE,true,true
+S30,D6,Consequence,D6.1; D6.2,Very high,CRITICAL,Low,Very high,INVESTIGATE,true,true

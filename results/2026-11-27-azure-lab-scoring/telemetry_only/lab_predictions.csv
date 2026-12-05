@@ -1,0 +1,51 @@
+card,arm,model,risk_low,risk_high,decision,evidence_gap,detail
+L01,arm1,v3,Low,Very high,INVESTIGATE,true,likelihood Moderate-Very high; impact Very low-High; driver: Hygiene
+L01,arm1,v2,Very low,Very high,INVESTIGATE,true,
+L01,arm1,weighted-average,Very low,High,INVESTIGATE,true,
+L01,arm1,privilege-only,Moderate,Very high,INVESTIGATE,true,
+L01,arm1,worst-case,Very high,Very high,CRITICAL,false,
+L01,arm2,v3,Low,Very high,INVESTIGATE,true,likelihood Moderate-Very high; impact Very low-High; driver: Hygiene
+L01,arm2,v2,Very low,Very high,INVESTIGATE,true,
+L01,arm2,weighted-average,Very low,High,INVESTIGATE,true,
+L01,arm2,privilege-only,Moderate,Very high,INVESTIGATE,true,
+L01,arm2,worst-case,Very high,Very high,CRITICAL,false,
+L02,arm1,v3,Low,Very high,INVESTIGATE,true,likelihood Moderate-Very high; impact Very low-High; driver: Hygiene
+L02,arm1,v2,Very low,Very high,INVESTIGATE,true,
+L02,arm1,weighted-average,Very low,High,INVESTIGATE,true,
+L02,arm1,privilege-only,Moderate,Very high,INVESTIGATE,true,
+L02,arm1,worst-case,Very high,Very high,CRITICAL,false,
+L02,arm2,v3,Low,Very high,INVESTIGATE,true,likelihood Moderate-Very high; impact Very low-High; driver: Hygiene
+L02,arm2,v2,Very low,Very high,INVESTIGATE,true,
+L02,arm2,weighted-average,Very low,High,INVESTIGATE,true,
+L02,arm2,privilege-only,Moderate,Very high,INVESTIGATE,true,
+L02,arm2,worst-case,Very high,Very high,CRITICAL,false,
+L06,arm1,v3,Very low,Very high,INVESTIGATE,true,likelihood Very low-Very high; impact Very low-High; driver: Impact only
+L06,arm1,v2,Very low,Very high,INVESTIGATE,true,
+L06,arm1,weighted-average,Very low,High,INVESTIGATE,true,
+L06,arm1,privilege-only,Moderate,Very high,INVESTIGATE,true,
+L06,arm1,worst-case,Very high,Very high,CRITICAL,false,
+L06,arm2,v3,Very low,Very high,INVESTIGATE,true,likelihood Very low-Very high; impact Very low-High; driver: Impact only
+L06,arm2,v2,Very low,Very high,INVESTIGATE,true,
+L06,arm2,weighted-average,Very low,High,INVESTIGATE,true,
+L06,arm2,privilege-only,Moderate,Very high,INVESTIGATE,true,
+L06,arm2,worst-case,Very high,Very high,CRITICAL,false,
+L07,arm1,v3,Very low,Very high,INVESTIGATE,true,likelihood Very low-Very high; impact Very low-Very high; driver: Impact only
+L07,arm1,v2,Very low,Very high,INVESTIGATE,true,
+L07,arm1,weighted-average,Very low,High,INVESTIGATE,true,
+L07,arm1,privilege-only,Very low,Very high,INVESTIGATE,true,
+L07,arm1,worst-case,Very high,Very high,CRITICAL,false,
+L07,arm2,v3,Very low,Very high,INVESTIGATE,true,likelihood Very low-Very high; impact Very low-Very high; driver: Impact only
+L07,arm2,v2,Very low,Very high,INVESTIGATE,true,
+L07,arm2,weighted-average,Very low,High,INVESTIGATE,true,
+L07,arm2,privilege-only,Very low,Very high,INVESTIGATE,true,
+L07,arm2,worst-case,Very high,Very high,CRITICAL,false,
+L10,arm1,v3,Very low,Very high,INVESTIGATE,true,likelihood Very low-Very high; impact Very low-High; driver: Impact only
+L10,arm1,v2,Very low,Very high,INVESTIGATE,true,
+L10,arm1,weighted-average,Very low,High,INVESTIGATE,true,
+L10,arm1,privilege-only,Moderate,Very high,INVESTIGATE,true,
+L10,arm1,worst-case,Very high,Very high,CRITICAL,false,
+L10,arm2,v3,Very low,Very high,INVESTIGATE,true,likelihood Very low-Very high; impact Very low-High; driver: Impact only
+L10,arm2,v2,Very low,Very high,INVESTIGATE,true,
+L10,arm2,weighted-average,Very low,High,INVESTIGATE,true,
+L10,arm2,privilege-only,Moderate,Very high,INVESTIGATE,true,
+L10,arm2,worst-case,Very high,Very high,CRITICAL,false,

@@ -1,0 +1,14 @@
+# Generated-traffic plan (TEMPLATE). Copy to scripts/azure-export/local/traffic-plan.txt (git-ignored) and fill
+# locally. One harmless READ call per line, matching what each identity normally does (design-intent register).
+#   <research ID> <auth> <client ID> <operation> <target>
+# auth: sp-secret | sp-cert | mi.  client ID: app (client) ID for sp-*, UMI client ID, or "system".
+# operations: token <audience> | kv-list <vault URL> | blob-list <account URL>/<container>
+#             | arm-list /subscriptions/<sub>/resourceGroups/<lab RG> | graph-get /v1.0/<read path>
+# Leave out any identity the register designs as DORMANT: traffic would erase that condition.
+# Not built (researcher, 2026-11-22), so not listed: NHI03, NHI04, NHI05, NHI08, NHI09.
+# NHI07 is designed DORMANT (researcher, 2026-11-22): never list it.
+#
+# NHI01 sp-secret <app ID>  token     https://database.windows.net/
+# NHI02 sp-cert   <app ID>  token     https://database.windows.net/
+# NHI06 mi        <UMI client ID> kv-list https://<vault>.vault.azure.net
+# NHI10 mi        <UMI client ID> token https://database.windows.net/

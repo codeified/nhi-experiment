@@ -1,0 +1,4 @@
+{
+ "table": "AzureActivity",
+ "retentionInDays": 90
+}

@@ -1,0 +1,72 @@
+{
+ "run": "2026-11-26-unanchored-expert-agreement",
+ "date": "2026-11-26",
+ "label": "agreement with two experts; development cards; exploratory; not validation",
+ "plan": "docs/research/unanchored-expert-analysis-plan.md (P-076, accepted 2026-11-26)",
+ "plan_commit": "4ec33b6",
+ "model_change": "none. No Java, model, rule, parameter, default or input changed; model outputs are read from committed result folders, not recomputed.",
+ "configuration": {
+  "model_set": "v3 Arm 2 (primary), Guide-based (NHIMG-based primary config, first-pass codes v2), v1 (v2 X1/D-a Arm 2), Equal-weight average (equal-dimension Arm 2), Privilege only (B1 Arm 2), Worst case (B3 Arm 2); v3 Arm 1 side check; v2 (reference) descriptive on its own data",
+  "v3": "matrix=tailored cap=75 floor=on bound=on (as in the reused runs)",
+  "coding_rule": "v2",
+  "expert_reference": "consensus = median of two ratings, ties to the higher level; both extract raters used as given (researcher 2026-11-25: both files final)",
+  "primary_measure": "QWK, v3 Arm 2 lowest end vs consensus, categories 0-4, card-cluster percentile 95% bootstrap",
+  "seed": 20261125,
+  "B": 10000,
+  "seed_streams": "numpy SeedSequence([20261125, crc32('set:' + comma-joined card IDs)]); identical card sets share resamples (paired comparisons)",
+  "resamples_dropped_undefined_statistic": "see output/facts.json (1,266 in total, all in the secondary upper-end Kendall tau-b: Equal-weight average 1,252; Guide-based 13; Privilege only 1); 0 in QWK, alpha, C1 and C2"
+ },
+ "commands": [
+  "python3 -B results/2026-11-26-unanchored-expert-agreement/scripts/analysis_unanchored_v1.py \"$PWD\" scripts/expert-extract/out/unanchored_extract.csv \"$PWD/results/2026-11-26-unanchored-expert-agreement\" > results/2026-11-26-unanchored-expert-agreement/analysis_stdout.txt",
+  "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -o -q clean test"
+ ],
+ "code_commit": "NOT COMMITTED (task instruction: do not commit). Base commit at run time: 4ec33b6726423519c35b3abca0163da68523b622. The script and this folder are untracked; the SHA of the committing code is to be added when committed.",
+ "working_tree": "dirty: this results folder and the java-implementer handoff/STATE edits are uncommitted, as are other agents' files (see git status). No tracked Java or model file was modified.",
+ "tests": "403 tests, 0 failures, 0 errors, 0 skipped (mvn -o -q clean test, 2026-11-26)",
+ "environment": {
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "note": "run with python3 -B (numpy in user site)"
+ },
+ "inputs_sha256": {
+  "expert extract scripts/expert-extract/out/unanchored_extract.csv (gitignored; outside git; not copied)": "266126e6440b99395b4505c5e21cb64764b7f8534a4eb12bd24344c4e082278f",
+  "raw rating files (Expert A, Expert B)": "PLACEHOLDER: to be supplied by the researcher; no agent opened them",
+  "model outputs (coding rule v2; primary inputs)": {
+   "results/2026-11-14-v2-baselines/java/output/v3_baseline.csv": "483f754554900e2c84fc03d1cd298193500e47a3c70b9871f055398d0d2628de",
+   "results/2026-11-14-v2-baselines/java/output/nhimg_baseline.csv": "459c8bb79b987ead7dd1dee4778567ac0c37b6a01b78e3c35469a3f7ce915139",
+   "results/2026-11-14-v2-baselines/java/output/weighted_average_baseline.csv": "5197bec9a2e4646d62a6809eb7d493b41426aa3a4eb3f65039cbf4daa5b896b2",
+   "results/2026-11-14-v2-baselines/java/output/b1_privilege_only.csv": "7b0b531d19961d69a666c2ceb63428314c7dc9a6dd0acce6c577f0ac49b7d3c1",
+   "results/2026-11-14-v2-baselines/java/output/b3_worst_case.csv": "bee98bc13843e21b26bad193065555a34c6dd96cce021476be71797fab5eda0d",
+   "results/2026-11-14-v2-coverage-completion/java/output/v2_baseline.csv": "98ab9a9ce9bbba477427b8d1454d54dde15112fcee336ba7c95d3ab41c9665c5",
+   "experiment-results/nhi5-java-run/nhi5_baseline.csv": "1bc9243d27cd0e71fdc0f66eda7c64905182d1b41d1dc38c58886470e40e14db"
+  },
+  "model outputs (S29-as-gap sensitivity)": {
+   "results/2026-11-14-v2-s29-gap-sensitivity/baselines/java/output/v3_baseline.csv": "d2117673a89b34d44c8ecc9a4a58939e57be27bc10f3d12cc8184bdb2e0ee923",
+   "results/2026-11-14-v2-s29-gap-sensitivity/baselines/java/output/nhimg_baseline.csv": "459c8bb79b987ead7dd1dee4778567ac0c37b6a01b78e3c35469a3f7ce915139",
+   "results/2026-11-14-v2-s29-gap-sensitivity/baselines/java/output/weighted_average_baseline.csv": "6c2c7398e1f741ccc535985032f77658e79d28bed8477b14af1a5570dd4bf093",
+   "results/2026-11-14-v2-s29-gap-sensitivity/baselines/java/output/b1_privilege_only.csv": "cbe914e12172b968af886f5482f5bd2fff1944bab756351d24e97120c2405621",
+   "results/2026-11-14-v2-s29-gap-sensitivity/baselines/java/output/b3_worst_case.csv": "5d4a839a0bc13ccd12a3c04bee0c60524f84b82f9e38d118e8c948c38ec3072f",
+   "results/2026-11-14-v2-s29-gap-sensitivity/coverage-completion/java/output/v2_baseline.csv": "f7db89cdd69e97c37580680b80876aba0a7b31805f425d8c408880f63b721fbe"
+  },
+  "docs/research/evidence-labels-ai.md": "4c9476cbbaa51b08a63c1c795ec5f333550f87c7c54a53e28b5459561ed56660",
+  "docs/research/unanchored-expert-analysis-plan.md": "e2ebe86ad10e44a39e77421cda9fda35ab67558361f6db75c0e48c1d67aee37f"
+ },
+ "scripts_sha256": {
+  "scripts/analysis_unanchored_v1.py": "2191d252dfc7d7343b4537fb1411eb27e1fb73fb8f49d348b274e45364211500",
+  "statistics copied unchanged from": "results/2026-11-15-v2-expert-agreement-s24-single/scripts/analysis_v4.py (ebd302ec1df79b4041c1726e04354c7bef8517922f99b38d8f01c7e441ece059)"
+ },
+ "cross_check": "output/crosscheck_pure_python_point_estimates.txt: point QWK (7 model rows + expert-expert), ordinal alpha (independent pair formulation), tau-b, v2 (reference) QWK and the consensus rule re-derived in pure Python: 0 mismatches. Same author; verification, not independent validation. Hand-worked self-tests for QWK, tau-b, alpha and Holm run at start.",
+ "storage_ruling": "No committed file holds an individual expert's per-card rating or flag. Per-expert figures are summary numbers only (flag counts, per-expert QWK). Cards 2+ levels apart: count only (no IDs). The extract is gitignored and not copied here. Follow-up 2026-11-26 (critique issues 5 and 7): the 'drop cards 2+ levels apart' sensitivity rows and the 'flag sensitivity' rows (model table and its alpha row) are written only to local-review/ (gitignored via results/*/local-review/), not to any committed file; the 'drop cards 2+' set size is also removed from facts.json and stdout. Flag-row leak test (committed files only; enumeration of all 2,035,800 seven-card subsets against the six reported 23-card model QWKs, 2 dp): 53 subsets match, the true set is among them, 1 card is in all 53 and 14 cards in none, so the rows were moved. Counts (7 flagged cards; 5 and 3 flags) stay.",
+ "name_scan": "Expert A / Expert B are the only participant labels. A scan of every file in this folder for personal names (capitalised-word review plus the researcher's name) found 0 hits. The reviewer names are not available to agents; the plan's name scan by the researcher (who holds the names) is still required before commit.",
+ "deviations": [
+  "None from the plan's measures. Readings where the plan is silent are listed in the handoff note (Kendall tau-b uses the lowest-end level; sensitivities and side comparisons rerun C1 and C2 as well as the primary measure; v2 (reference) shown as point estimates only; untagged breach group n=8 treated as descriptive as the plan states although 8 is not under 8)."
+ ],
+ "followup_2026-11-26": {
+  "changes": [
+   "CSV header of output/card_by_card_consensus_and_models.csv fixed in the script (header fields containing a comma are now quoted; header 13 fields, same as rows); the script's write() quotes such fields in every output CSV; no other output CSV had the problem (all rows and header have equal field counts)",
+   "moved to local-review/: sensitivity_drop_2plus_LOCAL_ONLY.csv, sensitivity_flag_LOCAL_ONLY.csv, alpha_flag_sensitivity_LOCAL_ONLY.csv"
+  ],
+  "numbers_unchanged": "Regenerated with the same command and inputs. All other output files are byte-identical to the previous run, except card_by_card_consensus_and_models.csv (header line only; body identical), sensitivities.csv (only the 26 removed rows), expert_expert_alpha_by_set.csv (only the flag row removed) and facts.json (only set_sizes.drop_2plus removed).",
+  "v2_reference_note": "The v2 (reference) / Report 5 row stays in this folder as a descriptive record only. It is not reported in the paper's expert-agreement results (researcher ruling 2026-11-26)."
+ }
+}

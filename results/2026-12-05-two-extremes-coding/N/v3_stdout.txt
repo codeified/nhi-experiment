@@ -1,0 +1,25 @@
+NHI model v3 run (SPEC_v3.md)
+Configuration: matrix=tailored cap=75 floor=on bound=on
+Scenarios: 30
+Step 1 validation against expected_outputs.json: 19/60 match
+arm1 decisions: {LOW=1, MONITOR_REMEDIATE=8, INVESTIGATE=5, HIGH=12, CRITICAL=4}; evidence gaps: 2
+arm2 decisions: {LOW=1, MONITOR_REMEDIATE=8, INVESTIGATE=5, HIGH=12, CRITICAL=4}; evidence gaps: 2
+Step 2 leave one dimension out (Arm 1, 28 scenarios):
+  D1 range opened 9 of 12, decision changed 5, down 3, up 9
+  D2 range opened 4 of 4, decision changed 3, down 3, up 1
+  D3 range opened 3 of 3, decision changed 3, down 2, up 2
+  D4 range opened 13 of 20, decision changed 13, down 13, up 1
+  D5 range opened 9 of 9, decision changed 6, down 6, up 6
+  D6 range opened 20 of 20, decision changed 18, down 20, up 9
+Step 3 perturbation (Arm 1, eligible scenarios 28): S01,S02,S03,S04,S06,S07,S08,S10,S11,S12,S13,S14,S15,S16,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,S30
+  missing   affected 71 of 107 (66.4%), down 38, up 42, decision changed 48, widths {0=36, 1=43, 2=22, 3=6}
+  degraded  affected 44 of 107 (41.1%), down 30, up 17, decision changed 31, widths {0=63, 1=35, 2=9}
+  incorrect affected 43 of 188 (22.9%), down 30, up 13, decision changed 43, widths {}
+Step 4 minimum sufficient evidence:
+  Priority floor, evidence only          achievable 28 of 28, average 1.82, median 2.0, range 0-3
+  Priority floor, assumption inclusive   achievable 28 of 28, average 1.82, median 2.0, range 0-3
+  Exact category, evidence only          achievable 7 of 28, average 3.14, median 3.0, range 3-4
+  Exact category, assumption inclusive   achievable 28 of 28, average 10.54, median 14.0, range 3-16
+Most influential signals: D6.1 (33), D4.1 (20), D6.2 (13), D5.2 (13), D4.3 (11)
+Outputs: /Users/vinit.khera/nhi-experiment/results/2026-12-05-two-extremes-coding/N/v3
+Report:  /Users/vinit.khera/nhi-experiment/results/2026-12-05-two-extremes-coding/N/v3/v3_report.md

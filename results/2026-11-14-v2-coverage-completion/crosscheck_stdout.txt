@@ -1,0 +1,6 @@
+v2 baseline rows checked: 180
+perturbation rows: java 21444, python 21444, only-java 0, only-python 0, differing 0 (levels, decision, gap, ranks, STATUS); flagRule notes differing 0
+summary groups checked: 872
+MSE card results checked: 1440; rate rows checked: 1016; bootstrap intervals checked: 440
+ALL MATCH
+python3 -I $R/scripts/crosscheck_coverage_completion_v2.py "$PWD"     218.21s user 0.37s system 99% cpu 3:39.11 total

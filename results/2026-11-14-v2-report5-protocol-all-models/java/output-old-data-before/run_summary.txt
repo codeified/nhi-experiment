@@ -1,0 +1,52 @@
+Report 5 protocol on six models. Added after cross-model outputs existed; exploratory. Reported beside the common protocol, which it does not replace.
+Verification of model behaviour on synthetic development cards S01-S30; not validation. No label or expert rating used.
+Inputs: docs/nhi-v3-reference/data/scenarios_v3_signals.json ; src/main/resources/threemodel/nhimg_card_codes_first_pass.json ; expected v3 outputs docs/nhi-v3-reference/data/expected_outputs.json ; Report 5 reference experiment-results/nhi5-java-run
+Complete cards: arm1 14 (S01 S03 S06 S10 S12 S13 S14 S16 S17 S18 S24 S25 S28 S30), arm2 9 (S06 S10 S12 S13 S14 S16 S17 S28 S30).
+Rows by model, arm, condition (T / NO / DG):
+  guide-based cards degraded               T  109  NO    0  DG    0
+  guide-based cards incorrect              T  167  NO    0  DG    0
+  guide-based cards missing                T  106  NO    0  DG    0
+  privilege-only arm1 degraded             T   33  NO   81  DG    0
+  privilege-only arm1 incorrect            T   60  NO  139  DG    0
+  privilege-only arm1 missing              T   33  NO   81  DG    0
+  privilege-only arm2 degraded             T   33  NO   81  DG    0
+  privilege-only arm2 incorrect            T   60  NO  139  DG    0
+  privilege-only arm2 missing              T   33  NO   81  DG    0
+  v2 arm1 degraded                         T  114  NO    0  DG    0
+  v2 arm1 incorrect                        T  199  NO    0  DG    0
+  v2 arm1 missing                          T  114  NO    0  DG    0
+  v2 arm2 degraded                         T  114  NO    0  DG    0
+  v2 arm2 incorrect                        T  199  NO    0  DG    0
+  v2 arm2 missing                          T  114  NO    0  DG    0
+  v3 arm1 degraded                         T  114  NO    0  DG    0
+  v3 arm1 incorrect                        T  199  NO    0  DG    0
+  v3 arm1 missing                          T  114  NO    0  DG    0
+  v3 arm2 degraded                         T  114  NO    0  DG    0
+  v3 arm2 incorrect                        T  199  NO    0  DG    0
+  v3 arm2 missing                          T  114  NO    0  DG    0
+  weighted-average arm1 degraded           T  114  NO    0  DG    0
+  weighted-average arm1 incorrect          T  199  NO    0  DG    0
+  weighted-average arm1 missing            T  114  NO    0  DG    0
+  weighted-average arm2 degraded           T  114  NO    0  DG    0
+  weighted-average arm2 incorrect          T  199  NO    0  DG    0
+  weighted-average arm2 missing            T  114  NO    0  DG    0
+  worst-case arm1 degraded                 T   12  NO    0  DG  102
+  worst-case arm1 incorrect                T  199  NO    0  DG    0
+  worst-case arm1 missing                  T  114  NO    0  DG    0
+  worst-case arm2 degraded                 T   12  NO    0  DG  102
+  worst-case arm2 incorrect                T  199  NO    0  DG    0
+  worst-case arm2 missing                  T  114  NO    0  DG    0
+Guide-based wrong-value steps skipped (Q67): 51 (listed in report5_guide_skipped_steps.csv).
+Headline (all 30 cards): missing category-sensitive / degraded category-sensitive / incorrect category changed (k/n):
+  arm1  v3                84/114 / 66/114 / 44/199
+  arm1  guide-based       98/106 / 98/109 / 31/167
+  arm1  v2                77/114 / 47/114 / 18/199
+  arm1  weighted-average  59/114 / 45/114 / 16/199
+  arm1  privilege-only    30/33 / 27/33 / 36/60
+  arm1  worst-case        NA / NA / 44/199
+  arm2  v3                87/114 / 74/114 / 44/199
+  arm2  guide-based       98/106 / 98/109 / 31/167
+  arm2  v2                90/114 / 66/114 / 18/199
+  arm2  weighted-average  69/114 / 50/114 / 16/199
+  arm2  privilege-only    30/33 / 29/33 / 36/60
+  arm2  worst-case        NA / NA / 35/199

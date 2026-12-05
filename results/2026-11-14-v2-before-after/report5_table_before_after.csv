@@ -1,0 +1,649 @@
+measure,model,arm,cardSet,k_before,n_before,rate_before,k_after,n_after,rate_after
+Degraded: category-sensitive,guide-based,arm1,all,98,109,0.8991,98,109,0.8991
+Degraded: category-sensitive,guide-based,arm1,complete,57,62,0.9194,32,37,0.8649
+Degraded: category-sensitive,guide-based,arm1,gap,41,47,0.8723,66,72,0.9167
+Degraded: category-sensitive,guide-based,arm2,all,98,109,0.8991,98,109,0.8991
+Degraded: category-sensitive,guide-based,arm2,complete,34,39,0.8718,11,16,0.6875
+Degraded: category-sensitive,guide-based,arm2,gap,64,70,0.9143,87,93,0.9355
+Degraded: category-sensitive,privilege-only,arm1,all,27,33,0.8182,27,32,0.8438
+Degraded: category-sensitive,privilege-only,arm1,complete,21,25,0.84,10,11,0.9091
+Degraded: category-sensitive,privilege-only,arm1,gap,6,8,0.75,17,21,0.8095
+Degraded: category-sensitive,privilege-only,arm2,all,29,33,0.8788,28,32,0.875
+Degraded: category-sensitive,privilege-only,arm2,complete,15,17,0.8824,5,5,1
+Degraded: category-sensitive,privilege-only,arm2,gap,14,16,0.875,23,27,0.8519
+Degraded: category-sensitive,v2,arm1,all,47,114,0.4123,58,112,0.5179
+Degraded: category-sensitive,v2,arm1,complete,6,72,0.0833,1,42,0.0238
+Degraded: category-sensitive,v2,arm1,gap,41,42,0.9762,57,70,0.8143
+Degraded: category-sensitive,v2,arm2,all,66,114,0.5789,79,112,0.7054
+Degraded: category-sensitive,v2,arm2,complete,2,43,0.0465,0,16,0
+Degraded: category-sensitive,v2,arm2,gap,64,71,0.9014,79,96,0.8229
+Degraded: category-sensitive,v3,arm1,all,66,114,0.5789,73,112,0.6518
+Degraded: category-sensitive,v3,arm1,complete,26,72,0.3611,12,42,0.2857
+Degraded: category-sensitive,v3,arm1,gap,40,42,0.9524,61,70,0.8714
+Degraded: category-sensitive,v3,arm2,all,74,114,0.6491,78,112,0.6964
+Degraded: category-sensitive,v3,arm2,complete,16,43,0.3721,3,16,0.1875
+Degraded: category-sensitive,v3,arm2,gap,58,71,0.8169,75,96,0.7813
+Degraded: category-sensitive,weighted-average,arm1,all,45,114,0.3947,42,112,0.375
+Degraded: category-sensitive,weighted-average,arm1,complete,10,72,0.1389,4,42,0.0952
+Degraded: category-sensitive,weighted-average,arm1,gap,35,42,0.8333,38,70,0.5429
+Degraded: category-sensitive,weighted-average,arm2,all,50,114,0.4386,45,112,0.4018
+Degraded: category-sensitive,weighted-average,arm2,complete,5,43,0.1163,0,16,0
+Degraded: category-sensitive,weighted-average,arm2,gap,45,71,0.6338,45,96,0.4688
+Degraded: category-sensitive,worst-case,arm1,all,,12,,,3,
+Degraded: category-sensitive,worst-case,arm1,complete,,0,,,0,
+Degraded: category-sensitive,worst-case,arm1,gap,,12,,,3,
+Degraded: category-sensitive,worst-case,arm2,all,,12,,,3,
+Degraded: category-sensitive,worst-case,arm2,complete,,0,,,0,
+Degraded: category-sensitive,worst-case,arm2,gap,,12,,,3,
+"Degraded: decision changed (up, down)",guide-based,arm1,all,12,109,0.1101,12,109,0.1101
+"Degraded: decision changed (up, down)",guide-based,arm1,complete,12,62,0.1935,5,37,0.1351
+"Degraded: decision changed (up, down)",guide-based,arm1,gap,0,47,0,7,72,0.0972
+"Degraded: decision changed (up, down)",guide-based,arm2,all,12,109,0.1101,12,109,0.1101
+"Degraded: decision changed (up, down)",guide-based,arm2,complete,11,39,0.2821,4,16,0.25
+"Degraded: decision changed (up, down)",guide-based,arm2,gap,1,70,0.0143,8,93,0.086
+"Degraded: decision changed (up, down)",privilege-only,arm1,all,11,33,0.3333,11,32,0.3438
+"Degraded: decision changed (up, down)",privilege-only,arm1,complete,8,25,0.32,3,11,0.2727
+"Degraded: decision changed (up, down)",privilege-only,arm1,gap,3,8,0.375,8,21,0.381
+"Degraded: decision changed (up, down)",privilege-only,arm2,all,10,33,0.303,10,32,0.3125
+"Degraded: decision changed (up, down)",privilege-only,arm2,complete,6,17,0.3529,2,5,0.4
+"Degraded: decision changed (up, down)",privilege-only,arm2,gap,4,16,0.25,8,27,0.2963
+"Degraded: decision changed (up, down)",v2,arm1,all,14,114,0.1228,14,112,0.125
+"Degraded: decision changed (up, down)",v2,arm1,complete,6,72,0.0833,1,42,0.0238
+"Degraded: decision changed (up, down)",v2,arm1,gap,8,42,0.1905,13,70,0.1857
+"Degraded: decision changed (up, down)",v2,arm2,all,15,114,0.1316,14,112,0.125
+"Degraded: decision changed (up, down)",v2,arm2,complete,2,43,0.0465,0,16,0
+"Degraded: decision changed (up, down)",v2,arm2,gap,13,71,0.1831,14,96,0.1458
+"Degraded: decision changed (up, down)",v3,arm1,all,24,114,0.2105,26,112,0.2321
+"Degraded: decision changed (up, down)",v3,arm1,complete,20,72,0.2778,7,42,0.1667
+"Degraded: decision changed (up, down)",v3,arm1,gap,4,42,0.0952,19,70,0.2714
+"Degraded: decision changed (up, down)",v3,arm2,all,22,114,0.193,24,112,0.2143
+"Degraded: decision changed (up, down)",v3,arm2,complete,13,43,0.3023,1,16,0.0625
+"Degraded: decision changed (up, down)",v3,arm2,gap,9,71,0.1268,23,96,0.2396
+"Degraded: decision changed (up, down)",weighted-average,arm1,all,13,114,0.114,7,112,0.0625
+"Degraded: decision changed (up, down)",weighted-average,arm1,complete,10,72,0.1389,4,42,0.0952
+"Degraded: decision changed (up, down)",weighted-average,arm1,gap,3,42,0.0714,3,70,0.0429
+"Degraded: decision changed (up, down)",weighted-average,arm2,all,15,114,0.1316,10,112,0.0893
+"Degraded: decision changed (up, down)",weighted-average,arm2,complete,5,43,0.1163,0,16,0
+"Degraded: decision changed (up, down)",weighted-average,arm2,gap,10,71,0.1408,10,96,0.1042
+"Degraded: decision changed (up, down)",worst-case,arm1,all,0,12,0,0,3,0
+"Degraded: decision changed (up, down)",worst-case,arm1,complete,0,0,,0,0,
+"Degraded: decision changed (up, down)",worst-case,arm1,gap,0,12,0,0,3,0
+"Degraded: decision changed (up, down)",worst-case,arm2,all,1,12,0.0833,0,3,0
+"Degraded: decision changed (up, down)",worst-case,arm2,complete,0,0,,0,0,
+"Degraded: decision changed (up, down)",worst-case,arm2,gap,1,12,0.0833,0,3,0
+Degraded: rows not in rates (NO / DG / skipped),guide-based,arm1,all,0,109,,0,109,
+Degraded: rows not in rates (NO / DG / skipped),guide-based,arm1,complete,0,62,,0,37,
+Degraded: rows not in rates (NO / DG / skipped),guide-based,arm1,gap,0,47,,0,72,
+Degraded: rows not in rates (NO / DG / skipped),guide-based,arm2,all,0,109,,0,109,
+Degraded: rows not in rates (NO / DG / skipped),guide-based,arm2,complete,0,39,,0,16,
+Degraded: rows not in rates (NO / DG / skipped),guide-based,arm2,gap,0,70,,0,93,
+Degraded: rows not in rates (NO / DG / skipped),privilege-only,arm1,all,81,114,,80,112,
+Degraded: rows not in rates (NO / DG / skipped),privilege-only,arm1,complete,47,72,,31,42,
+Degraded: rows not in rates (NO / DG / skipped),privilege-only,arm1,gap,34,42,,49,70,
+Degraded: rows not in rates (NO / DG / skipped),privilege-only,arm2,all,81,114,,80,112,
+Degraded: rows not in rates (NO / DG / skipped),privilege-only,arm2,complete,26,43,,11,16,
+Degraded: rows not in rates (NO / DG / skipped),privilege-only,arm2,gap,55,71,,69,96,
+Degraded: rows not in rates (NO / DG / skipped),v2,arm1,all,0,114,,0,112,
+Degraded: rows not in rates (NO / DG / skipped),v2,arm1,complete,0,72,,0,42,
+Degraded: rows not in rates (NO / DG / skipped),v2,arm1,gap,0,42,,0,70,
+Degraded: rows not in rates (NO / DG / skipped),v2,arm2,all,0,114,,0,112,
+Degraded: rows not in rates (NO / DG / skipped),v2,arm2,complete,0,43,,0,16,
+Degraded: rows not in rates (NO / DG / skipped),v2,arm2,gap,0,71,,0,96,
+Degraded: rows not in rates (NO / DG / skipped),v3,arm1,all,0,114,,0,112,
+Degraded: rows not in rates (NO / DG / skipped),v3,arm1,complete,0,72,,0,42,
+Degraded: rows not in rates (NO / DG / skipped),v3,arm1,gap,0,42,,0,70,
+Degraded: rows not in rates (NO / DG / skipped),v3,arm2,all,0,114,,0,112,
+Degraded: rows not in rates (NO / DG / skipped),v3,arm2,complete,0,43,,0,16,
+Degraded: rows not in rates (NO / DG / skipped),v3,arm2,gap,0,71,,0,96,
+Degraded: rows not in rates (NO / DG / skipped),weighted-average,arm1,all,0,114,,0,112,
+Degraded: rows not in rates (NO / DG / skipped),weighted-average,arm1,complete,0,72,,0,42,
+Degraded: rows not in rates (NO / DG / skipped),weighted-average,arm1,gap,0,42,,0,70,
+Degraded: rows not in rates (NO / DG / skipped),weighted-average,arm2,all,0,114,,0,112,
+Degraded: rows not in rates (NO / DG / skipped),weighted-average,arm2,complete,0,43,,0,16,
+Degraded: rows not in rates (NO / DG / skipped),weighted-average,arm2,gap,0,71,,0,96,
+Degraded: rows not in rates (NO / DG / skipped),worst-case,arm1,all,102,114,,109,112,
+Degraded: rows not in rates (NO / DG / skipped),worst-case,arm1,complete,72,72,,42,42,
+Degraded: rows not in rates (NO / DG / skipped),worst-case,arm1,gap,30,42,,67,70,
+Degraded: rows not in rates (NO / DG / skipped),worst-case,arm2,all,102,114,,109,112,
+Degraded: rows not in rates (NO / DG / skipped),worst-case,arm2,complete,43,43,,16,16,
+Degraded: rows not in rates (NO / DG / skipped),worst-case,arm2,gap,59,71,,93,96,
+Incorrect: category changed,guide-based,arm1,all,31,167,0.1856,31,167,0.1856
+Incorrect: category changed,guide-based,arm1,complete,20,89,0.2247,11,57,0.193
+Incorrect: category changed,guide-based,arm1,gap,11,78,0.141,20,110,0.1818
+Incorrect: category changed,guide-based,arm2,all,31,167,0.1856,31,167,0.1856
+Incorrect: category changed,guide-based,arm2,complete,14,57,0.2456,6,28,0.2143
+Incorrect: category changed,guide-based,arm2,gap,17,110,0.1545,25,139,0.1799
+Incorrect: category changed,privilege-only,arm1,all,36,60,0.6,37,59,0.6271
+Incorrect: category changed,privilege-only,arm1,complete,26,46,0.5652,14,21,0.6667
+Incorrect: category changed,privilege-only,arm1,gap,10,14,0.7143,23,38,0.6053
+Incorrect: category changed,privilege-only,arm2,all,36,60,0.6,37,59,0.6271
+Incorrect: category changed,privilege-only,arm2,complete,16,32,0.5,6,10,0.6
+Incorrect: category changed,privilege-only,arm2,gap,20,28,0.7143,31,49,0.6327
+Incorrect: category changed,v2,arm1,all,18,199,0.0905,21,197,0.1066
+Incorrect: category changed,v2,arm1,complete,6,124,0.0484,1,71,0.0141
+Incorrect: category changed,v2,arm1,gap,12,75,0.16,20,126,0.1587
+Incorrect: category changed,v2,arm2,all,18,199,0.0905,21,197,0.1066
+Incorrect: category changed,v2,arm2,complete,2,77,0.026,0,29,0
+Incorrect: category changed,v2,arm2,gap,16,122,0.1311,21,168,0.125
+Incorrect: category changed,v3,arm1,all,44,199,0.2211,45,197,0.2284
+Incorrect: category changed,v3,arm1,complete,27,124,0.2177,13,71,0.1831
+Incorrect: category changed,v3,arm1,gap,17,75,0.2267,32,126,0.254
+Incorrect: category changed,v3,arm2,all,44,199,0.2211,45,197,0.2284
+Incorrect: category changed,v3,arm2,complete,16,77,0.2078,3,29,0.1034
+Incorrect: category changed,v3,arm2,gap,28,122,0.2295,42,168,0.25
+Incorrect: category changed,weighted-average,arm1,all,16,199,0.0804,20,197,0.1015
+Incorrect: category changed,weighted-average,arm1,complete,10,124,0.0806,4,71,0.0563
+Incorrect: category changed,weighted-average,arm1,gap,6,75,0.08,16,126,0.127
+Incorrect: category changed,weighted-average,arm2,all,16,199,0.0804,20,197,0.1015
+Incorrect: category changed,weighted-average,arm2,complete,5,77,0.0649,0,29,0
+Incorrect: category changed,weighted-average,arm2,gap,11,122,0.0902,20,168,0.119
+Incorrect: category changed,worst-case,arm1,all,44,199,0.2211,29,197,0.1472
+Incorrect: category changed,worst-case,arm1,complete,27,124,0.2177,13,71,0.1831
+Incorrect: category changed,worst-case,arm1,gap,17,75,0.2267,16,126,0.127
+Incorrect: category changed,worst-case,arm2,all,35,199,0.1759,25,197,0.1269
+Incorrect: category changed,worst-case,arm2,complete,16,77,0.2078,3,29,0.1034
+Incorrect: category changed,worst-case,arm2,gap,19,122,0.1557,22,168,0.131
+"Incorrect: decision changed (up, down)",guide-based,arm1,all,16,167,0.0958,16,167,0.0958
+"Incorrect: decision changed (up, down)",guide-based,arm1,complete,14,89,0.1573,7,57,0.1228
+"Incorrect: decision changed (up, down)",guide-based,arm1,gap,2,78,0.0256,9,110,0.0818
+"Incorrect: decision changed (up, down)",guide-based,arm2,all,16,167,0.0958,16,167,0.0958
+"Incorrect: decision changed (up, down)",guide-based,arm2,complete,11,57,0.193,5,28,0.1786
+"Incorrect: decision changed (up, down)",guide-based,arm2,gap,5,110,0.0455,11,139,0.0791
+"Incorrect: decision changed (up, down)",privilege-only,arm1,all,34,60,0.5667,36,59,0.6102
+"Incorrect: decision changed (up, down)",privilege-only,arm1,complete,26,46,0.5652,14,21,0.6667
+"Incorrect: decision changed (up, down)",privilege-only,arm1,gap,8,14,0.5714,22,38,0.5789
+"Incorrect: decision changed (up, down)",privilege-only,arm2,all,30,60,0.5,31,59,0.5254
+"Incorrect: decision changed (up, down)",privilege-only,arm2,complete,16,32,0.5,6,10,0.6
+"Incorrect: decision changed (up, down)",privilege-only,arm2,gap,14,28,0.5,25,49,0.5102
+"Incorrect: decision changed (up, down)",v2,arm1,all,18,199,0.0905,24,197,0.1218
+"Incorrect: decision changed (up, down)",v2,arm1,complete,6,124,0.0484,1,71,0.0141
+"Incorrect: decision changed (up, down)",v2,arm1,gap,12,75,0.16,23,126,0.1825
+"Incorrect: decision changed (up, down)",v2,arm2,all,33,199,0.1658,25,197,0.1269
+"Incorrect: decision changed (up, down)",v2,arm2,complete,2,77,0.026,0,29,0
+"Incorrect: decision changed (up, down)",v2,arm2,gap,31,122,0.2541,25,168,0.1488
+"Incorrect: decision changed (up, down)",v3,arm1,all,36,199,0.1809,35,197,0.1777
+"Incorrect: decision changed (up, down)",v3,arm1,complete,27,124,0.2177,13,71,0.1831
+"Incorrect: decision changed (up, down)",v3,arm1,gap,9,75,0.12,22,126,0.1746
+"Incorrect: decision changed (up, down)",v3,arm2,all,31,199,0.1558,33,197,0.1675
+"Incorrect: decision changed (up, down)",v3,arm2,complete,16,77,0.2078,3,29,0.1034
+"Incorrect: decision changed (up, down)",v3,arm2,gap,15,122,0.123,30,168,0.1786
+"Incorrect: decision changed (up, down)",weighted-average,arm1,all,19,199,0.0955,20,197,0.1015
+"Incorrect: decision changed (up, down)",weighted-average,arm1,complete,10,124,0.0806,4,71,0.0563
+"Incorrect: decision changed (up, down)",weighted-average,arm1,gap,9,75,0.12,16,126,0.127
+"Incorrect: decision changed (up, down)",weighted-average,arm2,all,22,199,0.1106,22,197,0.1117
+"Incorrect: decision changed (up, down)",weighted-average,arm2,complete,5,77,0.0649,0,29,0
+"Incorrect: decision changed (up, down)",weighted-average,arm2,gap,17,122,0.1393,22,168,0.131
+"Incorrect: decision changed (up, down)",worst-case,arm1,all,44,199,0.2211,29,197,0.1472
+"Incorrect: decision changed (up, down)",worst-case,arm1,complete,27,124,0.2177,13,71,0.1831
+"Incorrect: decision changed (up, down)",worst-case,arm1,gap,17,75,0.2267,16,126,0.127
+"Incorrect: decision changed (up, down)",worst-case,arm2,all,35,199,0.1759,25,197,0.1269
+"Incorrect: decision changed (up, down)",worst-case,arm2,complete,16,77,0.2078,3,29,0.1034
+"Incorrect: decision changed (up, down)",worst-case,arm2,gap,19,122,0.1557,22,168,0.131
+Incorrect: rows not in rates (NO / DG / skipped),guide-based,arm1,all,51,218,,51,218,
+Incorrect: rows not in rates (NO / DG / skipped),guide-based,arm1,complete,35,124,,17,74,
+Incorrect: rows not in rates (NO / DG / skipped),guide-based,arm1,gap,16,94,,34,144,
+Incorrect: rows not in rates (NO / DG / skipped),guide-based,arm2,all,51,218,,51,218,
+Incorrect: rows not in rates (NO / DG / skipped),guide-based,arm2,complete,21,78,,4,32,
+Incorrect: rows not in rates (NO / DG / skipped),guide-based,arm2,gap,30,140,,47,186,
+Incorrect: rows not in rates (NO / DG / skipped),privilege-only,arm1,all,139,199,,138,197,
+Incorrect: rows not in rates (NO / DG / skipped),privilege-only,arm1,complete,78,124,,50,71,
+Incorrect: rows not in rates (NO / DG / skipped),privilege-only,arm1,gap,61,75,,88,126,
+Incorrect: rows not in rates (NO / DG / skipped),privilege-only,arm2,all,139,199,,138,197,
+Incorrect: rows not in rates (NO / DG / skipped),privilege-only,arm2,complete,45,77,,19,29,
+Incorrect: rows not in rates (NO / DG / skipped),privilege-only,arm2,gap,94,122,,119,168,
+Incorrect: rows not in rates (NO / DG / skipped),v2,arm1,all,0,199,,0,197,
+Incorrect: rows not in rates (NO / DG / skipped),v2,arm1,complete,0,124,,0,71,
+Incorrect: rows not in rates (NO / DG / skipped),v2,arm1,gap,0,75,,0,126,
+Incorrect: rows not in rates (NO / DG / skipped),v2,arm2,all,0,199,,0,197,
+Incorrect: rows not in rates (NO / DG / skipped),v2,arm2,complete,0,77,,0,29,
+Incorrect: rows not in rates (NO / DG / skipped),v2,arm2,gap,0,122,,0,168,
+Incorrect: rows not in rates (NO / DG / skipped),v3,arm1,all,0,199,,0,197,
+Incorrect: rows not in rates (NO / DG / skipped),v3,arm1,complete,0,124,,0,71,
+Incorrect: rows not in rates (NO / DG / skipped),v3,arm1,gap,0,75,,0,126,
+Incorrect: rows not in rates (NO / DG / skipped),v3,arm2,all,0,199,,0,197,
+Incorrect: rows not in rates (NO / DG / skipped),v3,arm2,complete,0,77,,0,29,
+Incorrect: rows not in rates (NO / DG / skipped),v3,arm2,gap,0,122,,0,168,
+Incorrect: rows not in rates (NO / DG / skipped),weighted-average,arm1,all,0,199,,0,197,
+Incorrect: rows not in rates (NO / DG / skipped),weighted-average,arm1,complete,0,124,,0,71,
+Incorrect: rows not in rates (NO / DG / skipped),weighted-average,arm1,gap,0,75,,0,126,
+Incorrect: rows not in rates (NO / DG / skipped),weighted-average,arm2,all,0,199,,0,197,
+Incorrect: rows not in rates (NO / DG / skipped),weighted-average,arm2,complete,0,77,,0,29,
+Incorrect: rows not in rates (NO / DG / skipped),weighted-average,arm2,gap,0,122,,0,168,
+Incorrect: rows not in rates (NO / DG / skipped),worst-case,arm1,all,0,199,,0,197,
+Incorrect: rows not in rates (NO / DG / skipped),worst-case,arm1,complete,0,124,,0,71,
+Incorrect: rows not in rates (NO / DG / skipped),worst-case,arm1,gap,0,75,,0,126,
+Incorrect: rows not in rates (NO / DG / skipped),worst-case,arm2,all,0,199,,0,197,
+Incorrect: rows not in rates (NO / DG / skipped),worst-case,arm2,complete,0,77,,0,29,
+Incorrect: rows not in rates (NO / DG / skipped),worst-case,arm2,gap,0,122,,0,168,
+"MSE exact category, evidence only",guide-based,arm1,all,3,3,1,3,3,1
+"MSE exact category, evidence only",guide-based,arm1,complete,1,1,1,1,1,1
+"MSE exact category, evidence only",guide-based,arm1,gap,2,2,1,2,2,1
+"MSE exact category, evidence only",guide-based,arm2,all,3,3,1,3,3,1
+"MSE exact category, evidence only",guide-based,arm2,complete,1,1,1,1,1,1
+"MSE exact category, evidence only",guide-based,arm2,gap,2,2,1,2,2,1
+"MSE exact category, evidence only",privilege-only,arm1,all,4,22,0.1818,4,20,0.2
+"MSE exact category, evidence only",privilege-only,arm1,complete,3,14,0.2143,1,7,0.1429
+"MSE exact category, evidence only",privilege-only,arm1,gap,1,8,0.125,3,13,0.2308
+"MSE exact category, evidence only",privilege-only,arm2,all,4,12,0.3333,4,12,0.3333
+"MSE exact category, evidence only",privilege-only,arm2,complete,3,9,0.3333,1,3,0.3333
+"MSE exact category, evidence only",privilege-only,arm2,gap,1,3,0.3333,3,9,0.3333
+"MSE exact category, evidence only",v2,arm1,all,0,17,0,0,14,0
+"MSE exact category, evidence only",v2,arm1,complete,0,14,0,0,7,0
+"MSE exact category, evidence only",v2,arm1,gap,0,3,0,0,7,0
+"MSE exact category, evidence only",v2,arm2,all,0,13,0,0,10,0
+"MSE exact category, evidence only",v2,arm2,complete,0,9,0,0,3,0
+"MSE exact category, evidence only",v2,arm2,gap,0,4,0,0,7,0
+"MSE exact category, evidence only",v3,arm1,all,7,16,0.4375,7,13,0.5385
+"MSE exact category, evidence only",v3,arm1,complete,7,14,0.5,3,7,0.4286
+"MSE exact category, evidence only",v3,arm1,gap,0,2,0,4,6,0.6667
+"MSE exact category, evidence only",v3,arm2,all,7,14,0.5,7,12,0.5833
+"MSE exact category, evidence only",v3,arm2,complete,6,9,0.6667,2,3,0.6667
+"MSE exact category, evidence only",v3,arm2,gap,1,5,0.2,5,9,0.5556
+"MSE exact category, evidence only",weighted-average,arm1,all,0,17,0,0,16,0
+"MSE exact category, evidence only",weighted-average,arm1,complete,0,14,0,0,7,0
+"MSE exact category, evidence only",weighted-average,arm1,gap,0,3,0,0,9,0
+"MSE exact category, evidence only",weighted-average,arm2,all,0,16,0,0,16,0
+"MSE exact category, evidence only",weighted-average,arm2,complete,0,9,0,0,3,0
+"MSE exact category, evidence only",weighted-average,arm2,gap,0,7,0,0,13,0
+"MSE exact category, evidence only",worst-case,arm1,all,17,30,0.5667,23,30,0.7667
+"MSE exact category, evidence only",worst-case,arm1,complete,7,14,0.5,3,7,0.4286
+"MSE exact category, evidence only",worst-case,arm1,gap,10,16,0.625,20,23,0.8696
+"MSE exact category, evidence only",worst-case,arm2,all,21,30,0.7,23,30,0.7667
+"MSE exact category, evidence only",worst-case,arm2,complete,6,9,0.6667,2,3,0.6667
+"MSE exact category, evidence only",worst-case,arm2,gap,15,21,0.7143,21,27,0.7778
+"MSE priority floor, evidence only",guide-based,arm1,all,3,3,1,3,3,1
+"MSE priority floor, evidence only",guide-based,arm1,complete,1,1,1,1,1,1
+"MSE priority floor, evidence only",guide-based,arm1,gap,2,2,1,2,2,1
+"MSE priority floor, evidence only",guide-based,arm2,all,3,3,1,3,3,1
+"MSE priority floor, evidence only",guide-based,arm2,complete,1,1,1,1,1,1
+"MSE priority floor, evidence only",guide-based,arm2,gap,2,2,1,2,2,1
+"MSE priority floor, evidence only",privilege-only,arm1,all,22,22,1,20,20,1
+"MSE priority floor, evidence only",privilege-only,arm1,complete,14,14,1,7,7,1
+"MSE priority floor, evidence only",privilege-only,arm1,gap,8,8,1,13,13,1
+"MSE priority floor, evidence only",privilege-only,arm2,all,12,12,1,12,12,1
+"MSE priority floor, evidence only",privilege-only,arm2,complete,9,9,1,3,3,1
+"MSE priority floor, evidence only",privilege-only,arm2,gap,3,3,1,9,9,1
+"MSE priority floor, evidence only",v2,arm1,all,17,17,1,14,14,1
+"MSE priority floor, evidence only",v2,arm1,complete,14,14,1,7,7,1
+"MSE priority floor, evidence only",v2,arm1,gap,3,3,1,7,7,1
+"MSE priority floor, evidence only",v2,arm2,all,13,13,1,10,10,1
+"MSE priority floor, evidence only",v2,arm2,complete,9,9,1,3,3,1
+"MSE priority floor, evidence only",v2,arm2,gap,4,4,1,7,7,1
+"MSE priority floor, evidence only",v3,arm1,all,16,16,1,13,13,1
+"MSE priority floor, evidence only",v3,arm1,complete,14,14,1,7,7,1
+"MSE priority floor, evidence only",v3,arm1,gap,2,2,1,6,6,1
+"MSE priority floor, evidence only",v3,arm2,all,14,14,1,12,12,1
+"MSE priority floor, evidence only",v3,arm2,complete,9,9,1,3,3,1
+"MSE priority floor, evidence only",v3,arm2,gap,5,5,1,9,9,1
+"MSE priority floor, evidence only",weighted-average,arm1,all,17,17,1,16,16,1
+"MSE priority floor, evidence only",weighted-average,arm1,complete,14,14,1,7,7,1
+"MSE priority floor, evidence only",weighted-average,arm1,gap,3,3,1,9,9,1
+"MSE priority floor, evidence only",weighted-average,arm2,all,16,16,1,16,16,1
+"MSE priority floor, evidence only",weighted-average,arm2,complete,9,9,1,3,3,1
+"MSE priority floor, evidence only",weighted-average,arm2,gap,7,7,1,13,13,1
+"MSE priority floor, evidence only",worst-case,arm1,all,30,30,1,30,30,1
+"MSE priority floor, evidence only",worst-case,arm1,complete,14,14,1,7,7,1
+"MSE priority floor, evidence only",worst-case,arm1,gap,16,16,1,23,23,1
+"MSE priority floor, evidence only",worst-case,arm2,all,30,30,1,30,30,1
+"MSE priority floor, evidence only",worst-case,arm2,complete,9,9,1,3,3,1
+"MSE priority floor, evidence only",worst-case,arm2,gap,21,21,1,27,27,1
+Missing: category-sensitive,guide-based,arm1,all,98,106,0.9245,98,106,0.9245
+Missing: category-sensitive,guide-based,arm1,complete,56,58,0.9655,30,32,0.9375
+Missing: category-sensitive,guide-based,arm1,gap,42,48,0.875,68,74,0.9189
+Missing: category-sensitive,guide-based,arm2,all,98,106,0.9245,98,106,0.9245
+Missing: category-sensitive,guide-based,arm2,complete,34,36,0.9444,11,13,0.8462
+Missing: category-sensitive,guide-based,arm2,gap,64,70,0.9143,87,93,0.9355
+Missing: category-sensitive,privilege-only,arm1,all,30,33,0.9091,29,32,0.9063
+Missing: category-sensitive,privilege-only,arm1,complete,23,25,0.92,11,11,1
+Missing: category-sensitive,privilege-only,arm1,gap,7,8,0.875,18,21,0.8571
+Missing: category-sensitive,privilege-only,arm2,all,30,33,0.9091,29,32,0.9063
+Missing: category-sensitive,privilege-only,arm2,complete,15,17,0.8824,5,5,1
+Missing: category-sensitive,privilege-only,arm2,gap,15,16,0.9375,24,27,0.8889
+Missing: category-sensitive,v2,arm1,all,77,114,0.6754,86,112,0.7679
+Missing: category-sensitive,v2,arm1,complete,35,72,0.4861,18,42,0.4286
+Missing: category-sensitive,v2,arm1,gap,42,42,1,68,70,0.9714
+Missing: category-sensitive,v2,arm2,all,90,114,0.7895,101,112,0.9018
+Missing: category-sensitive,v2,arm2,complete,20,43,0.4651,6,16,0.375
+Missing: category-sensitive,v2,arm2,gap,70,71,0.9859,95,96,0.9896
+Missing: category-sensitive,v3,arm1,all,84,114,0.7368,93,112,0.8304
+Missing: category-sensitive,v3,arm1,complete,43,72,0.5972,28,42,0.6667
+Missing: category-sensitive,v3,arm1,gap,41,42,0.9762,65,70,0.9286
+Missing: category-sensitive,v3,arm2,all,87,114,0.7632,95,112,0.8482
+Missing: category-sensitive,v3,arm2,complete,22,43,0.5116,9,16,0.5625
+Missing: category-sensitive,v3,arm2,gap,65,71,0.9155,86,96,0.8958
+Missing: category-sensitive,weighted-average,arm1,all,59,114,0.5175,59,112,0.5268
+Missing: category-sensitive,weighted-average,arm1,complete,20,72,0.2778,10,42,0.2381
+Missing: category-sensitive,weighted-average,arm1,gap,39,42,0.9286,49,70,0.7
+Missing: category-sensitive,weighted-average,arm2,all,69,114,0.6053,67,112,0.5982
+Missing: category-sensitive,weighted-average,arm2,complete,12,43,0.2791,4,16,0.25
+Missing: category-sensitive,weighted-average,arm2,gap,57,71,0.8028,63,96,0.6563
+Missing: category-sensitive,worst-case,arm1,all,,114,,,112,
+Missing: category-sensitive,worst-case,arm1,complete,,72,,,42,
+Missing: category-sensitive,worst-case,arm1,gap,,42,,,70,
+Missing: category-sensitive,worst-case,arm2,all,,114,,,112,
+Missing: category-sensitive,worst-case,arm2,complete,,43,,,16,
+Missing: category-sensitive,worst-case,arm2,gap,,71,,,96,
+"Missing: decision changed (up, down)",guide-based,arm1,all,24,106,0.2264,24,106,0.2264
+"Missing: decision changed (up, down)",guide-based,arm1,complete,19,58,0.3276,8,32,0.25
+"Missing: decision changed (up, down)",guide-based,arm1,gap,5,48,0.1042,16,74,0.2162
+"Missing: decision changed (up, down)",guide-based,arm2,all,24,106,0.2264,24,106,0.2264
+"Missing: decision changed (up, down)",guide-based,arm2,complete,14,36,0.3889,4,13,0.3077
+"Missing: decision changed (up, down)",guide-based,arm2,gap,10,70,0.1429,20,93,0.2151
+"Missing: decision changed (up, down)",privilege-only,arm1,all,13,33,0.3939,12,32,0.375
+"Missing: decision changed (up, down)",privilege-only,arm1,complete,9,25,0.36,3,11,0.2727
+"Missing: decision changed (up, down)",privilege-only,arm1,gap,4,8,0.5,9,21,0.4286
+"Missing: decision changed (up, down)",privilege-only,arm2,all,11,33,0.3333,11,32,0.3438
+"Missing: decision changed (up, down)",privilege-only,arm2,complete,6,17,0.3529,2,5,0.4
+"Missing: decision changed (up, down)",privilege-only,arm2,gap,5,16,0.3125,9,27,0.3333
+"Missing: decision changed (up, down)",v2,arm1,all,40,114,0.3509,38,112,0.3393
+"Missing: decision changed (up, down)",v2,arm1,complete,31,72,0.4306,14,42,0.3333
+"Missing: decision changed (up, down)",v2,arm1,gap,9,42,0.2143,24,70,0.3429
+"Missing: decision changed (up, down)",v2,arm2,all,34,114,0.2982,31,112,0.2768
+"Missing: decision changed (up, down)",v2,arm2,complete,20,43,0.4651,6,16,0.375
+"Missing: decision changed (up, down)",v2,arm2,gap,14,71,0.1972,25,96,0.2604
+"Missing: decision changed (up, down)",v3,arm1,all,35,114,0.307,38,112,0.3393
+"Missing: decision changed (up, down)",v3,arm1,complete,30,72,0.4167,15,42,0.3571
+"Missing: decision changed (up, down)",v3,arm1,gap,5,42,0.119,23,70,0.3286
+"Missing: decision changed (up, down)",v3,arm2,all,28,114,0.2456,32,112,0.2857
+"Missing: decision changed (up, down)",v3,arm2,complete,17,43,0.3953,5,16,0.3125
+"Missing: decision changed (up, down)",v3,arm2,gap,11,71,0.1549,27,96,0.2813
+"Missing: decision changed (up, down)",weighted-average,arm1,all,27,114,0.2368,24,112,0.2143
+"Missing: decision changed (up, down)",weighted-average,arm1,complete,20,72,0.2778,10,42,0.2381
+"Missing: decision changed (up, down)",weighted-average,arm1,gap,7,42,0.1667,14,70,0.2
+"Missing: decision changed (up, down)",weighted-average,arm2,all,34,114,0.2982,32,112,0.2857
+"Missing: decision changed (up, down)",weighted-average,arm2,complete,12,43,0.2791,4,16,0.25
+"Missing: decision changed (up, down)",weighted-average,arm2,gap,22,71,0.3099,28,96,0.2917
+"Missing: decision changed (up, down)",worst-case,arm1,all,29,114,0.2544,35,112,0.3125
+"Missing: decision changed (up, down)",worst-case,arm1,complete,21,72,0.2917,22,42,0.5238
+"Missing: decision changed (up, down)",worst-case,arm1,gap,8,42,0.1905,13,70,0.1857
+"Missing: decision changed (up, down)",worst-case,arm2,all,30,114,0.2632,37,112,0.3304
+"Missing: decision changed (up, down)",worst-case,arm2,complete,6,43,0.1395,7,16,0.4375
+"Missing: decision changed (up, down)",worst-case,arm2,gap,24,71,0.338,30,96,0.3125
+Missing: rows not in rates (NO / DG / skipped),guide-based,arm1,all,0,106,,0,106,
+Missing: rows not in rates (NO / DG / skipped),guide-based,arm1,complete,0,58,,0,32,
+Missing: rows not in rates (NO / DG / skipped),guide-based,arm1,gap,0,48,,0,74,
+Missing: rows not in rates (NO / DG / skipped),guide-based,arm2,all,0,106,,0,106,
+Missing: rows not in rates (NO / DG / skipped),guide-based,arm2,complete,0,36,,0,13,
+Missing: rows not in rates (NO / DG / skipped),guide-based,arm2,gap,0,70,,0,93,
+Missing: rows not in rates (NO / DG / skipped),privilege-only,arm1,all,81,114,,80,112,
+Missing: rows not in rates (NO / DG / skipped),privilege-only,arm1,complete,47,72,,31,42,
+Missing: rows not in rates (NO / DG / skipped),privilege-only,arm1,gap,34,42,,49,70,
+Missing: rows not in rates (NO / DG / skipped),privilege-only,arm2,all,81,114,,80,112,
+Missing: rows not in rates (NO / DG / skipped),privilege-only,arm2,complete,26,43,,11,16,
+Missing: rows not in rates (NO / DG / skipped),privilege-only,arm2,gap,55,71,,69,96,
+Missing: rows not in rates (NO / DG / skipped),v2,arm1,all,0,114,,0,112,
+Missing: rows not in rates (NO / DG / skipped),v2,arm1,complete,0,72,,0,42,
+Missing: rows not in rates (NO / DG / skipped),v2,arm1,gap,0,42,,0,70,
+Missing: rows not in rates (NO / DG / skipped),v2,arm2,all,0,114,,0,112,
+Missing: rows not in rates (NO / DG / skipped),v2,arm2,complete,0,43,,0,16,
+Missing: rows not in rates (NO / DG / skipped),v2,arm2,gap,0,71,,0,96,
+Missing: rows not in rates (NO / DG / skipped),v3,arm1,all,0,114,,0,112,
+Missing: rows not in rates (NO / DG / skipped),v3,arm1,complete,0,72,,0,42,
+Missing: rows not in rates (NO / DG / skipped),v3,arm1,gap,0,42,,0,70,
+Missing: rows not in rates (NO / DG / skipped),v3,arm2,all,0,114,,0,112,
+Missing: rows not in rates (NO / DG / skipped),v3,arm2,complete,0,43,,0,16,
+Missing: rows not in rates (NO / DG / skipped),v3,arm2,gap,0,71,,0,96,
+Missing: rows not in rates (NO / DG / skipped),weighted-average,arm1,all,0,114,,0,112,
+Missing: rows not in rates (NO / DG / skipped),weighted-average,arm1,complete,0,72,,0,42,
+Missing: rows not in rates (NO / DG / skipped),weighted-average,arm1,gap,0,42,,0,70,
+Missing: rows not in rates (NO / DG / skipped),weighted-average,arm2,all,0,114,,0,112,
+Missing: rows not in rates (NO / DG / skipped),weighted-average,arm2,complete,0,43,,0,16,
+Missing: rows not in rates (NO / DG / skipped),weighted-average,arm2,gap,0,71,,0,96,
+Missing: rows not in rates (NO / DG / skipped),worst-case,arm1,all,0,114,,0,112,
+Missing: rows not in rates (NO / DG / skipped),worst-case,arm1,complete,0,72,,0,42,
+Missing: rows not in rates (NO / DG / skipped),worst-case,arm1,gap,0,42,,0,70,
+Missing: rows not in rates (NO / DG / skipped),worst-case,arm2,all,0,114,,0,112,
+Missing: rows not in rates (NO / DG / skipped),worst-case,arm2,complete,0,43,,0,16,
+Missing: rows not in rates (NO / DG / skipped),worst-case,arm2,gap,0,71,,0,96,
+baseline: resolved (low level = high level),guide-based,arm1,all,3,30,0.1,3,30,0.1
+baseline: resolved (low level = high level),guide-based,arm1,complete,1,14,0.0714,1,7,0.1429
+baseline: resolved (low level = high level),guide-based,arm1,gap,2,16,0.125,2,23,0.087
+baseline: resolved (low level = high level),guide-based,arm2,all,3,30,0.1,3,30,0.1
+baseline: resolved (low level = high level),guide-based,arm2,complete,1,9,0.1111,1,3,0.3333
+baseline: resolved (low level = high level),guide-based,arm2,gap,2,21,0.0952,2,27,0.0741
+baseline: resolved (low level = high level),privilege-only,arm1,all,22,30,0.7333,20,30,0.6667
+baseline: resolved (low level = high level),privilege-only,arm1,complete,14,14,1,7,7,1
+baseline: resolved (low level = high level),privilege-only,arm1,gap,8,16,0.5,13,23,0.5652
+baseline: resolved (low level = high level),privilege-only,arm2,all,12,30,0.4,12,30,0.4
+baseline: resolved (low level = high level),privilege-only,arm2,complete,9,9,1,3,3,1
+baseline: resolved (low level = high level),privilege-only,arm2,gap,3,21,0.1429,9,27,0.3333
+baseline: resolved (low level = high level),v2,arm1,all,17,30,0.5667,14,30,0.4667
+baseline: resolved (low level = high level),v2,arm1,complete,14,14,1,7,7,1
+baseline: resolved (low level = high level),v2,arm1,gap,3,16,0.1875,7,23,0.3043
+baseline: resolved (low level = high level),v2,arm2,all,13,30,0.4333,10,30,0.3333
+baseline: resolved (low level = high level),v2,arm2,complete,9,9,1,3,3,1
+baseline: resolved (low level = high level),v2,arm2,gap,4,21,0.1905,7,27,0.2593
+baseline: resolved (low level = high level),v3,arm1,all,16,30,0.5333,13,30,0.4333
+baseline: resolved (low level = high level),v3,arm1,complete,14,14,1,7,7,1
+baseline: resolved (low level = high level),v3,arm1,gap,2,16,0.125,6,23,0.2609
+baseline: resolved (low level = high level),v3,arm2,all,14,30,0.4667,12,30,0.4
+baseline: resolved (low level = high level),v3,arm2,complete,9,9,1,3,3,1
+baseline: resolved (low level = high level),v3,arm2,gap,5,21,0.2381,9,27,0.3333
+baseline: resolved (low level = high level),weighted-average,arm1,all,17,30,0.5667,16,30,0.5333
+baseline: resolved (low level = high level),weighted-average,arm1,complete,14,14,1,7,7,1
+baseline: resolved (low level = high level),weighted-average,arm1,gap,3,16,0.1875,9,23,0.3913
+baseline: resolved (low level = high level),weighted-average,arm2,all,16,30,0.5333,16,30,0.5333
+baseline: resolved (low level = high level),weighted-average,arm2,complete,9,9,1,3,3,1
+baseline: resolved (low level = high level),weighted-average,arm2,gap,7,21,0.3333,13,27,0.4815
+baseline: resolved (low level = high level),worst-case,arm1,all,30,30,1,30,30,1
+baseline: resolved (low level = high level),worst-case,arm1,complete,14,14,1,7,7,1
+baseline: resolved (low level = high level),worst-case,arm1,gap,16,16,1,23,23,1
+baseline: resolved (low level = high level),worst-case,arm2,all,30,30,1,30,30,1
+baseline: resolved (low level = high level),worst-case,arm2,complete,9,9,1,3,3,1
+baseline: resolved (low level = high level),worst-case,arm2,gap,21,21,1,27,27,1
+baseline: v3 equals expected outputs,v3,arm1,all,30,30,1,30,30,1
+baseline: v3 equals expected outputs,v3,arm1,complete,14,14,1,7,7,1
+baseline: v3 equals expected outputs,v3,arm1,gap,16,16,1,23,23,1
+baseline: v3 equals expected outputs,v3,arm2,all,30,30,1,30,30,1
+baseline: v3 equals expected outputs,v3,arm2,complete,9,9,1,3,3,1
+baseline: v3 equals expected outputs,v3,arm2,gap,21,21,1,27,27,1
+card set,guide-based,arm1,all,30,,,30,,
+card set,guide-based,arm1,complete,14,,,7,,
+card set,guide-based,arm1,gap,16,,,23,,
+card set,guide-based,arm2,all,30,,,30,,
+card set,guide-based,arm2,complete,9,,,3,,
+card set,guide-based,arm2,gap,21,,,27,,
+card set,privilege-only,arm1,all,30,,,30,,
+card set,privilege-only,arm1,complete,14,,,7,,
+card set,privilege-only,arm1,gap,16,,,23,,
+card set,privilege-only,arm2,all,30,,,30,,
+card set,privilege-only,arm2,complete,9,,,3,,
+card set,privilege-only,arm2,gap,21,,,27,,
+card set,v2,arm1,all,30,,,30,,
+card set,v2,arm1,complete,14,,,7,,
+card set,v2,arm1,gap,16,,,23,,
+card set,v2,arm2,all,30,,,30,,
+card set,v2,arm2,complete,9,,,3,,
+card set,v2,arm2,gap,21,,,27,,
+card set,v3,arm1,all,30,,,30,,
+card set,v3,arm1,complete,14,,,7,,
+card set,v3,arm1,gap,16,,,23,,
+card set,v3,arm2,all,30,,,30,,
+card set,v3,arm2,complete,9,,,3,,
+card set,v3,arm2,gap,21,,,27,,
+card set,weighted-average,arm1,all,30,,,30,,
+card set,weighted-average,arm1,complete,14,,,7,,
+card set,weighted-average,arm1,gap,16,,,23,,
+card set,weighted-average,arm2,all,30,,,30,,
+card set,weighted-average,arm2,complete,9,,,3,,
+card set,weighted-average,arm2,gap,21,,,27,,
+card set,worst-case,arm1,all,30,,,30,,
+card set,worst-case,arm1,complete,14,,,7,,
+card set,worst-case,arm1,gap,16,,,23,,
+card set,worst-case,arm2,all,30,,,30,,
+card set,worst-case,arm2,complete,9,,,3,,
+card set,worst-case,arm2,gap,21,,,27,,
+of which over-reporting: unnecessary escalation,guide-based,arm1,all,9,74,0.1216,9,74,0.1216
+of which over-reporting: unnecessary escalation,guide-based,arm1,complete,5,41,0.122,5,29,0.1724
+of which over-reporting: unnecessary escalation,guide-based,arm1,gap,4,33,0.1212,4,45,0.0889
+of which over-reporting: unnecessary escalation,guide-based,arm2,all,9,74,0.1216,9,74,0.1216
+of which over-reporting: unnecessary escalation,guide-based,arm2,complete,0,25,0,1,14,0.0714
+of which over-reporting: unnecessary escalation,guide-based,arm2,gap,9,49,0.1837,8,60,0.1333
+of which over-reporting: unnecessary escalation,privilege-only,arm1,all,24,30,0.8,24,29,0.8276
+of which over-reporting: unnecessary escalation,privilege-only,arm1,complete,19,23,0.8261,10,11,0.9091
+of which over-reporting: unnecessary escalation,privilege-only,arm1,gap,5,7,0.7143,14,18,0.7778
+of which over-reporting: unnecessary escalation,privilege-only,arm2,all,24,30,0.8,24,29,0.8276
+of which over-reporting: unnecessary escalation,privilege-only,arm2,complete,13,15,0.8667,5,5,1
+of which over-reporting: unnecessary escalation,privilege-only,arm2,gap,11,15,0.7333,19,24,0.7917
+of which over-reporting: unnecessary escalation,v2,arm1,all,10,100,0.1,12,98,0.1224
+of which over-reporting: unnecessary escalation,v2,arm1,complete,5,64,0.0781,1,39,0.0256
+of which over-reporting: unnecessary escalation,v2,arm1,gap,5,36,0.1389,11,59,0.1864
+of which over-reporting: unnecessary escalation,v2,arm2,all,10,100,0.1,12,98,0.1224
+of which over-reporting: unnecessary escalation,v2,arm2,complete,1,36,0.0278,0,14,0
+of which over-reporting: unnecessary escalation,v2,arm2,gap,9,64,0.1406,12,84,0.1429
+of which over-reporting: unnecessary escalation,v3,arm1,all,14,100,0.14,14,98,0.1429
+of which over-reporting: unnecessary escalation,v3,arm1,complete,6,64,0.0938,6,39,0.1538
+of which over-reporting: unnecessary escalation,v3,arm1,gap,8,36,0.2222,8,59,0.1356
+of which over-reporting: unnecessary escalation,v3,arm2,all,14,100,0.14,14,98,0.1429
+of which over-reporting: unnecessary escalation,v3,arm2,complete,3,36,0.0833,3,14,0.2143
+of which over-reporting: unnecessary escalation,v3,arm2,gap,11,64,0.1719,11,84,0.131
+of which over-reporting: unnecessary escalation,weighted-average,arm1,all,9,100,0.09,13,98,0.1327
+of which over-reporting: unnecessary escalation,weighted-average,arm1,complete,6,64,0.0938,0,39,0
+of which over-reporting: unnecessary escalation,weighted-average,arm1,gap,3,36,0.0833,13,59,0.2203
+of which over-reporting: unnecessary escalation,weighted-average,arm2,all,9,100,0.09,13,98,0.1327
+of which over-reporting: unnecessary escalation,weighted-average,arm2,complete,5,36,0.1389,0,14,0
+of which over-reporting: unnecessary escalation,weighted-average,arm2,gap,4,64,0.0625,13,84,0.1548
+of which over-reporting: unnecessary escalation,worst-case,arm1,all,9,100,0.09,12,98,0.1224
+of which over-reporting: unnecessary escalation,worst-case,arm1,complete,6,64,0.0938,6,39,0.1538
+of which over-reporting: unnecessary escalation,worst-case,arm1,gap,3,36,0.0833,6,59,0.1017
+of which over-reporting: unnecessary escalation,worst-case,arm2,all,10,100,0.1,14,98,0.1429
+of which over-reporting: unnecessary escalation,worst-case,arm2,complete,3,36,0.0833,3,14,0.2143
+of which over-reporting: unnecessary escalation,worst-case,arm2,gap,7,64,0.1094,11,84,0.131
+of which the baseline was already a range (sensitive by construction),guide-based,arm1,all,96,109,,96,109,
+of which the baseline was already a range (sensitive by construction),guide-based,arm1,complete,55,62,,30,37,
+of which the baseline was already a range (sensitive by construction),guide-based,arm1,gap,41,47,,66,72,
+of which the baseline was already a range (sensitive by construction),guide-based,arm2,all,96,109,,96,109,
+of which the baseline was already a range (sensitive by construction),guide-based,arm2,complete,32,39,,9,16,
+of which the baseline was already a range (sensitive by construction),guide-based,arm2,gap,64,70,,87,93,
+of which the baseline was already a range (sensitive by construction),privilege-only,arm1,all,2,33,,1,32,
+of which the baseline was already a range (sensitive by construction),privilege-only,arm1,complete,0,25,,0,11,
+of which the baseline was already a range (sensitive by construction),privilege-only,arm1,gap,2,8,,1,21,
+of which the baseline was already a range (sensitive by construction),privilege-only,arm2,all,11,33,,10,32,
+of which the baseline was already a range (sensitive by construction),privilege-only,arm2,complete,0,17,,0,5,
+of which the baseline was already a range (sensitive by construction),privilege-only,arm2,gap,11,16,,10,27,
+of which the baseline was already a range (sensitive by construction),v2,arm1,all,33,114,,44,112,
+of which the baseline was already a range (sensitive by construction),v2,arm1,complete,0,72,,0,42,
+of which the baseline was already a range (sensitive by construction),v2,arm1,gap,33,42,,44,70,
+of which the baseline was already a range (sensitive by construction),v2,arm2,all,51,114,,65,112,
+of which the baseline was already a range (sensitive by construction),v2,arm2,complete,0,43,,0,16,
+of which the baseline was already a range (sensitive by construction),v2,arm2,gap,51,71,,65,96,
+of which the baseline was already a range (sensitive by construction),v3,arm1,all,37,114,,45,112,
+of which the baseline was already a range (sensitive by construction),v3,arm1,complete,0,72,,0,42,
+of which the baseline was already a range (sensitive by construction),v3,arm1,gap,37,42,,45,70,
+of which the baseline was already a range (sensitive by construction),v3,arm2,all,48,114,,52,112,
+of which the baseline was already a range (sensitive by construction),v3,arm2,complete,0,43,,0,16,
+of which the baseline was already a range (sensitive by construction),v3,arm2,gap,48,71,,52,96,
+of which the baseline was already a range (sensitive by construction),weighted-average,arm1,all,32,114,,35,112,
+of which the baseline was already a range (sensitive by construction),weighted-average,arm1,complete,0,72,,0,42,
+of which the baseline was already a range (sensitive by construction),weighted-average,arm1,gap,32,42,,35,70,
+of which the baseline was already a range (sensitive by construction),weighted-average,arm2,all,35,114,,35,112,
+of which the baseline was already a range (sensitive by construction),weighted-average,arm2,complete,0,43,,0,16,
+of which the baseline was already a range (sensitive by construction),weighted-average,arm2,gap,35,71,,35,96,
+of which under-reporting: false reassurance,guide-based,arm1,all,22,93,0.2366,22,93,0.2366
+of which under-reporting: false reassurance,guide-based,arm1,complete,15,48,0.3125,6,28,0.2143
+of which under-reporting: false reassurance,guide-based,arm1,gap,7,45,0.1556,16,65,0.2462
+of which under-reporting: false reassurance,guide-based,arm2,all,22,93,0.2366,22,93,0.2366
+of which under-reporting: false reassurance,guide-based,arm2,complete,14,32,0.4375,5,14,0.3571
+of which under-reporting: false reassurance,guide-based,arm2,gap,8,61,0.1311,17,79,0.2152
+of which under-reporting: false reassurance,privilege-only,arm1,all,12,30,0.4,13,30,0.4333
+of which under-reporting: false reassurance,privilege-only,arm1,complete,7,23,0.3043,4,10,0.4
+of which under-reporting: false reassurance,privilege-only,arm1,gap,5,7,0.7143,9,20,0.45
+of which under-reporting: false reassurance,privilege-only,arm2,all,12,30,0.4,13,30,0.4333
+of which under-reporting: false reassurance,privilege-only,arm2,complete,3,17,0.1765,1,5,0.2
+of which under-reporting: false reassurance,privilege-only,arm2,gap,9,13,0.6923,12,25,0.48
+of which under-reporting: false reassurance,v2,arm1,all,8,99,0.0808,9,99,0.0909
+of which under-reporting: false reassurance,v2,arm1,complete,1,60,0.0167,0,32,0
+of which under-reporting: false reassurance,v2,arm1,gap,7,39,0.1795,9,67,0.1343
+of which under-reporting: false reassurance,v2,arm2,all,8,99,0.0808,9,99,0.0909
+of which under-reporting: false reassurance,v2,arm2,complete,1,41,0.0244,0,15,0
+of which under-reporting: false reassurance,v2,arm2,gap,7,58,0.1207,9,84,0.1071
+of which under-reporting: false reassurance,v3,arm1,all,30,99,0.303,31,99,0.3131
+of which under-reporting: false reassurance,v3,arm1,complete,21,60,0.35,7,32,0.2188
+of which under-reporting: false reassurance,v3,arm1,gap,9,39,0.2308,24,67,0.3582
+of which under-reporting: false reassurance,v3,arm2,all,30,99,0.303,31,99,0.3131
+of which under-reporting: false reassurance,v3,arm2,complete,13,41,0.3171,0,15,0
+of which under-reporting: false reassurance,v3,arm2,gap,17,58,0.2931,31,84,0.369
+of which under-reporting: false reassurance,weighted-average,arm1,all,7,99,0.0707,7,99,0.0707
+of which under-reporting: false reassurance,weighted-average,arm1,complete,4,60,0.0667,4,32,0.125
+of which under-reporting: false reassurance,weighted-average,arm1,gap,3,39,0.0769,3,67,0.0448
+of which under-reporting: false reassurance,weighted-average,arm2,all,7,99,0.0707,7,99,0.0707
+of which under-reporting: false reassurance,weighted-average,arm2,complete,0,41,0,0,15,0
+of which under-reporting: false reassurance,weighted-average,arm2,gap,7,58,0.1207,7,84,0.0833
+of which under-reporting: false reassurance,worst-case,arm1,all,35,99,0.3535,17,99,0.1717
+of which under-reporting: false reassurance,worst-case,arm1,complete,21,60,0.35,7,32,0.2188
+of which under-reporting: false reassurance,worst-case,arm1,gap,14,39,0.359,10,67,0.1493
+of which under-reporting: false reassurance,worst-case,arm2,all,25,99,0.2525,11,99,0.1111
+of which under-reporting: false reassurance,worst-case,arm2,complete,13,41,0.3171,0,15,0
+of which under-reporting: false reassurance,worst-case,arm2,gap,12,58,0.2069,11,84,0.131
+opposite-direction shifts (review),guide-based,arm1,all,0,167,,0,167,
+opposite-direction shifts (review),guide-based,arm1,complete,0,89,,0,57,
+opposite-direction shifts (review),guide-based,arm1,gap,0,78,,0,110,
+opposite-direction shifts (review),guide-based,arm2,all,0,167,,0,167,
+opposite-direction shifts (review),guide-based,arm2,complete,0,57,,0,28,
+opposite-direction shifts (review),guide-based,arm2,gap,0,110,,0,139,
+opposite-direction shifts (review),privilege-only,arm1,all,0,60,,0,59,
+opposite-direction shifts (review),privilege-only,arm1,complete,0,46,,0,21,
+opposite-direction shifts (review),privilege-only,arm1,gap,0,14,,0,38,
+opposite-direction shifts (review),privilege-only,arm2,all,0,60,,0,59,
+opposite-direction shifts (review),privilege-only,arm2,complete,0,32,,0,10,
+opposite-direction shifts (review),privilege-only,arm2,gap,0,28,,0,49,
+opposite-direction shifts (review),v2,arm1,all,0,199,,0,197,
+opposite-direction shifts (review),v2,arm1,complete,0,124,,0,71,
+opposite-direction shifts (review),v2,arm1,gap,0,75,,0,126,
+opposite-direction shifts (review),v2,arm2,all,0,199,,0,197,
+opposite-direction shifts (review),v2,arm2,complete,0,77,,0,29,
+opposite-direction shifts (review),v2,arm2,gap,0,122,,0,168,
+opposite-direction shifts (review),v3,arm1,all,0,199,,0,197,
+opposite-direction shifts (review),v3,arm1,complete,0,124,,0,71,
+opposite-direction shifts (review),v3,arm1,gap,0,75,,0,126,
+opposite-direction shifts (review),v3,arm2,all,0,199,,0,197,
+opposite-direction shifts (review),v3,arm2,complete,0,77,,0,29,
+opposite-direction shifts (review),v3,arm2,gap,0,122,,0,168,
+opposite-direction shifts (review),weighted-average,arm1,all,0,199,,0,197,
+opposite-direction shifts (review),weighted-average,arm1,complete,0,124,,0,71,
+opposite-direction shifts (review),weighted-average,arm1,gap,0,75,,0,126,
+opposite-direction shifts (review),weighted-average,arm2,all,0,199,,0,197,
+opposite-direction shifts (review),weighted-average,arm2,complete,0,77,,0,29,
+opposite-direction shifts (review),weighted-average,arm2,gap,0,122,,0,168,
+opposite-direction shifts (review),worst-case,arm1,all,0,199,,0,197,
+opposite-direction shifts (review),worst-case,arm1,complete,0,124,,0,71,
+opposite-direction shifts (review),worst-case,arm1,gap,0,75,,0,126,
+opposite-direction shifts (review),worst-case,arm2,all,0,199,,0,197,
+opposite-direction shifts (review),worst-case,arm2,complete,0,77,,0,29,
+opposite-direction shifts (review),worst-case,arm2,gap,0,122,,0,168,
+point baseline became a range (listed),guide-based,arm1,all,2,167,,2,167,
+point baseline became a range (listed),guide-based,arm1,complete,2,89,,2,57,
+point baseline became a range (listed),guide-based,arm1,gap,0,78,,0,110,
+point baseline became a range (listed),guide-based,arm2,all,2,167,,2,167,
+point baseline became a range (listed),guide-based,arm2,complete,2,57,,2,28,
+point baseline became a range (listed),guide-based,arm2,gap,0,110,,0,139,
+point baseline became a range (listed),privilege-only,arm1,all,0,60,,0,59,
+point baseline became a range (listed),privilege-only,arm1,complete,0,46,,0,21,
+point baseline became a range (listed),privilege-only,arm1,gap,0,14,,0,38,
+point baseline became a range (listed),privilege-only,arm2,all,0,60,,0,59,
+point baseline became a range (listed),privilege-only,arm2,complete,0,32,,0,10,
+point baseline became a range (listed),privilege-only,arm2,gap,0,28,,0,49,
+point baseline became a range (listed),v2,arm1,all,8,199,,17,197,
+point baseline became a range (listed),v2,arm1,complete,0,124,,0,71,
+point baseline became a range (listed),v2,arm1,gap,8,75,,17,126,
+point baseline became a range (listed),v2,arm2,all,19,199,,17,197,
+point baseline became a range (listed),v2,arm2,complete,0,77,,0,29,
+point baseline became a range (listed),v2,arm2,gap,19,122,,17,168,
+point baseline became a range (listed),v3,arm1,all,2,199,,15,197,
+point baseline became a range (listed),v3,arm1,complete,0,124,,0,71,
+point baseline became a range (listed),v3,arm1,gap,2,75,,15,126,
+point baseline became a range (listed),v3,arm2,all,8,199,,20,197,
+point baseline became a range (listed),v3,arm2,complete,0,77,,0,29,
+point baseline became a range (listed),v3,arm2,gap,8,122,,20,168,
+point baseline became a range (listed),weighted-average,arm1,all,3,199,,3,197,
+point baseline became a range (listed),weighted-average,arm1,complete,0,124,,0,71,
+point baseline became a range (listed),weighted-average,arm1,gap,3,75,,3,126,
+point baseline became a range (listed),weighted-average,arm2,all,10,199,,10,197,
+point baseline became a range (listed),weighted-average,arm2,complete,0,77,,0,29,
+point baseline became a range (listed),weighted-average,arm2,gap,10,122,,10,168,
+point baseline became a range (listed),worst-case,arm1,all,0,199,,0,197,
+point baseline became a range (listed),worst-case,arm1,complete,0,124,,0,71,
+point baseline became a range (listed),worst-case,arm1,gap,0,75,,0,126,
+point baseline became a range (listed),worst-case,arm2,all,0,199,,0,197,
+point baseline became a range (listed),worst-case,arm2,complete,0,77,,0,29,
+point baseline became a range (listed),worst-case,arm2,gap,0,122,,0,168,

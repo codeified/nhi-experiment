@@ -1,0 +1,49 @@
+source,arm,model,unit,kendall_tau_b,scenarios_tested,decisions_changed,top10_overlap
+"primary (coverage completion, T rows, flag rule)",arm2,v3,D1,0.7741,30,0,9
+"primary (coverage completion, T rows, flag rule)",arm2,v3,D2,0.83,30,2,9
+"primary (coverage completion, T rows, flag rule)",arm2,v3,D3,0.8999,19,2,9
+"primary (coverage completion, T rows, flag rule)",arm2,v3,D4,0.7153,30,11,4
+"primary (coverage completion, T rows, flag rule)",arm2,v3,D5,0.7384,30,3,8
+"primary (coverage completion, T rows, flag rule)",arm2,v3,D6,0.1785,27,16,3
+"primary (coverage completion, T rows, flag rule)",arm2,weighted average,D1,0.7212,30,6,8
+"primary (coverage completion, T rows, flag rule)",arm2,weighted average,D2,0.7747,30,9,8
+"primary (coverage completion, T rows, flag rule)",arm2,weighted average,D3,0.6046,19,8,5
+"primary (coverage completion, T rows, flag rule)",arm2,weighted average,D4,0.7367,30,6,10
+"primary (coverage completion, T rows, flag rule)",arm2,weighted average,D5,0.6858,30,9,6
+"primary (coverage completion, T rows, flag rule)",arm2,weighted average,D6,0.6721,27,7,9
+"primary (coverage completion, T rows, flag rule)",arm2,v2,D1,0.7839,30,3,9
+"primary (coverage completion, T rows, flag rule)",arm2,v2,D2,0.9172,30,2,9
+"primary (coverage completion, T rows, flag rule)",arm2,v2,D3,0.7241,19,8,9
+"primary (coverage completion, T rows, flag rule)",arm2,v2,D4,0.7474,30,8,8
+"primary (coverage completion, T rows, flag rule)",arm2,v2,D5,0.7333,30,7,9
+"primary (coverage completion, T rows, flag rule)",arm2,v2,D6,0.6797,27,8,8
+"primary (coverage completion, T rows, flag rule)",arm2,guide-based,D1,0.7494,11,1,9
+"primary (coverage completion, T rows, flag rule)",arm2,guide-based,D2,0.7844,18,5,7
+"primary (coverage completion, T rows, flag rule)",arm2,guide-based,D3,0.9988,3,0,10
+"primary (coverage completion, T rows, flag rule)",arm2,guide-based,D4,0.4954,24,9,5
+"primary (coverage completion, T rows, flag rule)",arm2,guide-based,D5,0.6619,11,3,7
+"primary (coverage completion, T rows, flag rule)",arm2,guide-based,D6,0.532,20,8,4
+"primary (coverage completion, T rows, flag rule)",arm1,v3,D1,0.7741,30,1,9
+"primary (coverage completion, T rows, flag rule)",arm1,v3,D2,0.83,30,3,9
+"primary (coverage completion, T rows, flag rule)",arm1,v3,D3,0.8999,19,3,9
+"primary (coverage completion, T rows, flag rule)",arm1,v3,D4,0.7153,30,12,4
+"primary (coverage completion, T rows, flag rule)",arm1,v3,D5,0.7384,30,4,8
+"primary (coverage completion, T rows, flag rule)",arm1,v3,D6,0.1834,27,17,3
+"primary (coverage completion, T rows, flag rule)",arm1,weighted average,D1,0.7483,30,6,6
+"primary (coverage completion, T rows, flag rule)",arm1,weighted average,D2,0.7319,30,9,6
+"primary (coverage completion, T rows, flag rule)",arm1,weighted average,D3,0.6083,19,7,4
+"primary (coverage completion, T rows, flag rule)",arm1,weighted average,D4,0.7145,30,7,10
+"primary (coverage completion, T rows, flag rule)",arm1,weighted average,D5,0.6889,30,8,5
+"primary (coverage completion, T rows, flag rule)",arm1,weighted average,D6,0.7755,27,8,9
+"primary (coverage completion, T rows, flag rule)",arm1,v2,D1,0.8023,30,1,9
+"primary (coverage completion, T rows, flag rule)",arm1,v2,D2,0.7471,30,3,9
+"primary (coverage completion, T rows, flag rule)",arm1,v2,D3,0.7103,19,9,8
+"primary (coverage completion, T rows, flag rule)",arm1,v2,D4,0.6598,30,9,8
+"primary (coverage completion, T rows, flag rule)",arm1,v2,D5,0.7471,30,7,8
+"primary (coverage completion, T rows, flag rule)",arm1,v2,D6,0.6244,27,9,8
+"primary (coverage completion, T rows, flag rule)",arm1,guide-based,D1,0.7494,11,1,9
+"primary (coverage completion, T rows, flag rule)",arm1,guide-based,D2,0.7844,18,5,7
+"primary (coverage completion, T rows, flag rule)",arm1,guide-based,D3,0.9988,3,0,10
+"primary (coverage completion, T rows, flag rule)",arm1,guide-based,D4,0.4954,24,9,5
+"primary (coverage completion, T rows, flag rule)",arm1,guide-based,D5,0.6619,11,3,7
+"primary (coverage completion, T rows, flag rule)",arm1,guide-based,D6,0.532,20,8,4

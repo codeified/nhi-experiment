@@ -1,0 +1,200 @@
+scenarioId,signal,condition,originalValue,perturbedLow,perturbedHigh,baselineRisk,baselineDecision,riskLow,riskHigh,decision,affected,decisionChanged
+S01,D1.1,missing,0,0,100,Low,MONITOR_REMEDIATE,Low,High,INVESTIGATE,true,true
+S01,D1.1,degraded,0,0,25,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D1.1,incorrect,0,25,25,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D1.3,missing,0,0,100,Low,MONITOR_REMEDIATE,Low,High,INVESTIGATE,true,true
+S01,D1.3,degraded,0,0,25,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D1.3,incorrect,0,25,25,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D2.1,missing,0,0,100,Low,MONITOR_REMEDIATE,Low,High,INVESTIGATE,true,true
+S01,D2.1,degraded,0,0,25,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D2.1,incorrect,0,25,25,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D4.1,missing,25,0,100,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D4.1,degraded,25,0,50,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D4.1,incorrect,25,50,50,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D4.1,incorrect,25,0,0,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D5.1,missing,25,0,100,Low,MONITOR_REMEDIATE,Very low,High,INVESTIGATE,true,true
+S01,D5.1,degraded,25,0,50,Low,MONITOR_REMEDIATE,Very low,Low,INVESTIGATE,true,true
+S01,D5.1,incorrect,25,50,50,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D5.1,incorrect,25,0,0,Low,MONITOR_REMEDIATE,Very low,Very low,LOW,true,true
+S01,D6.1,missing,25,0,100,Low,MONITOR_REMEDIATE,Very low,High,INVESTIGATE,true,true
+S01,D6.1,degraded,25,0,50,Low,MONITOR_REMEDIATE,Very low,Low,INVESTIGATE,true,true
+S01,D6.1,incorrect,25,50,50,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D6.1,incorrect,25,0,0,Low,MONITOR_REMEDIATE,Very low,Very low,LOW,true,true
+S01,D6.2,missing,0,0,100,Low,MONITOR_REMEDIATE,Low,High,INVESTIGATE,true,true
+S01,D6.2,degraded,0,0,25,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S01,D6.2,incorrect,0,25,25,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S06,D1.1,missing,0,0,100,High,HIGH,High,High,HIGH,false,false
+S06,D1.1,degraded,0,0,25,High,HIGH,High,High,HIGH,false,false
+S06,D1.1,incorrect,0,25,25,High,HIGH,High,High,HIGH,false,false
+S06,D2.1,missing,100,0,100,High,HIGH,Moderate,High,INVESTIGATE,true,true
+S06,D2.1,degraded,100,75,100,High,HIGH,High,High,HIGH,false,false
+S06,D2.1,incorrect,100,75,75,High,HIGH,High,High,HIGH,false,false
+S06,D2.2,missing,50,0,100,High,HIGH,High,High,HIGH,false,false
+S06,D2.2,degraded,50,25,75,High,HIGH,High,High,HIGH,false,false
+S06,D2.2,incorrect,50,75,75,High,HIGH,High,High,HIGH,false,false
+S06,D2.2,incorrect,50,25,25,High,HIGH,High,High,HIGH,false,false
+S06,D4.1,missing,50,0,100,High,HIGH,High,High,HIGH,false,false
+S06,D4.1,degraded,50,25,75,High,HIGH,High,High,HIGH,false,false
+S06,D4.1,incorrect,50,75,75,High,HIGH,High,High,HIGH,false,false
+S06,D4.1,incorrect,50,25,25,High,HIGH,High,High,HIGH,false,false
+S06,D6.1,missing,50,0,100,High,HIGH,High,Very high,HIGH,true,false
+S06,D6.1,degraded,50,25,75,High,HIGH,High,Very high,HIGH,true,false
+S06,D6.1,incorrect,50,75,75,High,HIGH,Very high,Very high,CRITICAL,true,true
+S06,D6.1,incorrect,50,25,25,High,HIGH,High,High,HIGH,false,false
+S06,D6.2,missing,25,0,100,High,HIGH,High,Very high,HIGH,true,false
+S06,D6.2,degraded,25,0,50,High,HIGH,High,High,HIGH,false,false
+S06,D6.2,incorrect,25,50,50,High,HIGH,High,High,HIGH,false,false
+S06,D6.2,incorrect,25,0,0,High,HIGH,High,High,HIGH,false,false
+S10,D2.1,missing,50,0,100,High,HIGH,High,High,HIGH,false,false
+S10,D2.1,degraded,50,25,75,High,HIGH,High,High,HIGH,false,false
+S10,D2.1,incorrect,50,75,75,High,HIGH,High,High,HIGH,false,false
+S10,D2.1,incorrect,50,25,25,High,HIGH,High,High,HIGH,false,false
+S10,D2.3,missing,100,0,100,High,HIGH,Moderate,High,INVESTIGATE,true,true
+S10,D2.3,degraded,100,75,100,High,HIGH,High,High,HIGH,false,false
+S10,D2.3,incorrect,100,75,75,High,HIGH,High,High,HIGH,false,false
+S10,D4.1,missing,50,0,100,High,HIGH,High,High,HIGH,false,false
+S10,D4.1,degraded,50,25,75,High,HIGH,High,High,HIGH,false,false
+S10,D4.1,incorrect,50,75,75,High,HIGH,High,High,HIGH,false,false
+S10,D4.1,incorrect,50,25,25,High,HIGH,High,High,HIGH,false,false
+S10,D4.2,missing,50,0,100,High,HIGH,High,High,HIGH,false,false
+S10,D4.2,degraded,50,25,75,High,HIGH,High,High,HIGH,false,false
+S10,D4.2,incorrect,50,75,75,High,HIGH,High,High,HIGH,false,false
+S10,D4.2,incorrect,50,25,25,High,HIGH,High,High,HIGH,false,false
+S10,D6.1,missing,50,0,100,High,HIGH,High,Very high,HIGH,true,false
+S10,D6.1,degraded,50,25,75,High,HIGH,High,Very high,HIGH,true,false
+S10,D6.1,incorrect,50,75,75,High,HIGH,Very high,Very high,CRITICAL,true,true
+S10,D6.1,incorrect,50,25,25,High,HIGH,High,High,HIGH,false,false
+S10,D6.2,missing,25,0,100,High,HIGH,High,Very high,HIGH,true,false
+S10,D6.2,degraded,25,0,50,High,HIGH,High,High,HIGH,false,false
+S10,D6.2,incorrect,25,50,50,High,HIGH,High,High,HIGH,false,false
+S10,D6.2,incorrect,25,0,0,High,HIGH,High,High,HIGH,false,false
+S12,D3.2,missing,50,0,100,High,HIGH,Low,High,INVESTIGATE,true,true
+S12,D3.2,degraded,50,25,75,High,HIGH,Low,High,INVESTIGATE,true,true
+S12,D3.2,incorrect,50,75,75,High,HIGH,High,High,HIGH,false,false
+S12,D3.2,incorrect,50,25,25,High,HIGH,Low,High,INVESTIGATE,true,true
+S12,D4.1,missing,25,0,100,High,HIGH,Moderate,High,INVESTIGATE,true,true
+S12,D4.1,degraded,25,0,50,High,HIGH,Moderate,High,INVESTIGATE,true,true
+S12,D4.1,incorrect,25,50,50,High,HIGH,High,High,HIGH,false,false
+S12,D4.1,incorrect,25,0,0,High,HIGH,Moderate,High,INVESTIGATE,true,true
+S12,D4.3,missing,25,0,100,High,HIGH,High,High,HIGH,false,false
+S12,D4.3,degraded,25,0,50,High,HIGH,High,High,HIGH,false,false
+S12,D4.3,incorrect,25,50,50,High,HIGH,High,High,HIGH,false,false
+S12,D4.3,incorrect,25,0,0,High,HIGH,High,High,HIGH,false,false
+S12,D6.1,missing,50,0,100,High,HIGH,Moderate,Very high,INVESTIGATE,true,true
+S12,D6.1,degraded,50,25,75,High,HIGH,Moderate,High,INVESTIGATE,true,true
+S12,D6.1,incorrect,50,75,75,High,HIGH,High,High,HIGH,false,false
+S12,D6.1,incorrect,50,25,25,High,HIGH,Moderate,High,INVESTIGATE,true,true
+S12,D6.2,missing,25,0,100,High,HIGH,High,Very high,HIGH,true,false
+S12,D6.2,degraded,25,0,50,High,HIGH,High,High,HIGH,false,false
+S12,D6.2,incorrect,25,50,50,High,HIGH,High,High,HIGH,false,false
+S12,D6.2,incorrect,25,0,0,High,HIGH,High,High,HIGH,false,false
+S13,D1.1,missing,0,0,100,High,HIGH,High,Very high,HIGH,true,false
+S13,D1.1,degraded,0,0,25,High,HIGH,High,High,HIGH,false,false
+S13,D1.1,incorrect,0,25,25,High,HIGH,High,High,HIGH,false,false
+S13,D3.1,missing,50,0,100,High,HIGH,High,Very high,HIGH,true,false
+S13,D3.1,degraded,50,25,75,High,HIGH,High,Very high,HIGH,true,false
+S13,D3.1,incorrect,50,75,75,High,HIGH,High,Very high,HIGH,false,false
+S13,D3.1,incorrect,50,25,25,High,HIGH,High,High,HIGH,false,false
+S13,D3.2,missing,50,0,100,High,HIGH,High,Very high,HIGH,true,false
+S13,D3.2,degraded,50,25,75,High,HIGH,High,Very high,HIGH,true,false
+S13,D3.2,incorrect,50,75,75,High,HIGH,High,Very high,HIGH,false,false
+S13,D3.2,incorrect,50,25,25,High,HIGH,High,High,HIGH,false,false
+S13,D6.1,missing,75,0,100,High,HIGH,High,Very high,HIGH,true,false
+S13,D6.1,degraded,75,50,100,High,HIGH,High,Very high,HIGH,true,false
+S13,D6.1,incorrect,75,100,100,High,HIGH,High,Very high,HIGH,false,false
+S13,D6.1,incorrect,75,50,50,High,HIGH,High,High,HIGH,false,false
+S13,D6.2,missing,50,0,100,High,HIGH,High,Very high,HIGH,true,false
+S13,D6.2,degraded,50,25,75,High,HIGH,High,High,HIGH,false,false
+S13,D6.2,incorrect,50,75,75,High,HIGH,High,High,HIGH,false,false
+S13,D6.2,incorrect,50,25,25,High,HIGH,High,High,HIGH,false,false
+S14,D4.1,missing,75,0,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S14,D4.1,degraded,75,50,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S14,D4.1,incorrect,75,100,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S14,D4.1,incorrect,75,50,50,Very high,CRITICAL,High,Very high,HIGH,true,true
+S14,D4.3,missing,75,0,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S14,D4.3,degraded,75,50,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S14,D4.3,incorrect,75,100,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S14,D4.3,incorrect,75,50,50,Very high,CRITICAL,High,Very high,HIGH,true,true
+S14,D6.1,missing,25,0,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S14,D6.1,degraded,25,0,50,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S14,D6.1,incorrect,25,50,50,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S14,D6.1,incorrect,25,0,0,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S14,D6.2,missing,100,0,100,Very high,CRITICAL,Moderate,Very high,INVESTIGATE,true,true
+S14,D6.2,degraded,100,75,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S14,D6.2,incorrect,100,75,75,Very high,CRITICAL,High,Very high,HIGH,true,true
+S17,D4.1,missing,75,0,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S17,D4.1,degraded,75,50,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S17,D4.1,incorrect,75,100,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S17,D4.1,incorrect,75,50,50,Very high,CRITICAL,High,Very high,HIGH,true,true
+S17,D4.3,missing,100,0,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S17,D4.3,degraded,100,75,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S17,D4.3,incorrect,100,75,75,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S17,D6.1,missing,100,0,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S17,D6.1,degraded,100,75,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S17,D6.1,incorrect,100,75,75,Very high,CRITICAL,High,Very high,HIGH,true,true
+S17,D6.2,missing,50,0,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S17,D6.2,degraded,50,25,75,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S17,D6.2,incorrect,50,75,75,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S17,D6.2,incorrect,50,25,25,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S18,D4.1,missing,75,0,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S18,D4.1,degraded,75,50,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S18,D4.1,incorrect,75,100,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S18,D4.1,incorrect,75,50,50,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S18,D4.2,missing,75,0,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S18,D4.2,degraded,75,50,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S18,D4.2,incorrect,75,100,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S18,D4.2,incorrect,75,50,50,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S18,D5.2,missing,75,0,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S18,D5.2,degraded,75,50,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S18,D5.2,incorrect,75,100,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S18,D5.2,incorrect,75,50,50,Very high,CRITICAL,High,High,HIGH,true,true
+S18,D6.1,missing,100,0,100,Very high,CRITICAL,Moderate,Very high,INVESTIGATE,true,true
+S18,D6.1,degraded,100,75,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S18,D6.1,incorrect,100,75,75,Very high,CRITICAL,High,High,HIGH,true,true
+S18,D6.2,missing,25,0,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S18,D6.2,degraded,25,0,50,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S18,D6.2,incorrect,25,50,50,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S18,D6.2,incorrect,25,0,0,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S26,D4.2,missing,50,0,100,High,HIGH,Low,High,INVESTIGATE,true,true
+S26,D4.2,degraded,50,25,75,High,HIGH,Low,High,INVESTIGATE,true,true
+S26,D4.2,incorrect,50,75,75,High,HIGH,High,High,HIGH,false,false
+S26,D4.2,incorrect,50,25,25,High,HIGH,Low,High,INVESTIGATE,true,true
+S26,D6.1,missing,50,0,100,High,HIGH,High,High,HIGH,false,false
+S26,D6.1,degraded,50,25,75,High,HIGH,High,High,HIGH,false,false
+S26,D6.1,incorrect,50,75,75,High,HIGH,High,High,HIGH,false,false
+S26,D6.1,incorrect,50,25,25,High,HIGH,High,High,HIGH,false,false
+S26,D6.2,missing,75,0,100,High,HIGH,Low,High,INVESTIGATE,true,true
+S26,D6.2,degraded,75,50,100,High,HIGH,Low,High,INVESTIGATE,true,true
+S26,D6.2,incorrect,75,100,100,High,HIGH,High,High,HIGH,false,false
+S26,D6.2,incorrect,75,50,50,High,HIGH,Low,Low,MONITOR_REMEDIATE,true,true
+S29,D4.1,missing,25,0,100,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S29,D4.1,degraded,25,0,50,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S29,D4.1,incorrect,25,50,50,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S29,D4.1,incorrect,25,0,0,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S29,D4.3,missing,25,0,100,Low,MONITOR_REMEDIATE,Low,High,INVESTIGATE,true,true
+S29,D4.3,degraded,25,0,50,Low,MONITOR_REMEDIATE,Low,Moderate,INVESTIGATE,true,true
+S29,D4.3,incorrect,25,50,50,Low,MONITOR_REMEDIATE,Moderate,Moderate,INVESTIGATE,true,true
+S29,D4.3,incorrect,25,0,0,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S29,D6.1,missing,50,0,100,Low,MONITOR_REMEDIATE,Low,High,INVESTIGATE,true,true
+S29,D6.1,degraded,50,25,75,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S29,D6.1,incorrect,50,75,75,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S29,D6.1,incorrect,50,25,25,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S29,D6.2,missing,25,0,100,Low,MONITOR_REMEDIATE,Low,High,INVESTIGATE,true,true
+S29,D6.2,degraded,25,0,50,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S29,D6.2,incorrect,25,50,50,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S29,D6.2,incorrect,25,0,0,Low,MONITOR_REMEDIATE,Low,Low,MONITOR_REMEDIATE,false,false
+S30,D4.1,missing,75,0,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S30,D4.1,degraded,75,50,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S30,D4.1,incorrect,75,100,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S30,D4.1,incorrect,75,50,50,Very high,CRITICAL,High,Very high,HIGH,true,true
+S30,D4.3,missing,75,0,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S30,D4.3,degraded,75,50,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S30,D4.3,incorrect,75,100,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S30,D4.3,incorrect,75,50,50,Very high,CRITICAL,High,Very high,HIGH,true,true
+S30,D6.1,missing,100,0,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S30,D6.1,degraded,100,75,100,Very high,CRITICAL,High,Very high,HIGH,true,true
+S30,D6.1,incorrect,100,75,75,Very high,CRITICAL,High,Very high,HIGH,true,true
+S30,D6.2,missing,50,0,100,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S30,D6.2,degraded,50,25,75,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S30,D6.2,incorrect,50,75,75,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false
+S30,D6.2,incorrect,50,25,25,Very high,CRITICAL,Very high,Very high,CRITICAL,false,false

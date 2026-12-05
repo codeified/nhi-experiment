@@ -1,0 +1,24 @@
+Regression check after wiring --nhimg-variant (2026-11-13). Outputs written to the session scratchpad, then diff -r against the recorded runs.
+== no options vs results/2026-11-11-three-model-first-pass/java/output
+IDENTICAL
+stdout IDENTICAL
+== --v3-unknown-floor=none --nhimg-unknown-factor-low=3 --nhimg-variant=primary vs results/2026-11-11-three-model-first-pass/java/output
+IDENTICAL
+== --v3-unknown-floor=medium vs results/2026-11-13-unknown-rule-swap/run1-v3-unknown-rule-nhimg/java/output
+IDENTICAL
+stdout IDENTICAL
+== --nhimg-unknown-factor-low=0 vs results/2026-11-13-unknown-rule-swap/run2-nhimg-unknown-rule-v3/java/output
+IDENTICAL
+stdout IDENTICAL
+== --nhimg-variant=primary --nhimg-unknown-factor-low=0 vs results/2026-11-13-unknown-rule-swap/run2-nhimg-unknown-rule-v3/java/output
+IDENTICAL
+== run-v3-java.sh (no options) vs results/2026-11-11-contract-reissue-s29/java/output
+IDENTICAL
+== run3 v3 and unchanged-model files vs run1 (pairing run differs from run 1 only in the NHIMG configuration)
+v3_baseline.csv IDENTICAL
+weighted_average_baseline.csv IDENTICAL
+b1_privilege_only.csv IDENTICAL
+b3_worst_case.csv IDENTICAL
+perturbation_runs.csv v3 and weighted-average rows IDENTICAL
+== run3 NHIMG baseline rows vs the N-S3 rows of results/2026-11-11-three-model-first-pass (all columns)
+IDENTICAL

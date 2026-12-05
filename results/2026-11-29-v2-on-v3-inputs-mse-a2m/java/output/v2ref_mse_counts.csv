@@ -1,0 +1,9 @@
+model,arm,target,rule,cards,eligible,ineligibleGap,trivial,trivialIds,notAchievable,notAchievableIds,solved,minSizeMin,minSizeMedian,minSizeMax,minSizeMean,selectableUnitsMean,note
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,30,10,20,0,,0,,10,1,2,2,1.8,5.4,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,30,10,20,0,,0,,10,1,2,2,1.8,16,
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,30,10,20,0,,4,S01 S03 S24 S29,6,2,2,3,2.3333,4.8333,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,30,10,20,0,,0,,10,2,3,16,7.7,16,
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,30,10,20,0,,0,,10,1,2,2,1.8,5.4,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,30,10,20,0,,0,,10,1,2,2,1.8,16.4,
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,30,10,20,0,,4,S01 S03 S24 S29,6,2,2,3,2.3333,4.8333,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,30,10,20,0,,0,,10,2,3,16,7.7,16.4,

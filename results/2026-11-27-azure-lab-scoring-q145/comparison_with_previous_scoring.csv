@@ -1,0 +1,27 @@
+file,card,arm_or_signal,model,field,previous_2026-11-27-azure-lab-scoring,q145
+telemetry_only/lab_predictions.csv,L01,arm1,v3,detail,likelihood Moderate-Very high; impact Very low-High; driver: Hygiene,likelihood Moderate-Very high; impact Very low-Very high; driver: Hygiene
+telemetry_only/lab_predictions.csv,L01,arm1,privilege-only,risk_low,Moderate,Very low
+telemetry_only/lab_predictions.csv,L01,arm2,v3,detail,likelihood Moderate-Very high; impact Very low-High; driver: Hygiene,likelihood Moderate-Very high; impact Very low-Very high; driver: Hygiene
+telemetry_only/lab_predictions.csv,L01,arm2,privilege-only,risk_low,Moderate,Very low
+telemetry_only/lab_predictions.csv,L10,arm1,v3,detail,likelihood Very low-Very high; impact Very low-High; driver: Impact only,likelihood Very low-Very high; impact Very low-Very high; driver: Impact only
+telemetry_only/lab_predictions.csv,L10,arm1,privilege-only,risk_low,Moderate,Very low
+telemetry_only/lab_predictions.csv,L10,arm2,v3,detail,likelihood Very low-Very high; impact Very low-High; driver: Impact only,likelihood Very low-Very high; impact Very low-Very high; driver: Impact only
+telemetry_only/lab_predictions.csv,L10,arm2,privilege-only,risk_low,Moderate,Very low
+telemetry_only/card_cells.csv,L01,D4.1,,cell prov,S,M
+telemetry_only/card_cells.csv,L01,D4.1,,cell value,50,0
+telemetry_only/card_cells.csv,L01,D4.1,,cell note,,"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+telemetry_only/card_cells.csv,L10,D4.1,,cell prov,S,M
+telemetry_only/card_cells.csv,L10,D4.1,,cell value,50,0
+telemetry_only/card_cells.csv,L10,D4.1,,cell note,,"observed, no accepted scoring rule (Q78/Q121); coded M per 2026-11-27 ruling"
+v2-report5/v2_report5_predictions_telemetry_only.csv,L01,arm1,v2-report5,missing_report5_cells,14,15
+v2-report5/v2_report5_predictions_telemetry_only.csv,L01,arm1,v2-report5,uncertain_signals,D1.2 D1.3 D2.1 D2.2 D2.3 D2.4 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2 D6.1 D6.2,D1.2 D1.3 D2.1 D2.2 D2.3 D2.4 D3.1 D3.2 D3.3 D3.4 D4.1 D5.1 D5.2 D6.1 D6.2
+v2-report5/v2_report5_predictions_telemetry_only.csv,L01,arm2,v2-report5,missing_report5_cells,14,15
+v2-report5/v2_report5_predictions_telemetry_only.csv,L01,arm2,v2-report5,uncertain_signals,D1.2 D1.3 D2.1 D2.2 D2.3 D2.4 D3.1 D3.2 D3.3 D3.4 D5.1 D5.2 D6.1 D6.2,D1.2 D1.3 D2.1 D2.2 D2.3 D2.4 D3.1 D3.2 D3.3 D3.4 D4.1 D5.1 D5.2 D6.1 D6.2
+v2-report5/v2_report5_predictions_telemetry_only.csv,L10,arm1,v2-report5,possible_category_range,MONITOR_REMEDIATE-CRITICAL,LOW-CRITICAL
+v2-report5/v2_report5_predictions_telemetry_only.csv,L10,arm1,v2-report5,likelihood_min,50,0
+v2-report5/v2_report5_predictions_telemetry_only.csv,L10,arm1,v2-report5,missing_report5_cells,11,12
+v2-report5/v2_report5_predictions_telemetry_only.csv,L10,arm1,v2-report5,uncertain_signals,D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D3.4 D5.1 D6.1 D6.2,D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D3.4 D4.1 D5.1 D6.1 D6.2
+v2-report5/v2_report5_predictions_telemetry_only.csv,L10,arm2,v2-report5,possible_category_range,MONITOR_REMEDIATE-CRITICAL,LOW-CRITICAL
+v2-report5/v2_report5_predictions_telemetry_only.csv,L10,arm2,v2-report5,likelihood_min,50,0
+v2-report5/v2_report5_predictions_telemetry_only.csv,L10,arm2,v2-report5,missing_report5_cells,11,12
+v2-report5/v2_report5_predictions_telemetry_only.csv,L10,arm2,v2-report5,uncertain_signals,D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D3.4 D5.1 D6.1 D6.2,D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D3.4 D4.1 D5.1 D6.1 D6.2

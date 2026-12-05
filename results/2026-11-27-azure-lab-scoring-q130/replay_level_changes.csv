@@ -1,0 +1,32 @@
+replay,card,model,base_range,base_decision,replay_range,replay_decision
+DG7,L01,v2,Low-High,INVESTIGATE,Low-Very high,INVESTIGATE
+DG7,L01,weighted-average,Low-High,INVESTIGATE,Low-Very high,INVESTIGATE
+DG7,L01,privilege-only,Moderate-Moderate,INVESTIGATE,Moderate-Very high,INVESTIGATE
+DG7,L02,v2,Low-High,INVESTIGATE,Low-Very high,INVESTIGATE
+DG7,L02,weighted-average,Low-High,INVESTIGATE,Low-Very high,INVESTIGATE
+DG7,L02,privilege-only,Moderate-Moderate,INVESTIGATE,Moderate-Very high,INVESTIGATE
+DG7,L06,weighted-average,Low-Moderate,INVESTIGATE,Low-High,INVESTIGATE
+DG7,L06,privilege-only,Moderate-Moderate,INVESTIGATE,Moderate-Very high,INVESTIGATE
+DG7,L07,weighted-average,Low-Moderate,INVESTIGATE,Low-High,INVESTIGATE
+DG7,L07,privilege-only,Moderate-Moderate,INVESTIGATE,Moderate-Very high,INVESTIGATE
+DG7,L10,v2,Low-High,INVESTIGATE,Low-Very high,INVESTIGATE
+DG7,L10,weighted-average,Low-Moderate,INVESTIGATE,Low-High,INVESTIGATE
+DG7,L10,privilege-only,Moderate-Moderate,INVESTIGATE,Moderate-Very high,INVESTIGATE
+DG8,L01,v3,High-Very high,HIGH,Moderate-Very high,INVESTIGATE
+DG8,L01,v2,Low-High,INVESTIGATE,Low-Very high,INVESTIGATE
+DG8,L01,privilege-only,Moderate-Moderate,INVESTIGATE,Very low-Very high,INVESTIGATE
+DG8,L02,v3,High-Very high,HIGH,Moderate-Very high,INVESTIGATE
+DG8,L02,v2,Low-High,INVESTIGATE,Low-Very high,INVESTIGATE
+DG8,L02,privilege-only,Moderate-Moderate,INVESTIGATE,Very low-Very high,INVESTIGATE
+DG8,L06,v3,High-Very high,HIGH,Low-Very high,INVESTIGATE
+DG8,L06,v2,Low-High,INVESTIGATE,Very low-Very high,INVESTIGATE
+DG8,L06,weighted-average,Low-Moderate,INVESTIGATE,Very low-High,INVESTIGATE
+DG8,L06,privilege-only,Moderate-Moderate,INVESTIGATE,Very low-Very high,INVESTIGATE
+DG8,L07,v3,High-Very high,HIGH,Low-Very high,INVESTIGATE
+DG8,L07,v2,Low-High,INVESTIGATE,Very low-Very high,INVESTIGATE
+DG8,L07,weighted-average,Low-Moderate,INVESTIGATE,Very low-High,INVESTIGATE
+DG8,L07,privilege-only,Moderate-Moderate,INVESTIGATE,Very low-Very high,INVESTIGATE
+DG8,L10,v3,High-Very high,HIGH,Low-Very high,INVESTIGATE
+DG8,L10,v2,Low-High,INVESTIGATE,Very low-Very high,INVESTIGATE
+DG8,L10,weighted-average,Low-Moderate,INVESTIGATE,Low-High,INVESTIGATE
+DG8,L10,privilege-only,Moderate-Moderate,INVESTIGATE,Very low-Very high,INVESTIGATE

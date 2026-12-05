@@ -1,0 +1,16 @@
+[
+ {
+  "TimeGenerated": "2026-11-28T00:00:00Z",
+  "ActivityDisplayName": "Update application \u2013 Certificates and secrets management",
+  "Result": "success",
+  "MatchedId": "a2222222-1111-4111-8111-000000000001",
+  "InitiatedByKind": "user"
+ },
+ {
+  "TimeGenerated": "2026-11-29T00:00:00Z",
+  "ActivityDisplayName": "Update service principal",
+  "Result": "success",
+  "MatchedId": "99999999-9999-4999-8999-999999999999",
+  "InitiatedByKind": "user"
+ }
+]

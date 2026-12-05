@@ -37,3 +37,39 @@ build/
 
 ### Mac OS ###
 .DS_Store
+# Third-party page archives (study use only; public repo, do not redistribute)
+docs/sources/nhimg/*.html
+docs/sources/nhimg/*.txt
+
+# Participant names: keep out of git until pseudonymised (Q51)
+results/2026-11-13-expert-agreement-analysis/
+docs/context/handoffs/2026-11-13-java-implementer-expert-agreement-analysis.md
+
+# Third-party tooling, not study material
+.planning/
+.claude/hooks/
+
+# Azure lab: local inputs and any raw export stay out of git (protocol section 12). Fill files only under local/.
+scripts/azure-export/local/
+azure-export-raw/
+# Researcher's own Report 4 (hash in SOURCES.md) and Word lock files
+docs/sources/NHI_Practicum_Progress_Report_4*.docx
+docs/sources/~$*
+
+# Expert-round pseudonymised extracts and names files stay local (P-077)
+scripts/expert-extract/out/
+scripts/expert-extract/local/
+*unanchored_extract*.csv
+__pycache__/
+
+# Local-only review files (expert-round rows that could identify individual ratings)
+results/*/local-review/
+
+# 2026-12-05 behavior recode: superseded runs and row-level diffs kept locally, not tracked
+results/2026-12-05-behavior-recode/
+results/2026-12-05-behavior-recode-7cards/
+results/2026-12-05-behavior-recode-10cards/
+results/**/before_after/diff_rows.csv
+
+# FluentForge tooling, not part of the study (kept locally, untracked)
+scripts/ff-*.cjs

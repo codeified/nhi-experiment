@@ -1,0 +1,24 @@
+{
+  "_comment": "SYNTHETIC fixture mapping (made-up IDs). A real mapping file lives outside the repository.",
+  "schema": "nhi-lab-mapping-v1",
+  "tenant_id": "aaaaaaaa-0000-4000-8000-000000000001",
+  "subscription_id": "bbbbbbbb-0000-4000-8000-000000000002",
+  "home_resource_group": "rg-fixture",
+  "custom_domains": ["fixture-tenant.example"],
+  "identities": [
+    {"research_id": "NHI01", "object_id": "11111111-1111-4111-8111-000000000001", "targets": ["APP06"]},
+    {"research_id": "NHI02", "object_id": "11111111-1111-4111-8111-000000000002", "targets": ["APP03"]},
+    {"research_id": "NHI03", "object_id": "11111111-1111-4111-8111-000000000003", "targets": ["APP04"]},
+    {"research_id": "NHI04", "object_id": "11111111-1111-4111-8111-000000000004", "targets": ["APP01"]},
+    {"research_id": "NHI05", "object_id": "11111111-1111-4111-8111-000000000005", "targets": ["APP02"]},
+    {"research_id": "NHI10", "object_id": "11111111-1111-4111-8111-000000000010", "targets": ["APP02", "APP05"]}
+  ],
+  "resources": [
+    {"research_id": "APP01", "resource_id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.Web/sites/app01-fixture"},
+    {"research_id": "APP02", "resource_id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.Web/sites/app02-fixture"},
+    {"research_id": "APP03", "resource_id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.Storage/storageAccounts/stapp03fixture"},
+    {"research_id": "APP04", "resource_id": "non-arm:azure-devops"},
+    {"research_id": "APP05", "resource_id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.KeyVault/vaults/kv-app05-fixture"},
+    {"research_id": "APP06", "resource_id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.Sql/servers/sql-fixture/databases/db-app06"}
+  ]
+}

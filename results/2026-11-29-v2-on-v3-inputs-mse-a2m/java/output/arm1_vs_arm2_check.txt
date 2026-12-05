@@ -1,0 +1,5 @@
+baseline (low, high, shared decision) identical on 30 of 30 cards
+MSE priority-floor / evidence-only: status, size and all minimum sets identical on 30 of 30 cards
+MSE priority-floor / assumption-inclusive: status, size and all minimum sets identical on 30 of 30 cards
+MSE exact-category / evidence-only: status, size and all minimum sets identical on 30 of 30 cards
+MSE exact-category / assumption-inclusive: status, size and all minimum sets identical on 30 of 30 cards

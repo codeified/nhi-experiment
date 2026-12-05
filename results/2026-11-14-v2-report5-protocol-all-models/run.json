@@ -1,0 +1,39 @@
+{
+ "run": "2026-11-14-v2-report5-protocol-all-models",
+ "date": "2026-11-14",
+ "status": "EXPLORATORY. Inputs recoded after results existed (signal coding rule v2, docs/research/arm-coding-rule-v2.md; researcher rulings Q94-Q113). Verification of implementations and description of model behaviour on synthetic development cards S01-S30; not validation. The coder and the researcher are not blind to earlier outputs.",
+ "data_commit": "fac5b58 (new versioned input files and recode script)",
+ "code_commit": "ddb3f10 (Q67 guide-based shift rule; Report 5 table code); runner code used here is unchanged in cd28814",
+ "tests": "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -o -q clean test   # 326 tests, 0 failures, 0 errors, 0 skipped",
+ "environment": {
+  "java": "openjdk 27 (javac --release 21)",
+  "python": "Python 3.9.6"
+ },
+ "working_tree": "Code and data committed before the runs. The tree was dirty only in files owned by other agents (docs/context/STATE.md, SOURCES.md, OPEN_QUESTIONS.md, new research-modeler documents and handoffs, one docs/sources file); none is read by these runs except where listed under inputs.",
+ "absolute_paths": "Local absolute repository paths printed by the v3 runner were replaced by '<repo>' in saved stdout files.",
+ "purpose": "Report 5 protocol table on six models (P-062 as amended by section 1a, P-069; Q106): all 30 cards, Arm 1 primary and Arm 2, complete and gap cards separately, category and decision outcomes (up/down), row statuses, MSE, Report 5 reference column from the saved Report 5 run. Added after cross-model outputs existed; reported beside the common protocol.",
+ "commands": [
+  "./run-report5-all-models-java.sh results/2026-11-14-v2-report5-protocol-all-models/java/output --data=docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json --nhimg=src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json --expected=results/2026-11-14-v2-v3-detail/reference/expected_outputs.json > results/2026-11-14-v2-report5-protocol-all-models/java_stdout.txt   # after (v2 inputs)",
+  "./run-report5-all-models-java.sh results/2026-11-14-v2-report5-protocol-all-models/java/output-old-data-before --expected=docs/nhi-v3-reference/data/expected_outputs.json > results/2026-11-14-v2-report5-protocol-all-models/java_stdout_old_data_before.txt   # before (old inputs, same code)"
+ ],
+ "code_commit_for_this_run": "cd28814",
+ "configuration": {
+  "guide-based": "primary, flag rule, shift rule q67",
+  "v2": "X1/D-a",
+  "bootstrap": "card-cluster percentile, B 10,000, seed 20261114, only with >= 8 contributing cards; guide-based counts only",
+  "worst-case degraded": "DG except where the capability rule can act (D4.1 and D4.2 both A or NA): S04 on the v2 inputs",
+  "open_question_readings": "Q68-Q72 are OPEN in OPEN_QUESTIONS.md; the research-modeler's recommendations were used (guide column kept, counts only; MSE means shown with 'not comparable across columns'; Report 5 decision change from saved files, own policy, not comparable; worst-case degraded per section 1a item 5; each model's own unknown rule)"
+ },
+ "verification": "Report5AllModelsTest: on the old inputs the v3 rows on v3's own resolved Arm 1 cards reproduce 47/77, 29/77, 30/134 (decisions 34, 23, 30); worst-case incorrect rows equal v3's on complete cards; the Report 5 column reproduces nhi5_run_summary.txt (94/130, 51/130, 51/235, 27/117, 24/118, MSE 29/29 mean 1.90, 14/29 mean 2.50); split 7/23 and 3/27 on the v2 inputs",
+ "extra_inputs": {
+  "experiment-results/nhi5-java-run/ (saved Report 5 run, read only)": "nhi5_run_summary.txt 2a23d4984ec32fafa70c6e89ae15242745a046b2a593f26eb1be8c13c165e32b",
+  "results/2026-11-14-v2-v3-detail/reference/expected_outputs.json": "cb61b34b65187ab2fe704888bb0f1443fa515ad2ad3d9aafa59e055b01d0790f",
+  "docs/nhi-v3-reference/data/expected_outputs.json (before run)": "f6d123396ad5e1fa9703c39e153b552edb1b0f3a7d1bfdc94f2a162547793f84",
+  "docs/nhi-v3-reference/data/scenarios_v3_signals.json (before run)": "9bba3e7e4c154cac08d60979b78841ab2bbd824c7fb6be0d1ee0c5328a5632fd",
+  "src/main/resources/threemodel/nhimg_card_codes_first_pass.json (before run)": "c3d08f2d5a44372009e7f92c273a919a635f83908c6be5728533d735dccec16e"
+ },
+ "inputs_sha256": {
+  "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json": "cdf2f0087368e4b7bb7294a69007f3ec65738b4456a2830a325097a7802c1e33",
+  "src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json": "7ab683d189aa4cf739da7f435316b20f10ceec8ef8192b52572ea3c8e2cbdec7"
+ }
+}

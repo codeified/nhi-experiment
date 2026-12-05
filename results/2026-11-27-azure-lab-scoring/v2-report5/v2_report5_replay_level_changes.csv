@@ -1,0 +1,5 @@
+replay,card,model,base_category,base_range,base_final_action,replay_category,replay_range,replay_final_action
+DG7,(all),v2-report5-added-after-export,NOT RUN,,,,,"partial range (R) in replay cards; no documented mapping; awaiting researcher"
+DG8,L06,v2-report5-added-after-export,UNRESOLVED,HIGH-CRITICAL,"INVESTIGATE — EVIDENCE_GAP",UNRESOLVED,INVESTIGATE-CRITICAL,"INVESTIGATE — EVIDENCE_GAP"
+DG8,L07,v2-report5-added-after-export,UNRESOLVED,HIGH-CRITICAL,"INVESTIGATE — EVIDENCE_GAP",UNRESOLVED,INVESTIGATE-CRITICAL,"INVESTIGATE — EVIDENCE_GAP"
+DG8,L10,v2-report5-added-after-export,UNRESOLVED,HIGH-CRITICAL,"INVESTIGATE — EVIDENCE_GAP",UNRESOLVED,INVESTIGATE-CRITICAL,"INVESTIGATE — EVIDENCE_GAP"

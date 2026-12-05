@@ -1,0 +1,15 @@
+LABEL: agreement with two experts; development cards; exploratory; not validation
+primary QWK v3|vectorised 0.428571|pure-python 0.428571|ok
+primary QWK Guide-based|vectorised 0.257053|pure-python 0.257053|ok
+primary QWK v1|vectorised 0.045649|pure-python 0.045649|ok
+primary QWK Equal-weight average|vectorised 0.038514|pure-python 0.038514|ok
+primary QWK Privilege only|vectorised 0.181818|pure-python 0.181818|ok
+primary QWK Worst case|vectorised 0.459459|pure-python 0.459459|ok
+primary QWK v3 Arm 1 (side check)|vectorised 0.428571|pure-python 0.428571|ok
+expert-expert QWK|vectorised 0.703947|pure-python 0.703947|ok
+expert-expert ordinal alpha|vectorised 0.676246|pure-python 0.676246|ok
+expert-expert tau-b|vectorised 0.653993|pure-python 0.653993|ok
+v3 tau-b with consensus|vectorised 0.628506|pure-python 0.628506|ok
+v2 (reference) QWK|vectorised 0.708835|pure-python 0.708835|ok
+consensus rule: median of two with ties to the higher level re-derived card by card: ok
+TOTAL mismatches: 0

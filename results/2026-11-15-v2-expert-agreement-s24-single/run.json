@@ -1,0 +1,58 @@
+{
+ "run": "2026-11-15-v2-expert-agreement-s24-single",
+ "date": "2026-11-15",
+ "status": "EXPLORATORY sensitivity (side check). Added after the primary results existed; researcher approval 2026-11-15 (relayed by the main session; not yet recorded in DECISIONS.md by this agent, which does not edit decision status). Coding-rule-v2 inputs (recoded after results existed). Anchored, v3-aggregated expert responses (P-048): agreement, not validation.",
+ "purpose": "Expert-agreement analysis on 30 cards instead of 29: on S24 only, where one qualifying expert (Expert A) submitted 'skip' with no comment, the consensus is the other qualifying expert's rating (Expert B: risk Moderate, action 'Investigate within days' = INVESTIGATE; all draft values kept). The researcher's own rows stay excluded from the reference; the researcher's S24 rating (Moderate / INVESTIGATE) is reported as context only (comparison/s24_levels.csv).",
+ "model_change": "none. No Java, model, rule, parameter, default or data changed. Model outputs are read from the primary run's input folders, not recomputed.",
+ "configuration": {
+  "analysis": "expert agreement, same rules, statistics, interval method and seed as results/2026-11-14-v2-expert-agreement (consensus = ceil(mean of two experts), QWK, Kendall tau-b, card-cluster percentile bootstrap B = 10,000, seed 20261113, per-tag streams)",
+  "option": "--single-expert-on-skip (ON in this run; OFF by default)",
+  "cards": "30 (29 two-rater cards + S24 single-expert)",
+  "models_in_comparison_table": "six models, Arm 2: v3 Arm 2; guide-based (code NHIMG-based, AI first-pass codes, primary configuration); equal-weight average (code weighted-average, equal-dimension, Arm 2); privilege only (code B1, Arm 2); worst case (code B3, Arm 2); v1 weighted scorecard (code v2 X1/D-a, Arm 2). Arm 1 and appendix rows are in output/ as in the primary run.",
+  "matrix_cap_floor_bound": "as in the input model runs (v3 defaults: tailored matrix, cap 75, floor on, bound on); not re-run"
+ },
+ "code_commit": "ed6f774fd9af2178e1f4c0627c7ed378713ae5c3 (scripts/analysis_v4.py and scripts/compare_primary_vs_s24_single.py)",
+ "commands": [
+  "python3 -B results/2026-11-15-v2-expert-agreement-s24-single/scripts/analysis_v4.py \"$PWD\" \"$PWD/results/2026-11-15-v2-expert-agreement-s24-single\" results/2026-11-14-v2-baselines/java/output results/2026-11-14-v2-coverage-completion/java/output \"EXPLORATORY S24 single-expert consensus sensitivity (approved 2026-11-15 after results existed); coding-rule-v2 inputs; anchored, v3-aggregated responses; not validation\" --single-expert-on-skip > results/2026-11-15-v2-expert-agreement-s24-single/analysis_stdout.txt",
+  "python3 -I results/2026-11-15-v2-expert-agreement-s24-single/scripts/compare_primary_vs_s24_single.py \"$PWD\" > results/2026-11-15-v2-expert-agreement-s24-single/comparison/compare_stdout.txt"
+ ],
+ "default_off_check": {
+  "command": "python3 -B results/2026-11-15-v2-expert-agreement-s24-single/scripts/analysis_v4.py \"$PWD\" <scratch> results/2026-11-14-v2-baselines/java/output results/2026-11-14-v2-coverage-completion/java/output \"coding-rule-v2 inputs (recoded after results existed); anchored, v3-aggregated responses; exploratory; not validation\"",
+  "result": "BYTE-IDENTICAL: diff -r of all 11 output files and analysis_stdout.txt against results/2026-11-14-v2-expert-agreement shows no difference"
+ },
+ "cross_check": "compare_primary_vs_s24_single.py (pure Python, standard library; same author, not independent) re-derives the consensus and model levels from the raw files; n and point QWK equal analysis_v4 outputs in both folders for 6 models x 3 outcomes x 2 runs (0 mismatches). analysis_v4 internal pure-Python cross-check: 0 mismatches.",
+ "expert_vs_expert": "Expert A vs Expert B measures stay on the 29 two-rater cards with the same bootstrap tag and size, so they equal the primary run (tau-b 0.96 and 0.96; partial/full reference rows equal).",
+ "tests": "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -o -q clean test   # 369 tests, 0 failures, 0 errors, 0 skipped (2026-11-15; includes the uncommitted azure package tests in the working tree)",
+ "environment": {"python": "Python 3.9.6", "numpy": "2.0.2", "python_note": "analysis_v4.py run with python3 -B (numpy is in the user site), as in the primary run; the comparison script uses -I"},
+ "names": "No participant name is written. Experts are 'Expert A' and 'Expert B' (alphabetical order of the reviewer field) and 'researcher'. The expert input is read in place (gitignored) and not copied. A word-boundary, case-insensitive scan of every file in this folder for the five reviewer strings and their name parts found 0 hits before commit.",
+ "working_tree": "Dirty in files not read by this run (other agents' context files, research drafts, critiques, the uncommitted azure package). Inputs listed below are committed and unmodified (git status clean for the two model-output folders, the primary folder and evidence-labels-ai.md), except the gitignored expert CSV, which is hash-checked by the script.",
+ "inputs_sha256": {
+  "results/2026-11-13-expert-agreement-analysis/inputs/nhi_calibration_answers_v5.csv (gitignored; read only)": "22ce3f2a9d9b5e6aebdd999d4a45aa672e2492cde78262ae8b1cefff98b91621",
+  "results/2026-11-13-expert-agreement-analysis/scripts/analysis.py (researcher reviewer string read from it)": "f0195c04bb6236d7273dc965c26b947b0e62f1a82a97164584919fb31d838691",
+  "docs/research/evidence-labels-ai.md": "4c9476cbbaa51b08a63c1c795ec5f333550f87c7c54a53e28b5459561ed56660",
+  "results/2026-11-14-v2-baselines/java/output/v3_baseline.csv": "483f754554900e2c84fc03d1cd298193500e47a3c70b9871f055398d0d2628de",
+  "results/2026-11-14-v2-baselines/java/output/nhimg_baseline.csv": "459c8bb79b987ead7dd1dee4778567ac0c37b6a01b78e3c35469a3f7ce915139",
+  "results/2026-11-14-v2-baselines/java/output/weighted_average_baseline.csv": "5197bec9a2e4646d62a6809eb7d493b41426aa3a4eb3f65039cbf4daa5b896b2",
+  "results/2026-11-14-v2-baselines/java/output/b1_privilege_only.csv": "7b0b531d19961d69a666c2ceb63428314c7dc9a6dd0acce6c577f0ac49b7d3c1",
+  "results/2026-11-14-v2-baselines/java/output/b3_worst_case.csv": "bee98bc13843e21b26bad193065555a34c6dd96cce021476be71797fab5eda0d",
+  "results/2026-11-14-v2-baselines/java/output/baseline_queues.csv": "0a3d16840389afb3dba6547e9f0259a8faa8bdc78af82e1a8d3e8ea3886efb8c",
+  "results/2026-11-14-v2-coverage-completion/java/output/v2_baseline.csv": "98ab9a9ce9bbba477427b8d1454d54dde15112fcee336ba7c95d3ab41c9665c5",
+  "results/2026-11-14-v2-coverage-completion/java/output/v2_baseline_queues.csv": "ef414115d645ded649d67f08b5bd2869b2d813b564279dec05f7ae7538aed89d",
+  "upstream data (inputs of the model runs above)": {
+   "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json": "cdf2f0087368e4b7bb7294a69007f3ec65738b4456a2830a325097a7802c1e33",
+   "src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json": "7ab683d189aa4cf739da7f435316b20f10ceec8ef8192b52572ea3c8e2cbdec7"
+  }
+ },
+ "scripts_sha256": {
+  "scripts/analysis_v4.py": "ebd302ec1df79b4041c1726e04354c7bef8517922f99b38d8f01c7e441ece059",
+  "scripts/compare_primary_vs_s24_single.py": "2261377df573e2ab19a34be976d04d4a78efebd340de3010c480e385e2d8028d",
+  "parent: results/2026-11-14-v2-expert-agreement/scripts/analysis_v3.py (unchanged)": "137c625a6dc861cea25c12189c56f13f5889a3d5cdc0125a0e891f1e956c27b9"
+ },
+ "outputs": {
+  "output/": "same 11 files as the primary run, on 30 cards",
+  "comparison/primary_vs_s24_single.csv": "six models x three outcomes: QWK with 95% CI (copied from both runs' model_vs_expert_consensus.csv), exact / lower / higher counts",
+  "comparison/s24_levels.csv": "each model's S24 level and decision next to Expert B's; researcher as context",
+  "comparison/compare_stdout.txt": "cross-check result"
+ },
+ "deviations": "None from the task. Reading where the task is silent: on S24 the evidence-gap rules and the alternative range reading use the one available expert; expert-vs-expert measures keep the 29 two-rater cards (documented in analysis_v4.py)."
+}

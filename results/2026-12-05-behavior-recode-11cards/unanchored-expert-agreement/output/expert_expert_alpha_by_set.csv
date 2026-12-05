@@ -1,0 +1,4 @@
+set,n_cards,ordinal_alpha_[95%_CI],expert_expert_qwk_[95%_CI],label
+"primary (30)",30,"0.676 [0.351 to 0.886]","0.70 [0.39 to 0.88]","agreement with two experts; development cards; exploratory; not validation"
+"side (a)",16,"0.677 [0.275 to 0.872]","0.72 [0.35 to 0.88]","agreement with two experts; development cards; exploratory; not validation"
+"side (b)",28,"0.691 [0.359 to 0.906]","0.72 [0.40 to 0.90]","agreement with two experts; development cards; exploratory; not validation"

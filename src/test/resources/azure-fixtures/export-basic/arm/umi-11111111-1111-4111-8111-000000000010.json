@@ -1,0 +1,5 @@
+{
+ "id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.ManagedIdentity/userAssignedIdentities/umi10",
+ "principalId": "11111111-1111-4111-8111-000000000010",
+ "tags": []
+}

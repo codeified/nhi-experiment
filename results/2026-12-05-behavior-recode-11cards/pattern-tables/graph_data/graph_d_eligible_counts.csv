@@ -1,0 +1,45 @@
+model,arm,target,rule,cards,eligible_no_gap,ineligible_gap,trivial,not_achievable,solved_nontrivial,min_size_median
+v3,arm2,priority-floor,evidence-only,30,10,20,0,0,10,2.5
+v3,arm2,priority-floor,assumption-inclusive,30,10,20,0,0,10,2.5
+v3,arm2,exact-category,evidence-only,30,10,20,0,3,7,3
+v3,arm2,exact-category,assumption-inclusive,30,10,20,0,0,10,3
+weighted average,arm2,priority-floor,evidence-only,30,11,19,2,0,9,3
+weighted average,arm2,priority-floor,assumption-inclusive,30,11,19,2,0,9,3
+weighted average,arm2,exact-category,evidence-only,30,11,19,0,11,0,
+weighted average,arm2,exact-category,assumption-inclusive,30,11,19,0,0,11,13
+v2,arm2,priority-floor,evidence-only,30,10,20,2,0,8,3
+v2,arm2,priority-floor,assumption-inclusive,30,10,20,2,0,8,3
+v2,arm2,exact-category,evidence-only,30,10,20,0,10,0,
+v2,arm2,exact-category,assumption-inclusive,30,10,20,0,0,10,11.5
+privilege only (reference),arm2,priority-floor,evidence-only,30,12,18,0,0,12,1
+privilege only (reference),arm2,priority-floor,assumption-inclusive,30,12,18,0,0,12,1
+privilege only (reference),arm2,exact-category,evidence-only,30,12,18,0,8,4,1
+privilege only (reference),arm2,exact-category,assumption-inclusive,30,12,18,0,0,12,2.5
+worst case (reference),arm2,priority-floor,evidence-only,30,30,0,30,0,0,
+worst case (reference),arm2,priority-floor,assumption-inclusive,30,30,0,30,0,0,
+worst case (reference),arm2,exact-category,evidence-only,30,30,0,21,4,5,2
+worst case (reference),arm2,exact-category,assumption-inclusive,30,30,0,21,0,9,2
+v3,arm1,priority-floor,evidence-only,30,11,19,0,0,11,2
+v3,arm1,priority-floor,assumption-inclusive,30,11,19,0,0,11,2
+v3,arm1,exact-category,evidence-only,30,11,19,0,4,7,3
+v3,arm1,exact-category,assumption-inclusive,30,11,19,0,0,11,3
+weighted average,arm1,priority-floor,evidence-only,30,12,18,2,0,10,3
+weighted average,arm1,priority-floor,assumption-inclusive,30,12,18,2,0,10,3
+weighted average,arm1,exact-category,evidence-only,30,12,18,0,12,0,
+weighted average,arm1,exact-category,assumption-inclusive,30,12,18,0,0,12,13
+v2,arm1,priority-floor,evidence-only,30,11,19,2,0,9,3
+v2,arm1,priority-floor,assumption-inclusive,30,11,19,2,0,9,3
+v2,arm1,exact-category,evidence-only,30,11,19,0,11,0,
+v2,arm1,exact-category,assumption-inclusive,30,11,19,0,0,11,12
+privilege only (reference),arm1,priority-floor,evidence-only,30,20,10,1,0,19,1
+privilege only (reference),arm1,priority-floor,assumption-inclusive,30,20,10,1,0,19,1
+privilege only (reference),arm1,exact-category,evidence-only,30,20,10,0,16,4,1
+privilege only (reference),arm1,exact-category,assumption-inclusive,30,20,10,0,0,20,3
+worst case (reference),arm1,priority-floor,evidence-only,30,30,0,30,0,0,
+worst case (reference),arm1,priority-floor,assumption-inclusive,30,30,0,30,0,0,
+worst case (reference),arm1,exact-category,evidence-only,30,30,0,21,4,5,2
+worst case (reference),arm1,exact-category,assumption-inclusive,30,30,0,21,0,9,2
+guide-based,cards (first-pass),priority-floor,evidence-only,30,3,27,0,0,3,1
+guide-based,cards (first-pass),priority-floor,assumption-inclusive,30,3,27,0,0,3,1
+guide-based,cards (first-pass),exact-category,evidence-only,30,3,27,0,0,3,1
+guide-based,cards (first-pass),exact-category,assumption-inclusive,30,3,27,0,0,3,1

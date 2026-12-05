@@ -1,0 +1,8 @@
+{
+ "id": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000002/resourceGroups/rg-fixture/providers/Microsoft.KeyVault/vaults/kv-app05-fixture",
+ "type": "x",
+ "publicNetworkAccess": "Enabled",
+ "defaultAction": "Allow",
+ "allowBlobPublicAccess": null,
+ "privateEndpoints": 0
+}

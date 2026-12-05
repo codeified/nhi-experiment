@@ -1,0 +1,101 @@
+view,card,arm,model,obs_low,obs_high,obs_decision,obs_evidence_gap,pred_low,pred_high,pred_decision,vs_prediction
+telemetry_plus_declared,L01,arm1,v3,High,Very high,HIGH,true,High,High,HIGH,differs
+telemetry_plus_declared,L01,arm1,v2,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L01,arm1,weighted-average,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L01,arm1,privilege-only,Moderate,Moderate,INVESTIGATE,false,Moderate,Moderate,INVESTIGATE,same
+telemetry_plus_declared,L01,arm1,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_plus_declared,L01,arm2,v3,High,Very high,HIGH,true,High,High,HIGH,differs
+telemetry_plus_declared,L01,arm2,v2,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L01,arm2,weighted-average,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L01,arm2,privilege-only,Moderate,Moderate,INVESTIGATE,false,Moderate,Moderate,INVESTIGATE,same
+telemetry_plus_declared,L01,arm2,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_plus_declared,L02,arm1,v3,High,Very high,HIGH,true,High,High,HIGH,differs
+telemetry_plus_declared,L02,arm1,v2,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L02,arm1,weighted-average,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L02,arm1,privilege-only,Moderate,Moderate,INVESTIGATE,false,Moderate,Moderate,INVESTIGATE,same
+telemetry_plus_declared,L02,arm1,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_plus_declared,L02,arm2,v3,High,Very high,HIGH,true,High,High,HIGH,differs
+telemetry_plus_declared,L02,arm2,v2,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L02,arm2,weighted-average,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L02,arm2,privilege-only,Moderate,Moderate,INVESTIGATE,false,Moderate,Moderate,INVESTIGATE,same
+telemetry_plus_declared,L02,arm2,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_plus_declared,L06,arm1,v3,High,Very high,HIGH,true,High,High,HIGH,differs
+telemetry_plus_declared,L06,arm1,v2,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L06,arm1,weighted-average,Low,Moderate,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L06,arm1,privilege-only,Moderate,Moderate,INVESTIGATE,false,Moderate,Moderate,INVESTIGATE,same
+telemetry_plus_declared,L06,arm1,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_plus_declared,L06,arm2,v3,High,Very high,HIGH,true,High,High,HIGH,differs
+telemetry_plus_declared,L06,arm2,v2,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L06,arm2,weighted-average,Low,Moderate,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L06,arm2,privilege-only,Moderate,Moderate,INVESTIGATE,false,Moderate,Moderate,INVESTIGATE,same
+telemetry_plus_declared,L06,arm2,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_plus_declared,L07,arm1,v3,High,Very high,HIGH,true,High,High,HIGH,differs
+telemetry_plus_declared,L07,arm1,v2,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L07,arm1,weighted-average,Low,Moderate,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L07,arm1,privilege-only,Moderate,Moderate,INVESTIGATE,false,Moderate,Moderate,INVESTIGATE,same
+telemetry_plus_declared,L07,arm1,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_plus_declared,L07,arm2,v3,High,Very high,HIGH,true,High,High,HIGH,differs
+telemetry_plus_declared,L07,arm2,v2,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L07,arm2,weighted-average,Low,Moderate,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L07,arm2,privilege-only,Moderate,Moderate,INVESTIGATE,false,Moderate,Moderate,INVESTIGATE,same
+telemetry_plus_declared,L07,arm2,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_plus_declared,L10,arm1,v3,High,Very high,HIGH,true,High,High,HIGH,differs
+telemetry_plus_declared,L10,arm1,v2,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L10,arm1,weighted-average,Low,Moderate,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L10,arm1,privilege-only,Moderate,Moderate,INVESTIGATE,false,Moderate,Moderate,INVESTIGATE,same
+telemetry_plus_declared,L10,arm1,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_plus_declared,L10,arm2,v3,High,Very high,HIGH,true,High,High,HIGH,differs
+telemetry_plus_declared,L10,arm2,v2,Low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L10,arm2,weighted-average,Low,Moderate,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_plus_declared,L10,arm2,privilege-only,Moderate,Moderate,INVESTIGATE,false,Moderate,Moderate,INVESTIGATE,same
+telemetry_plus_declared,L10,arm2,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_only,L01,arm1,v3,Low,Very high,INVESTIGATE,true,High,High,HIGH,differs
+telemetry_only,L01,arm1,v2,Very low,Very high,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L01,arm1,weighted-average,Very low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L01,arm1,privilege-only,Very low,Very high,INVESTIGATE,true,Moderate,Moderate,INVESTIGATE,differs
+telemetry_only,L01,arm1,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_only,L01,arm2,v3,Low,Very high,INVESTIGATE,true,High,High,HIGH,differs
+telemetry_only,L01,arm2,v2,Very low,Very high,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L01,arm2,weighted-average,Very low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L01,arm2,privilege-only,Very low,Very high,INVESTIGATE,true,Moderate,Moderate,INVESTIGATE,differs
+telemetry_only,L01,arm2,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_only,L02,arm1,v3,Low,Very high,INVESTIGATE,true,High,High,HIGH,differs
+telemetry_only,L02,arm1,v2,Very low,Very high,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L02,arm1,weighted-average,Very low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L02,arm1,privilege-only,Moderate,Very high,INVESTIGATE,true,Moderate,Moderate,INVESTIGATE,differs
+telemetry_only,L02,arm1,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_only,L02,arm2,v3,Low,Very high,INVESTIGATE,true,High,High,HIGH,differs
+telemetry_only,L02,arm2,v2,Very low,Very high,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L02,arm2,weighted-average,Very low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L02,arm2,privilege-only,Moderate,Very high,INVESTIGATE,true,Moderate,Moderate,INVESTIGATE,differs
+telemetry_only,L02,arm2,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_only,L06,arm1,v3,Very low,Very high,INVESTIGATE,true,High,High,HIGH,differs
+telemetry_only,L06,arm1,v2,Very low,Very high,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L06,arm1,weighted-average,Very low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L06,arm1,privilege-only,Moderate,Very high,INVESTIGATE,true,Moderate,Moderate,INVESTIGATE,differs
+telemetry_only,L06,arm1,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_only,L06,arm2,v3,Very low,Very high,INVESTIGATE,true,High,High,HIGH,differs
+telemetry_only,L06,arm2,v2,Very low,Very high,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L06,arm2,weighted-average,Very low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L06,arm2,privilege-only,Moderate,Very high,INVESTIGATE,true,Moderate,Moderate,INVESTIGATE,differs
+telemetry_only,L06,arm2,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_only,L07,arm1,v3,Very low,Very high,INVESTIGATE,true,High,High,HIGH,differs
+telemetry_only,L07,arm1,v2,Very low,Very high,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L07,arm1,weighted-average,Very low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L07,arm1,privilege-only,Very low,Very high,INVESTIGATE,true,Moderate,Moderate,INVESTIGATE,differs
+telemetry_only,L07,arm1,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_only,L07,arm2,v3,Very low,Very high,INVESTIGATE,true,High,High,HIGH,differs
+telemetry_only,L07,arm2,v2,Very low,Very high,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L07,arm2,weighted-average,Very low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L07,arm2,privilege-only,Very low,Very high,INVESTIGATE,true,Moderate,Moderate,INVESTIGATE,differs
+telemetry_only,L07,arm2,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_only,L10,arm1,v3,Very low,Very high,INVESTIGATE,true,High,High,HIGH,differs
+telemetry_only,L10,arm1,v2,Very low,Very high,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L10,arm1,weighted-average,Very low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L10,arm1,privilege-only,Very low,Very high,INVESTIGATE,true,Moderate,Moderate,INVESTIGATE,differs
+telemetry_only,L10,arm1,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs
+telemetry_only,L10,arm2,v3,Very low,Very high,INVESTIGATE,true,High,High,HIGH,differs
+telemetry_only,L10,arm2,v2,Very low,Very high,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L10,arm2,weighted-average,Very low,High,INVESTIGATE,true,Low,Low,MONITOR_REMEDIATE,differs
+telemetry_only,L10,arm2,privilege-only,Very low,Very high,INVESTIGATE,true,Moderate,Moderate,INVESTIGATE,differs
+telemetry_only,L10,arm2,worst-case,Very high,Very high,CRITICAL,false,High,High,HIGH,differs

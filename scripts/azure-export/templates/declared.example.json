@@ -1,0 +1,54 @@
+{
+  "_comment_2": "needed_actions (optional): data-plane action classes read/update/delete the declared need covers; surplus within the required class (D4.3 = 25) is a role that allows an action outside this list. expected_cadence (optional): \"regular\" = regular use is expected (Accepted 2026-11-24, NHI07), so no use in a shortened window is abnormal and D2.3 is at most 25.",
+  "_comment_3": "database_grant (optional, SQL targets only): the register's declared in-database grant, a stand-in because in-database roles are not exported (Q131, option C). Labelled declared (database grant not observed); removed in the telemetry-only view.",
+  "_comment": "TEMPLATE for the declared inputs, transcribed from the committed design-intent register (research IDs only, no Azure names or IDs). Declared inputs are coded S with source 'declared' and are removed in the telemetry-only view (P-064, DG9). The identity type (F2) is kept in that view; it is used only to tell an agent's managed identity apart from a plain one.",
+  "schema": "nhi-lab-declared-v1",
+  "register_commit": "<commit hash of the register>",
+  "identities": {
+    "NHI01": {
+      "type": "SPS",
+      "primary_target": "APP06",
+      "workload": "<research ID of the workload that uses it, or null>",
+      "required_class": "C1",
+      "needs_escalation": false,
+      "needs_sensitive_read": null,
+      "needed_actions": [
+        "read"
+      ],
+      "expected_cadence": "regular",
+      "database_grant": {
+        "class": "C1",
+        "sensitive_read": true,
+        "actions": [
+          "read"
+        ]
+      },
+      "criticality_tier": "<Tier-4 | Tier-3 | Tier-2 | Tier-1 | root, or null>",
+      "criticality_number": 95,
+      "data_sensitivity": "<none | internal | confidential | regulated or highly sensitive, or null>",
+      "asset_consequence": 75,
+      "additional_targets": [
+        {
+          "target": "<research ID of a further target the identity can reach; list every such target (Q129: the identity scores the highest value)>",
+          "criticality_tier": "<tier of that target>",
+          "data_sensitivity": "<category of that target>",
+          "asset_consequence": 50
+        }
+      ]
+    }
+  },
+  "_comment_4": "catalog_check (optional, research IDs only, outside the repository): the researcher's read-only database catalog check; evidence class 'observed (researcher catalog query)'; takes priority over database_grant and is KEPT in the telemetry-only view. date is recorded once; offset_hours_before_cutoff is each check's time as an offset from the cut-off.",
+  "catalog_check": {
+    "date": "<YYYY-MM-DD>",
+    "identities": {
+      "NHI01": {
+        "class": "C1",
+        "sensitive_read": true,
+        "actions": [
+          "read"
+        ],
+        "offset_hours_before_cutoff": 0
+      }
+    }
+  }
+}

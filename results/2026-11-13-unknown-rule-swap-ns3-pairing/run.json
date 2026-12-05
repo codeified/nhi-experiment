@@ -1,0 +1,91 @@
+{
+  "run": "2026-11-13-unknown-rule-swap-ns3-pairing",
+  "date": "2026-11-13",
+  "status": "APPENDIX-ONLY reporting run for the unknown-rule swap (analysis plan 11.7; P-044 as built; pairing per P-046, which is still PROPOSED). Run on the researcher's instruction recorded at the end of docs/context/DECISIONS.md (2026-11-13, late: 'yes run it'). VERIFICATION of the implementation and description of model behaviour on synthetic cards S01-S30. Not validation. Never used to choose a model, rule, configuration or threshold. No comparison with Report 5 labels or expert ratings was computed or used.",
+  "blinding_note": "Contains model outputs (run3 java/output, java_stdout.txt). The researcher stays blind to model outputs until their own coding is done; do not open the output files before then. touched_counts.txt / touched_counts.csv contain counts only (no levels, decisions or distributions per card).",
+  "tasks": {
+    "1_pairing": "v3 with the NHIMG rule (unknownLikelihoodFloor=MEDIUM, as run 1) paired with the EXISTING pre-declared NHIMG variant N-S3 (likelihood-level floor; U factors' low = 0; definition unchanged: NhimgConfig.nS3() = (N-S3, 0, likelihoodFloor=true, overrides=true, broadLeak=false, guideOnlyImpact=false)), both through the baseline and the full common perturbation protocol. N-S3 had no perturbation rows before this run (critique addendum section 4).",
+    "2_touched_counts": "Number of inputs and cards the swap actually touched, for run 1, run 2 (results/2026-11-13-unknown-rule-swap/) and run 3 (this folder), at baseline and per pre-declared pattern G1-G6 (perturbation families) and fleet runs: touched_counts.txt and touched_counts.csv. No pattern of plan 11.4 has been classified for any run (no bootstrap code exists; minimum effect size e deferred), so every classification column reads 'not classified'."
+  },
+  "runs": {
+    "run3-v3-swap-vs-nhimg-NS3": {
+      "what": "v3 with the NHIMG rule (both arms; Arm 2 primary, Arm 1 sensitivity) beside NHIMG-based variant N-S3; weighted-average (B2), B1 and B3 unchanged (ruling A3)",
+      "v3_configuration": "matrix=tailored cap=75 floor=on bound=on unknownRule=nhimg (unknownLikelihoodFloor=MEDIUM)",
+      "nhimg_configuration": "N-S3 (existing pre-declared variant, unchanged); label in the CSVs: N-S3",
+      "command": "./run-three-model-java.sh results/2026-11-13-unknown-rule-swap-ns3-pairing/run3-v3-swap-vs-nhimg-NS3/java/output --v3-unknown-floor=medium --nhimg-variant=N-S3 > results/2026-11-13-unknown-rule-swap-ns3-pairing/run3-v3-swap-vs-nhimg-NS3/java_stdout.txt",
+      "crosscheck": "python3 -I results/2026-11-13-unknown-rule-swap-ns3-pairing/scripts/crosscheck_ns3_pairing.py \"$PWD\" results/2026-11-13-unknown-rule-swap-ns3-pairing/run3-v3-swap-vs-nhimg-NS3/java/output --v3-floor=medium --nhimg-config=N-S3   # ALL MATCH (crosscheck_stdout.txt)"
+    }
+  },
+  "other_commands": [
+    "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -q clean test   # 225 tests, 0 failures, 0 errors, 0 skipped (maven_test_summary.txt)",
+    "regression: ./run-three-model-java.sh <scratch>/{off | off-explicit --v3-unknown-floor=none --nhimg-unknown-factor-low=3 --nhimg-variant=primary | run1 --v3-unknown-floor=medium | run2 --nhimg-unknown-factor-low=0 | run2-explicit --nhimg-variant=primary --nhimg-unknown-factor-low=0}; ./run-v3-java.sh <scratch>/v3; diff -r against the recorded runs   # all byte-identical, stdout identical (regression_check_stdout.txt)",
+    "wrapper self-checks on the first-pass run and on run 1 (ALL MATCH) and three negative controls with wrong settings (exit 1): crosscheck_wrapper_selfcheck_and_negative_controls_stdout.txt",
+    "python3 -I results/2026-11-13-unknown-rule-swap-ns3-pairing/scripts/count_touched.py \"$PWD\" > results/2026-11-13-unknown-rule-swap-ns3-pairing/touched_counts.txt   # also writes touched_counts.csv"
+  ],
+  "verification_results": {
+    "maven": "225 tests, 0 failures, 0 errors, 0 skipped (220 existing + 5 new wiring tests in NhimgUnknownRuleSwapTest)",
+    "off_by_default_and_existing_runs": "With the new option absent or set to primary, the three-model output equals results/2026-11-11-three-model-first-pass/java/output, run 1 and run 2 of results/2026-11-13-unknown-rule-swap/ byte for byte (stdout too); run-v3-java.sh equals results/2026-11-11-contract-reissue-s29/java/output",
+    "pairing_run_structure": "run 3 v3_baseline, weighted-average, B1, B3 files and the v3 / weighted-average perturbation rows are byte-identical to run 1; run 3 NHIMG baseline rows equal the N-S3 rows of the first-pass run in every column",
+    "python_crosscheck": "Second implementation by the same agent (not independent): every baseline row (B2 180, B1 60, B3 120, v3 60, NHIMG 30), 7163/7163 perturbation rows, 31 fleet runs, 150 queue positions and 60 extra v3 swap rows: ALL MATCH. The N-S3 rule in the cross-check is the first-pass script's own CFG['N-S3'], unchanged"
+  },
+  "implementation_notes": [
+    "Code change is wiring only: ThreeModelRunner gains --nhimg-variant=primary|N-S3 (parse() and Options record), a run(...) overload taking an NhimgConfig (the existing int overload delegates to it), and a guard that only primary-derived configurations or exactly NhimgConfig.nS3() can be run. No model class, rule, parameter or default changed; NhimgConfig, NhimgModel, PerturbationProtocol and model3 are untouched.",
+    "--nhimg-variant=N-S3 cannot be combined with --nhimg-unknown-factor-low (N-S3 fixes its own U low = 0).",
+    "Label: in swap runs the NHIMG label is NhimgConfig.describe() for primary-derived configurations (unchanged: 'primary', 'primary unknownRule=v3') and the variant name for N-S3 ('N-S3'), because describe() of N-S3 would read 'N-S3 unknownRule=v3', which would mislabel the likelihood-level floor variant as v3's rule.",
+    "The log line 'UNKNOWN-RULE SWAP RUN (P-044)' is kept for run 3, with an added line naming N-S3 and P-046 (Proposed).",
+    "Weighted-average model has no likelihood level, so it keeps v3's rule in run 3 too (ruling A3): run 3 shares a likelihood-level 'at least Medium' rule between v3 and the NHIMG-based model only.",
+    "NHIMG inputs are the FIRST-PASS AI codes (P-029), provisional, awaiting the researcher's re-coding (R-3, Q21).",
+    "Open items that still affect the NHIMG perturbation rows of run 3 exactly as in runs 1-2: Q38 (override flags held fixed), Q42 (no-op card x dimension pairs counted), Q47 / P-047 (primary U low 3 above coded values; N-S3 and N-S2 use 0). The driver / damage-floor split (P-045) is present in the v3 rows of run 3 exactly as in run 1."
+  ],
+  "git": {
+    "head": "229883b28e9c73250abc00e2868bbfaa107f3b2d",
+    "working_tree": "DIRTY. Nothing committed or tagged, per the researcher's instruction for this task. HEAD does not contain the code that produced this run (model3, threemodel, tests, docs/ and results/ are untracked; .gitignore and nhi5/Nhi5DatasetLoader.java have earlier uncommitted modifications). The source SHA-256 values below identify the code used."
+  },
+  "environment": {"java": "openjdk 27 (2026-09-15), compiled with --release 21 by run-three-model-java.sh", "python": "python3 -I (cross-check and counts only)"},
+  "sha256": {
+    "inputs": {
+      "docs/nhi-v3-reference/data/scenarios_v3_signals.json": "9bba3e7e4c154cac08d60979b78841ab2bbd824c7fb6be0d1ee0c5328a5632fd",
+      "src/main/resources/threemodel/nhimg_card_codes_first_pass.json": "c3d08f2d5a44372009e7f92c273a919a635f83908c6be5728533d735dccec16e"
+    },
+    "specs": {
+      "docs/research/unknown-rule-swap-spec.md": "f8880ae5c44f802ca11927f6cabe8d12b99798baf088656e21bb92c3adfa37ce",
+      "docs/nhi-v3-reference/SPEC_v3.md": "413d77fc4fe28092a2d3f1d8a4b0191d521e963b9e9a361244ba5d51a4bd2c64",
+      "docs/research/nhimg-model.md": "5eba4548f5e42f7fb09712ae21ee0ff97655b629e359f59cf0f7ca3529475d8a",
+      "docs/research/baselines.md": "7f7dc8b311f1db67f04246b1423234232c12aa739a7601985e39437d66325601",
+      "docs/research/analysis-plan.md": "bf50d4a2bb65088f6116b61e60d99ad0d31b69596860b4bc65843b954df642ed"
+    },
+    "reference_and_scripts": {
+      "docs/nhi-v3-reference/reference/nhi_v3_reference.py": "fb64d0c5744b8da837da3f766b48226ddf5abec814017ed50997e7e30d79ad18",
+      "results/2026-11-11-three-model-first-pass/scripts/crosscheck_three_model.py (unchanged, re-used)": "12c928f11a61067260aaaa1148517c0e61f0bce8fa048cda1178ee0e9a092d4a",
+      "results/2026-11-13-unknown-rule-swap/scripts/crosscheck_unknown_rule_swap.py (unchanged; template for the new wrapper)": "78106049269942416cc28891351dd7fcfe1f647ad1b967774bd435e649496b50",
+      "results/2026-11-13-unknown-rule-swap-ns3-pairing/scripts/crosscheck_ns3_pairing.py": "5ae856b21820059c4f90811821b7bb5404820e68b7fec032cc2adf6538867423",
+      "results/2026-11-13-unknown-rule-swap-ns3-pairing/scripts/count_touched.py": "c387aaafff100d0e93f5c4185f73653698c547387f535362961f4b34da9cc4c2",
+      "run-three-model-java.sh (unchanged)": "f8c6a75989c7eaebde96bb7dffade81703d1f2e5fb141a8532c816c2d884549e"
+    },
+    "code": {
+      "src/main/java/com/nhi/experiment/threemodel/ThreeModelRunner.java (changed: wiring)": "828e781df99ac653fc32c788ae679843e024a2aebed4c3a2f2337c27f8e5bf39",
+      "src/test/java/com/nhi/experiment/threemodel/NhimgUnknownRuleSwapTest.java (changed: 5 tests added)": "e9fcc8783080f24a8f5a04a91b095178c3508544c630c205ba991b912c5e5c1c",
+      "src/main/java/com/nhi/experiment/threemodel/NhimgConfig.java (unchanged since the swap run)": "0de61facc6f1cedcbb7eca0f06318292910f3a058e95fd949046abc027025ab9",
+      "src/main/java/com/nhi/experiment/threemodel/NhimgModel.java (unchanged since the swap run)": "b450c99feacabbc55773ed7aae59e1e43beca683e5c8673c9511b8981bdde384",
+      "src/main/java/com/nhi/experiment/model3/V3RiskModel.java (unchanged since the swap run)": "688a3bcd3083404204b39ac7f7a296b82a6a54f15f1a37cd1fe5f7859ef6c78d",
+      "concatenation of src/main/java/com/nhi/experiment/model3/*.java and threemodel/*.java (shell glob order)": "b07c7acb50bfb9df46a970f6bd065cd3c0c5a99cf619605ba8ce9e799f99e5ba"
+    },
+    "outputs": {
+      "run3-v3-swap-vs-nhimg-NS3/java/output/b1_privilege_only.csv": "36745456459cd4aa87ad5fcab4e6cba5f5ed5c304a5fda9bc00e4e71a859ec7e",
+      "run3-v3-swap-vs-nhimg-NS3/java/output/b3_worst_case.csv": "05f5ec25da48941e8fcc72015111f4310b7badb6fbb096276ecab16d52fe8fcf",
+      "run3-v3-swap-vs-nhimg-NS3/java/output/baseline_queues.csv": "e37479d41ccbd7c14559cb3122365f8b3217f07e3d55156783f630d31158abca",
+      "run3-v3-swap-vs-nhimg-NS3/java/output/decision_distribution.csv": "b2917d13f8f4b93af777f33686953f68bc986bcb0e9e8f0742fa8f00bb0b8635",
+      "run3-v3-swap-vs-nhimg-NS3/java/output/nhimg_baseline.csv": "d8377179ec6949b6c461e68ab4e93f9cfa92b5b71e297386dc564f4563ed8a68",
+      "run3-v3-swap-vs-nhimg-NS3/java/output/perturbation_fleet.csv": "d468c35c986320116f2808995ecdf6db78275b0275a134a482d03e68bce6972e",
+      "run3-v3-swap-vs-nhimg-NS3/java/output/perturbation_runs.csv": "3cea76890d8dbf6ba1138eff0ab0e8eed7c73bd92101edcbc289434bc88754e4",
+      "run3-v3-swap-vs-nhimg-NS3/java/output/perturbation_summary.csv": "619966ea92bc0f8488d0cb46c2b81e92087bce0333fe238b5e5b5d99f9bd6b58",
+      "run3-v3-swap-vs-nhimg-NS3/java/output/run_summary.txt": "69eea2bb3a485d54c2dd831022a52cc717b47e735f18d8b5be1a5a91d4d26d7b",
+      "run3-v3-swap-vs-nhimg-NS3/java/output/v3_baseline.csv": "9d602c7f8f85d25ba2bf456cd5bda7ca65941bead217156411d29136786db785",
+      "run3-v3-swap-vs-nhimg-NS3/java/output/weighted_average_baseline.csv": "83618812ba609dc81ad838b1ee210aa0e298535ecf66295fb42ffc40e82abf6d",
+      "run3-v3-swap-vs-nhimg-NS3/java_stdout.txt": "69eea2bb3a485d54c2dd831022a52cc717b47e735f18d8b5be1a5a91d4d26d7b",
+      "run3-v3-swap-vs-nhimg-NS3/crosscheck_stdout.txt": "bb20cb6c8b33f4cefb60ffc5a5a9103e205bd30d2f8a82303cbb24b390546abe",
+      "touched_counts.txt": "44c84d1b5f5fb8aee625fc1b59130d66db20885b435a9c6ab690fef5d45037e0",
+      "touched_counts.csv": "5b42bd52885c48bc72038f976d499389fd8bd4251a361e457512ebed82b18e6d"
+    }
+  }
+}

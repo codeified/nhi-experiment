@@ -1,0 +1,21 @@
+model,configuration,arm,LOW,MONITOR_REMEDIATE,INVESTIGATE,HIGH,CRITICAL,evidenceGaps,scenarios
+v3,matrix=tailored cap=75 floor=on bound=on,arm1,0,1,13,12,4,20,30
+v3,matrix=tailored cap=75 floor=on bound=on,arm2,0,0,14,12,4,21,30
+weighted-average,equal-dimension,arm1,1,10,19,0,0,19,30
+weighted-average,equal-dimension,arm2,1,9,20,0,0,20,30
+weighted-average (descriptive weight variant),variant-a-likelihood50-impact50,arm1,1,17,12,0,0,12,30
+weighted-average (descriptive weight variant),variant-a-likelihood50-impact50,arm2,0,13,17,0,0,17,30
+weighted-average (descriptive weight variant),variant-b-per-signal,arm1,1,9,20,0,0,20,30
+weighted-average (descriptive weight variant),variant-b-per-signal,arm2,1,8,21,0,0,21,30
+nhimg-based,primary,cards (first-pass),0,0,19,9,2,27,30
+nhimg-based (sensitivity variant),N-S2,cards (first-pass),0,0,25,3,2,27,30
+nhimg-based (sensitivity variant),N-S3,cards (first-pass),0,1,15,12,2,26,30
+nhimg-based (sensitivity variant),N-S4,cards (first-pass),0,0,22,8,0,29,30
+nhimg-based (sensitivity variant),N-S6,cards (first-pass),0,0,18,8,4,25,30
+nhimg-based (sensitivity variant),V-G,cards (first-pass),0,0,19,9,2,27,30
+B1 privilege-only,"MAX(D4.1,D4.2,D4.3)/25",arm1,1,3,18,5,3,11,30
+B1 privilege-only,"MAX(D4.1,D4.2,D4.3)/25",arm2,0,2,20,5,3,19,30
+B3 worst-case,v3 high vector,arm1,0,1,0,8,21,0,30
+B3 worst-case,v3 high vector,arm2,0,0,1,8,21,0,30
+B3-A worst-case incl. A (Q11 open),v3 high vector,arm1,0,0,0,7,23,0,30
+B3-A worst-case incl. A (Q11 open),v3 high vector,arm2,0,0,0,7,23,0,30

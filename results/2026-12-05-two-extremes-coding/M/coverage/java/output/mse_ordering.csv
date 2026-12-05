@@ -1,0 +1,97 @@
+model,arm,target,rule,level,"orderingByEssentialRate (rate, N)"
+v3,arm2,priority-floor,evidence-only,dimension,D2 1 (2) = D3 1 (1) = D5 1 (1) = D6 1 (7) > D4 0.7143 (7) > D1 0 (1)
+v3,arm2,priority-floor,evidence-only,signal,D2.3 1 (1) = D3.2 1 (1) = D5.2 1 (1) > D4.3 0.75 (4) > D4.1 0.5714 (7) = D6.1 0.5714 (7) > D2.1 0.5 (2) > D6.2 0.1429 (7) > D1.1 0 (1) = D2.2 0 (1) = D4.2 0 (2); not selectable on any solved card: D1.2 D1.3 D3.1 D3.3 D5.1 D5.3
+v3,arm2,priority-floor,assumption-inclusive,dimension,D2 1 (2) = D3 1 (1) = D5 1 (1) = D6 1 (7) > D4 0.7143 (7) > D1 0 (1)
+v3,arm2,priority-floor,assumption-inclusive,signal,D2.3 1 (1) = D3.2 1 (1) = D5.2 1 (1) > D4.3 0.75 (4) > D4.1 0.5714 (7) = D6.1 0.5714 (7) > D2.1 0.5 (2) > D6.2 0.1429 (7) > D1.1 0 (1) = D2.2 0 (1) = D4.2 0 (2); not selectable on any solved card: D1.2 D1.3 D3.1 D3.3 D5.1 D5.3
+v3,arm2,exact-category,evidence-only,dimension,D2 1 (2) = D3 1 (1) = D5 1 (1) = D6 1 (7) > D4 0.7143 (7) > D1 0 (1)
+v3,arm2,exact-category,evidence-only,signal,D2.3 1 (1) = D3.2 1 (1) = D5.2 1 (1) > D6.1 0.8571 (7) > D4.3 0.75 (4) > D4.1 0.5714 (7) = D6.2 0.5714 (7) > D2.1 0.5 (2) > D1.1 0 (1) = D2.2 0 (1) = D4.2 0 (2); not selectable on any solved card: D1.2 D1.3 D3.1 D3.3 D5.1 D5.3
+v3,arm2,exact-category,assumption-inclusive,dimension,D2 1 (2) = D3 1 (1) = D5 1 (1) = D6 1 (7) > D4 0.7143 (7) > D1 0 (1)
+v3,arm2,exact-category,assumption-inclusive,signal,D2.3 1 (1) = D3.2 1 (1) = D5.2 1 (1) > D6.1 0.8571 (7) > D4.3 0.75 (4) > D4.1 0.5714 (7) = D6.2 0.5714 (7) > D2.1 0.5 (2) > D1.1 0 (1) = D2.2 0 (1) = D4.2 0 (2); not selectable on any solved card: D1.2 D1.3 D3.1 D3.3 D5.1 D5.3
+weighted-average,arm2,priority-floor,evidence-only,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+weighted-average,arm2,priority-floor,evidence-only,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+weighted-average,arm2,priority-floor,assumption-inclusive,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+weighted-average,arm2,priority-floor,assumption-inclusive,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+weighted-average,arm2,exact-category,evidence-only,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+weighted-average,arm2,exact-category,evidence-only,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+weighted-average,arm2,exact-category,assumption-inclusive,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+weighted-average,arm2,exact-category,assumption-inclusive,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+v2,arm2,priority-floor,evidence-only,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+v2,arm2,priority-floor,evidence-only,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+v2,arm2,priority-floor,assumption-inclusive,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+v2,arm2,priority-floor,assumption-inclusive,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+v2,arm2,exact-category,evidence-only,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+v2,arm2,exact-category,evidence-only,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+v2,arm2,exact-category,assumption-inclusive,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+v2,arm2,exact-category,assumption-inclusive,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+B1-privilege-only,arm2,priority-floor,evidence-only,dimension,D4 1 (4) > D2 0 (1) = D6 0 (3); not selectable on any solved card: D1 D3 D5
+B1-privilege-only,arm2,priority-floor,evidence-only,signal,D4.3 1 (3) > D2.1 0 (1) = D2.3 0 (1) = D4.1 0 (4) = D4.2 0 (1) = D6.1 0 (3) = D6.2 0 (2); not selectable on any solved card: D1.1 D1.2 D1.3 D2.2 D3.1 D3.2 D3.3 D5.1 D5.2 D5.3
+B1-privilege-only,arm2,priority-floor,assumption-inclusive,dimension,D4 1 (4) > D2 0 (1) = D6 0 (3); not selectable on any solved card: D1 D3 D5
+B1-privilege-only,arm2,priority-floor,assumption-inclusive,signal,D4.3 1 (3) > D2.1 0 (1) = D2.3 0 (1) = D4.1 0 (4) = D4.2 0 (1) = D6.1 0 (3) = D6.2 0 (2); not selectable on any solved card: D1.1 D1.2 D1.3 D2.2 D3.1 D3.2 D3.3 D5.1 D5.2 D5.3
+B1-privilege-only,arm2,exact-category,evidence-only,dimension,D4 1 (4) > D2 0 (1) = D6 0 (3); not selectable on any solved card: D1 D3 D5
+B1-privilege-only,arm2,exact-category,evidence-only,signal,D4.2 1 (1) = D4.3 1 (3) > D4.1 0.25 (4) > D2.1 0 (1) = D2.3 0 (1) = D6.1 0 (3) = D6.2 0 (2); not selectable on any solved card: D1.1 D1.2 D1.3 D2.2 D3.1 D3.2 D3.3 D5.1 D5.2 D5.3
+B1-privilege-only,arm2,exact-category,assumption-inclusive,dimension,D4 1 (4) > D2 0 (1) = D6 0 (3); not selectable on any solved card: D1 D3 D5
+B1-privilege-only,arm2,exact-category,assumption-inclusive,signal,D4.2 1 (1) = D4.3 1 (3) > D4.1 0.25 (4) > D2.1 0 (1) = D2.3 0 (1) = D6.1 0 (3) = D6.2 0 (2); not selectable on any solved card: D1.1 D1.2 D1.3 D2.2 D3.1 D3.2 D3.3 D5.1 D5.2 D5.3
+B3-worst-case,arm2,priority-floor,evidence-only,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+B3-worst-case,arm2,priority-floor,evidence-only,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+B3-worst-case,arm2,priority-floor,assumption-inclusive,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+B3-worst-case,arm2,priority-floor,assumption-inclusive,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+B3-worst-case,arm2,exact-category,evidence-only,dimension,D6 1 (7) > D1 0 (4) = D2 0 (3) = D3 0 (1) = D4 0 (6) = D5 0 (2)
+B3-worst-case,arm2,exact-category,evidence-only,signal,D6.1 1 (7) = D6.2 1 (7) > D1.1 0 (4) = D1.2 0 (2) = D1.3 0 (1) = D2.1 0 (3) = D2.2 0 (1) = D2.3 0 (1) = D3.2 0 (1) = D4.1 0 (6) = D4.2 0 (2) = D4.3 0 (2) = D5.1 0 (2) = D5.2 0 (1) = D5.3 0 (1); not selectable on any solved card: D3.1 D3.3
+B3-worst-case,arm2,exact-category,assumption-inclusive,dimension,D6 1 (7) > D1 0 (4) = D2 0 (3) = D3 0 (1) = D4 0 (6) = D5 0 (2)
+B3-worst-case,arm2,exact-category,assumption-inclusive,signal,D6.1 1 (7) = D6.2 1 (7) > D1.1 0 (4) = D1.2 0 (2) = D1.3 0 (1) = D2.1 0 (3) = D2.2 0 (1) = D2.3 0 (1) = D3.2 0 (1) = D4.1 0 (6) = D4.2 0 (2) = D4.3 0 (2) = D5.1 0 (2) = D5.2 0 (1) = D5.3 0 (1); not selectable on any solved card: D3.1 D3.3
+v3,arm1,priority-floor,evidence-only,dimension,D2 1 (2) = D3 1 (1) = D5 1 (1) = D6 1 (7) > D4 0.7143 (7) > D1 0 (1)
+v3,arm1,priority-floor,evidence-only,signal,D2.3 1 (1) = D3.2 1 (1) = D5.2 1 (1) > D4.3 0.75 (4) > D4.1 0.5714 (7) = D6.1 0.5714 (7) > D2.1 0.5 (2) > D6.2 0.1429 (7) > D1.1 0 (1) = D2.2 0 (1) = D4.2 0 (2); not selectable on any solved card: D1.2 D1.3 D3.1 D3.3 D5.1 D5.3
+v3,arm1,priority-floor,assumption-inclusive,dimension,D2 1 (2) = D3 1 (1) = D5 1 (1) = D6 1 (7) > D4 0.7143 (7) > D1 0 (1)
+v3,arm1,priority-floor,assumption-inclusive,signal,D2.3 1 (1) = D3.2 1 (1) = D5.2 1 (1) > D4.3 0.75 (4) > D4.1 0.5714 (7) = D6.1 0.5714 (7) > D2.1 0.5 (2) > D6.2 0.1429 (7) > D1.1 0 (1) = D2.2 0 (1) = D4.2 0 (2); not selectable on any solved card: D1.2 D1.3 D3.1 D3.3 D5.1 D5.3
+v3,arm1,exact-category,evidence-only,dimension,D2 1 (2) = D3 1 (1) = D5 1 (1) = D6 1 (7) > D4 0.7143 (7) > D1 0 (1)
+v3,arm1,exact-category,evidence-only,signal,D2.3 1 (1) = D3.2 1 (1) = D5.2 1 (1) > D6.1 0.8571 (7) > D4.3 0.75 (4) > D4.1 0.5714 (7) = D6.2 0.5714 (7) > D2.1 0.5 (2) > D1.1 0 (1) = D2.2 0 (1) = D4.2 0 (2); not selectable on any solved card: D1.2 D1.3 D3.1 D3.3 D5.1 D5.3
+v3,arm1,exact-category,assumption-inclusive,dimension,D2 1 (2) = D3 1 (1) = D5 1 (1) = D6 1 (7) > D4 0.7143 (7) > D1 0 (1)
+v3,arm1,exact-category,assumption-inclusive,signal,D2.3 1 (1) = D3.2 1 (1) = D5.2 1 (1) > D6.1 0.8571 (7) > D4.3 0.75 (4) > D4.1 0.5714 (7) = D6.2 0.5714 (7) > D2.1 0.5 (2) > D1.1 0 (1) = D2.2 0 (1) = D4.2 0 (2); not selectable on any solved card: D1.2 D1.3 D3.1 D3.3 D5.1 D5.3
+weighted-average,arm1,priority-floor,evidence-only,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+weighted-average,arm1,priority-floor,evidence-only,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+weighted-average,arm1,priority-floor,assumption-inclusive,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+weighted-average,arm1,priority-floor,assumption-inclusive,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+weighted-average,arm1,exact-category,evidence-only,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+weighted-average,arm1,exact-category,evidence-only,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+weighted-average,arm1,exact-category,assumption-inclusive,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+weighted-average,arm1,exact-category,assumption-inclusive,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+v2,arm1,priority-floor,evidence-only,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+v2,arm1,priority-floor,evidence-only,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+v2,arm1,priority-floor,assumption-inclusive,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+v2,arm1,priority-floor,assumption-inclusive,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+v2,arm1,exact-category,evidence-only,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+v2,arm1,exact-category,evidence-only,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+v2,arm1,exact-category,assumption-inclusive,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+v2,arm1,exact-category,assumption-inclusive,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+B1-privilege-only,arm1,priority-floor,evidence-only,dimension,D4 1 (4) > D2 0 (1) = D6 0 (3); not selectable on any solved card: D1 D3 D5
+B1-privilege-only,arm1,priority-floor,evidence-only,signal,D4.3 1 (3) > D2.1 0 (1) = D2.3 0 (1) = D4.1 0 (4) = D4.2 0 (1) = D6.1 0 (3) = D6.2 0 (2); not selectable on any solved card: D1.1 D1.2 D1.3 D2.2 D3.1 D3.2 D3.3 D5.1 D5.2 D5.3
+B1-privilege-only,arm1,priority-floor,assumption-inclusive,dimension,D4 1 (4) > D2 0 (1) = D6 0 (3); not selectable on any solved card: D1 D3 D5
+B1-privilege-only,arm1,priority-floor,assumption-inclusive,signal,D4.3 1 (3) > D2.1 0 (1) = D2.3 0 (1) = D4.1 0 (4) = D4.2 0 (1) = D6.1 0 (3) = D6.2 0 (2); not selectable on any solved card: D1.1 D1.2 D1.3 D2.2 D3.1 D3.2 D3.3 D5.1 D5.2 D5.3
+B1-privilege-only,arm1,exact-category,evidence-only,dimension,D4 1 (4) > D2 0 (1) = D6 0 (3); not selectable on any solved card: D1 D3 D5
+B1-privilege-only,arm1,exact-category,evidence-only,signal,D4.2 1 (1) = D4.3 1 (3) > D4.1 0.25 (4) > D2.1 0 (1) = D2.3 0 (1) = D6.1 0 (3) = D6.2 0 (2); not selectable on any solved card: D1.1 D1.2 D1.3 D2.2 D3.1 D3.2 D3.3 D5.1 D5.2 D5.3
+B1-privilege-only,arm1,exact-category,assumption-inclusive,dimension,D4 1 (4) > D2 0 (1) = D6 0 (3); not selectable on any solved card: D1 D3 D5
+B1-privilege-only,arm1,exact-category,assumption-inclusive,signal,D4.2 1 (1) = D4.3 1 (3) > D4.1 0.25 (4) > D2.1 0 (1) = D2.3 0 (1) = D6.1 0 (3) = D6.2 0 (2); not selectable on any solved card: D1.1 D1.2 D1.3 D2.2 D3.1 D3.2 D3.3 D5.1 D5.2 D5.3
+B3-worst-case,arm1,priority-floor,evidence-only,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+B3-worst-case,arm1,priority-floor,evidence-only,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+B3-worst-case,arm1,priority-floor,assumption-inclusive,dimension,; not selectable on any solved card: D1 D2 D3 D4 D5 D6
+B3-worst-case,arm1,priority-floor,assumption-inclusive,signal,; not selectable on any solved card: D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D4.3 D5.1 D5.2 D5.3 D6.1 D6.2
+B3-worst-case,arm1,exact-category,evidence-only,dimension,D6 1 (7) > D1 0 (4) = D2 0 (3) = D3 0 (1) = D4 0 (6) = D5 0 (2)
+B3-worst-case,arm1,exact-category,evidence-only,signal,D6.1 1 (7) = D6.2 1 (7) > D1.1 0 (4) = D1.2 0 (2) = D1.3 0 (1) = D2.1 0 (3) = D2.2 0 (1) = D2.3 0 (1) = D3.2 0 (1) = D4.1 0 (6) = D4.2 0 (2) = D4.3 0 (2) = D5.1 0 (2) = D5.2 0 (1) = D5.3 0 (1); not selectable on any solved card: D3.1 D3.3
+B3-worst-case,arm1,exact-category,assumption-inclusive,dimension,D6 1 (7) > D1 0 (4) = D2 0 (3) = D3 0 (1) = D4 0 (6) = D5 0 (2)
+B3-worst-case,arm1,exact-category,assumption-inclusive,signal,D6.1 1 (7) = D6.2 1 (7) > D1.1 0 (4) = D1.2 0 (2) = D1.3 0 (1) = D2.1 0 (3) = D2.2 0 (1) = D2.3 0 (1) = D3.2 0 (1) = D4.1 0 (6) = D4.2 0 (2) = D4.3 0 (2) = D5.1 0 (2) = D5.2 0 (1) = D5.3 0 (1); not selectable on any solved card: D3.1 D3.3
+nhimg-based,cards (first-pass),priority-floor,evidence-only,nhimg-group,exposure 0.6667 (3) > impact 0.3333 (3) > age 0 (1) = ownership 0 (1) = usage 0 (3)
+nhimg-based,cards (first-pass),priority-floor,evidence-only,nhimg-unit,exposure 0.6667 (3) > C 0.3333 (3) = privilege 0.3333 (3) > age 0 (1) = ownership 0 (1) = usage 0 (3); not selectable on any solved card: S
+nhimg-based,cards (first-pass),priority-floor,assumption-inclusive,nhimg-group,exposure 0.6667 (3) > impact 0.3333 (3) > age 0 (1) = ownership 0 (1) = usage 0 (3)
+nhimg-based,cards (first-pass),priority-floor,assumption-inclusive,nhimg-unit,exposure 0.6667 (3) > C 0.3333 (3) = privilege 0.3333 (3) > age 0 (1) = ownership 0 (1) = usage 0 (3); not selectable on any solved card: S
+nhimg-based,cards (first-pass),exact-category,evidence-only,nhimg-group,age 1 (1) = exposure 1 (3) > impact 0.3333 (3) > ownership 0 (1) = usage 0 (3)
+nhimg-based,cards (first-pass),exact-category,evidence-only,nhimg-unit,age 1 (1) = exposure 1 (3) > C 0.3333 (3) = privilege 0.3333 (3) > ownership 0 (1) = usage 0 (3); not selectable on any solved card: S
+nhimg-based,cards (first-pass),exact-category,assumption-inclusive,nhimg-group,age 1 (1) = exposure 1 (3) > impact 0.3333 (3) > ownership 0 (1) = usage 0 (3)
+nhimg-based,cards (first-pass),exact-category,assumption-inclusive,nhimg-unit,age 1 (1) = exposure 1 (3) > C 0.3333 (3) = privilege 0.3333 (3) > ownership 0 (1) = usage 0 (3); not selectable on any solved card: S
+nhimg-based N-S2 companion (unknown low 0),cards (first-pass),priority-floor,evidence-only,nhimg-group,ownership 1 (1) > exposure 0.6667 (3) > impact 0.3333 (3) = usage 0.3333 (3) > age 0 (1)
+nhimg-based N-S2 companion (unknown low 0),cards (first-pass),priority-floor,evidence-only,nhimg-unit,ownership 1 (1) > exposure 0.6667 (3) > C 0.3333 (3) = privilege 0.3333 (3) = usage 0.3333 (3) > age 0 (1); not selectable on any solved card: S
+nhimg-based N-S2 companion (unknown low 0),cards (first-pass),priority-floor,assumption-inclusive,nhimg-group,ownership 1 (1) > exposure 0.6667 (3) > impact 0.3333 (3) = usage 0.3333 (3) > age 0 (1)
+nhimg-based N-S2 companion (unknown low 0),cards (first-pass),priority-floor,assumption-inclusive,nhimg-unit,ownership 1 (1) > exposure 0.6667 (3) > C 0.3333 (3) = privilege 0.3333 (3) = usage 0.3333 (3) > age 0 (1); not selectable on any solved card: S
+nhimg-based N-S2 companion (unknown low 0),cards (first-pass),exact-category,evidence-only,nhimg-group,age 1 (1) = exposure 1 (3) = ownership 1 (1) > impact 0.3333 (3) = usage 0.3333 (3)
+nhimg-based N-S2 companion (unknown low 0),cards (first-pass),exact-category,evidence-only,nhimg-unit,age 1 (1) = exposure 1 (3) = ownership 1 (1) > C 0.3333 (3) = privilege 0.3333 (3) = usage 0.3333 (3); not selectable on any solved card: S
+nhimg-based N-S2 companion (unknown low 0),cards (first-pass),exact-category,assumption-inclusive,nhimg-group,age 1 (1) = exposure 1 (3) = ownership 1 (1) > impact 0.3333 (3) = usage 0.3333 (3)
+nhimg-based N-S2 companion (unknown low 0),cards (first-pass),exact-category,assumption-inclusive,nhimg-unit,age 1 (1) = exposure 1 (3) = ownership 1 (1) > C 0.3333 (3) = privilege 0.3333 (3) = usage 0.3333 (3); not selectable on any solved card: S

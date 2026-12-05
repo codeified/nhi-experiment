@@ -1,0 +1,82 @@
+{
+ "run": "2026-11-14-v2-s29-gap-sensitivity",
+ "date": "2026-11-14",
+ "status": "EXPLORATORY SENSITIVITY (P-072, critic 2026-11-14 coding-rule-v2 re-run item 2; run approved by the researcher 2026-11-14). Inputs recoded after results existed; S29 has been coded three times, the last two with its label known. Verification of implementations and description of model behaviour on synthetic development cards S01-S30; not validation. No model, rule, parameter or default changed.",
+ "what_changes": "Only S29 D4.1 and S29 D4.3, both arms: S:25 -> R [25, 100] (4 cells). Every other cell and field equals docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json (asserted by the generator).",
+ "which_codes_and_why": "The pre-Q109 coding-rule-v2 codes (arm-coding-rule-v2.md section 2.3 row E1, 'First (question 2): D4.1 R [25, 100], D4.3 R [25, 100]'; section 2.2a row S29 D4.1), i.e. S29 under rule v2 as it stood before the label-aware Q109 ruling and its follow-on, as the task specified. The old data file (scenarios_v3_signals.json, before rule v2) differs only in D4.1 (S:25); P-072's text names only D4.3. Scratch check (not saved, not part of this record): with D4.1 S:25 instead, the S29 baseline levels and decisions of all six headline configurations are identical (only the equal-weight average and v1 upper scores differ, and the per-signal weighted-average variant b decision); stress-test row counts would differ because D4.1 would be a tested evidenced cell on S29.",
+ "data_commit": "bda73d1 (sensitivity input file, generator and its stdout; committed before the runs)",
+ "code_commit": "71e859e (HEAD at run time; Java unchanged since cd28814). No Java file was changed for this run.",
+ "tests": "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -o -q clean test   # 326 tests, 0 failures, 0 errors, 0 skipped (run before the runs, 2026-11-14)",
+ "environment": {"java": "openjdk 27 (javac --release 21)", "python": "Python 3.9.6 (numpy 2.0.2 for the expert script, user site, hence -B not -I)"},
+ "working_tree": "Code and the sensitivity input committed before the runs. The tree was dirty only in files owned by other agents (docs/context/DECISIONS.md, OPEN_QUESTIONS.md, SOURCES.md, STATE.md, .gitignore, untracked research-modeler and critic documents); none is read by these runs except docs/research/evidence-labels-ai.md (tracked, hash below).",
+ "absolute_paths": "Local absolute repository paths printed by the v3 runner were replaced by '<repo>' in v3-detail/java_stdout.txt.",
+ "commands": [
+  "python3 -I results/2026-11-14-v2-s29-gap-sensitivity/scripts/make_s29_gap_input.py > results/2026-11-14-v2-s29-gap-sensitivity/make_input_stdout.txt",
+  "S=results/2026-11-14-v2-s29-gap-sensitivity; D=$S/inputs/scenarios_v3_signals_v2_s29gap.json; N=src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json",
+  "./run-three-model-java.sh $S/baselines/java/output --data=$D --nhimg=$N > $S/baselines/java_stdout.txt",
+  "./run-coverage-completion-java.sh $S/coverage-completion/java/output --data=$D --nhimg=$N > $S/coverage-completion/java_stdout.txt",
+  "./run-three-model-java.sh $S/unknown-rule-swap/run1-v3-unknown-rule-nhimg/java/output --data=$D --nhimg=$N --v3-unknown-floor=medium > $S/unknown-rule-swap/run1-v3-unknown-rule-nhimg/java_stdout.txt",
+  "./run-three-model-java.sh $S/unknown-rule-swap/run2-nhimg-unknown-rule-v3/java/output --data=$D --nhimg=$N --nhimg-unknown-factor-low=0 > $S/unknown-rule-swap/run2-nhimg-unknown-rule-v3/java_stdout.txt",
+  "./run-three-model-java.sh $S/unknown-rule-swap/run3-v3-swap-vs-nhimg-NS3/java/output --data=$D --nhimg=$N --v3-unknown-floor=medium --nhimg-variant=N-S3 > $S/unknown-rule-swap/run3-v3-swap-vs-nhimg-NS3/java_stdout.txt",
+  "python3 -I results/2026-11-14-v2-v3-detail/regenerate_contract.py $D $S/v3-detail/reference > $S/v3-detail/regenerate_stdout.txt   # Python reference targets for this input (unchanged reference code; the script is run in place because it locates the reference relative to its own folder)",
+  "./run-v3-java.sh $S/v3-detail/java/output --data=$D --expected=$S/v3-detail/reference/expected_outputs.json > $S/v3-detail/java_stdout.txt",
+  "./run-report5-all-models-java.sh $S/report5-protocol-all-models/java/output --data=$D --nhimg=$N --expected=$S/v3-detail/reference/expected_outputs.json > $S/report5-protocol-all-models/java_stdout.txt",
+  "python3 -I $S/scripts/check_v3_java_vs_python.py > $S/v3-detail/java_vs_python_check.txt",
+  "python3 -I results/2026-11-14-v2-coverage-completion/scripts/crosscheck_coverage_completion_v2.py \"$PWD\" $S/coverage-completion/java/output $D $N > $S/coverage-completion/crosscheck_stdout.txt",
+  "python3 -I results/2026-11-14-v2-pattern-tables/scripts/make_pattern_tables_v2.py $S/coverage-completion/java/output $S/unknown-rule-swap/run1-v3-unknown-rule-nhimg/java/output $S/unknown-rule-swap/run2-nhimg-unknown-rule-v3/java/output $S/unknown-rule-swap/run3-v3-swap-vs-nhimg-NS3/java/output $S/pattern-tables > $S/pattern-tables/make_pattern_tables_stdout.txt",
+  "python3 -B results/2026-11-14-v2-expert-agreement/scripts/analysis_v3.py \"$PWD\" \"$PWD/$S/expert-agreement\" $S/baselines/java/output $S/coverage-completion/java/output \"S29-as-gap sensitivity of the coding-rule-v2 inputs (P-072; recoded after results existed); anchored, v3-aggregated responses; exploratory; not validation\" > $S/expert-agreement/analysis_stdout.txt",
+  "python3 -I $S/scripts/compare_primary_vs_s29gap.py > $S/comparison/compare_stdout.txt",
+  "python3 -I $S/scripts/headline_numbers.py > $S/comparison/headline_stdout.txt",
+  "python3 -I $S/scripts/write_statement_changes.py"
+ ],
+ "configuration": {
+  "v3": "matrix=tailored cap=75 floor=on bound=on; unknown-rule floor none (swap runs: medium)",
+  "guide-based": "primary, unknownFactorLow 3, flag rule, shift rule q67 (default); its own card codes are NOT changed by this sensitivity",
+  "v1 (code 'v2')": "X1/D-a primary (X2/D-a, X1/D-c also produced)",
+  "Report 5 table": "card-cluster bootstrap B 10,000, seed 20261114, >= 8 cards; worst-case degraded DG except where the capability rule can act; Q68-Q72 readings as in results/2026-11-14-v2-report5-protocol-all-models",
+  "expert agreement": "Expert A + Expert B equal-weight consensus (29 cards), researcher in a separate column; B 10,000, seed 20261113",
+  "pattern tables": "B 2,000, seed 20261114, T rows; e, Holm and the policy-free check not applied (as in the primary run)",
+  "arms": ["arm1", "arm2"]
+ },
+ "verification": {
+  "v3 vs Python reference": "60/60 baselines against targets generated from the unchanged reference code; perturbation per-signal rows 48/48 and totals equal (eligible 12; missing 45/63 dec 26; degraded 27/63 dec 19; incorrect 25/108 dec 25): v3-detail/java_vs_python_check.txt",
+  "coverage completion cross-check (second implementation, same agent; not independent)": "ALL MATCH: 21,304 perturbation rows with status, 180 v2 baseline rows, 872 summary groups, 1,440 MSE card results, 1,016 rate rows, 437 bootstrap intervals",
+  "expert script internal cross-check": "crosscheck mismatches 0 (expert-agreement/output/crosscheck_pure_python_point_estimates.txt)",
+  "headline recomputation": "comparison/headline_numbers.py recomputes 220 headline items from the saved files with one function per item; every figure quoted in the four deck slides and draft section 10 equals its primary recomputation except one, explained in the stdout (draft G5 v1 lower bound -0.06 vs saved -0.0652)"
+ },
+ "outputs": {
+  "comparison/headline_comparison.csv": "220 headline items: quoted figure, primary recomputed, S29-as-gap, changed flag",
+  "comparison/statement_changes.csv": "34 deck/draft statements with a judgement [opinion] YES (direction or conclusion changes) / NUMBER / NO",
+  "comparison/before_after_counts.csv and sibling CSVs": "parametrised copy of the before/after script: 'before' = primary v2 folders, 'after' = this sensitivity. In 'cards whose decision changed (of 30)' the 'before' column is a 0 placeholder (as in the original script)",
+  "baselines/, coverage-completion/, unknown-rule-swap/, v3-detail/, report5-protocol-all-models/, pattern-tables/, expert-agreement/": "full outputs of each run, same layout as the primary 2026-11-14-v2-* folders"
+ },
+ "primary_folders_compared": ["results/2026-11-14-v2-baselines", "results/2026-11-14-v2-coverage-completion", "results/2026-11-14-v2-unknown-rule-swap", "results/2026-11-14-v2-v3-detail", "results/2026-11-14-v2-report5-protocol-all-models", "results/2026-11-14-v2-pattern-tables", "results/2026-11-14-v2-expert-agreement"],
+ "names": "No participant name is written. The expert input is read in place (gitignored) and not copied. Word-boundary scan of all 149 files in this folder (including run.json) for the 5 reviewer strings and their name parts (16 terms): 0 hits before commit.",
+ "inputs_sha256": {
+  "results/2026-11-14-v2-s29-gap-sensitivity/inputs/scenarios_v3_signals_v2_s29gap.json": "14ce862492beabc87cd2c443eeac33509bf0e593f70eb9b8ca78d40d121ad390",
+  "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json (source of the copy; primary)": "cdf2f0087368e4b7bb7294a69007f3ec65738b4456a2830a325097a7802c1e33",
+  "docs/nhi-v3-reference/data/scenarios_v3_signals.json (read for the record and for old-input baselines)": "9bba3e7e4c154cac08d60979b78841ab2bbd824c7fb6be0d1ee0c5328a5632fd",
+  "src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json": "7ab683d189aa4cf739da7f435316b20f10ceec8ef8192b52572ea3c8e2cbdec7",
+  "results/2026-11-13-expert-agreement-analysis/inputs/nhi_calibration_answers_v5.csv (gitignored; read only)": "22ce3f2a9d9b5e6aebdd999d4a45aa672e2492cde78262ae8b1cefff98b91621",
+  "docs/research/evidence-labels-ai.md": "4c9476cbbaa51b08a63c1c795ec5f333550f87c7c54a53e28b5459561ed56660",
+  "experiment-results/nhi5-java-run/nhi5_run_summary.txt (Report 5 reference column, read only)": "2a23d4984ec32fafa70c6e89ae15242745a046b2a593f26eb1be8c13c165e32b",
+  "v3-detail/reference/expected_outputs.json (generated here)": "e7c100505acb7a8b355ac347703dd215631a85981527a6558136152c3f8f459f",
+  "v3-detail/reference/perturbation_expected.json (generated here)": "1c7dc3f9cca0b31d1e080894f2cdfdb5693f4e7f4c281e9983ac7417ba19dedd"
+ },
+ "scripts_sha256": {
+  "results/2026-11-14-v2-v3-detail/regenerate_contract.py (run in place)": "09aeb3d52ec0e6436e2308a09910c156cf8109ebdd59a698359ffd45536c68e2",
+  "results/2026-11-14-v2-coverage-completion/scripts/crosscheck_coverage_completion_v2.py": "3d8fdd9a860d55d1da396b3f521276be0bcfcc821c807ef94840c94d3618c50b",
+  "results/2026-11-14-v2-pattern-tables/scripts/make_pattern_tables_v2.py": "8e6b1a22d1c0f7a5515697d8fb2b17f3fd26af32884a39285118a717388b2a6f",
+  "results/2026-11-14-v2-expert-agreement/scripts/analysis_v3.py": "137c625a6dc861cea25c12189c56f13f5889a3d5cdc0125a0e891f1e956c27b9",
+  "scripts/make_s29_gap_input.py": "808167c60608a06ed1dc05ecffc773648b921d8d136b7fca76eaa87ba551716e",
+  "scripts/check_v3_java_vs_python.py": "2082ecaa224dcb7bce98fbd603fc67b8b48bd6c098ac545a7afd4b924b613cd6",
+  "scripts/compare_primary_vs_s29gap.py": "a197a245dd81c194145c49a5392015a941c065121a6b8ba816dc0bef69ed189f",
+  "scripts/headline_numbers.py": "fe0cead819c4a818eba6251e8cae825025f6d87a93af40feab7ea31c0e47f679",
+  "scripts/write_statement_changes.py": "74bbcda90e77bdb2e5b66e7b1478cbffb76db65dc1316bbcc082bdc7fb83cb47"
+ },
+ "deviations": [
+  "The swap runs 1-3 and pattern tables were also re-run (not listed in the task) because the draft's claim 5 and claim 6 figures come from the pattern tables, which read the swap folders.",
+  "A first attempt to run a byte copy of regenerate_contract.py from scripts/ failed (it locates the reference code relative to its own folder); the copy was deleted and the original was run in place. A first set of Java invocations failed before writing because the stdout folders did not exist; they were re-run after creating them. No partial output was kept.",
+  "The deck source was read from the main session's scratch copy (deckpub/project/slides/*.html), not from the published artifact."
+ ]
+}

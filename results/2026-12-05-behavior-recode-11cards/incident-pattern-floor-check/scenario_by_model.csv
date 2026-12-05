@@ -1,0 +1,31 @@
+scenario,set,expert_consensus,consensus_level,v3 lowest,v3 upper,v3 miss,NHIMG-based lowest,NHIMG-based upper,NHIMG-based miss,v1 lowest,v1 upper,v1 miss,Equal-weight average lowest,Equal-weight average upper,Equal-weight average miss,Privilege only lowest,Privilege only upper,Privilege only miss,Worst case lowest,Worst case upper,Worst case miss,v2 (reference) action level (not scored here)
+S02,tag22+main19+strict7,High,3,1,4,MISS,1,4,MISS,0,3,MISS,0,2,MISS,0,4,MISS,4,4,,not evaluable
+S03,tag22+main19,Very high,4,3,4,,3,4,,1,3,MISS,1,2,MISS,2,4,MISS,4,4,,High
+S04,tag22+main19+strict7,High,3,2,4,MISS,1,4,MISS,0,2,MISS,0,1,MISS,0,4,MISS,4,4,,Moderate
+S05,tag22+main19+strict7,High,3,3,4,,4,4,,1,4,MISS,0,2,MISS,0,4,MISS,4,4,,Very high
+S06,tag22,High,3,3,3,,3,3,,1,1,MISS,1,1,MISS,2,2,MISS,3,3,,High
+S07,tag22+main19,Moderate,2,1,4,MISS,1,4,MISS,0,2,MISS,0,1,MISS,0,4,MISS,4,4,,High
+S08,tag22,Very high,4,2,4,MISS,3,4,,0,2,MISS,1,2,MISS,2,2,MISS,4,4,,High
+S09,tag22+main19,Moderate,2,1,3,MISS,1,4,MISS,0,1,MISS,0,1,MISS,0,4,MISS,3,3,,Moderate
+S10,tag22+main19,High,3,3,3,,3,4,,1,1,MISS,1,1,MISS,2,2,MISS,3,3,,High
+S14,tag22+main19,Very high,4,4,4,,3,4,,1,1,MISS,1,1,MISS,3,3,,4,4,,Very high
+S16,tag22+main19,High,3,3,4,,3,4,,1,1,MISS,1,1,MISS,4,4,,4,4,,High
+S17,tag22+main19,Very high,4,4,4,,3,4,,1,3,MISS,1,2,MISS,4,4,,4,4,,Very high
+S18,tag22+main19,Very high,4,4,4,,2,4,MISS,2,2,MISS,1,1,MISS,3,4,,4,4,,Very high
+S19,tag22,High,3,2,4,MISS,1,4,MISS,0,2,MISS,0,2,MISS,1,1,MISS,4,4,,High
+S20,tag22+main19,High,3,1,4,MISS,1,4,MISS,0,1,MISS,0,1,MISS,4,4,,4,4,,High
+S21,tag22+main19+strict7,Very high,4,3,4,,4,4,,1,3,MISS,1,2,MISS,0,4,MISS,4,4,,Very high
+S22,tag22+main19,High,3,1,4,MISS,1,4,MISS,0,4,MISS,0,2,MISS,0,4,MISS,4,4,,Moderate
+S23,tag22+main19+strict7,High,3,1,4,MISS,1,4,MISS,0,3,MISS,0,2,MISS,2,4,MISS,4,4,,High
+S25,tag22+main19+strict7,Very high,4,3,4,,2,4,MISS,0,1,MISS,0,1,MISS,3,4,,4,4,,High
+S26,tag22+main19+strict7,High,3,3,3,,0,4,MISS,1,1,MISS,1,1,MISS,2,4,MISS,3,3,,High
+S28,tag22+main19,High,3,3,4,,3,4,,1,1,MISS,1,1,MISS,2,2,MISS,4,4,,High
+S30,tag22+main19,Very high,4,4,4,,3,4,,1,3,MISS,1,2,MISS,3,3,,4,4,,Very high
+S01,untagged,Low,1,1,2,MISS,0,1,MISS,0,0,MISS,0,0,MISS,1,4,MISS,2,2,MISS,Low
+S11,untagged,High,3,1,4,MISS,0,4,MISS,1,2,MISS,0,1,MISS,0,4,MISS,4,4,,Moderate
+S12,untagged,Very high,4,3,3,,2,3,MISS,1,1,MISS,0,1,MISS,1,1,MISS,3,3,,High
+S13,untagged,High,3,3,3,,1,2,MISS,1,2,MISS,1,1,MISS,1,4,MISS,3,3,,High
+S15,untagged,High,3,0,4,MISS,1,4,MISS,0,2,MISS,0,1,MISS,0,4,MISS,4,4,,Moderate
+S24,untagged,High,3,2,3,MISS,1,2,MISS,0,2,MISS,1,1,MISS,2,4,MISS,3,3,,High
+S27,untagged,Very high,4,3,4,,2,4,MISS,0,2,MISS,0,1,MISS,3,4,,4,4,,Very high
+S29,untagged,Moderate,2,1,1,MISS,2,3,MISS,0,0,MISS,0,0,MISS,1,1,MISS,1,1,MISS,Moderate

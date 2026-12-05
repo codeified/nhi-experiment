@@ -1,0 +1,9 @@
+{
+ "researcher_column": {
+  "label": "researcher",
+  "cards": 29,
+  "kept_draft": 28,
+  "file": "model_vs_consensus_and_researcher.csv",
+  "bootstrap_tag": "researcher_column"
+ }
+}

@@ -1,0 +1,9 @@
+v3: cards whose decision differs C vs M = 1; existing F3b all-at-once decisionChanged rows = 1; per-card base and perturbed decision equal the C and M runs on 30 of 30 cards (mismatches 0)
+equal-weight: cards whose decision differs C vs M = 11; existing F3b all-at-once decisionChanged rows = 11; per-card base and perturbed decision equal the C and M runs on 30 of 30 cards (mismatches 0)
+worst case: cards whose decision differs C vs M = 4; existing F3b all-at-once decisionChanged rows = 4; per-card base and perturbed decision equal the C and M runs on 30 of 30 cards (mismatches 0)
+v1: cards whose decision differs C vs M = 9; existing F3b all-at-once decisionChanged rows = 9; per-card base and perturbed decision equal the C and M runs on 30 of 30 cards (mismatches 0)
+privilege only: cards whose decision differs C vs M = 3; existing F3b all-at-once decisionChanged rows = 3; per-card base and perturbed decision equal the C and M runs on 30 of 30 cards (mismatches 0)
+v2 (reference) shared policy: cards C vs M differing 1; existing F3b decisionChanged (arm2) = 1
+v2 (reference) native policy: cards C vs M differing 4; existing F3b decisionChanged (arm2) = 4
+NHIMG-based: no assumed-normal code exists (N9), so M = C by construction.
+RESULT: existing all-at-once counts reproduced

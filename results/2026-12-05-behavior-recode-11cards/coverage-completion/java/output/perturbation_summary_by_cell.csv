@@ -1,0 +1,934 @@
+model,patternSet,arm,family,cell,rowsTotal,testsT,excludedNO,excludedDG,decisionChanged,decisionChangedRate,up,down,gapOpened,gapClosed,lowChanged,lowChangedRate,highChanged,highChangedRate,meanWidthChange,meanRankDisplacement,top10MembershipChanged
+v3,3-model+4-model,arm2,F1,D1.1,12,12,0,0,0,0,0,0,1,0,0,0,2,0.1667,0.1667,1.5833,1
+v3,3-model+4-model,arm2,F4a,D1.1,12,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm2,F4b,D1.1,20,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm2,F3a,D1.2,20,20,0,0,1,0.05,1,0,3,0,0,0,4,0.2,0.25,1.8,2
+v3,3-model+4-model,arm2,F1,D1.3,2,2,0,0,0,0,0,0,0,0,1,0.5,1,0.5,1,2,0
+v3,3-model+4-model,arm2,F4a,D1.3,2,2,0,0,0,0,0,0,0,0,1,0.5,0,0,0.5,1.5,0
+v3,3-model+4-model,arm2,F4b,D1.3,3,3,0,0,1,0.3333,1,0,0,0,2,0.6667,0,0,0,3,1
+v3,3-model+4-model,arm2,F1,D2.1,4,4,0,0,1,0.25,0,1,1,0,2,0.5,1,0.25,0.75,2,0
+v3,3-model+4-model,arm2,F4a,D2.1,4,4,0,0,0,0,0,0,0,0,1,0.25,0,0,0.25,0.75,0
+v3,3-model+4-model,arm2,F4b,D2.1,5,5,0,0,0,0,0,0,0,0,1,0.2,0,0,0.2,0.6,0
+v3,3-model+4-model,arm2,F3a,D2.2,28,28,0,0,1,0.0357,1,0,3,0,0,0,4,0.1429,0.1786,1.2857,2
+v3,3-model+4-model,arm2,F3a,D2.3,29,29,0,0,1,0.0345,1,0,3,0,0,0,4,0.1379,0.1724,1.2414,2
+v3,3-model+4-model,arm2,F3a,D3.1,17,17,0,0,1,0.0588,1,0,2,0,0,0,3,0.1765,0.2353,1.0588,1
+v3,3-model+4-model,arm2,F3a,D3.2,17,17,0,0,1,0.0588,1,0,2,0,0,0,3,0.1765,0.2353,1.0588,1
+v3,3-model+4-model,arm2,F3a,D3.3,19,19,0,0,1,0.0526,1,0,3,0,0,0,4,0.2105,0.2632,1.8947,2
+v3,3-model+4-model,arm2,F1,D4.1,19,19,0,0,8,0.4211,0,8,4,0,8,0.4211,0,0,0.5263,2.5789,4
+v3,3-model+4-model,arm2,F4a,D4.1,19,19,0,0,6,0.3158,0,6,4,0,6,0.3158,0,0,0.3158,1.4737,2
+v3,3-model+4-model,arm2,F4b,D4.1,38,38,0,0,6,0.1579,0,6,4,0,6,0.1579,4,0.1053,0.0526,2.0526,2
+v3,3-model+4-model,arm2,F3a,D4.2,26,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm2,F1,D5.1,4,4,0,0,0,0,0,0,0,0,1,0.25,1,0.25,0.5,0,0
+v3,3-model+4-model,arm2,F4a,D5.1,4,4,0,0,0,0,0,0,0,0,1,0.25,0,0,0.25,0,0
+v3,3-model+4-model,arm2,F4b,D5.1,7,7,0,0,1,0.1429,1,0,0,1,2,0.2857,0,0,0,0.1429,0
+v3,3-model+4-model,arm2,F3a,D5.2,20,20,0,0,1,0.05,1,0,3,0,0,0,4,0.2,0.25,1.8,2
+v3,3-model+4-model,arm2,F3a,D5.3,28,28,0,0,1,0.0357,1,0,3,0,0,0,4,0.1429,0.1786,1.2857,2
+v3,3-model+4-model,arm2,F1,D6.1,21,21,0,0,10,0.4762,1,9,9,0,11,0.5238,9,0.4286,1.2857,8.0476,11
+v3,3-model+4-model,arm2,F4a,D6.1,21,21,0,0,8,0.381,0,8,7,0,10,0.4762,5,0.2381,0.8095,5.4286,8
+v3,3-model+4-model,arm2,F4b,D6.1,38,38,0,0,11,0.2895,3,8,4,2,14,0.3684,11,0.2895,0.1842,5.4211,10
+v3,3-model+4-model,arm2,F1,D6.2,16,16,0,0,4,0.25,1,3,7,0,4,0.25,9,0.5625,1,6.5625,5
+v3,3-model+4-model,arm2,F4a,D6.2,16,16,0,0,3,0.1875,0,3,2,0,4,0.25,1,0.0625,0.375,0.875,0
+v3,3-model+4-model,arm2,F4b,D6.2,30,30,0,0,4,0.1333,1,3,3,1,5,0.1667,3,0.1,0.1,1.4,1
+v3,3-model+4-model,arm2,F1,D1.2,4,4,0,0,0,0,0,0,0,0,1,0.25,0,0,0.25,1,0
+v3,3-model+4-model,arm2,F4a,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm2,F4b,D1.2,6,6,0,0,0,0,0,0,0,0,2,0.3333,0,0,-0.3333,1,0
+v3,3-model+4-model,arm2,F3a,D1.3,28,28,0,0,1,0.0357,1,0,3,0,0,0,3,0.1071,0.1429,1.25,2
+v3,3-model+4-model,arm2,F3a,D2.1,26,26,0,0,1,0.0385,1,0,3,0,0,0,3,0.1154,0.1538,1.3462,2
+v3,3-model+4-model,arm2,F3a,D5.1,26,26,0,0,1,0.0385,1,0,3,0,0,0,3,0.1154,0.1538,1.3462,2
+v3,3-model+4-model,arm2,F3a,D6.2,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm2,F1,D5.2,8,8,0,0,2,0.25,0,2,1,0,3,0.375,0,0,0.5,1.875,1
+v3,3-model+4-model,arm2,F4a,D5.2,8,8,0,0,2,0.25,0,2,1,0,3,0.375,0,0,0.375,1.5,1
+v3,3-model+4-model,arm2,F4b,D5.2,14,14,0,0,3,0.2143,1,2,1,1,6,0.4286,0,0,0,1.5,1
+v3,3-model+4-model,arm2,F3a,D4.1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm2,F1,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm2,F4a,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm2,F4b,D2.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm2,F3a,D1.1,6,6,0,0,1,0.1667,1,0,2,0,0,0,2,0.3333,0.5,2.8333,1
+v3,3-model+4-model,arm2,F1,D2.3,1,1,0,0,1,1,0,1,1,0,1,1,0,0,1,3,0
+v3,3-model+4-model,arm2,F4a,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm2,F4b,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm2,F1,D4.2,4,4,0,0,1,0.25,0,1,1,0,1,0.25,0,0,0.5,0.5,0
+v3,3-model+4-model,arm2,F4a,D4.2,4,4,0,0,1,0.25,0,1,1,0,1,0.25,0,0,0.5,0.5,0
+v3,3-model+4-model,arm2,F4b,D4.2,7,7,0,0,1,0.1429,0,1,1,0,1,0.1429,0,0,0.2857,0.2857,0
+v3,3-model+4-model,arm2,F1,D3.1,2,2,0,0,0,0,0,0,1,0,0,0,1,0.5,0.5,9,1
+v3,3-model+4-model,arm2,F4a,D3.1,2,2,0,0,0,0,0,0,1,0,0,0,1,0.5,0.5,9,1
+v3,3-model+4-model,arm2,F4b,D3.1,4,4,0,0,1,0.25,1,0,1,0,1,0.25,1,0.25,-0.25,7,2
+v3,3-model+4-model,arm2,F1,D3.2,2,2,0,0,1,0.5,0,1,2,0,1,0.5,1,0.5,1.5,11,1
+v3,3-model+4-model,arm2,F4a,D3.2,2,2,0,0,1,0.5,0,1,2,0,1,0.5,1,0.5,1.5,11,1
+v3,3-model+4-model,arm2,F4b,D3.2,4,4,0,0,1,0.25,0,1,2,0,1,0.25,1,0.25,0.75,5.5,1
+v3,3-model+4-model,arm2,F1,D4.3,9,9,0,0,4,0.4444,1,3,4,0,4,0.4444,1,0.1111,0.6667,2.3333,1
+v3,3-model+4-model,arm2,F4a,D4.3,9,9,0,0,3,0.3333,1,2,3,0,2,0.2222,1,0.1111,0.3333,1.3333,1
+v3,3-model+4-model,arm2,F4b,D4.3,14,14,0,0,3,0.2143,1,2,2,0,3,0.2143,1,0.0714,0.1429,0.9286,1
+v3,3-model+4-model,arm2,F1,D5.3,2,2,0,0,0,0,0,0,0,0,1,0.5,0,0,1,3.5,0
+v3,3-model+4-model,arm2,F4a,D5.3,2,2,0,0,0,0,0,0,0,0,1,0.5,0,0,0.5,1.5,0
+v3,3-model+4-model,arm2,F4b,D5.3,2,2,0,0,0,0,0,0,0,0,1,0.5,0,0,0.5,1.5,0
+v3,3-model+4-model,arm2,F3a,D6.1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm2,F1,D1.1,12,12,0,0,2,0.1667,2,0,2,0,0,0,2,0.1667,0.1667,1.5,1
+weighted-average,3-model+4-model,arm2,F4a,D1.1,12,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0833,0
+weighted-average,3-model+4-model,arm2,F4b,D1.1,20,20,0,0,0,0,0,0,0,0,1,0.05,0,0,-0.05,0.5,0
+weighted-average,3-model+4-model,arm2,F3a,D1.2,20,20,0,0,2,0.1,2,0,2,0,0,0,2,0.1,0.1,1.55,0
+weighted-average,3-model+4-model,arm2,F1,D1.3,2,2,0,0,1,0.5,1,0,1,0,0,0,1,0.5,0.5,0,0
+weighted-average,3-model+4-model,arm2,F4a,D1.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm2,F4b,D1.3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0.3333,0
+weighted-average,3-model+4-model,arm2,F1,D2.1,4,4,0,0,1,0.25,1,0,1,0,1,0.25,1,0.25,0.5,1.75,0
+weighted-average,3-model+4-model,arm2,F4a,D2.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+weighted-average,3-model+4-model,arm2,F4b,D2.1,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0.6,0
+weighted-average,3-model+4-model,arm2,F3a,D2.2,28,28,0,0,3,0.1071,3,0,3,0,0,0,7,0.25,0.25,3.0714,4
+weighted-average,3-model+4-model,arm2,F3a,D2.3,29,29,0,0,3,0.1034,3,0,3,0,0,0,7,0.2414,0.2414,2.9655,4
+weighted-average,3-model+4-model,arm2,F3a,D3.1,17,17,0,0,2,0.1176,2,0,2,0,0,0,5,0.2941,0.2941,3.5882,2
+weighted-average,3-model+4-model,arm2,F3a,D3.2,17,17,0,0,2,0.1176,2,0,2,0,0,0,6,0.3529,0.3529,4.1765,3
+weighted-average,3-model+4-model,arm2,F3a,D3.3,19,19,0,0,2,0.1053,2,0,2,0,0,0,6,0.3158,0.3158,3.8947,3
+weighted-average,3-model+4-model,arm2,F1,D4.1,19,19,0,0,4,0.2105,4,0,4,0,3,0.1579,3,0.1579,0.3158,1.3684,1
+weighted-average,3-model+4-model,arm2,F4a,D4.1,19,19,0,0,1,0.0526,1,0,1,0,1,0.0526,0,0,0.0526,0.7368,0
+weighted-average,3-model+4-model,arm2,F4b,D4.1,38,38,0,0,2,0.0526,1,1,1,1,3,0.0789,1,0.0263,-0.0526,1.1579,1
+weighted-average,3-model+4-model,arm2,F3a,D4.2,26,26,0,0,2,0.0769,2,0,2,0,0,0,6,0.2308,0.2308,2.9615,3
+weighted-average,3-model+4-model,arm2,F1,D5.1,4,4,0,0,2,0.5,2,0,2,0,2,0.5,1,0.25,0.75,4,0
+weighted-average,3-model+4-model,arm2,F4a,D5.1,4,4,0,0,1,0.25,1,0,1,0,1,0.25,0,0,0.25,2,0
+weighted-average,3-model+4-model,arm2,F4b,D5.1,7,7,0,0,1,0.1429,1,0,1,0,2,0.2857,0,0,0,2.2857,0
+weighted-average,3-model+4-model,arm2,F3a,D5.2,20,20,0,0,2,0.1,2,0,2,0,0,0,5,0.25,0.25,3.25,2
+weighted-average,3-model+4-model,arm2,F3a,D5.3,28,28,0,0,2,0.0714,2,0,2,0,0,0,6,0.2143,0.2143,3,3
+weighted-average,3-model+4-model,arm2,F1,D6.1,21,21,0,0,6,0.2857,6,0,6,0,4,0.1905,5,0.2381,0.4286,3.1429,2
+weighted-average,3-model+4-model,arm2,F4a,D6.1,21,21,0,0,3,0.1429,3,0,3,0,1,0.0476,3,0.1429,0.1905,1.5714,2
+weighted-average,3-model+4-model,arm2,F4b,D6.1,38,38,0,0,6,0.1579,3,3,3,3,5,0.1316,3,0.0789,0,2.0526,2
+weighted-average,3-model+4-model,arm2,F1,D6.2,16,16,0,0,6,0.375,6,0,6,0,4,0.25,4,0.25,0.5,3.5,2
+weighted-average,3-model+4-model,arm2,F4a,D6.2,16,16,0,0,3,0.1875,3,0,3,0,2,0.125,2,0.125,0.25,1.0625,1
+weighted-average,3-model+4-model,arm2,F4b,D6.2,30,30,0,0,6,0.2,4,2,4,2,4,0.1333,2,0.0667,0.0667,1.9667,1
+weighted-average,3-model+4-model,arm2,F1,D1.2,4,4,0,0,1,0.25,1,0,1,0,0,0,1,0.25,0.25,2.25,1
+weighted-average,3-model+4-model,arm2,F4a,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+weighted-average,3-model+4-model,arm2,F4b,D1.2,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0.3333,0
+weighted-average,3-model+4-model,arm2,F3a,D1.3,28,28,0,0,2,0.0714,2,0,2,0,0,0,5,0.1786,0.1786,2.8571,3
+weighted-average,3-model+4-model,arm2,F3a,D2.1,26,26,0,0,2,0.0769,2,0,2,0,0,0,6,0.2308,0.2308,3.1154,4
+weighted-average,3-model+4-model,arm2,F3a,D5.1,26,26,0,0,1,0.0385,1,0,1,0,0,0,5,0.1923,0.1923,3.1538,3
+weighted-average,3-model+4-model,arm2,F3a,D6.2,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,2.5,0
+weighted-average,3-model+4-model,arm2,F1,D5.2,8,8,0,0,1,0.125,1,0,1,0,2,0.25,0,0,0.25,2,0
+weighted-average,3-model+4-model,arm2,F4a,D5.2,8,8,0,0,1,0.125,1,0,1,0,1,0.125,0,0,0.125,1.25,0
+weighted-average,3-model+4-model,arm2,F4b,D5.2,14,14,0,0,1,0.0714,1,0,1,0,2,0.1429,0,0,0,1.2857,0
+weighted-average,3-model+4-model,arm2,F3a,D4.1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,11,1
+weighted-average,3-model+4-model,arm2,F1,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+weighted-average,3-model+4-model,arm2,F4a,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm2,F4b,D2.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+weighted-average,3-model+4-model,arm2,F3a,D1.1,6,6,0,0,1,0.1667,1,0,1,0,0,0,2,0.3333,0.3333,3.8333,0
+weighted-average,3-model+4-model,arm2,F1,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm2,F4a,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm2,F4b,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm2,F1,D4.2,4,4,0,0,2,0.5,2,0,2,0,1,0.25,1,0.25,0.5,4.5,1
+weighted-average,3-model+4-model,arm2,F4a,D4.2,4,4,0,0,1,0.25,1,0,1,0,1,0.25,0,0,0.25,2.5,0
+weighted-average,3-model+4-model,arm2,F4b,D4.2,7,7,0,0,1,0.1429,1,0,1,0,1,0.1429,0,0,0.1429,1.8571,0
+weighted-average,3-model+4-model,arm2,F1,D3.1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1.5,0
+weighted-average,3-model+4-model,arm2,F4a,D3.1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm2,F4b,D3.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+weighted-average,3-model+4-model,arm2,F1,D3.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+weighted-average,3-model+4-model,arm2,F4a,D3.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+weighted-average,3-model+4-model,arm2,F4b,D3.2,4,4,0,0,1,0.25,0,1,0,1,1,0.25,0,0,-0.25,2.25,0
+weighted-average,3-model+4-model,arm2,F1,D4.3,9,9,0,0,2,0.2222,2,0,2,0,1,0.1111,1,0.1111,0.2222,1.4444,0
+weighted-average,3-model+4-model,arm2,F4a,D4.3,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0.2222,0
+weighted-average,3-model+4-model,arm2,F4b,D4.3,14,14,0,0,1,0.0714,0,1,0,1,1,0.0714,0,0,-0.0714,0.8571,0
+weighted-average,3-model+4-model,arm2,F1,D5.3,2,2,0,0,1,0.5,1,0,1,0,0,0,1,0.5,0.5,3.5,1
+weighted-average,3-model+4-model,arm2,F4a,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm2,F4b,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,1,0.5,-0.5,4.5,1
+weighted-average,3-model+4-model,arm2,F3a,D6.1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm2,F1,D1.1,12,12,0,0,1,0.0833,1,0,1,0,2,0.1667,2,0.1667,0.3333,1.4167,2
+v2,4-model-only,arm2,F4a,D1.1,12,12,0,0,1,0.0833,1,0,1,0,0,0,1,0.0833,0.0833,0.0833,0
+v2,4-model-only,arm2,F4b,D1.1,20,20,0,0,1,0.05,1,0,1,0,2,0.1,3,0.15,-0.15,0.65,1
+v2,4-model-only,arm2,F3a,D1.2,20,20,0,0,4,0.2,4,0,5,0,0,0,7,0.35,0.35,2.3,3
+v2,4-model-only,arm2,F1,D1.3,2,2,0,0,1,0.5,1,0,1,0,0,0,1,0.5,0.5,0,0
+v2,4-model-only,arm2,F4a,D1.3,2,2,0,0,1,0.5,1,0,1,0,0,0,1,0.5,0.5,0,0
+v2,4-model-only,arm2,F4b,D1.3,3,3,0,0,1,0.3333,1,0,1,0,0,0,1,0.3333,0.3333,0,0
+v2,4-model-only,arm2,F1,D2.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm2,F4a,D2.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm2,F4b,D2.1,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm2,F3a,D2.2,28,28,0,0,2,0.0714,2,0,2,0,0,0,3,0.1071,0.1071,0.6071,1
+v2,4-model-only,arm2,F3a,D2.3,29,29,0,0,2,0.069,2,0,2,0,0,0,3,0.1034,0.1034,0.5862,1
+v2,4-model-only,arm2,F3a,D3.1,17,17,0,0,9,0.5294,9,0,10,0,0,0,17,1,1,9.5294,9
+v2,4-model-only,arm2,F3a,D3.2,17,17,0,0,8,0.4706,8,0,9,0,0,0,17,1,1,9.1765,9
+v2,4-model-only,arm2,F3a,D3.3,19,19,0,0,9,0.4737,9,0,10,0,0,0,18,0.9474,0.9474,8.7895,10
+v2,4-model-only,arm2,F1,D4.1,19,19,0,0,6,0.3158,6,0,7,0,3,0.1579,6,0.3158,0.4737,2.4211,1
+v2,4-model-only,arm2,F4a,D4.1,19,19,0,0,2,0.1053,2,0,2,0,0,0,3,0.1579,0.1579,1,0
+v2,4-model-only,arm2,F4b,D4.1,38,38,0,0,2,0.0526,2,0,2,0,5,0.1316,4,0.1053,-0.0789,1.3158,2
+v2,4-model-only,arm2,F3a,D4.2,26,26,0,0,6,0.2308,6,0,6,0,0,0,19,0.7308,0.7308,5.3846,8
+v2,4-model-only,arm2,F1,D5.1,4,4,0,0,1,0.25,1,0,1,0,0,0,1,0.25,0.25,0.5,0
+v2,4-model-only,arm2,F4a,D5.1,4,4,0,0,1,0.25,1,0,1,0,0,0,1,0.25,0.25,0.25,0
+v2,4-model-only,arm2,F4b,D5.1,7,7,0,0,1,0.1429,1,0,1,0,0,0,1,0.1429,0.1429,0.1429,0
+v2,4-model-only,arm2,F3a,D5.2,20,20,0,0,8,0.4,8,0,8,0,0,0,16,0.8,0.8,6.55,7
+v2,4-model-only,arm2,F3a,D5.3,28,28,0,0,8,0.2857,8,0,8,0,0,0,16,0.5714,0.5714,4.8571,7
+v2,4-model-only,arm2,F1,D6.1,21,21,0,0,9,0.4286,9,0,10,0,11,0.5238,12,0.5714,1.0952,3.9524,3
+v2,4-model-only,arm2,F4a,D6.1,21,21,0,0,5,0.2381,5,0,5,0,4,0.1905,6,0.2857,0.4762,2.619,2
+v2,4-model-only,arm2,F4b,D6.1,38,38,0,0,6,0.1579,6,0,6,0,8,0.2105,7,0.1842,0.1316,3.0789,4
+v2,4-model-only,arm2,F1,D6.2,16,16,0,0,6,0.375,6,0,7,0,4,0.25,6,0.375,0.625,3.0625,2
+v2,4-model-only,arm2,F4a,D6.2,16,16,0,0,2,0.125,2,0,2,0,2,0.125,3,0.1875,0.3125,1.0625,1
+v2,4-model-only,arm2,F4b,D6.2,30,30,0,0,3,0.1,3,0,3,0,2,0.0667,4,0.1333,0.1333,1.3,1
+v2,4-model-only,arm2,F1,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,1.25,0
+v2,4-model-only,arm2,F4a,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2,4-model-only,arm2,F4b,D1.2,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2,4-model-only,arm2,F3a,D1.3,28,28,0,0,3,0.1071,3,0,4,0,0,0,6,0.2143,0.2143,1.8214,3
+v2,4-model-only,arm2,F3a,D2.1,26,26,0,0,2,0.0769,2,0,2,0,0,0,3,0.1154,0.1154,0.6538,1
+v2,4-model-only,arm2,F3a,D5.1,26,26,0,0,7,0.2692,7,0,7,0,0,0,15,0.5769,0.5769,5.1923,7
+v2,4-model-only,arm2,F3a,D6.2,6,6,0,0,1,0.1667,1,0,1,0,0,0,5,0.8333,0.8333,6.3333,1
+v2,4-model-only,arm2,F1,D5.2,8,8,0,0,0,0,0,0,1,0,2,0.25,0,0,0.25,0.75,0
+v2,4-model-only,arm2,F4a,D5.2,8,8,0,0,0,0,0,0,0,0,1,0.125,0,0,0.125,0.375,0
+v2,4-model-only,arm2,F4b,D5.2,14,14,0,0,0,0,0,0,0,0,2,0.1429,3,0.2143,-0.2143,1.4286,0
+v2,4-model-only,arm2,F3a,D4.1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0
+v2,4-model-only,arm2,F1,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm2,F4a,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm2,F4b,D2.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm2,F3a,D1.1,6,6,0,0,3,0.5,3,0,4,0,0,0,5,0.8333,0.8333,6.5,1
+v2,4-model-only,arm2,F1,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm2,F4a,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm2,F4b,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm2,F1,D4.2,4,4,0,0,1,0.25,1,0,2,0,2,0.5,1,0.25,0.75,2.75,0
+v2,4-model-only,arm2,F4a,D4.2,4,4,0,0,1,0.25,1,0,1,0,1,0.25,1,0.25,0.5,0.75,0
+v2,4-model-only,arm2,F4b,D4.2,7,7,0,0,2,0.2857,2,0,2,0,1,0.1429,1,0.1429,0.2857,2.4286,0
+v2,4-model-only,arm2,F1,D3.1,2,2,0,0,0,0,0,0,0,0,1,0.5,1,0.5,1,1,1
+v2,4-model-only,arm2,F4a,D3.1,2,2,0,0,0,0,0,0,0,0,1,0.5,0,0,0.5,1.5,2
+v2,4-model-only,arm2,F4b,D3.1,4,4,0,0,0,0,0,0,0,0,1,0.25,0,0,0.25,2.25,2
+v2,4-model-only,arm2,F1,D3.2,2,2,0,0,1,0.5,1,0,1,0,1,0.5,1,0.5,1,2.5,1
+v2,4-model-only,arm2,F4a,D3.2,2,2,0,0,1,0.5,1,0,1,0,0,0,1,0.5,0.5,5.5,1
+v2,4-model-only,arm2,F4b,D3.2,4,4,0,0,1,0.25,1,0,1,0,0,0,1,0.25,0.25,3.25,1
+v2,4-model-only,arm2,F1,D4.3,9,9,0,0,5,0.5556,5,0,5,0,3,0.3333,3,0.3333,0.6667,3.4444,1
+v2,4-model-only,arm2,F4a,D4.3,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0.3333,0
+v2,4-model-only,arm2,F4b,D4.3,14,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5714,0
+v2,4-model-only,arm2,F1,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2,4-model-only,arm2,F4a,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm2,F4b,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2,4-model-only,arm2,F3a,D6.1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,4,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D1.1,12,12,0,0,2,0.1667,2,0,2,0,2,0.1667,5,0.4167,0.5833,2.75,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D1.1,12,12,0,0,0,0,0,0,0,0,0,0,1,0.0833,0.0833,0.6667,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D1.1,20,20,0,0,1,0.05,0,1,0,1,3,0.15,1,0.05,-0.1,1.15,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D1.2,20,20,0,0,4,0.2,4,0,4,0,0,0,11,0.55,0.55,3.5,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D1.3,2,2,0,0,1,0.5,1,0,1,0,0,0,1,0.5,0.5,0.5,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D1.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D1.3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D2.1,4,4,0,0,1,0.25,1,0,1,0,0,0,1,0.25,0.25,0.25,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D2.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D2.1,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D2.2,28,28,0,0,4,0.1429,4,0,4,0,0,0,12,0.4286,0.4286,2.7143,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D2.3,29,29,0,0,4,0.1379,4,0,4,0,0,0,12,0.4138,0.4138,2.6207,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D3.1,17,17,0,0,6,0.3529,6,0,7,0,0,0,17,1,1,9.3529,6
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D3.2,17,17,0,0,5,0.2941,5,0,6,0,0,0,17,1,1,9.2941,6
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D3.3,19,19,0,0,7,0.3684,7,0,8,0,0,0,19,1,1,9.1053,6
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D4.1,19,19,0,0,0,0,0,0,1,0,1,0.0526,2,0.1053,0.1579,1.2632,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D4.1,19,19,0,0,0,0,0,0,0,0,0,0,1,0.0526,0.0526,0.4211,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D4.1,38,38,0,0,3,0.0789,0,3,0,3,6,0.1579,1,0.0263,-0.1316,0.8947,2
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D4.2,26,26,0,0,4,0.1538,4,0,4,0,0,0,22,0.8462,0.8462,5.5769,6
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D5.1,4,4,0,0,1,0.25,1,0,1,0,0,0,1,0.25,0.25,0.75,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D5.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D5.1,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0.1429,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D5.2,20,20,0,0,6,0.3,6,0,6,0,0,0,15,0.75,0.75,5.85,4
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D5.3,28,28,0,0,6,0.2143,6,0,6,0,0,0,17,0.6071,0.6071,4.7857,4
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D6.1,21,21,0,0,7,0.3333,7,0,8,0,11,0.5238,9,0.4286,0.9524,3.5714,4
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D6.1,21,21,0,0,4,0.1905,4,0,4,0,5,0.2381,3,0.1429,0.381,1.619,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D6.1,38,38,0,0,8,0.2105,4,4,4,4,12,0.3158,4,0.1053,0,2.8947,4
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D6.2,16,16,0,0,2,0.125,2,0,2,0,2,0.125,2,0.125,0.25,1.25,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D6.2,16,16,0,0,1,0.0625,1,0,1,0,2,0.125,0,0,0.125,0.75,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D6.2,30,30,0,0,3,0.1,1,2,1,2,4,0.1333,1,0.0333,-0.0333,1.1333,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,1,0.25,0.25,1.5,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D1.2,6,6,0,0,0,0,0,0,0,0,0,0,1,0.1667,-0.1667,1.6667,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D1.3,28,28,0,0,3,0.1071,3,0,3,0,0,0,11,0.3929,0.3929,2.6786,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D2.1,26,26,0,0,3,0.1154,3,0,3,0,0,0,11,0.4231,0.4231,2.8846,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D5.1,26,26,0,0,5,0.1923,5,0,5,0,0,0,16,0.6154,0.6154,5.0385,4
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D6.2,6,6,0,0,0,0,0,0,0,0,0,0,2,0.3333,0.3333,3,2
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D5.2,8,8,0,0,0,0,0,0,1,0,2,0.25,2,0.25,0.5,2.875,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D5.2,8,8,0,0,0,0,0,0,0,0,1,0.125,1,0.125,0.25,1.625,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D5.2,14,14,0,0,0,0,0,0,0,0,2,0.1429,1,0.0714,0.0714,1.2143,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D4.1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D2.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D1.1,6,6,0,0,2,0.3333,2,0,2,0,0,0,2,0.3333,0.3333,3,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D4.2,4,4,0,0,1,0.25,1,0,2,0,2,0.5,0,0,0.5,2.75,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D4.2,4,4,0,0,1,0.25,1,0,1,0,1,0.25,0,0,0.25,1,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D4.2,7,7,0,0,1,0.1429,1,0,1,0,1,0.1429,0,0,0.1429,1.5714,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D3.1,2,2,0,0,1,0.5,1,0,1,0,1,0.5,2,1,1.5,5.5,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D3.1,2,2,0,0,1,0.5,1,0,1,0,1,0.5,1,0.5,1,4,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D3.1,4,4,0,0,1,0.25,1,0,1,0,1,0.25,1,0.25,0.5,2.75,1
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D3.2,2,2,0,0,2,1,2,0,2,0,1,0.5,2,1,1.5,5,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D3.2,2,2,0,0,2,1,2,0,2,0,1,0.5,1,0.5,1,5,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D3.2,4,4,0,0,2,0.5,2,0,2,0,1,0.25,1,0.25,0.5,3.75,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D4.3,9,9,0,0,0,0,0,0,0,0,1,0.1111,1,0.1111,0.2222,1.6667,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D4.3,9,9,0,0,0,0,0,0,0,0,1,0.1111,1,0.1111,0.2222,1.1111,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D4.3,14,14,0,0,2,0.1429,0,2,0,2,3,0.2143,2,0.1429,-0.0714,1.9286,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F1,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4a,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F4b,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm2,F3a,D6.1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,9,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D1.1,12,12,0,0,1,0.0833,1,0,1,0,2,0.1667,2,0.1667,0.3333,1.4167,2
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D1.1,12,12,0,0,1,0.0833,1,0,1,0,0,0,1,0.0833,0.0833,0.0833,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D1.1,20,20,0,0,1,0.05,1,0,1,0,2,0.1,3,0.15,-0.15,0.65,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D1.2,20,20,0,0,4,0.2,4,0,5,0,0,0,7,0.35,0.35,2.3,3
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D1.3,2,2,0,0,1,0.5,1,0,1,0,0,0,1,0.5,0.5,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D1.3,2,2,0,0,1,0.5,1,0,1,0,0,0,1,0.5,0.5,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D1.3,3,3,0,0,1,0.3333,1,0,1,0,0,0,1,0.3333,0.3333,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D2.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D2.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D2.1,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D2.2,28,28,0,0,2,0.0714,2,0,2,0,0,0,3,0.1071,0.1071,0.6071,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D2.3,29,29,0,0,2,0.069,2,0,2,0,0,0,3,0.1034,0.1034,0.5862,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D3.1,17,17,0,0,9,0.5294,9,0,10,0,0,0,17,1,1,9.5294,9
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D3.2,17,17,0,0,8,0.4706,8,0,9,0,0,0,17,1,1,9.1765,9
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D3.3,19,19,0,0,9,0.4737,9,0,10,0,0,0,18,0.9474,0.9474,8.7895,10
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D4.1,19,19,0,0,6,0.3158,6,0,7,0,3,0.1579,6,0.3158,0.4737,2.4211,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D4.1,19,19,0,0,2,0.1053,2,0,2,0,0,0,3,0.1579,0.1579,1,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D4.1,38,38,0,0,2,0.0526,2,0,2,0,5,0.1316,4,0.1053,-0.0789,1.3158,2
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D4.2,26,26,0,0,6,0.2308,6,0,6,0,0,0,19,0.7308,0.7308,5.3846,8
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D5.1,4,4,0,0,1,0.25,1,0,1,0,0,0,1,0.25,0.25,0.5,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D5.1,4,4,0,0,1,0.25,1,0,1,0,0,0,1,0.25,0.25,0.25,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D5.1,7,7,0,0,1,0.1429,1,0,1,0,0,0,1,0.1429,0.1429,0.1429,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D5.2,20,20,0,0,8,0.4,8,0,8,0,0,0,16,0.8,0.8,6.55,7
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D5.3,28,28,0,0,8,0.2857,8,0,8,0,0,0,16,0.5714,0.5714,4.8571,7
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D6.1,21,21,0,0,9,0.4286,9,0,10,0,11,0.5238,12,0.5714,1.0952,3.9524,3
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D6.1,21,21,0,0,5,0.2381,5,0,5,0,4,0.1905,6,0.2857,0.4762,2.619,2
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D6.1,38,38,0,0,6,0.1579,6,0,6,0,8,0.2105,7,0.1842,0.1316,3.0789,4
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D6.2,16,16,0,0,6,0.375,6,0,7,0,4,0.25,6,0.375,0.625,3.0625,2
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D6.2,16,16,0,0,2,0.125,2,0,2,0,2,0.125,3,0.1875,0.3125,1.0625,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D6.2,30,30,0,0,3,0.1,3,0,3,0,2,0.0667,4,0.1333,0.1333,1.3,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,1.25,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D1.2,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D1.3,28,28,0,0,3,0.1071,3,0,4,0,0,0,6,0.2143,0.2143,1.8214,3
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D2.1,26,26,0,0,2,0.0769,2,0,2,0,0,0,3,0.1154,0.1154,0.6538,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D5.1,26,26,0,0,7,0.2692,7,0,7,0,0,0,15,0.5769,0.5769,5.1923,7
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D6.2,6,6,0,0,1,0.1667,1,0,1,0,0,0,5,0.8333,0.8333,6.3333,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D5.2,8,8,0,0,0,0,0,0,1,0,2,0.25,0,0,0.25,0.75,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D5.2,8,8,0,0,0,0,0,0,0,0,1,0.125,0,0,0.125,0.375,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D5.2,14,14,0,0,0,0,0,0,0,0,2,0.1429,3,0.2143,-0.2143,1.4286,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D4.1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D2.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D1.1,6,6,0,0,3,0.5,3,0,4,0,0,0,5,0.8333,0.8333,6.5,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D4.2,4,4,0,0,1,0.25,1,0,2,0,2,0.5,1,0.25,0.75,2.75,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D4.2,4,4,0,0,1,0.25,1,0,1,0,1,0.25,1,0.25,0.5,0.75,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D4.2,7,7,0,0,2,0.2857,2,0,2,0,1,0.1429,1,0.1429,0.2857,2.4286,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D3.1,2,2,0,0,0,0,0,0,0,0,1,0.5,1,0.5,1,1,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D3.1,2,2,0,0,0,0,0,0,0,0,1,0.5,0,0,0.5,1.5,2
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D3.1,4,4,0,0,0,0,0,0,0,0,1,0.25,0,0,0.25,2.25,2
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D3.2,2,2,0,0,1,0.5,1,0,1,0,1,0.5,1,0.5,1,2.5,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D3.2,2,2,0,0,1,0.5,1,0,1,0,0,0,1,0.5,0.5,5.5,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D3.2,4,4,0,0,1,0.25,1,0,1,0,0,0,1,0.25,0.25,3.25,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D4.3,9,9,0,0,5,0.5556,5,0,5,0,3,0.3333,3,0.3333,0.6667,3.4444,1
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D4.3,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0.3333,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D4.3,14,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5714,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F1,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4a,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F4b,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2-Dc-native-policy,appendix (sensitivity),arm2,F3a,D6.1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,4,1
+B1-privilege-only,outside (baseline comparator),arm2,F1,D1.1,12,0,12,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D1.1,12,0,12,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D1.1,20,0,20,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D1.2,20,0,20,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F1,D1.3,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D1.3,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D1.3,3,0,3,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F1,D2.1,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D2.1,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D2.1,5,0,5,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D2.2,28,0,28,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D2.3,29,0,29,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D3.1,17,0,17,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D3.2,17,0,17,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D3.3,19,0,19,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F1,D4.1,19,19,0,0,5,0.2632,3,2,9,0,9,0.4737,9,0.4737,1.9474,9.9474,8
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D4.1,19,19,0,0,5,0.2632,3,2,9,0,9,0.4737,9,0.4737,0.9474,3.3158,5
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D4.1,38,38,0,0,20,0.5263,15,5,0,3,25,0.6579,12,0.3158,-0.0263,2.6842,6
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D4.2,26,26,0,0,3,0.1154,3,0,8,0,0,0,8,0.3077,0.6538,5.0769,4
+B1-privilege-only,outside (baseline comparator),arm2,F1,D5.1,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D5.1,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D5.1,7,0,7,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D5.2,20,0,20,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D5.3,28,0,28,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F1,D6.1,21,0,21,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D6.1,21,0,21,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D6.1,38,0,38,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F1,D6.2,16,0,16,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D6.2,16,0,16,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D6.2,30,0,30,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F1,D1.2,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D1.2,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D1.2,6,0,6,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D1.3,28,0,28,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D2.1,26,0,26,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D5.1,26,0,26,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D6.2,6,0,6,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F1,D5.2,8,0,8,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D5.2,8,0,8,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D5.2,14,0,14,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D4.1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+B1-privilege-only,outside (baseline comparator),arm2,F1,D2.2,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D2.2,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D2.2,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D1.1,6,0,6,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F1,D2.3,1,0,1,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D2.3,1,0,1,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D2.3,1,0,1,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F1,D4.2,4,4,0,0,0,0,0,0,1,0,1,0.25,1,0.25,1,7.25,2
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D4.2,4,4,0,0,0,0,0,0,1,0,1,0.25,1,0.25,0.5,1,1
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D4.2,7,7,0,0,3,0.4286,3,0,0,1,4,0.5714,1,0.1429,-0.1429,1.5714,1
+B1-privilege-only,outside (baseline comparator),arm2,F1,D3.1,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D3.1,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D3.1,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F1,D3.2,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D3.2,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D3.2,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F1,D4.3,9,9,0,0,6,0.6667,3,3,9,0,3,0.3333,6,0.6667,1.7778,11.4444,2
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D4.3,9,9,0,0,5,0.5556,2,3,8,0,3,0.3333,5,0.5556,0.8889,4.7778,2
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D4.3,14,14,0,0,8,0.5714,5,3,0,0,8,0.5714,8,0.5714,0,7.6429,5
+B1-privilege-only,outside (baseline comparator),arm2,F1,D5.3,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4a,D5.3,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F4b,D5.3,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm2,F3a,D6.1,1,0,1,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F1,D1.1,12,12,0,0,2,0.1667,2,0,NA,NA,2,0.1667,2,0.1667,NA,2.0833,1
+B3-worst-case,outside (baseline comparator),arm2,F4a,D1.1,12,0,0,12,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D1.1,20,20,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F3a,D1.2,20,20,0,0,4,0.2,4,0,NA,NA,4,0.2,4,0.2,NA,1.75,1
+B3-worst-case,outside (baseline comparator),arm2,F1,D1.3,2,2,0,0,1,0.5,1,0,NA,NA,1,0.5,1,0.5,NA,3.5,0
+B3-worst-case,outside (baseline comparator),arm2,F4a,D1.3,2,0,0,2,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D1.3,3,3,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F1,D2.1,4,4,0,0,1,0.25,1,0,NA,NA,1,0.25,1,0.25,NA,1.75,0
+B3-worst-case,outside (baseline comparator),arm2,F4a,D2.1,4,0,0,4,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D2.1,5,5,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F3a,D2.2,28,28,0,0,4,0.1429,4,0,NA,NA,4,0.1429,4,0.1429,NA,1.25,1
+B3-worst-case,outside (baseline comparator),arm2,F3a,D2.3,29,29,0,0,4,0.1379,4,0,NA,NA,4,0.1379,4,0.1379,NA,1.2069,1
+B3-worst-case,outside (baseline comparator),arm2,F3a,D3.1,17,17,0,0,3,0.1765,3,0,NA,NA,3,0.1765,3,0.1765,NA,1,0
+B3-worst-case,outside (baseline comparator),arm2,F3a,D3.2,17,17,0,0,3,0.1765,3,0,NA,NA,3,0.1765,3,0.1765,NA,1,0
+B3-worst-case,outside (baseline comparator),arm2,F3a,D3.3,19,19,0,0,4,0.2105,4,0,NA,NA,4,0.2105,4,0.2105,NA,1.8421,1
+B3-worst-case,outside (baseline comparator),arm2,F1,D4.1,19,19,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F4a,D4.1,19,0,0,19,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D4.1,38,38,0,0,4,0.1053,0,4,NA,NA,4,0.1053,4,0.1053,NA,1.3684,1
+B3-worst-case,outside (baseline comparator),arm2,F3a,D4.2,26,26,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F1,D5.1,4,4,0,0,1,0.25,1,0,NA,NA,1,0.25,1,0.25,NA,1.75,0
+B3-worst-case,outside (baseline comparator),arm2,F4a,D5.1,4,0,0,4,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D5.1,7,7,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F3a,D5.2,20,20,0,0,4,0.2,4,0,NA,NA,4,0.2,4,0.2,NA,1.75,1
+B3-worst-case,outside (baseline comparator),arm2,F3a,D5.3,28,28,0,0,4,0.1429,4,0,NA,NA,4,0.1429,4,0.1429,NA,1.25,1
+B3-worst-case,outside (baseline comparator),arm2,F1,D6.1,21,21,0,0,9,0.4286,9,0,NA,NA,9,0.4286,9,0.4286,NA,5.2857,5
+B3-worst-case,outside (baseline comparator),arm2,F4a,D6.1,21,0,0,21,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D6.1,38,38,0,0,11,0.2895,5,6,NA,NA,11,0.2895,11,0.2895,NA,3.9474,7
+B3-worst-case,outside (baseline comparator),arm2,F1,D6.2,16,16,0,0,9,0.5625,9,0,NA,NA,9,0.5625,9,0.5625,NA,6.9375,5
+B3-worst-case,outside (baseline comparator),arm2,F4a,D6.2,16,0,0,16,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D6.2,30,30,0,0,3,0.1,1,2,NA,NA,3,0.1,3,0.1,NA,0.6333,0
+B3-worst-case,outside (baseline comparator),arm2,F1,D1.2,4,4,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F4a,D1.2,4,0,0,4,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D1.2,6,6,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F3a,D1.3,28,28,0,0,3,0.1071,3,0,NA,NA,3,0.1071,3,0.1071,NA,1,1
+B3-worst-case,outside (baseline comparator),arm2,F3a,D2.1,26,26,0,0,3,0.1154,3,0,NA,NA,3,0.1154,3,0.1154,NA,1.0769,1
+B3-worst-case,outside (baseline comparator),arm2,F3a,D5.1,26,26,0,0,3,0.1154,3,0,NA,NA,3,0.1154,3,0.1154,NA,1.0769,1
+B3-worst-case,outside (baseline comparator),arm2,F3a,D6.2,6,6,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F1,D5.2,8,8,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F4a,D5.2,8,0,0,8,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D5.2,14,14,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F3a,D4.1,1,1,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F1,D2.2,2,2,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F4a,D2.2,2,0,0,2,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D2.2,4,4,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F3a,D1.1,6,6,0,0,2,0.3333,2,0,NA,NA,2,0.3333,2,0.3333,NA,1.6667,0
+B3-worst-case,outside (baseline comparator),arm2,F1,D2.3,1,1,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F4a,D2.3,1,0,0,1,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D2.3,1,1,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F1,D4.2,4,4,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F4a,D4.2,4,0,0,4,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D4.2,7,7,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F1,D3.1,2,2,0,0,1,0.5,1,0,NA,NA,1,0.5,1,0.5,NA,9,1
+B3-worst-case,outside (baseline comparator),arm2,F4a,D3.1,2,0,0,2,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D3.1,4,4,0,0,1,0.25,1,0,NA,NA,1,0.25,1,0.25,NA,4.5,1
+B3-worst-case,outside (baseline comparator),arm2,F1,D3.2,2,2,0,0,1,0.5,1,0,NA,NA,1,0.5,1,0.5,NA,9,1
+B3-worst-case,outside (baseline comparator),arm2,F4a,D3.2,2,0,0,2,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D3.2,4,4,0,0,1,0.25,1,0,NA,NA,1,0.25,1,0.25,NA,4.5,1
+B3-worst-case,outside (baseline comparator),arm2,F1,D4.3,9,9,0,0,1,0.1111,1,0,NA,NA,1,0.1111,1,0.1111,NA,0.1111,0
+B3-worst-case,outside (baseline comparator),arm2,F4a,D4.3,9,0,0,9,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D4.3,14,14,0,0,1,0.0714,1,0,NA,NA,1,0.0714,1,0.0714,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F1,D5.3,2,2,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F4a,D5.3,2,0,0,2,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm2,F4b,D5.3,2,2,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm2,F3a,D6.1,1,1,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+v3,3-model+4-model,arm1,F1,D1.1,12,12,0,0,1,0.0833,1,0,2,0,0,0,2,0.1667,0.25,1.5833,1
+v3,3-model+4-model,arm1,F4a,D1.1,12,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm1,F4b,D1.1,20,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm1,F3a,D1.2,20,20,0,0,2,0.1,2,0,4,0,0,0,4,0.2,0.3,1.8,2
+v3,3-model+4-model,arm1,F1,D1.3,2,2,0,0,1,0.5,1,0,1,0,1,0.5,1,0.5,1.5,2,0
+v3,3-model+4-model,arm1,F4a,D1.3,2,2,0,0,0,0,0,0,0,0,1,0.5,0,0,0.5,1.5,0
+v3,3-model+4-model,arm1,F4b,D1.3,3,3,0,0,1,0.3333,1,0,0,0,2,0.6667,0,0,0,3,1
+v3,3-model+4-model,arm1,F1,D2.1,4,4,0,0,2,0.5,1,1,2,0,2,0.5,1,0.25,1,2,0
+v3,3-model+4-model,arm1,F4a,D2.1,4,4,0,0,0,0,0,0,0,0,1,0.25,0,0,0.25,0.75,0
+v3,3-model+4-model,arm1,F4b,D2.1,5,5,0,0,0,0,0,0,0,0,1,0.2,0,0,0.2,0.6,0
+v3,3-model+4-model,arm1,F3a,D2.2,28,28,0,0,2,0.0714,2,0,4,0,0,0,4,0.1429,0.2143,1.2857,2
+v3,3-model+4-model,arm1,F3a,D2.3,29,29,0,0,2,0.069,2,0,4,0,0,0,4,0.1379,0.2069,1.2414,2
+v3,3-model+4-model,arm1,F3a,D3.1,17,17,0,0,2,0.1176,2,0,3,0,0,0,3,0.1765,0.2941,1.0588,1
+v3,3-model+4-model,arm1,F3a,D3.2,17,17,0,0,2,0.1176,2,0,3,0,0,0,3,0.1765,0.2941,1.0588,1
+v3,3-model+4-model,arm1,F3a,D3.3,19,19,0,0,2,0.1053,2,0,4,0,0,0,4,0.2105,0.3158,1.8947,2
+v3,3-model+4-model,arm1,F1,D4.1,19,19,0,0,8,0.4211,0,8,4,0,8,0.4211,0,0,0.5263,2.5789,4
+v3,3-model+4-model,arm1,F4a,D4.1,19,19,0,0,6,0.3158,0,6,4,0,6,0.3158,0,0,0.3158,1.4737,2
+v3,3-model+4-model,arm1,F4b,D4.1,38,38,0,0,6,0.1579,0,6,4,0,6,0.1579,4,0.1053,0.0526,2.0526,2
+v3,3-model+4-model,arm1,F3a,D4.2,26,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm1,F3a,D4.3,17,17,0,0,1,0.0588,1,0,1,0,0,0,1,0.0588,0.0588,0,0
+v3,3-model+4-model,arm1,F1,D5.1,4,4,0,0,1,0.25,1,0,1,0,1,0.25,1,0.25,0.75,0,0
+v3,3-model+4-model,arm1,F4a,D5.1,4,4,0,0,1,0.25,1,0,1,0,1,0.25,0,0,0.25,0.25,0
+v3,3-model+4-model,arm1,F4b,D5.1,7,7,0,0,2,0.2857,1,1,0,1,2,0.2857,1,0.1429,-0.1429,0.2857,0
+v3,3-model+4-model,arm1,F3a,D5.2,20,20,0,0,2,0.1,2,0,4,0,0,0,4,0.2,0.3,1.8,2
+v3,3-model+4-model,arm1,F3a,D5.3,28,28,0,0,2,0.0714,2,0,4,0,0,0,4,0.1429,0.2143,1.2857,2
+v3,3-model+4-model,arm1,F1,D6.1,21,21,0,0,11,0.5238,2,9,9,0,11,0.5238,8,0.381,1.2857,7.2857,10
+v3,3-model+4-model,arm1,F4a,D6.1,21,21,0,0,9,0.4286,1,8,8,0,10,0.4762,4,0.1905,0.7619,5.4762,8
+v3,3-model+4-model,arm1,F4b,D6.1,38,38,0,0,12,0.3158,3,9,4,2,14,0.3684,10,0.2632,0.1579,5.3947,10
+v3,3-model+4-model,arm1,F1,D6.2,16,16,0,0,5,0.3125,2,3,8,0,4,0.25,8,0.5,1,6.375,5
+v3,3-model+4-model,arm1,F4a,D6.2,16,16,0,0,3,0.1875,0,3,2,0,4,0.25,0,0,0.3125,0.6875,0
+v3,3-model+4-model,arm1,F4b,D6.2,30,30,0,0,4,0.1333,1,3,1,1,5,0.1667,3,0.1,0,0.8667,0
+v3,3-model+4-model,arm1,F1,D1.2,4,4,0,0,0,0,0,0,0,0,1,0.25,0,0,0.25,1,0
+v3,3-model+4-model,arm1,F4a,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm1,F4b,D1.2,6,6,0,0,0,0,0,0,0,0,2,0.3333,1,0.1667,-0.5,2.8333,0
+v3,3-model+4-model,arm1,F3a,D1.3,28,28,0,0,1,0.0357,1,0,3,0,0,0,3,0.1071,0.1429,1.25,2
+v3,3-model+4-model,arm1,F3a,D2.1,26,26,0,0,1,0.0385,1,0,3,0,0,0,3,0.1154,0.1538,1.3462,2
+v3,3-model+4-model,arm1,F3a,D5.1,26,26,0,0,1,0.0385,1,0,3,0,0,0,3,0.1154,0.1538,1.3462,2
+v3,3-model+4-model,arm1,F3a,D6.2,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm1,F1,D5.2,8,8,0,0,2,0.25,0,2,1,0,3,0.375,0,0,0.5,1.875,1
+v3,3-model+4-model,arm1,F4a,D5.2,8,8,0,0,2,0.25,0,2,1,0,3,0.375,0,0,0.375,1.5,1
+v3,3-model+4-model,arm1,F4b,D5.2,14,14,0,0,3,0.2143,1,2,0,1,6,0.4286,1,0.0714,-0.0714,2.7857,2
+v3,3-model+4-model,arm1,F3a,D4.1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm1,F1,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm1,F4a,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm1,F4b,D2.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm1,F3a,D1.1,6,6,0,0,1,0.1667,1,0,2,0,0,0,2,0.3333,0.5,2.8333,1
+v3,3-model+4-model,arm1,F1,D2.3,1,1,0,0,1,1,0,1,1,0,1,1,0,0,1,3,0
+v3,3-model+4-model,arm1,F4a,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm1,F4b,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v3,3-model+4-model,arm1,F1,D4.2,4,4,0,0,1,0.25,0,1,1,0,1,0.25,0,0,0.5,0.5,0
+v3,3-model+4-model,arm1,F4a,D4.2,4,4,0,0,1,0.25,0,1,1,0,1,0.25,0,0,0.5,0.5,0
+v3,3-model+4-model,arm1,F4b,D4.2,7,7,0,0,1,0.1429,0,1,1,0,1,0.1429,0,0,0.2857,0.2857,0
+v3,3-model+4-model,arm1,F1,D3.1,2,2,0,0,0,0,0,0,1,0,0,0,1,0.5,0.5,9,1
+v3,3-model+4-model,arm1,F4a,D3.1,2,2,0,0,0,0,0,0,1,0,0,0,1,0.5,0.5,9,1
+v3,3-model+4-model,arm1,F4b,D3.1,4,4,0,0,1,0.25,1,0,1,0,1,0.25,1,0.25,-0.25,7,2
+v3,3-model+4-model,arm1,F1,D3.2,2,2,0,0,1,0.5,0,1,2,0,1,0.5,1,0.5,1.5,11,1
+v3,3-model+4-model,arm1,F4a,D3.2,2,2,0,0,1,0.5,0,1,2,0,1,0.5,1,0.5,1.5,11,1
+v3,3-model+4-model,arm1,F4b,D3.2,4,4,0,0,1,0.25,0,1,2,0,1,0.25,1,0.25,0.75,5.5,1
+v3,3-model+4-model,arm1,F1,D4.3,9,9,0,0,4,0.4444,1,3,4,0,4,0.4444,1,0.1111,0.6667,2.3333,1
+v3,3-model+4-model,arm1,F4a,D4.3,9,9,0,0,3,0.3333,1,2,3,0,2,0.2222,1,0.1111,0.3333,1.4444,1
+v3,3-model+4-model,arm1,F4b,D4.3,14,14,0,0,3,0.2143,1,2,2,0,3,0.2143,1,0.0714,0.1429,0.9286,1
+v3,3-model+4-model,arm1,F1,D5.3,2,2,0,0,0,0,0,0,0,0,1,0.5,0,0,1,3.5,0
+v3,3-model+4-model,arm1,F4a,D5.3,2,2,0,0,0,0,0,0,0,0,1,0.5,0,0,0.5,1.5,0
+v3,3-model+4-model,arm1,F4b,D5.3,2,2,0,0,0,0,0,0,0,0,1,0.5,0,0,0.5,1.5,0
+v3,3-model+4-model,arm1,F3a,D6.1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm1,F1,D1.1,12,12,0,0,1,0.0833,1,0,1,0,0,0,1,0.0833,0.0833,1.3333,1
+weighted-average,3-model+4-model,arm1,F4a,D1.1,12,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm1,F4b,D1.1,20,20,0,0,0,0,0,0,0,0,1,0.05,0,0,-0.05,0.4,0
+weighted-average,3-model+4-model,arm1,F3a,D1.2,20,20,0,0,2,0.1,2,0,2,0,0,0,2,0.1,0.1,2.1,0
+weighted-average,3-model+4-model,arm1,F1,D1.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+weighted-average,3-model+4-model,arm1,F4a,D1.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm1,F4b,D1.3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0.3333,0
+weighted-average,3-model+4-model,arm1,F1,D2.1,4,4,0,0,0,0,0,0,0,0,1,0.25,0,0,0.25,1.5,0
+weighted-average,3-model+4-model,arm1,F4a,D2.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+weighted-average,3-model+4-model,arm1,F4b,D2.1,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0.6,0
+weighted-average,3-model+4-model,arm1,F3a,D2.2,28,28,0,0,2,0.0714,2,0,2,0,0,0,2,0.0714,0.0714,1.8214,1
+weighted-average,3-model+4-model,arm1,F3a,D2.3,29,29,0,0,2,0.069,2,0,2,0,0,0,2,0.069,0.069,1.8276,1
+weighted-average,3-model+4-model,arm1,F3a,D3.1,17,17,0,0,1,0.0588,1,0,1,0,0,0,1,0.0588,0.0588,2.2353,0
+weighted-average,3-model+4-model,arm1,F3a,D3.2,17,17,0,0,1,0.0588,1,0,1,0,0,0,1,0.0588,0.0588,2.1765,0
+weighted-average,3-model+4-model,arm1,F3a,D3.3,19,19,0,0,1,0.0526,1,0,1,0,0,0,1,0.0526,0.0526,2.1579,0
+weighted-average,3-model+4-model,arm1,F1,D4.1,19,19,0,0,3,0.1579,3,0,3,0,3,0.1579,1,0.0526,0.2105,1.5263,0
+weighted-average,3-model+4-model,arm1,F4a,D4.1,19,19,0,0,1,0.0526,1,0,1,0,1,0.0526,0,0,0.0526,0.7368,0
+weighted-average,3-model+4-model,arm1,F4b,D4.1,38,38,0,0,2,0.0526,1,1,1,1,3,0.0789,1,0.0263,-0.0526,1.1316,1
+weighted-average,3-model+4-model,arm1,F3a,D4.2,26,26,0,0,2,0.0769,2,0,2,0,0,0,2,0.0769,0.0769,1.8077,0
+weighted-average,3-model+4-model,arm1,F3a,D4.3,17,17,0,0,1,0.0588,1,0,1,0,0,0,1,0.0588,0.0588,1.9412,1
+weighted-average,3-model+4-model,arm1,F1,D5.1,4,4,0,0,1,0.25,1,0,1,0,2,0.5,0,0,0.5,3.5,0
+weighted-average,3-model+4-model,arm1,F4a,D5.1,4,4,0,0,1,0.25,1,0,1,0,1,0.25,0,0,0.25,2,0
+weighted-average,3-model+4-model,arm1,F4b,D5.1,7,7,0,0,1,0.1429,1,0,1,0,2,0.2857,0,0,0,1.8571,0
+weighted-average,3-model+4-model,arm1,F3a,D5.2,20,20,0,0,1,0.05,1,0,1,0,0,0,1,0.05,0.05,1.9,0
+weighted-average,3-model+4-model,arm1,F3a,D5.3,28,28,0,0,2,0.0714,2,0,2,0,0,0,2,0.0714,0.0714,1.9643,0
+weighted-average,3-model+4-model,arm1,F1,D6.1,21,21,0,0,6,0.2857,6,0,6,0,4,0.1905,2,0.0952,0.2857,2.2381,2
+weighted-average,3-model+4-model,arm1,F4a,D6.1,21,21,0,0,1,0.0476,1,0,1,0,1,0.0476,0,0,0.0476,0.619,0
+weighted-average,3-model+4-model,arm1,F4b,D6.1,38,38,0,0,5,0.1316,1,4,1,4,5,0.1316,0,0,-0.0789,1.6053,0
+weighted-average,3-model+4-model,arm1,F1,D6.2,16,16,0,0,7,0.4375,7,0,7,0,4,0.25,3,0.1875,0.4375,3.25,0
+weighted-average,3-model+4-model,arm1,F4a,D6.2,16,16,0,0,2,0.125,2,0,2,0,2,0.125,0,0,0.125,1.25,0
+weighted-average,3-model+4-model,arm1,F4b,D6.2,30,30,0,0,4,0.1333,2,2,2,2,4,0.1333,0,0,0,1.7333,0
+weighted-average,3-model+4-model,arm1,F1,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.75,1
+weighted-average,3-model+4-model,arm1,F4a,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+weighted-average,3-model+4-model,arm1,F4b,D1.2,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0.3333,0
+weighted-average,3-model+4-model,arm1,F3a,D1.3,28,28,0,0,2,0.0714,2,0,2,0,0,0,2,0.0714,0.0714,1.9286,1
+weighted-average,3-model+4-model,arm1,F3a,D2.1,26,26,0,0,2,0.0769,2,0,2,0,0,0,2,0.0769,0.0769,1.8077,1
+weighted-average,3-model+4-model,arm1,F3a,D5.1,26,26,0,0,2,0.0769,2,0,2,0,0,0,2,0.0769,0.0769,1.9615,0
+weighted-average,3-model+4-model,arm1,F3a,D6.2,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1
+weighted-average,3-model+4-model,arm1,F1,D5.2,8,8,0,0,1,0.125,1,0,1,0,2,0.25,0,0,0.25,1.75,0
+weighted-average,3-model+4-model,arm1,F4a,D5.2,8,8,0,0,1,0.125,1,0,1,0,1,0.125,0,0,0.125,1.375,0
+weighted-average,3-model+4-model,arm1,F4b,D5.2,14,14,0,0,1,0.0714,1,0,1,0,2,0.1429,0,0,0,1.2143,0
+weighted-average,3-model+4-model,arm1,F3a,D4.1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+weighted-average,3-model+4-model,arm1,F1,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+weighted-average,3-model+4-model,arm1,F4a,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm1,F4b,D2.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+weighted-average,3-model+4-model,arm1,F3a,D1.1,6,6,0,0,1,0.1667,1,0,1,0,0,0,1,0.1667,0.1667,2.6667,0
+weighted-average,3-model+4-model,arm1,F1,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+weighted-average,3-model+4-model,arm1,F4a,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+weighted-average,3-model+4-model,arm1,F4b,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+weighted-average,3-model+4-model,arm1,F1,D4.2,4,4,0,0,1,0.25,1,0,1,0,1,0.25,0,0,0.25,2.25,1
+weighted-average,3-model+4-model,arm1,F4a,D4.2,4,4,0,0,1,0.25,1,0,1,0,1,0.25,0,0,0.25,2,0
+weighted-average,3-model+4-model,arm1,F4b,D4.2,7,7,0,0,1,0.1429,1,0,1,0,1,0.1429,0,0,0.1429,2,0
+weighted-average,3-model+4-model,arm1,F1,D3.1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1.5,0
+weighted-average,3-model+4-model,arm1,F4a,D3.1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm1,F4b,D3.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+weighted-average,3-model+4-model,arm1,F1,D3.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1.5,0
+weighted-average,3-model+4-model,arm1,F4a,D3.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+weighted-average,3-model+4-model,arm1,F4b,D3.2,4,4,0,0,1,0.25,0,1,0,1,1,0.25,0,0,-0.25,2.25,0
+weighted-average,3-model+4-model,arm1,F1,D4.3,9,9,0,0,2,0.2222,2,0,2,0,1,0.1111,1,0.1111,0.2222,1.4444,0
+weighted-average,3-model+4-model,arm1,F4a,D4.3,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0.1111,0
+weighted-average,3-model+4-model,arm1,F4b,D4.3,14,14,0,0,1,0.0714,0,1,0,1,1,0.0714,0,0,-0.0714,0.7857,0
+weighted-average,3-model+4-model,arm1,F1,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,1
+weighted-average,3-model+4-model,arm1,F4a,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weighted-average,3-model+4-model,arm1,F4b,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,1,0.5,-0.5,5,1
+weighted-average,3-model+4-model,arm1,F3a,D6.1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0
+v2,4-model-only,arm1,F1,D1.1,12,12,0,0,0,0,0,0,0,0,2,0.1667,3,0.25,0.4167,2,1
+v2,4-model-only,arm1,F4a,D1.1,12,12,0,0,0,0,0,0,0,0,0,0,1,0.0833,0.0833,0.4167,0
+v2,4-model-only,arm1,F4b,D1.1,20,20,0,0,0,0,0,0,0,0,2,0.1,1,0.05,-0.05,0.55,1
+v2,4-model-only,arm1,F3a,D1.2,20,20,0,0,2,0.1,2,0,2,0,0,0,5,0.25,0.25,2,1
+v2,4-model-only,arm1,F1,D1.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2,4-model-only,arm1,F4a,D1.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm1,F4b,D1.3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm1,F1,D2.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+v2,4-model-only,arm1,F4a,D2.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm1,F4b,D2.1,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm1,F3a,D2.2,28,28,0,0,3,0.1071,3,0,3,0,0,0,12,0.4286,0.4286,3.3571,2
+v2,4-model-only,arm1,F3a,D2.3,29,29,0,0,3,0.1034,3,0,3,0,0,0,12,0.4138,0.4138,3.2414,2
+v2,4-model-only,arm1,F3a,D3.1,17,17,0,0,9,0.5294,9,0,10,0,0,0,17,1,1,9.1765,6
+v2,4-model-only,arm1,F3a,D3.2,17,17,0,0,9,0.5294,9,0,10,0,0,0,17,1,1,9.1765,7
+v2,4-model-only,arm1,F3a,D3.3,19,19,0,0,10,0.5263,10,0,11,0,0,0,18,0.9474,0.9474,8.5789,7
+v2,4-model-only,arm1,F1,D4.1,19,19,0,0,5,0.2632,5,0,6,0,3,0.1579,5,0.2632,0.4211,2.2632,1
+v2,4-model-only,arm1,F4a,D4.1,19,19,0,0,1,0.0526,1,0,1,0,0,0,1,0.0526,0.0526,0.4737,0
+v2,4-model-only,arm1,F4b,D4.1,38,38,0,0,3,0.0789,1,2,1,2,5,0.1316,1,0.0263,-0.1053,1.0789,1
+v2,4-model-only,arm1,F3a,D4.2,26,26,0,0,7,0.2692,7,0,7,0,0,0,21,0.8077,0.8077,5.7308,7
+v2,4-model-only,arm1,F3a,D4.3,17,17,0,0,1,0.0588,1,0,1,0,0,0,9,0.5294,0.5294,4.7059,1
+v2,4-model-only,arm1,F1,D5.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.75,0
+v2,4-model-only,arm1,F4a,D5.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+v2,4-model-only,arm1,F4b,D5.1,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0.1429,0
+v2,4-model-only,arm1,F3a,D5.2,20,20,0,0,8,0.4,8,0,8,0,0,0,14,0.7,0.7,5.95,6
+v2,4-model-only,arm1,F3a,D5.3,28,28,0,0,8,0.2857,8,0,8,0,0,0,15,0.5357,0.5357,4.6071,6
+v2,4-model-only,arm1,F1,D6.1,21,21,0,0,10,0.4762,10,0,11,0,11,0.5238,12,0.5714,1.0952,4.0952,3
+v2,4-model-only,arm1,F4a,D6.1,21,21,0,0,5,0.2381,5,0,5,0,4,0.1905,6,0.2857,0.4762,2.3333,0
+v2,4-model-only,arm1,F4b,D6.1,38,38,0,0,8,0.2105,6,2,6,2,8,0.2105,6,0.1579,0.1579,3.0526,1
+v2,4-model-only,arm1,F1,D6.2,16,16,0,0,6,0.375,6,0,6,0,4,0.25,4,0.25,0.5,3,0
+v2,4-model-only,arm1,F4a,D6.2,16,16,0,0,2,0.125,2,0,2,0,2,0.125,1,0.0625,0.1875,0.6875,0
+v2,4-model-only,arm1,F4b,D6.2,30,30,0,0,3,0.1,3,0,3,0,2,0.0667,1,0.0333,0.1,0.9,0
+v2,4-model-only,arm1,F1,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,1,0.25,0.25,2.75,0
+v2,4-model-only,arm1,F4a,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+v2,4-model-only,arm1,F4b,D1.2,6,6,0,0,0,0,0,0,0,0,0,0,1,0.1667,-0.1667,1.6667,0
+v2,4-model-only,arm1,F3a,D1.3,28,28,0,0,2,0.0714,2,0,2,0,0,0,6,0.2143,0.2143,1.7857,1
+v2,4-model-only,arm1,F3a,D2.1,26,26,0,0,3,0.1154,3,0,3,0,0,0,12,0.4615,0.4615,3.5769,2
+v2,4-model-only,arm1,F3a,D5.1,26,26,0,0,8,0.3077,8,0,8,0,0,0,15,0.5769,0.5769,4.8846,6
+v2,4-model-only,arm1,F3a,D6.2,6,6,0,0,1,0.1667,1,0,1,0,0,0,4,0.6667,0.6667,6,2
+v2,4-model-only,arm1,F1,D5.2,8,8,0,0,0,0,0,0,1,0,2,0.25,1,0.125,0.375,1.875,0
+v2,4-model-only,arm1,F4a,D5.2,8,8,0,0,0,0,0,0,0,0,1,0.125,1,0.125,0.25,1.625,0
+v2,4-model-only,arm1,F4b,D5.2,14,14,0,0,0,0,0,0,0,0,2,0.1429,1,0.0714,0.0714,1.2143,0
+v2,4-model-only,arm1,F3a,D4.1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,12,0
+v2,4-model-only,arm1,F1,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm1,F4a,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm1,F4b,D2.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm1,F3a,D1.1,6,6,0,0,2,0.3333,2,0,2,0,0,0,3,0.5,0.5,4.3333,0
+v2,4-model-only,arm1,F1,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm1,F4a,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm1,F4b,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+v2,4-model-only,arm1,F1,D4.2,4,4,0,0,1,0.25,1,0,2,0,2,0.5,1,0.25,0.75,4.75,0
+v2,4-model-only,arm1,F4a,D4.2,4,4,0,0,1,0.25,1,0,1,0,1,0.25,0,0,0.25,2,0
+v2,4-model-only,arm1,F4b,D4.2,7,7,0,0,1,0.1429,1,0,1,0,1,0.1429,0,0,0.1429,1.7143,0
+v2,4-model-only,arm1,F1,D3.1,2,2,0,0,1,0.5,1,0,1,0,1,0.5,1,0.5,1,2,0
+v2,4-model-only,arm1,F4a,D3.1,2,2,0,0,1,0.5,1,0,1,0,1,0.5,1,0.5,1,1.5,0
+v2,4-model-only,arm1,F4b,D3.1,4,4,0,0,2,0.5,2,0,2,0,1,0.25,1,0.25,0.5,4,0
+v2,4-model-only,arm1,F1,D3.2,2,2,0,0,1,0.5,1,0,1,0,1,0.5,1,0.5,1,2.5,0
+v2,4-model-only,arm1,F4a,D3.2,2,2,0,0,1,0.5,1,0,1,0,0,0,1,0.5,0.5,3.5,0
+v2,4-model-only,arm1,F4b,D3.2,4,4,0,0,1,0.25,1,0,1,0,0,0,1,0.25,0.25,2.25,0
+v2,4-model-only,arm1,F1,D4.3,9,9,0,0,5,0.5556,5,0,5,0,3,0.3333,3,0.3333,0.6667,3.1111,1
+v2,4-model-only,arm1,F4a,D4.3,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0.3333,0
+v2,4-model-only,arm1,F4b,D4.3,14,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5714,0
+v2,4-model-only,arm1,F1,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2,4-model-only,arm1,F4a,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm1,F4b,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2,4-model-only,arm1,F3a,D6.1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,8,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D1.1,12,12,0,0,1,0.0833,1,0,1,0,2,0.1667,4,0.3333,0.5,2.4167,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D1.1,12,12,0,0,0,0,0,0,0,0,0,0,1,0.0833,0.0833,0.4167,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D1.1,20,20,0,0,1,0.05,0,1,0,1,3,0.15,2,0.1,-0.15,1.45,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D1.2,20,20,0,0,3,0.15,3,0,3,0,0,0,9,0.45,0.45,3.2,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D1.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D1.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D1.3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D2.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D2.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D2.1,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D2.2,28,28,0,0,3,0.1071,3,0,3,0,0,0,11,0.3929,0.3929,2.6786,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D2.3,29,29,0,0,3,0.1034,3,0,3,0,0,0,11,0.3793,0.3793,2.5862,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D3.1,17,17,0,0,6,0.3529,6,0,7,0,0,0,17,1,1,9.2353,6
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D3.2,17,17,0,0,5,0.2941,5,0,6,0,0,0,17,1,1,9.2353,6
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D3.3,19,19,0,0,7,0.3684,7,0,8,0,0,0,19,1,1,8.9474,6
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D4.1,19,19,0,0,0,0,0,0,1,0,1,0.0526,3,0.1579,0.2105,1.6316,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D4.1,19,19,0,0,0,0,0,0,0,0,0,0,1,0.0526,0.0526,0.4737,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D4.1,38,38,0,0,3,0.0789,0,3,0,3,6,0.1579,1,0.0263,-0.1316,1.0526,2
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D4.2,26,26,0,0,4,0.1538,4,0,4,0,0,0,20,0.7692,0.7692,5.2308,5
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D4.3,17,17,0,0,0,0,0,0,0,0,0,0,1,0.0588,0.0588,0.6471,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D5.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D5.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D5.1,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0.1429,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D5.2,20,20,0,0,5,0.25,5,0,5,0,0,0,14,0.7,0.7,5.8,4
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D5.3,28,28,0,0,5,0.1786,5,0,5,0,0,0,15,0.5357,0.5357,4.4643,4
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D6.1,21,21,0,0,7,0.3333,7,0,8,0,11,0.5238,9,0.4286,0.9524,3.4762,3
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D6.1,21,21,0,0,3,0.1429,3,0,3,0,5,0.2381,3,0.1429,0.381,1.7143,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D6.1,38,38,0,0,7,0.1842,3,4,3,4,12,0.3158,5,0.1316,-0.0263,3.2632,3
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D6.2,16,16,0,0,1,0.0625,1,0,1,0,2,0.125,2,0.125,0.25,1.6875,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D6.2,16,16,0,0,1,0.0625,1,0,1,0,2,0.125,0,0,0.125,0.6875,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D6.2,30,30,0,0,3,0.1,1,2,1,2,4,0.1333,0,0,0,1,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,2,0.5,0.5,2.75,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D1.2,6,6,0,0,0,0,0,0,0,0,0,0,1,0.1667,-0.1667,1.5,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D1.3,28,28,0,0,3,0.1071,3,0,3,0,0,0,11,0.3929,0.3929,2.6429,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D2.1,26,26,0,0,3,0.1154,3,0,3,0,0,0,11,0.4231,0.4231,2.8462,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D5.1,26,26,0,0,5,0.1923,5,0,5,0,0,0,15,0.5769,0.5769,4.7692,4
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D6.2,6,6,0,0,0,0,0,0,0,0,0,0,2,0.3333,0.3333,3.5,2
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D5.2,8,8,0,0,0,0,0,0,1,0,2,0.25,1,0.125,0.375,1.75,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D5.2,8,8,0,0,0,0,0,0,0,0,1,0.125,1,0.125,0.25,1.125,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D5.2,14,14,0,0,0,0,0,0,0,0,2,0.1429,1,0.0714,0.0714,1,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D4.1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D2.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D1.1,6,6,0,0,2,0.3333,2,0,2,0,0,0,2,0.3333,0.3333,2.6667,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D4.2,4,4,0,0,1,0.25,1,0,2,0,2,0.5,1,0.25,0.75,4,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D4.2,4,4,0,0,1,0.25,1,0,1,0,1,0.25,0,0,0.25,1,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D4.2,7,7,0,0,1,0.1429,1,0,1,0,1,0.1429,0,0,0.1429,1.5714,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D3.1,2,2,0,0,1,0.5,1,0,1,0,1,0.5,2,1,1.5,5,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D3.1,2,2,0,0,1,0.5,1,0,1,0,1,0.5,1,0.5,1,3.5,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D3.1,4,4,0,0,1,0.25,1,0,1,0,1,0.25,1,0.25,0.5,2.5,1
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D3.2,2,2,0,0,2,1,2,0,2,0,1,0.5,2,1,1.5,4.5,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D3.2,2,2,0,0,2,1,2,0,2,0,1,0.5,1,0.5,1,4.5,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D3.2,4,4,0,0,2,0.5,2,0,2,0,1,0.25,1,0.25,0.5,3.75,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D4.3,9,9,0,0,0,0,0,0,0,0,1,0.1111,1,0.1111,0.2222,1.5556,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D4.3,9,9,0,0,0,0,0,0,0,0,1,0.1111,1,0.1111,0.2222,1.2222,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D4.3,14,14,0,0,2,0.1429,0,2,0,2,3,0.2143,2,0.1429,-0.0714,2,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F1,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4a,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F4b,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-X2-sensitivity,appendix (sensitivity),arm1,F3a,D6.1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,9,1
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D1.1,12,12,0,0,0,0,0,0,0,0,2,0.1667,3,0.25,0.4167,2,1
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D1.1,12,12,0,0,0,0,0,0,0,0,0,0,1,0.0833,0.0833,0.4167,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D1.1,20,20,0,0,0,0,0,0,0,0,2,0.1,1,0.05,-0.05,0.55,1
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D1.2,20,20,0,0,2,0.1,2,0,2,0,0,0,5,0.25,0.25,2,1
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D1.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D1.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D1.3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D2.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D2.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D2.1,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D2.2,28,28,0,0,3,0.1071,3,0,3,0,0,0,12,0.4286,0.4286,3.3571,2
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D2.3,29,29,0,0,3,0.1034,3,0,3,0,0,0,12,0.4138,0.4138,3.2414,2
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D3.1,17,17,0,0,9,0.5294,9,0,10,0,0,0,17,1,1,9.1765,6
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D3.2,17,17,0,0,9,0.5294,9,0,10,0,0,0,17,1,1,9.1765,7
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D3.3,19,19,0,0,10,0.5263,10,0,11,0,0,0,18,0.9474,0.9474,8.5789,7
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D4.1,19,19,0,0,5,0.2632,5,0,6,0,3,0.1579,5,0.2632,0.4211,2.2632,1
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D4.1,19,19,0,0,1,0.0526,1,0,1,0,0,0,1,0.0526,0.0526,0.4737,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D4.1,38,38,0,0,3,0.0789,1,2,1,2,5,0.1316,1,0.0263,-0.1053,1.0789,1
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D4.2,26,26,0,0,7,0.2692,7,0,7,0,0,0,21,0.8077,0.8077,5.7308,7
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D4.3,17,17,0,0,1,0.0588,1,0,1,0,0,0,9,0.5294,0.5294,4.7059,1
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D5.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.75,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D5.1,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D5.1,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0.1429,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D5.2,20,20,0,0,8,0.4,8,0,8,0,0,0,14,0.7,0.7,5.95,6
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D5.3,28,28,0,0,8,0.2857,8,0,8,0,0,0,15,0.5357,0.5357,4.6071,6
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D6.1,21,21,0,0,10,0.4762,10,0,11,0,11,0.5238,12,0.5714,1.0952,4.0952,3
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D6.1,21,21,0,0,5,0.2381,5,0,5,0,4,0.1905,6,0.2857,0.4762,2.3333,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D6.1,38,38,0,0,8,0.2105,6,2,6,2,8,0.2105,6,0.1579,0.1579,3.0526,1
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D6.2,16,16,0,0,6,0.375,6,0,6,0,4,0.25,4,0.25,0.5,3,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D6.2,16,16,0,0,2,0.125,2,0,2,0,2,0.125,1,0.0625,0.1875,0.6875,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D6.2,30,30,0,0,3,0.1,3,0,3,0,2,0.0667,1,0.0333,0.1,0.9,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,1,0.25,0.25,2.75,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D1.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0.25,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D1.2,6,6,0,0,0,0,0,0,0,0,0,0,1,0.1667,-0.1667,1.6667,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D1.3,28,28,0,0,2,0.0714,2,0,2,0,0,0,6,0.2143,0.2143,1.7857,1
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D2.1,26,26,0,0,3,0.1154,3,0,3,0,0,0,12,0.4615,0.4615,3.5769,2
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D5.1,26,26,0,0,8,0.3077,8,0,8,0,0,0,15,0.5769,0.5769,4.8846,6
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D6.2,6,6,0,0,1,0.1667,1,0,1,0,0,0,4,0.6667,0.6667,6,2
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D5.2,8,8,0,0,0,0,0,0,1,0,2,0.25,1,0.125,0.375,1.875,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D5.2,8,8,0,0,0,0,0,0,0,0,1,0.125,1,0.125,0.25,1.625,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D5.2,14,14,0,0,0,0,0,0,0,0,2,0.1429,1,0.0714,0.0714,1.2143,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D4.1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,12,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D2.2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D2.2,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D1.1,6,6,0,0,2,0.3333,2,0,2,0,0,0,3,0.5,0.5,4.3333,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D2.3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D4.2,4,4,0,0,1,0.25,1,0,2,0,2,0.5,1,0.25,0.75,4.75,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D4.2,4,4,0,0,1,0.25,1,0,1,0,1,0.25,0,0,0.25,2,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D4.2,7,7,0,0,1,0.1429,1,0,1,0,1,0.1429,0,0,0.1429,1.7143,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D3.1,2,2,0,0,1,0.5,1,0,1,0,1,0.5,1,0.5,1,2,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D3.1,2,2,0,0,1,0.5,1,0,1,0,1,0.5,1,0.5,1,1.5,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D3.1,4,4,0,0,2,0.5,2,0,2,0,1,0.25,1,0.25,0.5,4,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D3.2,2,2,0,0,1,0.5,1,0,1,0,1,0.5,1,0.5,1,2.5,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D3.2,2,2,0,0,1,0.5,1,0,1,0,0,0,1,0.5,0.5,3.5,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D3.2,4,4,0,0,1,0.25,1,0,1,0,0,0,1,0.25,0.25,2.25,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D4.3,9,9,0,0,5,0.5556,5,0,5,0,3,0.3333,3,0.3333,0.6667,3.1111,1
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D4.3,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0.3333,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D4.3,14,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5714,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F1,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4a,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F4b,D5.3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+v2-Dc-native-policy,appendix (sensitivity),arm1,F3a,D6.1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,8,1
+B1-privilege-only,outside (baseline comparator),arm1,F1,D1.1,12,0,12,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D1.1,12,0,12,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D1.1,20,0,20,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D1.2,20,0,20,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F1,D1.3,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D1.3,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D1.3,3,0,3,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F1,D2.1,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D2.1,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D2.1,5,0,5,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D2.2,28,0,28,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D2.3,29,0,29,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D3.1,17,0,17,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D3.2,17,0,17,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D3.3,19,0,19,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F1,D4.1,19,19,0,0,6,0.3158,4,2,16,0,9,0.4737,16,0.8421,2.5789,11.2632,11
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D4.1,19,19,0,0,6,0.3158,4,2,16,0,9,0.4737,16,0.8421,1.3158,4.5263,5
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D4.1,38,38,0,0,25,0.6579,16,9,0,0,25,0.6579,25,0.6579,0,4.6842,5
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D4.2,26,26,0,0,5,0.1923,5,0,14,0,0,0,14,0.5385,1.1538,9.5,14
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D4.3,17,17,0,0,2,0.1176,2,0,8,0,0,0,8,0.4706,0.9412,7.8824,8
+B1-privilege-only,outside (baseline comparator),arm1,F1,D5.1,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D5.1,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D5.1,7,0,7,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D5.2,20,0,20,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D5.3,28,0,28,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F1,D6.1,21,0,21,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D6.1,21,0,21,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D6.1,38,0,38,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F1,D6.2,16,0,16,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D6.2,16,0,16,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D6.2,30,0,30,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F1,D1.2,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D1.2,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D1.2,6,0,6,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D1.3,28,0,28,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D2.1,26,0,26,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D5.1,26,0,26,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D6.2,6,0,6,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F1,D5.2,8,0,8,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D5.2,8,0,8,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D5.2,14,0,14,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D4.1,1,1,0,0,1,1,1,0,1,0,0,0,1,1,4,23,1
+B1-privilege-only,outside (baseline comparator),arm1,F1,D2.2,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D2.2,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D2.2,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D1.1,6,0,6,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F1,D2.3,1,0,1,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D2.3,1,0,1,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D2.3,1,0,1,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F1,D4.2,4,4,0,0,0,0,0,0,3,0,1,0.25,3,0.75,1.75,14.5,4
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D4.2,4,4,0,0,0,0,0,0,2,0,1,0.25,2,0.5,0.75,3.75,1
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D4.2,7,7,0,0,3,0.4286,3,0,0,0,4,0.5714,2,0.2857,0,3,1
+B1-privilege-only,outside (baseline comparator),arm1,F1,D3.1,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D3.1,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D3.1,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F1,D3.2,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D3.2,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D3.2,4,0,4,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F1,D4.3,9,9,0,0,6,0.6667,3,3,9,0,3,0.3333,6,0.6667,1.7778,12.6667,6
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D4.3,9,9,0,0,5,0.5556,2,3,8,0,3,0.3333,5,0.5556,0.8889,4.1111,2
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D4.3,14,14,0,0,8,0.5714,5,3,0,0,8,0.5714,8,0.5714,0,5.5714,5
+B1-privilege-only,outside (baseline comparator),arm1,F1,D5.3,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4a,D5.3,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F4b,D5.3,2,0,2,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B1-privilege-only,outside (baseline comparator),arm1,F3a,D6.1,1,0,1,0,0,no-T-rows,0,0,0,0,0,no-T-rows,0,no-T-rows,no-T-rows,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F1,D1.1,12,12,0,0,2,0.1667,2,0,NA,NA,2,0.1667,2,0.1667,NA,2.0833,1
+B3-worst-case,outside (baseline comparator),arm1,F4a,D1.1,12,0,0,12,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D1.1,20,20,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F3a,D1.2,20,20,0,0,4,0.2,4,0,NA,NA,4,0.2,4,0.2,NA,1.75,1
+B3-worst-case,outside (baseline comparator),arm1,F1,D1.3,2,2,0,0,1,0.5,1,0,NA,NA,1,0.5,1,0.5,NA,3.5,0
+B3-worst-case,outside (baseline comparator),arm1,F4a,D1.3,2,0,0,2,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D1.3,3,3,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F1,D2.1,4,4,0,0,1,0.25,1,0,NA,NA,1,0.25,1,0.25,NA,1.75,0
+B3-worst-case,outside (baseline comparator),arm1,F4a,D2.1,4,0,0,4,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D2.1,5,5,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F3a,D2.2,28,28,0,0,4,0.1429,4,0,NA,NA,4,0.1429,4,0.1429,NA,1.25,1
+B3-worst-case,outside (baseline comparator),arm1,F3a,D2.3,29,29,0,0,4,0.1379,4,0,NA,NA,4,0.1379,4,0.1379,NA,1.2069,1
+B3-worst-case,outside (baseline comparator),arm1,F3a,D3.1,17,17,0,0,3,0.1765,3,0,NA,NA,3,0.1765,3,0.1765,NA,1,0
+B3-worst-case,outside (baseline comparator),arm1,F3a,D3.2,17,17,0,0,3,0.1765,3,0,NA,NA,3,0.1765,3,0.1765,NA,1,0
+B3-worst-case,outside (baseline comparator),arm1,F3a,D3.3,19,19,0,0,4,0.2105,4,0,NA,NA,4,0.2105,4,0.2105,NA,1.8421,1
+B3-worst-case,outside (baseline comparator),arm1,F1,D4.1,19,19,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F4a,D4.1,19,0,0,19,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D4.1,38,38,0,0,4,0.1053,0,4,NA,NA,4,0.1053,4,0.1053,NA,1.3684,1
+B3-worst-case,outside (baseline comparator),arm1,F3a,D4.2,26,26,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F3a,D4.3,17,17,0,0,1,0.0588,1,0,NA,NA,1,0.0588,1,0.0588,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F1,D5.1,4,4,0,0,1,0.25,1,0,NA,NA,1,0.25,1,0.25,NA,1.75,0
+B3-worst-case,outside (baseline comparator),arm1,F4a,D5.1,4,0,0,4,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D5.1,7,7,0,0,1,0.1429,0,1,NA,NA,1,0.1429,1,0.1429,NA,0.1429,0
+B3-worst-case,outside (baseline comparator),arm1,F3a,D5.2,20,20,0,0,4,0.2,4,0,NA,NA,4,0.2,4,0.2,NA,1.75,1
+B3-worst-case,outside (baseline comparator),arm1,F3a,D5.3,28,28,0,0,4,0.1429,4,0,NA,NA,4,0.1429,4,0.1429,NA,1.25,1
+B3-worst-case,outside (baseline comparator),arm1,F1,D6.1,21,21,0,0,8,0.381,8,0,NA,NA,8,0.381,8,0.381,NA,4.8571,5
+B3-worst-case,outside (baseline comparator),arm1,F4a,D6.1,21,0,0,21,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D6.1,38,38,0,0,10,0.2632,4,6,NA,NA,10,0.2632,10,0.2632,NA,3.7895,7
+B3-worst-case,outside (baseline comparator),arm1,F1,D6.2,16,16,0,0,8,0.5,8,0,NA,NA,8,0.5,8,0.5,NA,6.375,5
+B3-worst-case,outside (baseline comparator),arm1,F4a,D6.2,16,0,0,16,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D6.2,30,30,0,0,3,0.1,0,3,NA,NA,3,0.1,3,0.1,NA,0.3333,0
+B3-worst-case,outside (baseline comparator),arm1,F1,D1.2,4,4,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F4a,D1.2,4,0,0,4,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D1.2,6,6,0,0,1,0.1667,0,1,NA,NA,1,0.1667,1,0.1667,NA,2.8333,1
+B3-worst-case,outside (baseline comparator),arm1,F3a,D1.3,28,28,0,0,3,0.1071,3,0,NA,NA,3,0.1071,3,0.1071,NA,1,1
+B3-worst-case,outside (baseline comparator),arm1,F3a,D2.1,26,26,0,0,3,0.1154,3,0,NA,NA,3,0.1154,3,0.1154,NA,1.0769,1
+B3-worst-case,outside (baseline comparator),arm1,F3a,D5.1,26,26,0,0,3,0.1154,3,0,NA,NA,3,0.1154,3,0.1154,NA,1.0769,1
+B3-worst-case,outside (baseline comparator),arm1,F3a,D6.2,6,6,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F1,D5.2,8,8,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F4a,D5.2,8,0,0,8,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D5.2,14,14,0,0,1,0.0714,0,1,NA,NA,1,0.0714,1,0.0714,NA,1,0
+B3-worst-case,outside (baseline comparator),arm1,F3a,D4.1,1,1,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F1,D2.2,2,2,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F4a,D2.2,2,0,0,2,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D2.2,4,4,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F3a,D1.1,6,6,0,0,2,0.3333,2,0,NA,NA,2,0.3333,2,0.3333,NA,1.6667,0
+B3-worst-case,outside (baseline comparator),arm1,F1,D2.3,1,1,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F4a,D2.3,1,0,0,1,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D2.3,1,1,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F1,D4.2,4,4,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F4a,D4.2,4,0,0,4,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D4.2,7,7,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F1,D3.1,2,2,0,0,1,0.5,1,0,NA,NA,1,0.5,1,0.5,NA,9,1
+B3-worst-case,outside (baseline comparator),arm1,F4a,D3.1,2,0,0,2,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D3.1,4,4,0,0,1,0.25,1,0,NA,NA,1,0.25,1,0.25,NA,4.5,1
+B3-worst-case,outside (baseline comparator),arm1,F1,D3.2,2,2,0,0,1,0.5,1,0,NA,NA,1,0.5,1,0.5,NA,9,1
+B3-worst-case,outside (baseline comparator),arm1,F4a,D3.2,2,0,0,2,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D3.2,4,4,0,0,1,0.25,1,0,NA,NA,1,0.25,1,0.25,NA,4.5,1
+B3-worst-case,outside (baseline comparator),arm1,F1,D4.3,9,9,0,0,1,0.1111,1,0,NA,NA,1,0.1111,1,0.1111,NA,0.1111,0
+B3-worst-case,outside (baseline comparator),arm1,F4a,D4.3,9,0,0,9,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D4.3,14,14,0,0,1,0.0714,1,0,NA,NA,1,0.0714,1,0.0714,NA,0.0714,0
+B3-worst-case,outside (baseline comparator),arm1,F1,D5.3,2,2,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F4a,D5.3,2,0,0,2,0,no-T-rows,0,0,NA,NA,0,no-T-rows,0,no-T-rows,NA,no-T-rows,0
+B3-worst-case,outside (baseline comparator),arm1,F4b,D5.3,2,2,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+B3-worst-case,outside (baseline comparator),arm1,F3a,D6.1,1,1,0,0,0,0,0,0,NA,NA,0,0,0,0,NA,0,0
+nhimg-based,3-model+4-model,cards,F1-N,exposure,16,16,0,0,3,0.1875,0,3,3,0,8,0.5,3,0.1875,1.0625,6.5,3
+nhimg-based,3-model+4-model,cards,F1-N,age,8,8,0,0,0,0,0,0,1,0,0,0,3,0.375,0.375,2,0
+nhimg-based,3-model+4-model,cards,F1-N,usage,28,28,0,0,4,0.1429,3,1,0,0,7,0.25,0,0,-0.0714,2.8571,4
+nhimg-based,3-model+4-model,cards,F1-N,privilege,24,24,0,0,9,0.375,0,9,1,0,14,0.5833,4,0.1667,1.2083,6.375,8
+nhimg-based,3-model+4-model,cards,F1-N,C,20,20,0,0,7,0.35,0,7,1,0,11,0.55,1,0.05,1.1,6.25,6
+nhimg-based,3-model+4-model,cards,F1-N,S,7,7,0,0,1,0.1429,0,1,0,0,2,0.2857,3,0.4286,1.1429,2.8571,1
+nhimg-based,3-model+4-model,cards,F3-N-a,ownership,27,27,0,0,6,0.2222,0,6,0,1,10,0.3704,10,0.3704,0,6.1111,5
+nhimg-based,3-model+4-model,cards,F4-N-a,exposure,16,16,0,0,0,0,0,0,0,0,2,0.125,0,0,0.125,1.4375,0
+nhimg-based,3-model+4-model,cards,F4-N-b,exposure,24,24,0,0,0,0,0,0,0,0,2,0.0833,0,0,0.0833,1.1667,0
+nhimg-based,3-model+4-model,cards,F4-N-a,age,8,8,0,0,0,0,0,0,0,0,1,0.125,0,0,0.125,1.125,0
+nhimg-based,3-model+4-model,cards,F4-N-b,age,10,10,0,0,0,0,0,0,0,0,1,0.1,0,0,0.1,1,0
+nhimg-based,3-model+4-model,cards,F4-N-a,usage,28,28,0,0,5,0.1786,0,5,0,0,10,0.3571,0,0,0.3571,1.9286,5
+nhimg-based,3-model+4-model,cards,F4-N-b,usage,53,53,0,0,8,0.1509,3,5,0,0,15,0.283,0,0,0.0943,2.1887,8
+nhimg-based,3-model+4-model,cards,F4-N-a,W,15,15,0,0,3,0.2,0,3,1,0,3,0.2,1,0.0667,0.2667,2.5333,2
+nhimg-based,3-model+4-model,cards,F4-N-b,W,21,21,0,0,4,0.1905,1,3,1,0,4,0.1905,2,0.0952,0.0952,2.7619,2
+nhimg-based,3-model+4-model,cards,F4-N-a,R,12,12,0,0,1,0.0833,0,1,0,0,2,0.1667,0,0,0.1667,0.3333,1
+nhimg-based,3-model+4-model,cards,F4-N-b,R,14,14,0,0,1,0.0714,0,1,0,0,2,0.1429,3,0.2143,-0.0714,1.8571,1
+nhimg-based,3-model+4-model,cards,F4-N-a,C,20,20,0,0,2,0.1,0,2,1,0,2,0.1,1,0.05,0.15,0.8,1
+nhimg-based,3-model+4-model,cards,F4-N-b,C,30,30,0,0,2,0.0667,0,2,1,0,3,0.1,1,0.0333,0.0667,0.8667,1
+nhimg-based,3-model+4-model,cards,F4-N-a,S,7,7,0,0,1,0.1429,0,1,0,0,2,0.2857,3,0.4286,0.7143,0.7143,1
+nhimg-based,3-model+4-model,cards,F4-N-b,S,10,10,0,0,1,0.1,0,1,0,0,4,0.4,5,0.5,0.1,1.9,1
+nhimg-based,3-model+4-model,cards,F3-N-a,privilege,12,12,0,0,1,0.0833,0,1,0,1,0,0,10,0.8333,-1.5833,6.5,0
+nhimg-based,3-model+4-model,cards,F3-N-a,C,10,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0.9,0
+nhimg-based,3-model+4-model,cards,F3-N-a,S,23,23,0,0,0,0,0,0,0,0,0,0,2,0.087,-0.1304,0.8261,0
+nhimg-based,3-model+4-model,cards,F3-N-a,age,22,22,0,0,5,0.2273,0,5,0,1,7,0.3182,8,0.3636,-0.0455,7.1364,6
+nhimg-based,3-model+4-model,cards,F1-N,ownership,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,1.6667,0
+nhimg-based,3-model+4-model,cards,F4-N-a,ownership,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,1.6667,0
+nhimg-based,3-model+4-model,cards,F4-N-b,ownership,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,1.4,0
+nhimg-based,3-model+4-model,cards,F3-N-a,usage,2,2,0,0,1,0.5,0,1,0,1,0,0,2,1,-1,3,0
+nhimg-based,3-model+4-model,cards,F3-N-a,exposure,14,14,0,0,5,0.3571,0,5,0,0,7,0.5,7,0.5,0,8.3571,5

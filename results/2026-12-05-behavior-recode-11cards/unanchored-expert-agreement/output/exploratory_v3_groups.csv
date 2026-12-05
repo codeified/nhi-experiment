@@ -1,0 +1,7 @@
+analysis,group,n_cards,v3_qwk_with_consensus,v3_exact_agreement,reporting,label
+"partial-evidence vs full-evidence cards (frozen card-text labels; EXPLORATORY)","partial",20,"0.47 [0.20 to 0.70]","0.45 [0.25 to 0.65]","interval shown","agreement with two experts; development cards; exploratory; not validation"
+"partial-evidence vs full-evidence cards (frozen card-text labels; EXPLORATORY)","full",10,"0.38 [0.14 to 0.65]","0.30 [0.00 to 0.60]","interval shown","agreement with two experts; development cards; exploratory; not validation"
+"partial-evidence vs full-evidence cards (frozen card-text labels; EXPLORATORY)","partial minus full (v3 QWK)",30,"0.09 [-0.29 to 0.43]","","interval shown","agreement with two experts; development cards; exploratory; not validation"
+"breach-analogue tagged vs untagged (EXPLORATORY; untagged group descriptive by plan 5.4)","tagged",22,"0.43 [0.21 to 0.63]","0.45 [0.27 to 0.68]","interval shown","agreement with two experts; development cards; exploratory; not validation"
+"breach-analogue tagged vs untagged (EXPLORATORY; untagged group descriptive by plan 5.4)","untagged",8,"0.36","0.25","descriptive only (no interval)","agreement with two experts; development cards; exploratory; not validation"
+"breach-analogue tagged vs untagged (EXPLORATORY; untagged group descriptive by plan 5.4)","tagged minus untagged (v3 QWK)",30,"0.07","","descriptive only (a group is under 8 cards or fixed descriptive by the plan)","agreement with two experts; development cards; exploratory; not validation"

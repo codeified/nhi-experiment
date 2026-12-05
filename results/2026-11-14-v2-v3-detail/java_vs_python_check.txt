@@ -1,0 +1,3 @@
+per-signal perturbation counts: 48 Java rows vs Python reference (perturbation_reference logic via regenerate_contract.py): 0 mismatches
+totals (Python): eligible 13 ;  missing 48/67 dec 29 down 23 up 29; degraded 28/67 dec 20 down 20 up 9; incorrect 26/116 dec 26 down 20 up 6
+Java step 1: 60/60 match against reference/expected_outputs.json (java_stdout.txt line 4)

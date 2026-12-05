@@ -1,0 +1,115 @@
+{
+  "run": "2026-11-13-coverage-completion",
+  "date": "2026-11-13",
+  "status": "VERIFICATION of the implementation and description of model behaviour on synthetic development cards S01-S30. Not validation. Added AFTER first results were seen (dated post-hoc amendment; researcher response to P-057). Nothing was compared with Report 5 labels or expert ratings; no parameter, weight, cut-point or rule was tuned. Results that later depend on the deferred numbers (non-inferiority margin, expert-alpha threshold, generic-pattern size e) are exploratory.",
+  "authority": "docs/context/DECISIONS.md, section 'Researcher responses to the coverage-completion proposals (recorded by main session, 2026-11-13 late)': P-051 (v2 crosswalk X1, X2 sensitivity), P-052 (D-a primary, D-c secondary), P-053 (stress tests for B1/B3/v2, row status T/NO/NA/DG, T rows only, before/after rates), v2 ADDED to the generic-pattern set (researcher override of the proposal), P-054 (generalised MSE), Q38 flag rule (premise removed -> flag unknown), P-055 (essential/appearance rates), P-056 (v3 deep runs unchanged), v2 written contract. Formal status of every item is the researcher's to mark. Specification: docs/research/coverage-completion-proposal.md sections 2-9.",
+  "blinding_note": "Contains model outputs (java/output, java_stdout.txt). The researcher stays blind to model outputs until their own coding is done. No participant names appear in this folder.",
+  "configuration": {
+    "v3": "model3 defaults (matrix=tailored cap=75 floor=on bound=on; unknown-rule swap off); Arm 2 primary, Arm 1 sensitivity",
+    "weighted_average": "B2 equal-dimension weights (baselines.md), unchanged",
+    "nhimg_based": "primary (NhimgConfig.primary(), first-pass AI codes, P-029 provisional) with the override-flag rule; MSE companion N-S2 (unknown factor low 0) with the same flag rule",
+    "v2": {
+      "primary": "crosswalk X1, policy SHARED (D-a: RangeDecision on v2 levels)",
+      "appendix": ["crosswalk X2, policy SHARED", "crosswalk X1, policy NATIVE (D-c: DecisionEngineV2 with native confidence)"],
+      "engine": "RiskCalculatorV2, DecisionEngineV2, EvidenceCompletenessEngine UNCHANGED (git diff empty); bounds I1 = two calculate() calls on the low and high point vectors",
+      "generic_pattern_set": "v2 (X1, D-a) is in the amended four-model set only; v3, weighted-average and NHIMG-based are in both the pre-registered three-model set and the amended four-model set (column patternSet). No pattern is classified (no bootstrap pattern code; e deferred)."
+    },
+    "B1": "privilege-only, unchanged; outside the generic-pattern rule",
+    "B3": "worst-case primary variant (A stays 0; Q11 open), unchanged; outside the generic-pattern rule",
+    "perturbation": "PerturbationProtocol.signalModel and PerturbationProtocol.nhimg UNCHANGED; families F1, F2, F2-fleet, F3a, F3b, F3-dim, F4a, F4b (+25/-25), F4-dim; NHIMG F1-N, F2-N, F2-N-all, F2-fleet-N (+ no-activity-data), F3-N-a/b, F3-dim-N, F4-N-a/b, F4-dim-N; both arms; all 30 cards",
+    "row_status": "T tested; NO = no cell the model reads was changed (computed from the input set: B1 reads D4.1-D4.3, every other signal model reads all 17; NHIMG reads every code, so NO = card unchanged); DG = B3 F4a (documented reading, see deviations); NA = outcome or swap not defined (B3 gap outcomes; swap for B1 and v2)",
+    "nhimg_flag_rule": "when a flag that the card sets has its premise removed (exposure to U for LEAK; usage to U or the privilege block to U for DORM-ADM), the flag is off in the low vector and on in the high vector; shifts and the reverse operation do not remove a premise",
+    "mse": "targets priority-floor and exact-category; rules evidence-only and assumption-inclusive (NHIMG identical by construction, run once, reported under both labels); eligible = model's own baseline low = high; exhaustive search by size; all minimum sets kept; rates over N_u = solved (eligible, achievable, size >= 1) cards on which the unit is selectable; zero-evidence cards listed; percentile bootstrap (B = 10,000, java.util.Random seed 20261113, linear interpolation p x (B - 1)) only when N_u >= 8. Models: v3, weighted-average, v2 (X1, D-a), B1, B3 on both arms; NHIMG primary and N-S2 companion"
+  },
+  "commands": {
+    "run": "./run-coverage-completion-java.sh results/2026-11-13-coverage-completion/java/output > results/2026-11-13-coverage-completion/java_stdout.txt",
+    "tests": "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -q clean test   # 278 tests, 0 failures, 0 errors, 0 skipped (maven_test_summary.txt)",
+    "regression": "./run-three-model-java.sh <scratch>/{off | run1 --v3-unknown-floor=medium | run2 --nhimg-unknown-factor-low=0 | run3 --v3-unknown-floor=medium --nhimg-variant=N-S3}; ./run-v3-java.sh <scratch>/v3; diff -r against the recorded folders; cmp of perturbation_summary_before_relabelling.csv with the first-pass perturbation_summary.csv; a second coverage run diffed against this one   # all IDENTICAL (regression_check_stdout.txt)",
+    "crosscheck": "python3 -I results/2026-11-13-coverage-completion/scripts/crosscheck_coverage_completion.py \"$PWD\" results/2026-11-13-coverage-completion/java/output > results/2026-11-13-coverage-completion/crosscheck_stdout.txt"
+  },
+  "verification_results": {
+    "maven": "278 tests pass (225 existing + 53 new: V2CrosswalkModelTest 21, CoverageStressTest 15, MseAnalysisTest 13, CoverageRegressionTest 4)",
+    "regression": "three-model default, swap run 1, run 2, run 3 and run-v3-java.sh byte-identical to their recorded folders (stdout too); 'before relabelling' summary byte-identical to the first-pass perturbation_summary.csv; v3 and weighted-average perturbation rows identical to the first pass in every shared column (test); v3 Arm 1 MSE via the new engine equals V3MseAnalysis on 16 cards x 4 definitions (64/64)",
+    "python_crosscheck": "Second implementation by the same agent (not independent): 180 v2 baseline rows; 21,668/21,668 perturbation rows (levels, decision, gap, ranks and STATUS recomputed from actual cell differences) and all flagRule notes; 872 T-only summary groups; 1,440 MSE card results with every minimum set; 1,016 rate rows; 449 bootstrap intervals (Java Random re-implemented): ALL MATCH (crosscheck_stdout.txt). Negative control on a copy with 3 corrupted cells: crosscheck_negative_control_stdout.txt"
+  },
+  "intended_differences": [
+    "Row status: rates in perturbation_summary.csv use T rows only. Relabelled NO rows of existing models: v3 and weighted-average F2 and F2-fleet on D6 for 8 cards per arm whose D6.1 and D6.2 are both already M (S02, S07, S08, S15, S19, S20, S22, S23): 16 rows per model per arm; NHIMG 294 rows (F2-N 93, F2-N-all 99, F2-fleet-N 102: operations that change no code). Before/after rates in perturbation_before_after_relabelling.csv.",
+    "NHIMG override-flag rule changes NHIMG perturbation outcomes on S05 and S21 (LEAK ext) and S08 (DORM-ADM) only; the NHIMG baseline is unchanged. Decomposition (status only, flag rule only) in perturbation_before_after_relabelling.csv.",
+    "No existing output file changed; the new outputs are in this folder only."
+  ],
+  "deviations_and_readings": [
+    "B3 F4a DG: the proposal states that B3 F4a duplicates F4b +25 by construction. Not true where F4a's lowered low vector switches R11 off: on S01-S30 this happens on S22 D5.2 in both arms (F4a level 3 vs F4b +25 level 4; b3_f4a_degenerate_check.csv). The documented reading (all B3 F4a rows DG) is implemented; the 2 rows are listed. B3 therefore has no F4a rate.",
+    "Hand case V2-14 states confidence 62.5 / LOW_CONFIDENCE, but the proposal's own quality rule (MISSING only if every applicable member is M) makes A, M and O PARTIAL there, giving 81.25 / RISK_UNCERTAIN. The rule text is implemented; the mapped decision (INVESTIGATE, gap) is the same. The intended low-confidence path is tested with fully missing inputs (62.5).",
+    "v2 rank key uses the exact risk (x3200 / 3200) instead of the calculator's two-decimal value: property V2-15 found that a half-cent tie (e.g. 84.375) rounds to 84.37 or 84.38 depending on floating-point summation order. Categories are never affected (rounding proof holds; checked on every call). v2_baseline.csv reports both the calculator value and the exact value.",
+    "NHIMG flag rule applies only to flags the card sets (LEAK ext, or int under N-S6 which is not run here; DORM-ADM yes). A flag the card does not set stays off when its premise is removed (reading of 'the flag becomes unknown').",
+    "D-c: the RiskCalculationV2 passed to DecisionEngineV2 lists the MISSING-quality inputs as missing dimensions; this only affects the engine's incompleteEvidence flag and reason text, not its category.",
+    "MSE denominators: 'selectable under the rule' (proposal 6.6). Under assumption-inclusive, A cells count as selectable; the researcher's wording 'evidenced' equals 'selectable' under evidence-only.",
+    "NHIMG MSE groups: exposure, age, ownership, usage and impact (privilege block, C, S); the linkage column names v3 dimensions through the deciding parts (privilege -> D4; C, S -> D6; factors: deciding-part dimensions counted over the N_u cards).",
+    "Step 1 expert-file agreement for v2 was NOT run in this task (not in the build list); it can be added with the same rules as the existing analysis.",
+    "run-three-model-java.sh changed (build only): it now also compiles the six unchanged v2 engine/model sources, because threemodel/V2CrosswalkModel imports them; its outputs are byte-identical (regression)."
+  ],
+  "git": {
+    "head": "229883b28e9c73250abc00e2868bbfaa107f3b2d",
+    "working_tree": "DIRTY. Nothing committed, per instruction. HEAD does not contain the code that produced this run (model3, threemodel, tests, docs/, results/ and the run scripts are untracked; .gitignore and nhi5/Nhi5DatasetLoader.java carry earlier uncommitted modifications). The SHA-256 values below identify the code used."
+  },
+  "environment": {"java": "openjdk 27 (2026-09-15), compiled with --release 21 by run-coverage-completion-java.sh", "python": "Python 3.9.6, python3 -I (cross-check only)"},
+  "sha256": {
+    "inputs": {
+      "docs/nhi-v3-reference/data/scenarios_v3_signals.json": "9bba3e7e4c154cac08d60979b78841ab2bbd824c7fb6be0d1ee0c5328a5632fd",
+      "src/main/resources/threemodel/nhimg_card_codes_first_pass.json": "c3d08f2d5a44372009e7f92c273a919a635f83908c6be5728533d735dccec16e"
+    },
+    "specs_and_sources": {
+      "docs/research/coverage-completion-proposal.md": "b5303a08f3eabcbc9d80104730e4300677f6e2c25a034c37070ea6380f79a947",
+      "docs/context/DECISIONS.md (at run time)": "f9c8b9b4c5f89ad60898b0b948d92fa92ace09ed6142d7409a2a3df9e997224b",
+      "docs/nhi-v3-reference/SPEC_v3.md": "413d77fc4fe28092a2d3f1d8a4b0191d521e963b9e9a361244ba5d51a4bd2c64",
+      "docs/research/baselines.md": "7f7dc8b311f1db67f04246b1423234232c12aa739a7601985e39437d66325601",
+      "docs/research/nhimg-model.md": "5eba4548f5e42f7fb09712ae21ee0ff97655b629e359f59cf0f7ca3529475d8a",
+      "docs/research/analysis-plan.md": "153c561fbd74861b9918b428a8dae4e143d467f470fd5a86dec0c74f799d4e44",
+      "docs/nhi-v3-reference/reference/nhi_v3_reference.py": "fb64d0c5744b8da837da3f766b48226ddf5abec814017ed50997e7e30d79ad18"
+    },
+    "code": {
+      "src/main/java/com/nhi/experiment/threemodel/V2CrosswalkModel.java (new)": "e9f96a571b7311b4262c80409718a95dc933709da5fb26fd8ba6448fcca25c9b",
+      "src/main/java/com/nhi/experiment/threemodel/CoverageRules.java (new)": "593ebe7d8afa7ff9cb9a5606af08700418eab38ce09cb0aced3134dcd990941e",
+      "src/main/java/com/nhi/experiment/threemodel/MseAnalysis.java (new)": "cf699bbe0222ef7700e11b08420fca92bcb53e642e1ab0e81a04380a07768793",
+      "src/main/java/com/nhi/experiment/threemodel/CoverageCompletionRunner.java (new)": "f7b6f9ecad68853d6a21031eab75256d684554207c12c260846fb71c7a59c6a5",
+      "src/main/java/com/nhi/experiment/threemodel/NhimgModel.java (changed: flag-rule overload; default path unchanged)": "ba62f5447a5b1d1656057e67ea19164540e8c82304b4649a548bbf488d06958a",
+      "src/main/java/com/nhi/experiment/threemodel/PerturbationProtocol.java (unchanged)": "bda21847ffe2849fa29aa0eed476fcb24082686e3faea0f62012241c6541bd69",
+      "src/main/java/com/nhi/experiment/threemodel/ThreeModelRunner.java (unchanged)": "828e781df99ac653fc32c788ae679843e024a2aebed4c3a2f2337c27f8e5bf39",
+      "src/main/java/com/nhi/experiment/engine/RiskCalculatorV2.java (unchanged, tracked)": "87252c6e3090586b3775551f9ffd60eb782cd285bf6f88eb42d4917b7428123b",
+      "src/main/java/com/nhi/experiment/engine/DecisionEngineV2.java (unchanged, tracked)": "17a493885788a1990abb5a4a191683ba325af54853c997887a1f7df8cd425e56",
+      "src/main/java/com/nhi/experiment/engine/EvidenceCompletenessEngine.java (unchanged, tracked)": "642cf0a30f85f4c999c02715a40e603398c6ba2cbb8ef5d61b8edd56423116f3",
+      "src/main/java/com/nhi/experiment/model/Evidence.java (unchanged, tracked)": "d4fee49835b6f313260be1fd2ef3f6b48de7ab853cdbc091e0f6f964d6499f8c",
+      "src/main/java/com/nhi/experiment/model/EvidenceQuality.java (unchanged, tracked)": "42fdf069630a5ca2fc550db20fcf529cc5edd00bc918133e7de979c6b8d36c76",
+      "src/main/java/com/nhi/experiment/model/RiskCalculationV2.java (unchanged, tracked)": "76f139acc6946fda4f439115ebb1ebd6fb7225062f6eb8e8690b00172a96c127",
+      "concatenation of src/main/java/com/nhi/experiment/model3/*.java and threemodel/*.java (shell glob order)": "86e1c68c3ddf198a89fb8b525c4c19b3c2bb94f2394717496b412fee7dbdf37f",
+      "src/test/java/com/nhi/experiment/threemodel/V2CrosswalkModelTest.java (new)": "ed2f6f5585be9a400cc123bf5236e4fd98447f54860ed5421a72108126edd336",
+      "src/test/java/com/nhi/experiment/threemodel/CoverageStressTest.java (new)": "c304b4a6e23f379c75b2fa7c2418afe29f1d48585a7dbf93d870da4634f30001",
+      "src/test/java/com/nhi/experiment/threemodel/MseAnalysisTest.java (new)": "cb4237ca7dfd15c97cfec09d44a90e6588b7c51c6a807c47e7ba52940d294daf",
+      "src/test/java/com/nhi/experiment/threemodel/CoverageRegressionTest.java (new)": "e4ad6c788e680a46794a2f23f29b13426c7c559afe93d8e7a19cbfdb59af069a",
+      "run-coverage-completion-java.sh (new)": "f4b9952c03db87d3557e62d2425416ea864b3552827ca4166dda974e1dd5ade9",
+      "run-three-model-java.sh (changed: build list only)": "9ad6325c2f8902c8b0d7e7ab868c850b16b0c16f921a83763fb83f98acbdadbc",
+      "run-v3-java.sh (unchanged)": "24ab8054fc034d937e04c84c4fe42a520e458bbfe1bbc8c15d1d14316188143b",
+      "results/2026-11-13-coverage-completion/scripts/crosscheck_coverage_completion.py": "f0fd4511a621989c43fa56267479975265c914a022977e4be4f883dee364b931"
+    },
+    "outputs": {
+      "java/output/b3_f4a_degenerate_check.csv": "d5300a2cdecb1d2b8e986eab37f27e22122aa045487cb4be210accbb31beefc5",
+      "java/output/decision_distribution_all_models.csv": "86f10f857b4a8c4ad618368d44248cc28b81ba0f0fdeea4e29d74541c13ebb19",
+      "java/output/mse_cards.csv": "f5e8199a32f5cf58fc977e059e45d810aca1d2773bcf43b76f031b88c6836f34",
+      "java/output/mse_counts.csv": "f66066b767031d0bfd4187f4ff2cf4845c7f4b6b17952e69c4b4726a8c05e695",
+      "java/output/mse_ordering.csv": "f6ebf950d45d5159acb2531a4fa5231227edb171b3295e946cabcd29513c5540",
+      "java/output/mse_rates.csv": "7c5c9969825648ec02c668f81394a579ed0f8792804541cf2dbb7ccea4fe8bdc",
+      "java/output/mse_sets.csv": "84011783b8da2b64df7b0c211234537a4d472d89493bbd5ee14933e380cd8480",
+      "java/output/perturbation_before_after_relabelling.csv": "b00df864e6fbde2dfe7ca1d890016ad97764eb575e1eaa680567d1b0b53071c2",
+      "java/output/perturbation_fleet.csv": "9b5dc1fd970967233f251f9ef42be984d9d0c7c1795980c27bc15b9068593ad9",
+      "java/output/perturbation_runs.csv": "3bcb043136f1d649985f0e7f1535386a46ed6f73bf9845f420b84b66b7717703",
+      "java/output/perturbation_structural.csv": "73f4a2b6fd0b4e45de8f5d9abc5a40f1f3707655568f7927ca0dfc6e35172de0",
+      "java/output/perturbation_summary.csv": "d27f15281eb3499242a43ee915d5d51cb5bee3a52e0fdb0a11ba9bfa2406cc13",
+      "java/output/perturbation_summary_before_relabelling.csv": "2de41530ec7248e774b8dc85936aa28d9732c39976dc7138f6631d2cd788267e",
+      "java/output/perturbation_summary_by_cell.csv": "3353cf13fa15a2d687dc2a99423ba3c04624407301f8ff54864872b561d83860",
+      "java/output/run_summary.txt": "6aaf8e3c7cdebe5c47103f4cf8c632f9e9296dedadde523f7ec9a17ac91bcf13",
+      "java/output/swap_status.csv": "0010958387cafad1a1955e623b4f89b1880a05f020a0ebb210b5ca4614e106eb",
+      "java/output/v2_baseline.csv": "0cff7a61e3cfa63ba21c592e8593ed6fb481b19bc80e23fbe566d94ccab4ade6",
+      "java/output/v2_baseline_queues.csv": "57b023659c84dbc1f0e098ae57562ab85673398149d010dcb9349744180353c0"
+    }
+  }
+}

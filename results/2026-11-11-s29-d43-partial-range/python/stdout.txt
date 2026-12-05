@@ -1,0 +1,103 @@
+{
+  "changed_scenarios": {
+    "S29": {
+      "arm1": {
+        "before": {
+          "likelihood": [
+            "Low",
+            "Low"
+          ],
+          "inherent_impact": [
+            "Moderate",
+            "Moderate"
+          ],
+          "risk": [
+            "Low",
+            "Low"
+          ],
+          "decision": "MONITOR_REMEDIATE",
+          "evidence_gap": false,
+          "damage_floor_applied": false,
+          "driver": "Privilege gap"
+        },
+        "after": {
+          "likelihood": [
+            "Low",
+            "High"
+          ],
+          "inherent_impact": [
+            "Moderate",
+            "Moderate"
+          ],
+          "risk": [
+            "Low",
+            "High"
+          ],
+          "decision": "INVESTIGATE",
+          "evidence_gap": true,
+          "damage_floor_applied": false,
+          "driver": "Privilege gap"
+        }
+      },
+      "arm2": {
+        "before": {
+          "likelihood": [
+            "Low",
+            "Low"
+          ],
+          "inherent_impact": [
+            "Moderate",
+            "Moderate"
+          ],
+          "risk": [
+            "Low",
+            "Low"
+          ],
+          "decision": "MONITOR_REMEDIATE",
+          "evidence_gap": false,
+          "damage_floor_applied": false,
+          "driver": "Privilege gap"
+        },
+        "after": {
+          "likelihood": [
+            "Low",
+            "High"
+          ],
+          "inherent_impact": [
+            "Moderate",
+            "Moderate"
+          ],
+          "risk": [
+            "Low",
+            "High"
+          ],
+          "decision": "INVESTIGATE",
+          "evidence_gap": true,
+          "damage_floor_applied": false,
+          "driver": "Privilege gap"
+        }
+      }
+    }
+  },
+  "agreement_with_report5_labels": {
+    "before": {
+      "arm1": 20,
+      "arm2": 19
+    },
+    "after": {
+      "arm1": 21,
+      "arm2": 20
+    }
+  },
+  "evidence_gaps": {
+    "before": {
+      "arm1": 13,
+      "arm2": 15
+    },
+    "after": {
+      "arm1": 14,
+      "arm2": 16
+    }
+  },
+  "report5_label_S29": "INVESTIGATE"
+}

@@ -1,0 +1,2 @@
+S24: rated by ['Expert B'], skipped by ['Expert A']
+point-kappa and n checks against analysis_v4 outputs: 0 mismatches

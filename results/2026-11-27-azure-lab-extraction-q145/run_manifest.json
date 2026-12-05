@@ -1,0 +1,384 @@
+{
+  "what": "Azure lab extraction (export-then-parse). Verification of the evidence pipeline only; not validation of any risk level",
+  "rule_set": {
+    "version": "lab-rules-1.0",
+    "status": "final, frozen 2026-11-27 (every extraction ruling Accepted by the researcher)"
+  },
+  "key_fingerprint": "1a55eb448e8bc4a3",
+  "cutoff_utc": "2026-11-25T18:01:14Z",
+  "window_days": 30,
+  "export_window_days": 30,
+  "register_commit": "816c7ee",
+  "catalog_check_date": "2026-11-25",
+  "mapping_file_sha256": "15df3da46a7170589c71d76d0f8154f7fa4b57e189ab47533f0e904baae0a3aa",
+  "declared_file_sha256": "36717dbb39de9ce4857ddf4802a4d323633be130bb89e3af0e55bf6a055ab327",
+  "export_files_sha256": {
+    ".DS_Store": "02bcc6e162ebf44aa50385cf3ef99dd13dacfb266196061e702e63d3157422da",
+    "account.json": "19361457c310dbc55c6e20934eb60b9a49460f1c9997141c10c05b574cabb9bd",
+    "arm:access-t5.json": "b939b387a09c690711ccf1c743ce0c37e0013b926e1c98c54e622ad8f3d9c10b",
+    "arm:diag-t1.json": "750b62df0806888a4af82830318cc937ca3dd669b9fb41fbd8ff63942f176819",
+    "arm:diag-t2.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:diag-t3.json": "b98fff3e186136afe75a9047ecabe02191b4d8d1a88bef2e47f82aea1a440ad5",
+    "arm:diag-t4-blob.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:diag-t4.json": "9d671275da8aa9e95986a4e3fa4ca9e036dc68c30152dd08dc39d2ef2533ef62",
+    "arm:diag-t5.json": "e5b90fe47ac4ca901ce61aff7e77f220ab3d373702e4ab4defbee638ebd6cdcf",
+    "arm:identities.json": "fb9aebda9bac44d18459aaa2122cdd05892e79efd52506bee74c1756826c64ff",
+    "arm:resource-t1.json": "d8d9443bdd4a5b5e2267e9b20561ed3ca1abfa8fbc540c932752a8e8b26d4362",
+    "arm:resource-t2.json": "ed9b8a97991e94f9e503b09fd69344473a1a03ebd42df86e0b9c28401664323e",
+    "arm:resource-t3.json": "29571e608b3ff26dc7b708869629fec399e687d073839f5e3e47739e7707cdab",
+    "arm:resource-t4.json": "5eec29798e2628986f4d42e3e13e7fcea067d773e6029cd52a5550acb8640c9e",
+    "arm:resource-t5.json": "901a74e3dc055912ffc000ac424a15a3fa147edd2b0fd3c58d00b2b4b15bc418",
+    "arm:resources-rg.json": "786a1e65f7583364e9004b682749701363905ed9c0322378f9ff14aed554cf81",
+    "arm:roles-NHI01-rg.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI01-t1.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI01-t2.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI01-t3.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI01-t4.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI01-t5.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI02-rg.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI02-t1.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI02-t2.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI02-t3.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI02-t4.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI02-t5.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI06-rg.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI06-t1.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI06-t2.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI06-t3.json": "e07d3756e60c6c47f9bb03f3d7d85a8dcbe902285c5bb35863e237be7f200631",
+    "arm:roles-NHI06-t4.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI06-t5.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI07-rg.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI07-t1.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI07-t2.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI07-t3.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI07-t4.json": "3b16713622cfb205af34a97370a3f1038f6f30f1f9f8274cdfe551a3b33ce3d5",
+    "arm:roles-NHI07-t5.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI10-rg.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI10-t1.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI10-t2.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI10-t3.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI10-t4.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:roles-NHI10-t5.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:umi-NHI06.json": "0d3f557638545e4ed68c2328a48430ffa9b78bf06349b07505ad50a23f38ba85",
+    "arm:umi-NHI07.json": "a1838c428311c128012dfc914c04d40a34bfda24dd6df2f7f0bb21a40bd3345d",
+    "arm:umi-NHI10.json": "a6e352ce6a1e1d5a05c3a7347a1c770f6dc3a2a59c1a3fcb0af89efe64aed9e3",
+    "arm:umi-fic-NHI06.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:umi-fic-NHI07.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "arm:umi-fic-NHI10.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "az-version.json": "b3f8658986d91b96e9975f0ad8e94e69a39c206fee13f8563885b49728675084",
+    "commands.txt": "f04e44057216717585de350bc0e9230e786c604f6ffcf99f869748081c8817aa",
+    "coverage:activity.json": "acb28e02920f526da11a46da322a1e63829406450ba7e91768c5a8b789309a11",
+    "coverage:audit.json": "bdfc023bb3c6b5ad8f9dcebd6b090c6c2eb9120dcdb9e7a57b3895a1e4d3413b",
+    "coverage:keyvault.json": "c849ebd98a5447a3a9b7c18ac9308becb99b14fbe40808a8e43eab758f48349b",
+    "coverage:mi_signin.json": "e8af89c06a2bff310cd9440b7661fcee0828b31c1d9f4ce84698fcf8349a4fe3",
+    "coverage:sp_signin.json": "2ddc364fc10e1fef6c67ebbb0bbbf532ea7464f1b14f0311189d02c45ebdca3b",
+    "coverage:sql.json": "61120db5105327dd203a797b5fbff0f2e3546452fcdd3471ba64aca9ddbcf474",
+    "coverage:storage.json": "89ee373743660db8135c4849f32f62117b890c8b462fffd19b04b2e0a346ee8b",
+    "directory:app-NHI01.json": "1383865a6a25f1494b6fe4bd0b0016a75d8ca7a699f40dd69d3f388ae24347b7",
+    "directory:app-NHI02.json": "195a11a1b8d2efdcbc778ce286b61959ee6b5f0f209f1d838d108ff61e8d22c7",
+    "directory:approles-NHI01.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:approles-NHI02.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:approles-NHI06.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:approles-NHI07.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:approles-NHI10.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:certs-NHI01.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:certs-NHI02.json": "28ed24a7a5550b5da564d6ba2ce99ab604729b802c1f1313778b210be2855344",
+    "directory:dirroles-NHI01.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:dirroles-NHI02.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:dirroles-NHI06.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:dirroles-NHI07.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:dirroles-NHI10.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:fic-NHI01.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:fic-NHI02.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:graph-approles.json": "7a8c4aa244e42cb1fd6e996d3cc9303ccb87f3981710adf1c60eb9c939393d4b",
+    "directory:owners-NHI01.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:owners-NHI02.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "directory:secrets-NHI01.json": "f3d14ba073b259843536dec6f9e780b4eefdc8ebf55309a579d6576387e1c371",
+    "directory:secrets-NHI02.json": "97585ea5d88450f6ddb166cf346274fb5fd664f54861107bec1bf691175a8658",
+    "directory:sp-NHI01.json": "1c2020c5ab774fb67830783bfab119e6dc3a7a8131251dc7f906285b94f085b8",
+    "directory:sp-NHI02.json": "d8ee27b7fdd8c0b6985ada0acc5218ff969a5f5f511d7e786d6da6756c781e65",
+    "directory:sp-NHI06.json": "ca336ff700d940401e2fd646db237b646e4d6dfc47a366c8f06c590a4edfc41e",
+    "directory:sp-NHI07.json": "b0c8f6814416bd889b06f354d409106d1ff13937d01752b319bbd650ef6559c5",
+    "directory:sp-NHI10.json": "28a184742abcd2ecde52e74cd7f2039b6ce60981161e7f443690133b0e7884ed",
+    "logs:activity.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "logs:audit.json": "5ab7a8fd355d28912b61489ed0c71cf6cd6d62a9ad32d51d3312afc2d46d8775",
+    "logs:keyvault.json": "eb8d8134ddf416b2c7184937748abd52cf3d7cbcd8016f3de996949781a4fc40",
+    "logs:mi_signin.json": "35086835bd8df7cfa153e1cbe75ff18af1c75323b79fce8a2c01e63782988ac7",
+    "logs:sp_signin.json": "151e14ff6a4a443cdf1df47ab0a37217bc05551dd345d0835b6925530534ee0c",
+    "logs:sql.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "logs:storage.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "manifest.json": "535a58e617f40003c390e3696a8c0f9f3371a00069c736f5a474cab1596a8a1d",
+    "retention:AADManagedIdentitySignInLogs.json": "948857bb74c6b34a374d2470cd05f74a37dd103799320526f215719bd49a974c",
+    "retention:AADServicePrincipalSignInLogs.json": "5fa25f7e2891b84c9f1832ac188cc62e3fff1e8b0308010c3e1d59666a7a3f10",
+    "retention:AuditLogs.json": "6d73e23b46b458633f41ca3f2d4321ecb1a84272f13a70c4ae303a19098a6229",
+    "retention:AzureActivity.json": "78a9d7db02caacab06edf719b14a2b30b6c0faaa3549c0cabf783da65ae55d83",
+    "retention:AzureDiagnostics.json": "82defb21712a74794c13d2688b6dfb9469fd72fc58f5b66eb82c52cdd519bd4d",
+    "retention:StorageBlobLogs.json": "a5e17dc1be9d657d73a511c2fd891f06c8c7f41ef1dc0583e4505f3623ec6967"
+  },
+  "allow_list_filter_dropped": {},
+  "observed_values_for_freezing": {
+    "result_type_values": ["0", "7000215"],
+    "client_credential_type_values": ["clientSecret", "none"],
+    "audit_activity_names": ["Update application", "Update application – Certificates and secrets management ", "Update service principal"]
+  },
+  "log_coverage": {
+    "SP-SI": {
+      "retention_days": 30,
+      "rows_in_export_window": 13,
+      "earliest_days_before_T": 1,
+      "latest_hours_before_T": 1
+    },
+    "MI-SI": {
+      "retention_days": 30,
+      "rows_in_export_window": 5,
+      "earliest_days_before_T": 0,
+      "latest_hours_before_T": 0
+    },
+    "AUD": {
+      "retention_days": 30,
+      "rows_in_export_window": 6,
+      "earliest_days_before_T": 1,
+      "latest_hours_before_T": 34
+    },
+    "ACT": {
+      "retention_days": 90,
+      "rows_in_export_window": 31,
+      "earliest_days_before_T": 2,
+      "latest_hours_before_T": 1
+    },
+    "KV": {
+      "retention_days": 30,
+      "rows_in_export_window": 304,
+      "earliest_days_before_T": 27,
+      "latest_hours_before_T": 0
+    },
+    "STG": {
+      "retention_days": 30,
+      "rows_in_export_window": 0,
+      "earliest_days_before_T": null,
+      "latest_hours_before_T": null
+    },
+    "SQL": {
+      "retention_days": 30,
+      "rows_in_export_window": 15,
+      "earliest_days_before_T": 2,
+      "latest_hours_before_T": 50
+    }
+  },
+  "views": [
+    {
+      "id": "BASE",
+      "label": "telemetry_plus_declared",
+      "excluded_sources": [],
+      "window_days": 30,
+      "delay_minutes": 0,
+      "cells_by_provenance": {
+        "M": 16,
+        "R": 2,
+        "S": 44,
+        "S0": 23
+      },
+      "cells_not_scored": 28,
+      "model_ready_cards": 0,
+      "file": "lab_cards_telemetry_plus_declared.json"
+    },
+    {
+      "id": "DG1",
+      "label": "sign_in_logs_removed",
+      "excluded_sources": ["SP-SI", "MI-SI"],
+      "window_days": 30,
+      "delay_minutes": 0,
+      "cells_by_provenance": {
+        "M": 25,
+        "R": 1,
+        "S": 36,
+        "S0": 23
+      },
+      "cells_not_scored": 19,
+      "model_ready_cards": 0,
+      "file": "replay/lab_cards_DG1.json"
+    },
+    {
+      "id": "DG2",
+      "label": "audit_logs_removed",
+      "excluded_sources": ["AUD"],
+      "window_days": 30,
+      "delay_minutes": 0,
+      "cells_by_provenance": {
+        "M": 16,
+        "R": 2,
+        "S": 44,
+        "S0": 23
+      },
+      "cells_not_scored": 28,
+      "model_ready_cards": 0,
+      "file": "replay/lab_cards_DG2.json"
+    },
+    {
+      "id": "DG3a",
+      "label": "key_vault_logs_removed",
+      "excluded_sources": ["KV"],
+      "window_days": 30,
+      "delay_minutes": 0,
+      "cells_by_provenance": {
+        "M": 17,
+        "R": 2,
+        "S": 43,
+        "S0": 23
+      },
+      "cells_not_scored": 27,
+      "model_ready_cards": 0,
+      "file": "replay/lab_cards_DG3a.json"
+    },
+    {
+      "id": "DG3b",
+      "label": "storage_logs_removed",
+      "excluded_sources": ["STG"],
+      "window_days": 30,
+      "delay_minutes": 0,
+      "cells_by_provenance": {
+        "M": 16,
+        "R": 2,
+        "S": 44,
+        "S0": 23
+      },
+      "cells_not_scored": 28,
+      "model_ready_cards": 0,
+      "file": "replay/lab_cards_DG3b.json"
+    },
+    {
+      "id": "DG3c",
+      "label": "sql_logs_removed",
+      "excluded_sources": ["SQL"],
+      "window_days": 30,
+      "delay_minutes": 0,
+      "cells_by_provenance": {
+        "M": 16,
+        "R": 2,
+        "S": 44,
+        "S0": 23
+      },
+      "cells_not_scored": 28,
+      "model_ready_cards": 0,
+      "file": "replay/lab_cards_DG3c.json"
+    },
+    {
+      "id": "DG4",
+      "label": "activity_log_removed",
+      "excluded_sources": ["ACT"],
+      "window_days": 30,
+      "delay_minutes": 0,
+      "cells_by_provenance": {
+        "M": 16,
+        "R": 2,
+        "S": 44,
+        "S0": 23
+      },
+      "cells_not_scored": 28,
+      "model_ready_cards": 0,
+      "file": "replay/lab_cards_DG4.json"
+    },
+    {
+      "id": "DG5-30",
+      "label": "lookback_30_days",
+      "excluded_sources": [],
+      "window_days": 30,
+      "delay_minutes": 0,
+      "cells_by_provenance": {
+        "M": 16,
+        "R": 2,
+        "S": 44,
+        "S0": 23
+      },
+      "cells_not_scored": 28,
+      "model_ready_cards": 0,
+      "file": "replay/lab_cards_DG5-30.json"
+    },
+    {
+      "id": "DG5-7",
+      "label": "lookback_7_days",
+      "excluded_sources": [],
+      "window_days": 7,
+      "delay_minutes": 0,
+      "cells_by_provenance": {
+        "M": 16,
+        "R": 2,
+        "S": 44,
+        "S0": 23
+      },
+      "cells_not_scored": 28,
+      "model_ready_cards": 0,
+      "file": "replay/lab_cards_DG5-7.json"
+    },
+    {
+      "id": "DG6",
+      "label": "snapshot_delay_20_minutes",
+      "excluded_sources": [],
+      "window_days": 30,
+      "delay_minutes": 20,
+      "cells_by_provenance": {
+        "M": 16,
+        "R": 2,
+        "S": 44,
+        "S0": 23
+      },
+      "cells_not_scored": 28,
+      "model_ready_cards": 0,
+      "file": "replay/lab_cards_DG6.json"
+    },
+    {
+      "id": "DG7",
+      "label": "directory_config_removed",
+      "excluded_sources": ["CFG"],
+      "window_days": 30,
+      "delay_minutes": 0,
+      "cells_by_provenance": {
+        "M": 24,
+        "R": 14,
+        "S": 32,
+        "S0": 15
+      },
+      "cells_not_scored": 24,
+      "model_ready_cards": 0,
+      "file": "replay/lab_cards_DG7.json"
+    },
+    {
+      "id": "DG8",
+      "label": "arm_config_removed",
+      "excluded_sources": ["ARM"],
+      "window_days": 30,
+      "delay_minutes": 0,
+      "cells_by_provenance": {
+        "M": 48,
+        "R": 1,
+        "S": 25,
+        "S0": 11
+      },
+      "cells_not_scored": 14,
+      "model_ready_cards": 0,
+      "file": "replay/lab_cards_DG8.json"
+    },
+    {
+      "id": "DG9",
+      "label": "telemetry_only",
+      "excluded_sources": ["DES"],
+      "window_days": 30,
+      "delay_minutes": 0,
+      "cells_by_provenance": {
+        "M": 31,
+        "R": 4,
+        "S": 31,
+        "S0": 19
+      },
+      "cells_not_scored": 31,
+      "model_ready_cards": 0,
+      "file": "lab_cards_telemetry_only.json"
+    }
+  ],
+  "cross_checks": {
+    "no_assumed_normal": true,
+    "violations": [],
+    "note": "Checked: no cell is A; on source-removal replays no cell moves from M to S or S0. Window and delay replays (DG5, DG6) are reported, not checked."
+  },
+  "pseudonyms_issued": 20
+}

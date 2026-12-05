@@ -1,0 +1,7 @@
+dimension,dimensionName,tests,rangeOpened,decisionChanged,down,up
+D1,Credential security,5,3,1,0,3
+D2,Lifecycle,3,3,3,2,1
+D3,Behavior,2,2,2,2,0
+D4,Capability and privilege gap,16,11,11,11,0
+D5,Exposure,4,4,2,3,3
+D6,Consequence,16,16,15,16,5

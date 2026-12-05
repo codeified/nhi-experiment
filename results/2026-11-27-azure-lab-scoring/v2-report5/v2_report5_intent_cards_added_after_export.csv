@@ -1,0 +1,11 @@
+card,arm,model,category,possible_category_range,final_action,likelihood_min,likelihood_max,consequence_min,consequence_max,missing_report5_cells,uncertain_signals
+L01,arm1,v2-report5-added-after-export,HIGH,HIGH-HIGH,"HIGH",50,50,75,75,0,
+L01,arm2,v2-report5-added-after-export,HIGH,HIGH-HIGH,"HIGH",50,50,75,75,0,
+L02,arm1,v2-report5-added-after-export,HIGH,HIGH-HIGH,"HIGH",50,50,75,75,0,
+L02,arm2,v2-report5-added-after-export,HIGH,HIGH-HIGH,"HIGH",50,50,75,75,0,
+L06,arm1,v2-report5-added-after-export,HIGH,HIGH-HIGH,"HIGH",50,50,75,75,0,
+L06,arm2,v2-report5-added-after-export,HIGH,HIGH-HIGH,"HIGH",50,50,75,75,0,
+L07,arm1,v2-report5-added-after-export,HIGH,HIGH-HIGH,"HIGH",50,50,75,75,0,
+L07,arm2,v2-report5-added-after-export,HIGH,HIGH-HIGH,"HIGH",50,50,75,75,0,
+L10,arm1,v2-report5-added-after-export,HIGH,HIGH-HIGH,"HIGH",50,50,75,75,0,
+L10,arm2,v2-report5-added-after-export,HIGH,HIGH-HIGH,"HIGH",50,50,75,75,0,

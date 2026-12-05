@@ -1,0 +1,51 @@
+card,arm,model,risk_low,risk_high,decision,evidence_gap,detail
+L01,arm1,v3,High,High,HIGH,false,likelihood Moderate-Moderate; impact High-High; driver: Hygiene
+L01,arm1,v2,Low,Low,MONITOR_REMEDIATE,false,
+L01,arm1,weighted-average,Low,Low,MONITOR_REMEDIATE,false,
+L01,arm1,privilege-only,Moderate,Moderate,INVESTIGATE,false,
+L01,arm1,worst-case,High,High,HIGH,false,
+L01,arm2,v3,High,High,HIGH,false,likelihood Moderate-Moderate; impact High-High; driver: Hygiene
+L01,arm2,v2,Low,Low,MONITOR_REMEDIATE,false,
+L01,arm2,weighted-average,Low,Low,MONITOR_REMEDIATE,false,
+L01,arm2,privilege-only,Moderate,Moderate,INVESTIGATE,false,
+L01,arm2,worst-case,High,High,HIGH,false,
+L02,arm1,v3,High,High,HIGH,false,likelihood Moderate-Moderate; impact High-High; driver: Hygiene
+L02,arm1,v2,Low,Low,MONITOR_REMEDIATE,false,
+L02,arm1,weighted-average,Low,Low,MONITOR_REMEDIATE,false,
+L02,arm1,privilege-only,Moderate,Moderate,INVESTIGATE,false,
+L02,arm1,worst-case,High,High,HIGH,false,
+L02,arm2,v3,High,High,HIGH,false,likelihood Moderate-Moderate; impact High-High; driver: Hygiene
+L02,arm2,v2,Low,Low,MONITOR_REMEDIATE,false,
+L02,arm2,weighted-average,Low,Low,MONITOR_REMEDIATE,false,
+L02,arm2,privilege-only,Moderate,Moderate,INVESTIGATE,false,
+L02,arm2,worst-case,High,High,HIGH,false,
+L06,arm1,v3,High,High,HIGH,false,likelihood Low-Low; impact High-High; driver: Privilege gap/damage floor
+L06,arm1,v2,Low,Low,MONITOR_REMEDIATE,false,
+L06,arm1,weighted-average,Low,Low,MONITOR_REMEDIATE,false,
+L06,arm1,privilege-only,Moderate,Moderate,INVESTIGATE,false,
+L06,arm1,worst-case,High,High,HIGH,false,
+L06,arm2,v3,High,High,HIGH,false,likelihood Low-Low; impact High-High; driver: Privilege gap/damage floor
+L06,arm2,v2,Low,Low,MONITOR_REMEDIATE,false,
+L06,arm2,weighted-average,Low,Low,MONITOR_REMEDIATE,false,
+L06,arm2,privilege-only,Moderate,Moderate,INVESTIGATE,false,
+L06,arm2,worst-case,High,High,HIGH,false,
+L07,arm1,v3,High,High,HIGH,false,likelihood Moderate-Moderate; impact High-High; driver: Hygiene
+L07,arm1,v2,Low,Low,MONITOR_REMEDIATE,false,
+L07,arm1,weighted-average,Low,Low,MONITOR_REMEDIATE,false,
+L07,arm1,privilege-only,Moderate,Moderate,INVESTIGATE,false,
+L07,arm1,worst-case,High,High,HIGH,false,
+L07,arm2,v3,High,High,HIGH,false,likelihood Moderate-Moderate; impact High-High; driver: Hygiene
+L07,arm2,v2,Low,Low,MONITOR_REMEDIATE,false,
+L07,arm2,weighted-average,Low,Low,MONITOR_REMEDIATE,false,
+L07,arm2,privilege-only,Moderate,Moderate,INVESTIGATE,false,
+L07,arm2,worst-case,High,High,HIGH,false,
+L10,arm1,v3,High,High,HIGH,false,likelihood Moderate-Moderate; impact High-High; driver: Hygiene
+L10,arm1,v2,Low,Low,MONITOR_REMEDIATE,false,
+L10,arm1,weighted-average,Low,Low,MONITOR_REMEDIATE,false,
+L10,arm1,privilege-only,Moderate,Moderate,INVESTIGATE,false,
+L10,arm1,worst-case,High,High,HIGH,false,
+L10,arm2,v3,High,High,HIGH,false,likelihood Moderate-Moderate; impact High-High; driver: Hygiene
+L10,arm2,v2,Low,Low,MONITOR_REMEDIATE,false,
+L10,arm2,weighted-average,Low,Low,MONITOR_REMEDIATE,false,
+L10,arm2,privilege-only,Moderate,Moderate,INVESTIGATE,false,
+L10,arm2,worst-case,High,High,HIGH,false,

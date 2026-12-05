@@ -1,0 +1,36 @@
+{
+ "run": "2026-11-14-v2-v3-detail",
+ "date": "2026-11-14",
+ "status": "EXPLORATORY. Inputs recoded after results existed (signal coding rule v2, docs/research/arm-coding-rule-v2.md; researcher rulings Q94-Q113). Verification of implementations and description of model behaviour on synthetic development cards S01-S30; not validation. The coder and the researcher are not blind to earlier outputs.",
+ "data_commit": "fac5b58 (new versioned input files and recode script)",
+ "code_commit": "ddb3f10 (Q67 guide-based shift rule; Report 5 table code); runner code used here is unchanged in cd28814",
+ "tests": "\"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn\" -o -q clean test   # 326 tests, 0 failures, 0 errors, 0 skipped",
+ "environment": {
+  "java": "openjdk 27 (javac --release 21)",
+  "python": "Python 3.9.6"
+ },
+ "working_tree": "Code and data committed before the runs. The tree was dirty only in files owned by other agents (docs/context/STATE.md, SOURCES.md, OPEN_QUESTIONS.md, new research-modeler documents and handoffs, one docs/sources file); none is read by these runs except where listed under inputs.",
+ "absolute_paths": "Local absolute repository paths printed by the v3 runner were replaced by '<repo>' in saved stdout files.",
+ "purpose": "v3 detail run (SPEC_v3 steps 1-4: baseline check, leave one dimension out, Report 5 protocol on v3's own resolved Arm 1 cards, MSE, influence) on the v2 inputs, checked against targets generated from the unchanged reference code.",
+ "commands": [
+  "python3 -I results/2026-11-14-v2-v3-detail/regenerate_contract.py docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json results/2026-11-14-v2-v3-detail/reference   # v2-data targets (expected_outputs.json, perturbation_expected.json); the reference pack is NOT edited",
+  "python3 -I results/2026-11-14-v2-v3-detail/regenerate_contract.py docs/nhi-v3-reference/data/scenarios_v3_signals.json results/2026-11-14-v2-v3-detail/selfcheck_old   # self-check: byte-identical to the reference pack's current expected_outputs.json and perturbation_expected.json",
+  "./run-v3-java.sh results/2026-11-14-v2-v3-detail/java/output --data=docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json --expected=results/2026-11-14-v2-v3-detail/reference/expected_outputs.json > results/2026-11-14-v2-v3-detail/java_stdout.txt"
+ ],
+ "results": {
+  "step1": "60/60 match against the v2-data targets",
+  "perturbation (Java = Python)": "eligible 13; missing 48/67 (decisions 29), degraded 28/67 (20), incorrect 26/116 (26); per-signal counts 48 rows, 0 mismatches (java_vs_python_check.txt)"
+ },
+ "configuration": {
+  "matrix": "tailored",
+  "d43_cap": 75,
+  "damage_floor": "on",
+  "bound_by_consequence": "on"
+ },
+ "before_folder": "results/2026-11-11-contract-reissue-s29 (old-data contract: eligible 16; 47/77, 29/77, 30/134)",
+ "note": "regenerate_contract.py is a byte copy of results/2026-11-11-contract-reissue-s29/regenerate_contract.py (same SHA-256).",
+ "inputs_sha256": {
+  "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json": "cdf2f0087368e4b7bb7294a69007f3ec65738b4456a2830a325097a7802c1e33",
+  "src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json": "7ab683d189aa4cf739da7f435316b20f10ceec8ef8192b52572ea3c8e2cbdec7"
+ }
+}

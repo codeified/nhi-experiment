@@ -1,0 +1,29 @@
+report5_signal,source_v3_signal,rule
+D1.1,D1.1,one to one by ID
+D1.2,D1.2,v3 D1.2 copied to Report 5 D1.2 and D2.4 (same value and provenance)
+D1.3,D1.3,one to one by ID
+D2.1,D2.1,one to one by ID
+D2.2,D2.2,one to one by ID
+D2.3,D2.3,one to one by ID
+D2.4,D1.2,v3 D1.2 copied to Report 5 D1.2 and D2.4 (same value and provenance)
+D3.1,D3.1,one to one by ID
+D3.2,D3.2,v3 D3.2 copied to Report 5 D3.2 and D3.4 (same value and provenance)
+D3.3,D3.3,one to one by ID
+D3.4,D3.2,v3 D3.2 copied to Report 5 D3.2 and D3.4 (same value and provenance)
+D4.1,D4.1,one to one by ID
+D4.2,D4.2,one to one by ID
+D5.1,D5.1,one to one by ID
+D5.2,D5.2,one to one by ID
+D5.3,D5.3,one to one by ID
+D6.1,D6.1,one to one by ID
+D6.2,D6.2,one to one by ID
+(none),D4.3,dropped (no Report 5 signal)
+
+status mapping (inverse of Report5SignalMerge.toCell, the repository's documented migration)
+v3_provenance,report5_status,score
+S,SCENARIO_SUPPORTED,the value
+S0,SCENARIO_SUPPORTED,0
+A,ASSUMED_NORMAL,0
+M,MISSING,null (any MISSING cell makes the card UNRESOLVED)
+NA,NOT_APPLICABLE,null
+R [lo,hi],DEGRADED,nominal score = lo; explicit interval [lo,hi] passed to RevisedRiskCalculator.calculate(observations, uncertaintyRanges) (researcher ruling 2026-11-27); card stays UNRESOLVED, possible range uses lo and hi

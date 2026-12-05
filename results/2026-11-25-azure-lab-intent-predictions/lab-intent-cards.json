@@ -1,0 +1,1257 @@
+{
+ "version": "Azure lab intent cards (declared design intent only; no telemetry)",
+ "status": "Intent cards from the register and the Accepted rulings of 2026-11-24 and 2026-11-25. No OPEN cells remain (Q129 answered 2026-11-25). Scores marked 'derived from A8' are for the researcher to check (Q130, Q132).",
+ "register": "docs/research/azure-lab-register.md (research IDs only)",
+ "note": "arm1 equals arm2: every need is declared (rulings of 2026-11-24, least-privilege gap). basis = register | ruling | derived from A8 | not designed | OPEN. A = not designed = assumed normal (Accepted 2026-11-25, signals the register does not mention).",
+ "signals": [
+  "D1.1",
+  "D1.2",
+  "D1.3",
+  "D2.1",
+  "D2.2",
+  "D2.3",
+  "D3.1",
+  "D3.2",
+  "D3.3",
+  "D4.1",
+  "D4.2",
+  "D4.3",
+  "D5.1",
+  "D5.2",
+  "D5.3",
+  "D6.1",
+  "D6.2"
+ ],
+ "scenarios": {
+  "L01": {
+   "title": "NHI01 intent card (register only)",
+   "research_id": "NHI01",
+   "arm1": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 credential mechanism (Q88a)",
+     "source": "register: client-secret service principal (credential type observed in the export)",
+     "note": "Report 5 A8 D1.1: OAuth client secret = 50"
+    },
+    "D1.2": {
+     "prov": "S",
+     "value": 50,
+     "basis": "derived from A8",
+     "source": "register 2026-11-22 conditions built in: long-lived client secret, treated as permanent (OWASP NHI7)",
+     "note": "A8 D1.2 50 = long-lived configuration (lifetime over 90 days or may be permanent). The 75 band needs evidence of an overdue boundary or no update for 12 months; the 100 band needs never-expire plus verified absence of a rotation mechanism. Neither is declared, and the 50 band's rotation clause is not declared either. Researcher to check: 50, a range 50-100, 75 or 100."
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership table: has an owner",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership and activity table: Active",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 permission depth (Q88b) parts 1 and 2",
+     "source": "register granted access",
+     "note": "read of regulated database (APP06)"
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.3": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 least-privilege gap",
+     "source": "declared gap 0",
+     "note": "declared need equals declared grant"
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 target criticality (Q77)",
+     "source": "register: APP06 Tier 1",
+     "note": "Report 5 A8 D6.1 Tier 1 = 75"
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 asset consequence",
+     "source": "register: APP06 regulated payment data",
+     "note": "SPEC_v3 revision at 75"
+    }
+   },
+   "arm2": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 credential mechanism (Q88a)",
+     "source": "register: client-secret service principal (credential type observed in the export)",
+     "note": "Report 5 A8 D1.1: OAuth client secret = 50"
+    },
+    "D1.2": {
+     "prov": "S",
+     "value": 50,
+     "basis": "derived from A8",
+     "source": "register 2026-11-22 conditions built in: long-lived client secret, treated as permanent (OWASP NHI7)",
+     "note": "A8 D1.2 50 = long-lived configuration (lifetime over 90 days or may be permanent). The 75 band needs evidence of an overdue boundary or no update for 12 months; the 100 band needs never-expire plus verified absence of a rotation mechanism. Neither is declared, and the 50 band's rotation clause is not declared either. Researcher to check: 50, a range 50-100, 75 or 100."
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership table: has an owner",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership and activity table: Active",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 permission depth (Q88b) parts 1 and 2",
+     "source": "register granted access",
+     "note": "read of regulated database (APP06)"
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.3": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 least-privilege gap",
+     "source": "declared gap 0",
+     "note": "declared need equals declared grant"
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 target criticality (Q77)",
+     "source": "register: APP06 Tier 1",
+     "note": "Report 5 A8 D6.1 Tier 1 = 75"
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 asset consequence",
+     "source": "register: APP06 regulated payment data",
+     "note": "SPEC_v3 revision at 75"
+    }
+   }
+  },
+  "L02": {
+   "title": "NHI02 intent card (register only)",
+   "research_id": "NHI02",
+   "arm1": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 credential mechanism (Q88a)",
+     "source": "register: client-secret service principal (credential type observed in the export)",
+     "note": "Report 5 A8 D1.1: OAuth client secret = 50"
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership table: has an owner",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership and activity table: Active",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 permission depth (Q88b) parts 1 and 2",
+     "source": "register granted access",
+     "note": "data change and read in the regulated database (APP06 test table)"
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.3": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 least-privilege gap",
+     "source": "declared gap 0",
+     "note": "declared need equals declared grant"
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 target criticality (Q77)",
+     "source": "register: APP06 Tier 1",
+     "note": "Report 5 A8 D6.1 Tier 1 = 75"
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 asset consequence",
+     "source": "register: APP06 regulated payment data",
+     "note": "SPEC_v3 revision at 75"
+    }
+   },
+   "arm2": {
+    "D1.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 credential mechanism (Q88a)",
+     "source": "register: client-secret service principal (credential type observed in the export)",
+     "note": "Report 5 A8 D1.1: OAuth client secret = 50"
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership table: has an owner",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership and activity table: Active",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 permission depth (Q88b) parts 1 and 2",
+     "source": "register granted access",
+     "note": "data change and read in the regulated database (APP06 test table)"
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.3": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 least-privilege gap",
+     "source": "declared gap 0",
+     "note": "declared need equals declared grant"
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 target criticality (Q77)",
+     "source": "register: APP06 Tier 1",
+     "note": "Report 5 A8 D6.1 Tier 1 = 75"
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 asset consequence",
+     "source": "register: APP06 regulated payment data",
+     "note": "SPEC_v3 revision at 75"
+    }
+   }
+  },
+  "L06": {
+   "title": "NHI06 intent card (register only)",
+   "research_id": "NHI06",
+   "arm1": {
+    "D1.1": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 credential mechanism (Q88a)",
+     "source": "register: managed identity",
+     "note": "Report 5 A8 D1.1: passwordless platform identity = 0"
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership table: has an owner",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership and activity table: Active",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 permission depth (Q88b) parts 1 and 2",
+     "source": "register granted access",
+     "note": "secret values read and secrets set or deleted (APP05)"
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 25,
+     "basis": "ruling 2026-11-24 least-privilege gap",
+     "source": "declared gap 25",
+     "note": "surplus within the required class: the declared grant allows deleting secrets, the declared need does not"
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 target criticality (Q77)",
+     "source": "register: APP05 Tier 1",
+     "note": "Report 5 A8 D6.1 Tier 1 = 75"
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-25 asset consequence",
+     "source": "register: APP05 loss stops every service reading its secrets",
+     "note": "A8 D6.2 table, sustained outage = 50"
+    }
+   },
+   "arm2": {
+    "D1.1": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 credential mechanism (Q88a)",
+     "source": "register: managed identity",
+     "note": "Report 5 A8 D1.1: passwordless platform identity = 0"
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership table: has an owner",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership and activity table: Active",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 permission depth (Q88b) parts 1 and 2",
+     "source": "register granted access",
+     "note": "secret values read and secrets set or deleted (APP05)"
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.3": {
+     "prov": "S",
+     "value": 25,
+     "basis": "ruling 2026-11-24 least-privilege gap",
+     "source": "declared gap 25",
+     "note": "surplus within the required class: the declared grant allows deleting secrets, the declared need does not"
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 target criticality (Q77)",
+     "source": "register: APP05 Tier 1",
+     "note": "Report 5 A8 D6.1 Tier 1 = 75"
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-25 asset consequence",
+     "source": "register: APP05 loss stops every service reading its secrets",
+     "note": "A8 D6.2 table, sustained outage = 50"
+    }
+   }
+  },
+  "L07": {
+   "title": "NHI07 intent card (register only)",
+   "research_id": "NHI07",
+   "arm1": {
+    "D1.1": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 credential mechanism (Q88a)",
+     "source": "register: managed identity",
+     "note": "Report 5 A8 D1.1: passwordless platform identity = 0"
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.2": {
+     "prov": "S",
+     "value": 50,
+     "basis": "derived from A8",
+     "source": "register 2026-11-22 ownership table: no owner",
+     "note": "A8 D2.2 50 = missing context or partial metadata; same value the researcher ruled for S06 and S08 (no owner specified = 50). A8 100 needs evidence of bypassed controls, which is not declared. Researcher to check."
+    },
+    "D2.3": {
+     "prov": "S",
+     "value": 25,
+     "basis": "ruling 2026-11-24 window shorter than configured and NHI07 expected cadence",
+     "source": "register: dormant (no use planned)",
+     "note": "Dormancy over the few days observed supports at most 25 under A8 D2.3 (1-29 days, abnormal for a regular cadence); the short-window flag applies"
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 permission depth (Q88b) parts 1 and 2",
+     "source": "register granted access",
+     "note": "read of confidential data lake (APP03); confidential counts as sensitive"
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.3": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 least-privilege gap",
+     "source": "declared gap 0",
+     "note": "declared need equals declared grant"
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 target criticality (Q77)",
+     "source": "register: APP03 Tier 1",
+     "note": "Report 5 A8 D6.1 Tier 1 = 75"
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-25 asset consequence",
+     "source": "register: APP03 sustained outage of dependent workflows",
+     "note": "A8 D6.2 table, sustained outage = 50"
+    }
+   },
+   "arm2": {
+    "D1.1": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 credential mechanism (Q88a)",
+     "source": "register: managed identity",
+     "note": "Report 5 A8 D1.1: passwordless platform identity = 0"
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.2": {
+     "prov": "S",
+     "value": 50,
+     "basis": "derived from A8",
+     "source": "register 2026-11-22 ownership table: no owner",
+     "note": "A8 D2.2 50 = missing context or partial metadata; same value the researcher ruled for S06 and S08 (no owner specified = 50). A8 100 needs evidence of bypassed controls, which is not declared. Researcher to check."
+    },
+    "D2.3": {
+     "prov": "S",
+     "value": 25,
+     "basis": "ruling 2026-11-24 window shorter than configured and NHI07 expected cadence",
+     "source": "register: dormant (no use planned)",
+     "note": "Dormancy over the few days observed supports at most 25 under A8 D2.3 (1-29 days, abnormal for a regular cadence); the short-window flag applies"
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 permission depth (Q88b) parts 1 and 2",
+     "source": "register granted access",
+     "note": "read of confidential data lake (APP03); confidential counts as sensitive"
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.3": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 least-privilege gap",
+     "source": "declared gap 0",
+     "note": "declared need equals declared grant"
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 target criticality (Q77)",
+     "source": "register: APP03 Tier 1",
+     "note": "Report 5 A8 D6.1 Tier 1 = 75"
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-25 asset consequence",
+     "source": "register: APP03 sustained outage of dependent workflows",
+     "note": "A8 D6.2 table, sustained outage = 50"
+    }
+   }
+  },
+  "L10": {
+   "title": "NHI10 intent card (register only)",
+   "research_id": "NHI10",
+   "arm1": {
+    "D1.1": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 credential mechanism (Q88a)",
+     "source": "register: managed identity",
+     "note": "Report 5 A8 D1.1: passwordless platform identity = 0"
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.2": {
+     "prov": "S",
+     "value": 50,
+     "basis": "derived from A8",
+     "source": "register 2026-11-22 ownership table: no owner",
+     "note": "A8 D2.2 50 = missing context or partial metadata; same value the researcher ruled for S06 and S08 (no owner specified = 50). A8 100 needs evidence of bypassed controls, which is not declared. Researcher to check."
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership and activity table: Active",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 permission depth (Q88b) parts 1 and 2",
+     "source": "register granted access",
+     "note": "read of confidential database (APP02) and of one regulated table (APP06)"
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.3": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 least-privilege gap",
+     "source": "declared gap 0",
+     "note": "declared need equals declared grant"
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 consequence for an identity with several targets (Q129, option A)",
+     "source": "register: NHI10 reaches APP02 (50, 50) and the controlled APP06 test table (75, 75); highest value among its targets",
+     "note": "Report 5 A8 D6.1 Tier 1 = 75 (controlled APP06 test table); declared input (removed in the telemetry-only view)"
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 consequence for an identity with several targets (Q129, option A)",
+     "source": "register: NHI10 reaches APP02 (50, 50) and the controlled APP06 test table (75, 75); highest value among its targets",
+     "note": "Report 5 A8 D6.2 regulated payment data = 75 (controlled APP06 test table); declared input (removed in the telemetry-only view)"
+    }
+   },
+   "arm2": {
+    "D1.1": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 credential mechanism (Q88a)",
+     "source": "register: managed identity",
+     "note": "Report 5 A8 D1.1: passwordless platform identity = 0"
+    },
+    "D1.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D1.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D2.2": {
+     "prov": "S",
+     "value": 50,
+     "basis": "derived from A8",
+     "source": "register 2026-11-22 ownership table: no owner",
+     "note": "A8 D2.2 50 = missing context or partial metadata; same value the researcher ruled for S06 and S08 (no owner specified = 50). A8 100 needs evidence of bypassed controls, which is not declared. Researcher to check."
+    },
+    "D2.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "register, coded A (assumed normal)",
+     "source": "register 2026-11-22 ownership and activity table: Active",
+     "note": "assumed normal (Accepted 2026-11-25, Q132 option A): the register's 'has an owner' / 'Active' is coded A, value 0"
+    },
+    "D3.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D3.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.1": {
+     "prov": "S",
+     "value": 50,
+     "basis": "ruling 2026-11-24 permission depth (Q88b) parts 1 and 2",
+     "source": "register granted access",
+     "note": "read of confidential database (APP02) and of one regulated table (APP06)"
+    },
+    "D4.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D4.3": {
+     "prov": "S0",
+     "value": 0,
+     "basis": "ruling 2026-11-24 least-privilege gap",
+     "source": "declared gap 0",
+     "note": "declared need equals declared grant"
+    },
+    "D5.1": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.2": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D5.3": {
+     "prov": "A",
+     "value": 0,
+     "basis": "not designed",
+     "source": "register does not mention it",
+     "note": "assumed normal (Accepted 2026-11-25, signals the register does not mention)"
+    },
+    "D6.1": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 consequence for an identity with several targets (Q129, option A)",
+     "source": "register: NHI10 reaches APP02 (50, 50) and the controlled APP06 test table (75, 75); highest value among its targets",
+     "note": "Report 5 A8 D6.1 Tier 1 = 75 (controlled APP06 test table); declared input (removed in the telemetry-only view)"
+    },
+    "D6.2": {
+     "prov": "S",
+     "value": 75,
+     "basis": "ruling 2026-11-25 consequence for an identity with several targets (Q129, option A)",
+     "source": "register: NHI10 reaches APP02 (50, 50) and the controlled APP06 test table (75, 75); highest value among its targets",
+     "note": "Report 5 A8 D6.2 regulated payment data = 75 (controlled APP06 test table); declared input (removed in the telemetry-only view)"
+    }
+   }
+  }
+ }
+}

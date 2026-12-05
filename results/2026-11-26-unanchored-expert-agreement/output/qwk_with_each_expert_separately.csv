@@ -1,0 +1,9 @@
+model,n_cards,qwk_with_Expert_A_[95%_CI],qwk_with_Expert_B_[95%_CI],label
+"v3",30,"0.43 [0.23 to 0.62]","0.59 [0.38 to 0.76]","agreement with two experts; development cards; exploratory; not validation"
+"Guide-based",30,"0.25 [0.08 to 0.42]","0.27 [0.12 to 0.45]","agreement with two experts; development cards; exploratory; not validation"
+"v1",30,"0.03 [-0.01 to 0.08]","0.08 [0.03 to 0.13]","agreement with two experts; development cards; exploratory; not validation"
+"Equal-weight average",30,"0.04 [0.01 to 0.08]","0.05 [0.01 to 0.09]","agreement with two experts; development cards; exploratory; not validation"
+"Privilege only",30,"0.20 [0.07 to 0.34]","0.26 [0.12 to 0.41]","agreement with two experts; development cards; exploratory; not validation"
+"Worst case",30,"0.34 [-0.10 to 0.61]","0.43 [-0.02 to 0.69]","agreement with two experts; development cards; exploratory; not validation"
+"v3 Arm 1 (side check)",30,"0.43 [0.23 to 0.62]","0.59 [0.38 to 0.76]","agreement with two experts; development cards; exploratory; not validation"
+"v2 (reference)",29,"0.70 (point only)","0.67 (point only)","agreement with two experts; development cards; exploratory; not validation"

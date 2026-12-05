@@ -1,0 +1,22 @@
+v2 (reference) on v3 inputs, MSE and assumed normal to missing: exploratory, post hoc, verification of model behaviour; not validation.
+baseline (low, high, shared decision) identical on 30 of 30 cards
+MSE priority-floor / evidence-only: status, size and all minimum sets identical on 30 of 30 cards
+MSE priority-floor / assumption-inclusive: status, size and all minimum sets identical on 30 of 30 cards
+MSE exact-category / evidence-only: status, size and all minimum sets identical on 30 of 30 cards
+MSE exact-category / assumption-inclusive: status, size and all minimum sets identical on 30 of 30 cards
+MSE counts: v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,30,10,20,0,,0,,10,1,2,2,1.8,5.4,
+MSE counts: v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,30,10,20,0,,0,,10,1,2,2,1.8,16,
+MSE counts: v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,30,10,20,0,,4,S01 S03 S24 S29,6,2,2,3,2.3333,4.8333,
+MSE counts: v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,30,10,20,0,,0,,10,2,3,16,7.7,16,
+MSE counts: v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,30,10,20,0,,0,,10,1,2,2,1.8,5.4,
+MSE counts: v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,30,10,20,0,,0,,10,1,2,2,1.8,16.4,
+MSE counts: v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,30,10,20,0,,4,S01 S03 S24 S29,6,2,2,3,2.3333,4.8333,
+MSE counts: v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,30,10,20,0,,0,,10,2,3,16,7.7,16.4,
+A2M: native,arm1,F3a,348,331,17,40,0.1208,0,0,71,0.2145,51,0.1541,9,42,5,S01(9) S03(11) S06(10) S10(10) S18(11)
+A2M: native,arm1,F3b,30,30,0,4,0.1333,0,0,7,0.2333,5,0.1667,1,4,5,S01(1) S03(1) S06(1) S10(1) S18(1)
+A2M: native,arm2,F3a,331,331,0,40,0.1208,0,0,71,0.2145,51,0.1541,9,42,5,S01(9) S03(11) S06(10) S10(10) S18(11)
+A2M: native,arm2,F3b,30,30,0,4,0.1333,0,0,7,0.2333,5,0.1667,1,4,5,S01(1) S03(1) S06(1) S10(1) S18(1)
+A2M: shared,arm1,F3a,348,331,17,40,0.1208,0,0,40,0.1208,9,0.0272,9,0,1,S01(9)
+A2M: shared,arm1,F3b,30,30,0,4,0.1333,0,0,4,0.1333,1,0.0333,1,0,1,S01(1)
+A2M: shared,arm2,F3a,331,331,0,40,0.1208,0,0,40,0.1208,9,0.0272,9,0,1,S01(9)
+A2M: shared,arm2,F3b,30,30,0,4,0.1333,0,0,4,0.1333,1,0.0333,1,0,1,S01(1)

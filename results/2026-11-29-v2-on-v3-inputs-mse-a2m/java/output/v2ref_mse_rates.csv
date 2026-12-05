@@ -1,0 +1,185 @@
+model,arm,target,rule,level,unit,N,essential,essentialRate,essentialCiLow,essentialCiHigh,appearing,appearingRate,appearingCiLow,appearingCiHigh,zeroEvidenceCards,zeroEvidenceIds,note
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D1.1,4,0,0,,,0,0,,,6,S10 S14 S17 S18 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D1.2,1,0,0,,,0,0,,,9,S01 S03 S06 S10 S14 S17 S18 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D1.3,1,0,0,,,0,0,,,9,S03 S06 S10 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D2.1,3,1,0.3333,,,1,0.3333,,,7,S03 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D2.2,1,0,0,,,0,0,,,9,S01 S03 S10 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D2.3,1,1,1,,,1,1,,,9,S01 S03 S06 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D3.1,0,0,,,,0,,,,10,S01 S03 S06 S10 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D3.2,0,0,,,,0,,,,10,S01 S03 S06 S10 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D3.3,0,0,,,,0,,,,10,S01 S03 S06 S10 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D4.1,10,4,0.4,0.1,0.7,7,0.7,0.4,1,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D4.2,3,0,0,,,1,0.3333,,,7,S01 S03 S06 S14 S17 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D4.3,4,0,0,,,0,0,,,6,S01 S03 S06 S10 S18 S24,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D5.1,2,0,0,,,2,1,,,8,S03 S06 S10 S14 S17 S18 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D5.2,3,0,0,,,3,1,,,7,S01 S06 S10 S14 S17 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D5.3,1,0,0,,,0,0,,,9,S01 S03 S06 S10 S14 S17 S18 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D6.1,10,5,0.5,0.2,0.8,8,0.8,0.5,1,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,signal,D6.2,10,1,0.1,0,0.3,3,0.3,0,0.6,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,dimension,D1,4,0,0,,,0,0,,,6,S10 S14 S17 S18 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,dimension,D2,3,2,0.6667,,,2,0.6667,,,7,S03 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,dimension,D3,0,0,,,,0,,,,10,S01 S03 S06 S10 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,dimension,D4,10,4,0.4,0.1,0.7,7,0.7,0.4,1,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,dimension,D5,4,1,0.25,,,4,1,,,6,S06 S10 S14 S17 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,evidence-only,dimension,D6,10,8,0.8,0.5,1,9,0.9,0.7,1,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D1.1,7,0,0,,,0,0,,,3,S14 S17 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D1.2,9,0,0,0,0,0,0,0,0,1,S17,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D1.3,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D2.1,10,1,0.1,0,0.3,1,0.1,0,0.3,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D2.2,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D2.3,10,1,0.1,0,0.3,1,0.1,0,0.3,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D3.1,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D3.2,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D3.3,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D4.1,10,4,0.4,0.1,0.7,7,0.7,0.4,1,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D4.2,10,0,0,0,0,1,0.1,0,0.3,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D4.3,4,0,0,,,0,0,,,6,S01 S03 S06 S10 S18 S24,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D5.1,10,0,0,0,0,2,0.2,0,0.5,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D5.2,10,0,0,0,0,3,0.3,0,0.6,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D5.3,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D6.1,10,5,0.5,0.2,0.8,8,0.8,0.5,1,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,signal,D6.2,10,1,0.1,0,0.3,3,0.3,0,0.6,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,dimension,D1,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,dimension,D2,10,2,0.2,0,0.5,2,0.2,0,0.5,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,dimension,D3,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,dimension,D4,10,4,0.4,0.1,0.7,7,0.7,0.4,1,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,dimension,D5,10,1,0.1,0,0.3,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm2,priority-floor,assumption-inclusive,dimension,D6,10,8,0.8,0.5,1,9,0.9,0.7,1,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D1.1,1,0,0,,,0,0,,,5,S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D1.2,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D1.3,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D2.1,2,1,0.5,,,1,0.5,,,4,S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D2.2,1,0,0,,,0,0,,,5,S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D2.3,1,1,1,,,1,1,,,5,S06 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D3.1,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D3.2,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D3.3,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D4.1,6,3,0.5,,,4,0.6667,,,0,,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D4.2,2,0,0,,,1,0.5,,,4,S06 S14 S17 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D4.3,3,0,0,,,0,0,,,3,S06 S10 S18,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D5.1,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D5.2,1,0,0,,,1,1,,,5,S06 S10 S14 S17 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D5.3,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D6.1,6,5,0.8333,,,5,0.8333,,,0,,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,signal,D6.2,6,3,0.5,,,3,0.5,,,0,,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,dimension,D1,1,0,0,,,0,0,,,5,S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,dimension,D2,2,2,1,,,2,1,,,4,S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,dimension,D3,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,dimension,D4,6,3,0.5,,,4,0.6667,,,0,,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,dimension,D5,1,0,0,,,1,1,,,5,S06 S10 S14 S17 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,evidence-only,dimension,D6,6,6,1,,,6,1,,,0,,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D1.1,7,4,0.5714,,,4,0.5714,,,3,S14 S17 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D1.2,9,4,0.4444,0.1111,0.7778,4,0.4444,0.1111,0.7778,1,S17,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D1.3,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D2.1,10,5,0.5,0.2,0.8,5,0.5,0.2,0.8,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D2.2,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D2.3,10,5,0.5,0.2,0.8,5,0.5,0.2,0.8,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D3.1,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D3.2,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D3.3,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D4.1,10,7,0.7,0.4,1,8,0.8,0.5,1,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D4.2,10,4,0.4,0.1,0.7,5,0.5,0.2,0.8,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D4.3,4,0,0,,,0,0,,,6,S01 S03 S06 S10 S18 S24,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D5.1,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D5.2,10,4,0.4,0.1,0.7,5,0.5,0.2,0.8,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D5.3,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D6.1,10,9,0.9,0.7,1,9,0.9,0.7,1,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,signal,D6.2,10,6,0.6,0.3,0.9,6,0.6,0.3,0.9,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,dimension,D1,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,dimension,D2,10,6,0.6,0.3,0.9,6,0.6,0.3,0.9,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,dimension,D3,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,dimension,D4,10,7,0.7,0.4,1,8,0.8,0.5,1,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,dimension,D5,10,4,0.4,0.1,0.7,5,0.5,0.2,0.8,0,,
+v2-reference-on-v3-inputs,arm2,exact-category,assumption-inclusive,dimension,D6,10,10,1,1,1,10,1,1,1,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D1.1,4,0,0,,,0,0,,,6,S10 S14 S17 S18 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D1.2,1,0,0,,,0,0,,,9,S01 S03 S06 S10 S14 S17 S18 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D1.3,1,0,0,,,0,0,,,9,S03 S06 S10 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D2.1,3,1,0.3333,,,1,0.3333,,,7,S03 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D2.2,1,0,0,,,0,0,,,9,S01 S03 S10 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D2.3,1,1,1,,,1,1,,,9,S01 S03 S06 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D3.1,0,0,,,,0,,,,10,S01 S03 S06 S10 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D3.2,0,0,,,,0,,,,10,S01 S03 S06 S10 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D3.3,0,0,,,,0,,,,10,S01 S03 S06 S10 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D4.1,10,4,0.4,0.1,0.7,7,0.7,0.4,1,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D4.2,3,0,0,,,1,0.3333,,,7,S01 S03 S06 S14 S17 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D4.3,4,0,0,,,0,0,,,6,S01 S03 S06 S10 S18 S24,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D5.1,2,0,0,,,2,1,,,8,S03 S06 S10 S14 S17 S18 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D5.2,3,0,0,,,3,1,,,7,S01 S06 S10 S14 S17 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D5.3,1,0,0,,,0,0,,,9,S01 S03 S06 S10 S14 S17 S18 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D6.1,10,5,0.5,0.2,0.8,8,0.8,0.5,1,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,signal,D6.2,10,1,0.1,0,0.3,3,0.3,0,0.6,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,dimension,D1,4,0,0,,,0,0,,,6,S10 S14 S17 S18 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,dimension,D2,3,2,0.6667,,,2,0.6667,,,7,S03 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,dimension,D3,0,0,,,,0,,,,10,S01 S03 S06 S10 S14 S17 S18 S24 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,dimension,D4,10,4,0.4,0.1,0.7,7,0.7,0.4,1,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,dimension,D5,4,1,0.25,,,4,1,,,6,S06 S10 S14 S17 S29 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,evidence-only,dimension,D6,10,8,0.8,0.5,1,9,0.9,0.7,1,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D1.1,7,0,0,,,0,0,,,3,S14 S17 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D1.2,9,0,0,0,0,0,0,0,0,1,S17,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D1.3,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D2.1,10,1,0.1,0,0.3,1,0.1,0,0.3,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D2.2,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D2.3,10,1,0.1,0,0.3,1,0.1,0,0.3,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D3.1,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D3.2,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D3.3,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D4.1,10,4,0.4,0.1,0.7,7,0.7,0.4,1,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D4.2,10,0,0,0,0,1,0.1,0,0.3,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D4.3,8,0,0,0,0,0,0,0,0,2,S06 S10,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D5.1,10,0,0,0,0,2,0.2,0,0.5,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D5.2,10,0,0,0,0,3,0.3,0,0.6,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D5.3,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D6.1,10,5,0.5,0.2,0.8,8,0.8,0.5,1,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,signal,D6.2,10,1,0.1,0,0.3,3,0.3,0,0.6,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,dimension,D1,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,dimension,D2,10,2,0.2,0,0.5,2,0.2,0,0.5,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,dimension,D3,10,0,0,0,0,0,0,0,0,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,dimension,D4,10,4,0.4,0.1,0.7,7,0.7,0.4,1,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,dimension,D5,10,1,0.1,0,0.3,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm1,priority-floor,assumption-inclusive,dimension,D6,10,8,0.8,0.5,1,9,0.9,0.7,1,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D1.1,1,0,0,,,0,0,,,5,S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D1.2,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D1.3,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D2.1,2,1,0.5,,,1,0.5,,,4,S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D2.2,1,0,0,,,0,0,,,5,S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D2.3,1,1,1,,,1,1,,,5,S06 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D3.1,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D3.2,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D3.3,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D4.1,6,3,0.5,,,4,0.6667,,,0,,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D4.2,2,0,0,,,1,0.5,,,4,S06 S14 S17 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D4.3,3,0,0,,,0,0,,,3,S06 S10 S18,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D5.1,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D5.2,1,0,0,,,1,1,,,5,S06 S10 S14 S17 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D5.3,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D6.1,6,5,0.8333,,,5,0.8333,,,0,,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,signal,D6.2,6,3,0.5,,,3,0.5,,,0,,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,dimension,D1,1,0,0,,,0,0,,,5,S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,dimension,D2,2,2,1,,,2,1,,,4,S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,dimension,D3,0,0,,,,0,,,,6,S06 S10 S14 S17 S18 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,dimension,D4,6,3,0.5,,,4,0.6667,,,0,,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,dimension,D5,1,0,0,,,1,1,,,5,S06 S10 S14 S17 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,evidence-only,dimension,D6,6,6,1,,,6,1,,,0,,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D1.1,7,4,0.5714,,,4,0.5714,,,3,S14 S17 S30,"N < 8: counts only, no interval"
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D1.2,9,4,0.4444,0.1111,0.7778,4,0.4444,0.1111,0.7778,1,S17,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D1.3,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D2.1,10,5,0.5,0.2,0.8,5,0.5,0.2,0.8,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D2.2,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D2.3,10,5,0.5,0.2,0.8,5,0.5,0.2,0.8,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D3.1,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D3.2,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D3.3,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D4.1,10,7,0.7,0.4,1,8,0.8,0.5,1,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D4.2,10,4,0.4,0.1,0.7,5,0.5,0.2,0.8,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D4.3,8,0,0,0,0,0,0,0,0,2,S06 S10,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D5.1,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D5.2,10,4,0.4,0.1,0.7,5,0.5,0.2,0.8,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D5.3,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D6.1,10,9,0.9,0.7,1,9,0.9,0.7,1,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,signal,D6.2,10,6,0.6,0.3,0.9,6,0.6,0.3,0.9,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,dimension,D1,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,dimension,D2,10,6,0.6,0.3,0.9,6,0.6,0.3,0.9,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,dimension,D3,10,4,0.4,0.1,0.7,4,0.4,0.1,0.7,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,dimension,D4,10,7,0.7,0.4,1,8,0.8,0.5,1,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,dimension,D5,10,4,0.4,0.1,0.7,5,0.5,0.2,0.8,0,,
+v2-reference-on-v3-inputs,arm1,exact-category,assumption-inclusive,dimension,D6,10,10,1,1,1,10,1,1,1,0,,

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHI experiments: local runner and viewer</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>NHI experiments: local runner and viewer</h1>
+  <div id="labels" class="labels" aria-label="Study labels"></div>
+  <div class="current">
+    <label for="runSelect">Run shown:</label>
+    <select id="runSelect"></select>
+    <span id="runBadges"></span>
+    <details id="runStatus"><summary>Run record status text</summary><p id="runStatusText"></p></details>
+  </div>
+  <div class="filters" id="filters" aria-label="View filters">
+    <fieldset><legend>Models shown</legend><span id="modelFilter"></span></fieldset>
+    <fieldset><legend>Arm</legend><span id="armFilter"></span></fieldset>
+  </div>
+  <nav id="tabs" role="tablist">
+    <button data-tab="runs" class="active">Saved runs</button>
+    <button data-tab="run">Run panel</button>
+    <button data-tab="scenarios">Scenarios</button>
+    <button data-tab="summary">Summary tables</button>
+    <button data-tab="graphs">Graphs</button>
+    <button data-tab="compare">Compare runs</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-runs" class="tab active">
+    <h2>Saved runs</h2>
+    <p class="note">Folders under <code>results/</code> with coverage-completion outputs, unknown-rule swap outputs or pattern-table graph data,
+      plus every run started from this page. Opening a run reads its saved files only; nothing is re-run. Expert-rating folders are not shown in this version.</p>
+    <div id="runsList"></div>
+  </section>
+
+  <section id="tab-run" class="tab">
+    <h2>Run panel</h2>
+    <p class="note">Runs call the existing runners unchanged and are saved under <code>results/&lt;date&gt;-ui-&lt;id&gt;/</code> with run.json
+      (configuration, git HEAD and dirty-tree note, code, input and output SHA-256, command equivalents). The runners always compute every model,
+      family and both arms; the test choice selects the runners, and the model and arm choices filter the views (recorded in run.json).</p>
+    <form id="runForm">
+      <fieldset><legend>Tests</legend><div id="testChoices"></div></fieldset>
+      <fieldset><legend>Models</legend><div id="modelChoices"></div></fieldset>
+      <fieldset><legend>Arms</legend><div id="armChoices"></div><p class="note" id="armNote"></p></fieldset>
+      <fieldset><legend>Data files</legend>
+        <label>Scenario signals (v3 signals) <select id="dataSelect"></select></label>
+        <label>or path inside the repository <input id="dataCustom" size="60" placeholder="docs/nhi-v3-reference/data/..."></label><br>
+        <label>Guide-based card codes <select id="nhimgSelect"></select></label>
+        <label>or path <input id="nhimgCustom" size="60" placeholder="src/main/resources/threemodel/..."></label>
+      </fieldset>
+      <button type="submit" id="startBtn">Start run</button>
+      <span id="runFormMsg" role="status"></span>
+    </form>
+    <h3>Runs started in this session</h3>
+    <div id="jobs"></div>
+  </section>
+
+  <section id="tab-scenarios" class="tab">
+    <h2>Scenario view: development scenarios S01-S30 by model</h2>
+    <div class="controls">
+      <label>Show <select id="pertSelect"></select></label>
+    </div>
+    <p id="pertNote" class="note"></p>
+    <div class="legend" id="gridLegend">
+      <span class="cell up">&#9650; up</span> decision moved to a more urgent category
+      <span class="cell down">&#9660; down</span> decision moved to a less urgent category
+      <span class="cell same">= unchanged</span>
+      <span class="cell status-no">NO</span> no cell the model reads was changed (structural no-op)
+      <span class="cell status-dg">DG</span> degenerate duplicate test
+      <span class="cell none">&ndash;</span> not run for this card and model
+      <span>Gap = evidence-gap flag.</span>
+    </div>
+    <div id="gridWrap"></div>
+    <aside id="detail" aria-live="polite"></aside>
+  </section>
+
+  <section id="tab-summary" class="tab">
+    <h2>Summary tables</h2>
+    <div class="controls">
+      <label><input type="checkbox" id="byUnit"> show per-unit rows</label>
+      <label><input type="checkbox" id="showAppendix"> show v2 appendix configurations</label>
+      <label>Test <select id="testFilter"></select></label>
+    </div>
+    <div id="summaryWrap"></div>
+  </section>
+
+  <section id="tab-graphs" class="tab">
+    <h2>Graphs</h2>
+    <p class="note" id="graphSource"></p>
+    <div id="graphsWrap"></div>
+  </section>
+
+  <section id="tab-compare" class="tab">
+    <h2>Compare two saved runs</h2>
+    <div class="controls">
+      <label>A <select id="cmpA"></select></label>
+      <label>B <select id="cmpB"></select></label>
+      <button id="cmpBtn">Compare</button>
+    </div>
+    <div id="compareWrap"></div>
+  </section>
+</main>
+<footer>
+  Local only: served on 127.0.0.1, no external requests. Development scenarios S01-S30 are synthetic.
+  Agreement between implementations is verification; nothing on this page is validation.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

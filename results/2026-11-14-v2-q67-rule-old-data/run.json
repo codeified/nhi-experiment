@@ -1,0 +1,26 @@
+{
+ "run": "2026-11-14-v2-q67-rule-old-data",
+ "date": "2026-11-14",
+ "purpose": "Show exactly which outputs on the OLD input files change when the guide-based perturbation step rule changes from the rule implemented before the researcher's Q67 ruling (every unit clipped to 0..9; a step run whenever the clipped value differs) to the Q67 rule (2-point steps on each unit's own scale; control never shifted; degraded range clipped to the unit's scale; wrong-value steps only where the full step fits, otherwise skipped and counted). Verification of the code change; no model rule, parameter or default other than this researcher-ruled step rule changed.",
+ "authority": "DECISIONS.md 2026-11-14, 'Researcher said yes (2026-11-14) to Q67' (both the Report 5 table and the common protocol; also settles Q41 the same way); assumptions register 2.2.13, 4.4.2, 4.5.3. Formal status is the researcher's.",
+ "code_commit": "ddb3f10 (new tree); tag pre-recode-2026-11-14 = a3126f7 (before tree, git worktree in the session scratch area, removed afterwards)",
+ "commands": [
+  "for tree in <tag worktree> <repo at ddb3f10>: run-coverage-completion-java.sh, run-three-model-java.sh (default; --v3-unknown-floor=medium; --nhimg-unknown-factor-low=0; --v3-unknown-floor=medium --nhimg-variant=N-S3), run-v3-java.sh (default; --matrix=nist --cap=50 --floor=off --bound=off), run-nhi5-java.sh, all on the old inputs, same relative output paths, stdout/stderr/exit captured",
+  "the same set again on the new tree with --nhimg-shift-rule=clip09-legacy for the coverage and three-model runners",
+  "python3 -I results/2026-11-14-v2-q67-rule-old-data/scripts/q67_row_diff.py <tag outputs> <new outputs, Q67 default> results/2026-11-14-v2-q67-rule-old-data   # q67_row_diff.csv, q67_row_diff_summary.txt; reproduced byte for byte on a second run"
+ ],
+ "results": {
+  "legacy rule on the new tree vs tag": "all 152 files byte-identical (8 runner invocations, outputs plus stdout with the tree root normalised; exit codes 0)",
+  "Q67 default vs tag": "v3 default, v3 variant and Nhi5: byte-identical (17, 17, 32 files). Coverage, three-model default and swap runs 1-3: only guide-based shift rows and their summaries differ (script asserts every differing line is a guide-based F4-N-a/F4-N-b/F4-dim-N line or a run total).",
+  "rows that change (each of coverage, three-model, swap runs 1-3)": "perturbation_runs.csv: 33 F4-N-b rows removed (wrong-value step whose full 2-point step leaves the unit's own scale: impact R 7 +2 (10 rows), C 8 or 9 +2 / C 1 -2 (6), S 1 -2 or S 7 +2 (4); factor age 1 -2 or 8 +2 (6), exposure 1 -2 (3), usage 8 +2 (3), ownership 8 +2 (1)); 28 F4-dim-N rows removed (the 13 factor twins of the removed factor steps, and 15 impact dimension shifts whose set of moved parts changed); 12 F4-dim-N impact rows added (the same shifts with the parts that fit). No F4-N-a (degraded) row changes its output on the old inputs: the narrower ranges (for example R 7 -> [5,7] instead of [5,9]) give the same levels and decisions. Net rows: coverage 21,668 -> 21,619; three-model and swaps 7,163 -> 7,114.",
+  "skipped and counted": "Under Q67 the run summaries report 77 skipped wrong-value tests on the first-pass codes (F4-N-b 51, F4-dim-N 26), identical on the old and the v2 card codes. Of the 51 F4-N-b skips, 33 were run under the legacy rule (clipped to a value inside 0..9) and 18 were already not run (clipped value equal to the coded value, for example W 0 -2 or a 9 +2). The v2 Report 5 run lists the 51 F4-N-b skips in results/2026-11-14-v2-report5-protocol-all-models/java/output/report5_guide_skipped_steps.csv.",
+  "tests": "326 pass; CoverageRegressionTest now checks byte identity with the recorded coverage, three-model and swap folders under the legacy rule, and that the Q67 default differs only on guide-based shift lines"
+ },
+ "saved_outputs": "coverage/ and three-model/ = the Q67-default outputs on the old inputs (used by the before/after decomposition of guide-based rates); the swap-run outputs are not saved (their differences are listed in q67_row_diff.csv).",
+ "inputs_sha256": {
+  "docs/nhi-v3-reference/data/scenarios_v3_signals.json": "9bba3e7e4c154cac08d60979b78841ab2bbd824c7fb6be0d1ee0c5328a5632fd",
+  "src/main/resources/threemodel/nhimg_card_codes_first_pass.json": "c3d08f2d5a44372009e7f92c273a919a635f83908c6be5728533d735dccec16e",
+  "scripts/q67_row_diff.py": "1dbc502a9af266317db1fb02c735e09ae28203bb3085953016ab91107bc7408f"
+ },
+ "working_tree": "code committed (ddb3f10) before the runs; tree dirty only in other agents' documents"
+}

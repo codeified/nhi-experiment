@@ -1,0 +1,1210 @@
+{
+ "scenarios": {
+  "S01": {
+   "arm1": {
+    "likelihood": [
+     "Low",
+     "Low"
+    ],
+    "inherent_impact": [
+     "Low",
+     "Low"
+    ],
+    "risk": [
+     "Low",
+     "Low"
+    ],
+    "decision": "MONITOR_REMEDIATE",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "Low",
+     "High"
+    ],
+    "inherent_impact": [
+     "Low",
+     "Low"
+    ],
+    "risk": [
+     "Low",
+     "Moderate"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   }
+  },
+  "S02": {
+   "arm1": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "Very high"
+    ],
+    "risk": [
+     "Low",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "Very high"
+    ],
+    "risk": [
+     "Low",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "A"
+   }
+  },
+  "S03": {
+   "arm1": {
+    "likelihood": [
+     "Moderate",
+     "Moderate"
+    ],
+    "inherent_impact": [
+     "High",
+     "High"
+    ],
+    "risk": [
+     "High",
+     "High"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "Moderate",
+     "High"
+    ],
+    "inherent_impact": [
+     "High",
+     "High"
+    ],
+    "risk": [
+     "High",
+     "High"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   }
+  },
+  "S04": {
+   "arm1": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Low",
+     "Very high"
+    ],
+    "risk": [
+     "Moderate",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Low",
+     "Very high"
+    ],
+    "risk": [
+     "Moderate",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "A"
+   }
+  },
+  "S05": {
+   "arm1": {
+    "likelihood": [
+     "Very high",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Low",
+     "Very high"
+    ],
+    "risk": [
+     "High",
+     "Very high"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "Very high",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Low",
+     "Very high"
+    ],
+    "risk": [
+     "High",
+     "Very high"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   }
+  },
+  "S06": {
+   "arm1": {
+    "likelihood": [
+     "Very high",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Moderate",
+     "Moderate"
+    ],
+    "risk": [
+     "High",
+     "High"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "NA"
+   },
+   "arm2": {
+    "likelihood": [
+     "Very high",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Moderate",
+     "Moderate"
+    ],
+    "risk": [
+     "High",
+     "High"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "NA"
+   }
+  },
+  "S07": {
+   "arm1": {
+    "likelihood": [
+     "High",
+     "High"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "Very high"
+    ],
+    "risk": [
+     "Low",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "High",
+     "High"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "Very high"
+    ],
+    "risk": [
+     "Low",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "A"
+   }
+  },
+  "S08": {
+   "arm1": {
+    "likelihood": [
+     "Very high",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "High"
+    ],
+    "risk": [
+     "Moderate",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "NA"
+   },
+   "arm2": {
+    "likelihood": [
+     "Very high",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "High"
+    ],
+    "risk": [
+     "Moderate",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "NA"
+   }
+  },
+  "S09": {
+   "arm1": {
+    "likelihood": [
+     "Moderate",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Low",
+     "Moderate"
+    ],
+    "risk": [
+     "Low",
+     "High"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "Moderate",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Low",
+     "Moderate"
+    ],
+    "risk": [
+     "Low",
+     "High"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "A"
+   }
+  },
+  "S10": {
+   "arm1": {
+    "likelihood": [
+     "Very high",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Moderate",
+     "Moderate"
+    ],
+    "risk": [
+     "High",
+     "High"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "NA"
+   },
+   "arm2": {
+    "likelihood": [
+     "Very high",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Moderate",
+     "Moderate"
+    ],
+    "risk": [
+     "High",
+     "High"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Hygiene",
+    "d43": "NA"
+   }
+  },
+  "S11": {
+   "arm1": {
+    "likelihood": [
+     "Low",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Moderate",
+     "High"
+    ],
+    "risk": [
+     "Low",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Activity",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "Low",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Moderate",
+     "High"
+    ],
+    "risk": [
+     "Low",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Activity",
+    "d43": "A"
+   }
+  },
+  "S12": {
+   "arm1": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Moderate",
+     "Moderate"
+    ],
+    "risk": [
+     "High",
+     "High"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Activity",
+    "d43": 25
+   },
+   "arm2": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Moderate",
+     "Moderate"
+    ],
+    "risk": [
+     "High",
+     "High"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Activity",
+    "d43": 25
+   }
+  },
+  "S13": {
+   "arm1": {
+    "likelihood": [
+     "High",
+     "High"
+    ],
+    "inherent_impact": [
+     "Moderate",
+     "High"
+    ],
+    "risk": [
+     "High",
+     "High"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Activity",
+    "d43": [
+     25,
+     100
+    ]
+   },
+   "arm2": {
+    "likelihood": [
+     "High",
+     "High"
+    ],
+    "inherent_impact": [
+     "Moderate",
+     "High"
+    ],
+    "risk": [
+     "High",
+     "High"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Activity",
+    "d43": [
+     25,
+     100
+    ]
+   }
+  },
+  "S14": {
+   "arm1": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very high",
+     "Very high"
+    ],
+    "risk": [
+     "Very high",
+     "Very high"
+    ],
+    "decision": "CRITICAL",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 75
+   },
+   "arm2": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very high",
+     "Very high"
+    ],
+    "risk": [
+     "Very high",
+     "Very high"
+    ],
+    "decision": "CRITICAL",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 75
+   }
+  },
+  "S15": {
+   "arm1": {
+    "likelihood": [
+     "Low",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "Very high"
+    ],
+    "risk": [
+     "Very low",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "Low",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "Very high"
+    ],
+    "risk": [
+     "Very low",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   }
+  },
+  "S16": {
+   "arm1": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "High",
+     "High"
+    ],
+    "risk": [
+     "High",
+     "Very high"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 100
+   },
+   "arm2": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "High",
+     "High"
+    ],
+    "risk": [
+     "High",
+     "Very high"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 100
+   }
+  },
+  "S17": {
+   "arm1": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very high",
+     "Very high"
+    ],
+    "risk": [
+     "Very high",
+     "Very high"
+    ],
+    "decision": "CRITICAL",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 100
+   },
+   "arm2": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very high",
+     "Very high"
+    ],
+    "risk": [
+     "Very high",
+     "Very high"
+    ],
+    "decision": "CRITICAL",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 100
+   }
+  },
+  "S18": {
+   "arm1": {
+    "likelihood": [
+     "High",
+     "High"
+    ],
+    "inherent_impact": [
+     "Very high",
+     "Very high"
+    ],
+    "risk": [
+     "Very high",
+     "Very high"
+    ],
+    "decision": "CRITICAL",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "High",
+     "High"
+    ],
+    "inherent_impact": [
+     "Very high",
+     "Very high"
+    ],
+    "risk": [
+     "Very high",
+     "Very high"
+    ],
+    "decision": "CRITICAL",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   }
+  },
+  "S19": {
+   "arm1": {
+    "likelihood": [
+     "Very high",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "High"
+    ],
+    "risk": [
+     "Moderate",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": 0
+   },
+   "arm2": {
+    "likelihood": [
+     "Very high",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "High"
+    ],
+    "risk": [
+     "Moderate",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": 0
+   }
+  },
+  "S20": {
+   "arm1": {
+    "likelihood": [
+     "High",
+     "High"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "Very high"
+    ],
+    "risk": [
+     "Low",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 100
+   },
+   "arm2": {
+    "likelihood": [
+     "High",
+     "High"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "Very high"
+    ],
+    "risk": [
+     "Low",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 100
+   }
+  },
+  "S21": {
+   "arm1": {
+    "likelihood": [
+     "Very high",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Low",
+     "Very high"
+    ],
+    "risk": [
+     "High",
+     "Very high"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "Very high",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Low",
+     "Very high"
+    ],
+    "risk": [
+     "High",
+     "Very high"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   }
+  },
+  "S22": {
+   "arm1": {
+    "likelihood": [
+     "Moderate",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "Very high"
+    ],
+    "risk": [
+     "Low",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "Moderate",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "Very high"
+    ],
+    "risk": [
+     "Low",
+     "Very high"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   }
+  },
+  "S23": {
+   "arm1": {
+    "likelihood": [
+     "High",
+     "High"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "High"
+    ],
+    "risk": [
+     "Low",
+     "High"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "High",
+     "High"
+    ],
+    "inherent_impact": [
+     "Very low",
+     "High"
+    ],
+    "risk": [
+     "Low",
+     "High"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   }
+  },
+  "S24": {
+   "arm1": {
+    "likelihood": [
+     "High",
+     "High"
+    ],
+    "inherent_impact": [
+     "Low",
+     "Low"
+    ],
+    "risk": [
+     "Moderate",
+     "Moderate"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "High",
+     "High"
+    ],
+    "inherent_impact": [
+     "Low",
+     "Low"
+    ],
+    "risk": [
+     "Moderate",
+     "Moderate"
+    ],
+    "decision": "INVESTIGATE",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Exposure",
+    "d43": "A"
+   }
+  },
+  "S25": {
+   "arm1": {
+    "likelihood": [
+     "Very low",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "High",
+     "High"
+    ],
+    "risk": [
+     "High",
+     "Very high"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": true,
+    "damage_floor_applied": true,
+    "driver": "Impact only/damage floor",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "Very low",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "High",
+     "High"
+    ],
+    "risk": [
+     "High",
+     "Very high"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": true,
+    "damage_floor_applied": true,
+    "driver": "Impact only/damage floor",
+    "d43": "A"
+   }
+  },
+  "S26": {
+   "arm1": {
+    "likelihood": [
+     "Very low",
+     "Very low"
+    ],
+    "inherent_impact": [
+     "High",
+     "High"
+    ],
+    "risk": [
+     "High",
+     "High"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": false,
+    "damage_floor_applied": true,
+    "driver": "Impact only/damage floor",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "Very low",
+     "High"
+    ],
+    "inherent_impact": [
+     "High",
+     "High"
+    ],
+    "risk": [
+     "High",
+     "High"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": false,
+    "damage_floor_applied": true,
+    "driver": "Impact only/damage floor",
+    "d43": "A"
+   }
+  },
+  "S27": {
+   "arm1": {
+    "likelihood": [
+     "Very low",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "High",
+     "Very high"
+    ],
+    "risk": [
+     "High",
+     "Very high"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": true,
+    "damage_floor_applied": true,
+    "driver": "Impact only/damage floor",
+    "d43": "A"
+   },
+   "arm2": {
+    "likelihood": [
+     "Very low",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "High",
+     "Very high"
+    ],
+    "risk": [
+     "High",
+     "Very high"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": true,
+    "damage_floor_applied": true,
+    "driver": "Impact only/damage floor",
+    "d43": "A"
+   }
+  },
+  "S28": {
+   "arm1": {
+    "likelihood": [
+     "Moderate",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "High",
+     "High"
+    ],
+    "risk": [
+     "High",
+     "Very high"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 50
+   },
+   "arm2": {
+    "likelihood": [
+     "Moderate",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "High",
+     "High"
+    ],
+    "risk": [
+     "High",
+     "Very high"
+    ],
+    "decision": "HIGH",
+    "evidence_gap": true,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 50
+   }
+  },
+  "S29": {
+   "arm1": {
+    "likelihood": [
+     "Low",
+     "Low"
+    ],
+    "inherent_impact": [
+     "Moderate",
+     "Moderate"
+    ],
+    "risk": [
+     "Low",
+     "Low"
+    ],
+    "decision": "MONITOR_REMEDIATE",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 25
+   },
+   "arm2": {
+    "likelihood": [
+     "Low",
+     "Low"
+    ],
+    "inherent_impact": [
+     "Moderate",
+     "Moderate"
+    ],
+    "risk": [
+     "Low",
+     "Low"
+    ],
+    "decision": "MONITOR_REMEDIATE",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 25
+   }
+  },
+  "S30": {
+   "arm1": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very high",
+     "Very high"
+    ],
+    "risk": [
+     "Very high",
+     "Very high"
+    ],
+    "decision": "CRITICAL",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 75
+   },
+   "arm2": {
+    "likelihood": [
+     "High",
+     "Very high"
+    ],
+    "inherent_impact": [
+     "Very high",
+     "Very high"
+    ],
+    "risk": [
+     "Very high",
+     "Very high"
+    ],
+    "decision": "CRITICAL",
+    "evidence_gap": false,
+    "damage_floor_applied": false,
+    "driver": "Privilege gap",
+    "d43": 75
+   }
+  }
+ }
+}

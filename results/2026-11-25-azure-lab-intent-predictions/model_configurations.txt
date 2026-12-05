@@ -1,0 +1,5 @@
+v3: matrix=tailored cap=75 floor=on bound=on
+v2: v2 crosswalk=X1 policy=SHARED(D-a)
+weighted-average: B2 equal-dimension weights
+privilege-only: B1 MAX(D4.1,D4.2,D4.3)/25
+worst-case: B3 (v3 high vector)

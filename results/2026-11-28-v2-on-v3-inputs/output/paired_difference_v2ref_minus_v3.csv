@@ -1,0 +1,3 @@
+comparison,difference_in_qwk_with_consensus_[95%_paired_bootstrap_CI],note,label
+"v2 (reference) on v3 inputs minus v3, lowest end (Arm 2)",0.03 [-0.12 to 0.15],"descriptive only: no Holm, no test claim; same resamples as the unanchored analysis (seed 20261125, B 10000)","EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"
+"v2 (reference) on v3 inputs minus v3, upper end (Arm 2)",0.00 [-0.19 to 0.11],"descriptive only; extra, not requested","EXPLORATORY, post hoc; agreement with two experts on development cards; not validation"

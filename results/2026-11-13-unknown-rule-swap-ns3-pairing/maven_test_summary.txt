@@ -1,0 +1,29 @@
+"/Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven3/bin/mvn" -q clean test  (run 2026-11-13 after the --nhimg-variant wiring; BUILD SUCCESS)
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.nhi.experiment.engine.DecisionEngineV2Test
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.nhi.experiment.engine.RiskCalculatorV2Test
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.nhi.experiment.engine.BatchRankingEngineTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.nhi.experiment.engine.EvidenceCompletenessEngineTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.nhi.experiment.engine.RiskEngineTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.nhi.experiment.experiment.BaselineAssessmentIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.nhi.experiment.experiment.BaselineCalculatorIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.nhi.experiment.experiment.BaselineBatchRankingReportTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.nhi.experiment.experiment.BaselineDecisionReportTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.nhi.experiment.experiment.LeaveOneDimensionOutExperimentTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.nhi.experiment.experiment.BaselineScenariosTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.nhi.experiment.experiment.MinimumSufficientEvidenceExperimentTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.nhi.experiment.experiment.EvidencePerturbationTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.681 s -- in com.nhi.experiment.model3.V3PerturbationHarnessTest
+Tests run: 60, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in com.nhi.experiment.model3.V3ExpectedOutputsTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.nhi.experiment.model3.V3RiskModelTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.008 s -- in com.nhi.experiment.model3.V3PipelineTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.nhi.experiment.service.AssessmentServiceTest
+Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.163 s -- in com.nhi.experiment.model3.V3UnknownRuleSwapTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.213 s -- in com.nhi.experiment.nhi5.Nhi5ExperimentRunnerTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.354 s -- in com.nhi.experiment.revised.RevisedRiskCalculatorTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.nhi.experiment.service.AssessmentServiceV2Test
+Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.nhi.experiment.threemodel.NhimgModelTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.nhi.experiment.threemodel.NhimgCardCodesTranscriptionTest
+Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.936 s -- in com.nhi.experiment.threemodel.NhimgUnknownRuleSwapTest
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 s -- in com.nhi.experiment.threemodel.BaselinesTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.084 s -- in com.nhi.experiment.threemodel.PerturbationProtocolTest
+TOTAL tests 225 failures 0 errors 0 skipped 0

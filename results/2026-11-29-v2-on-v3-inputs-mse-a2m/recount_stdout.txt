@@ -1,0 +1,17 @@
+native arm1 F3a tests 331 upper raised 40 gap opened 71 decision changed 51 MATCH
+native arm1 F3b tests 30 upper raised 4 gap opened 7 decision changed 5 MATCH
+native arm2 F3a tests 331 upper raised 40 gap opened 71 decision changed 51 MATCH
+native arm2 F3b tests 30 upper raised 4 gap opened 7 decision changed 5 MATCH
+shared arm1 F3a tests 331 upper raised 40 gap opened 40 decision changed 9 MATCH
+shared arm1 F3b tests 30 upper raised 4 gap opened 4 decision changed 1 MATCH
+shared arm2 F3a tests 331 upper raised 40 gap opened 40 decision changed 9 MATCH
+shared arm2 F3b tests 30 upper raised 4 gap opened 4 decision changed 1 MATCH
+MSE arm2 priority-floor evidence-only solved 10 sizes [1, 2, 2, 2, 2, 2, 2, 1, 2, 2] MATCH
+MSE arm2 priority-floor assumption-inclusive solved 10 sizes [1, 2, 2, 2, 2, 2, 2, 1, 2, 2] MATCH
+MSE arm2 exact-category evidence-only solved 6 sizes [3, 3, 2, 2, 2, 2] MATCH
+MSE arm2 exact-category assumption-inclusive solved 10 sizes [16, 15, 3, 3, 2, 2, 2, 16, 16, 2] MATCH
+MSE arm1 priority-floor evidence-only solved 10 sizes [1, 2, 2, 2, 2, 2, 2, 1, 2, 2] MATCH
+MSE arm1 priority-floor assumption-inclusive solved 10 sizes [1, 2, 2, 2, 2, 2, 2, 1, 2, 2] MATCH
+MSE arm1 exact-category evidence-only solved 6 sizes [3, 3, 2, 2, 2, 2] MATCH
+MSE arm1 exact-category assumption-inclusive solved 10 sizes [16, 15, 3, 3, 2, 2, 2, 16, 16, 2] MATCH
+ALL MATCH

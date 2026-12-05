@@ -1,0 +1,25 @@
+{
+ "run": "azure-lab-intent-predictions",
+ "date": "2026-11-25",
+ "what": "Signal models run on the lab intent cards (declared design intent only; no telemetry, no Azure connection). Verification of the pipeline and a pre-export prediction record; not validation, not ground truth for risk.",
+ "models": {
+  "v3": "default config, Arms 1 and 2 (identical on these cards)",
+  "v2": "Report 5 model (Arm 0) read through the 17 signals, crosswalk X1, shared decision policy",
+  "weighted-average": "B2 equal-dimension weights (the equal-weight model)",
+  "privilege-only": "B1 MAX(D4.1,D4.2,D4.3)/25",
+  "worst-case": "B3 (v3 high vector)",
+  "guide-based": "NOT RUN: needs NHIMG card codes for the lab cards, which do not exist"
+ },
+ "telemetry_only_view": "not run: every non-zero cell on the intent cards is declared, so the view is empty by construction",
+ "command": "java -cp target/classes com.nhi.experiment.azure.LabModelRunner src/main/resources/azure/lab-intent-cards-draft.json results/2026-11-25-azure-lab-intent-predictions",
+ "source_commit": "d2c7012154439771049427e2fe84704dbfca3549",
+ "working_tree": "DIRTY: the code, rules, cards and tests that produced this run are uncommitted (researcher approves the commit). Re-record the commit SHA after the commit.",
+ "commit_note": "Added 2026-11-26 (critique 2026-11-26 issue 6): this run was committed in 816c7ee (Azure lab: accepted extraction rules and pre-export intent predictions). source_commit above is the base commit at run time and is left unchanged; no value or hash in this file was altered.",
+ "inputs": {
+  "src/main/resources/azure/lab-intent-cards-draft.json": "23033bcc463801ef55c7942f8ff403b1af8ececab1f660985b48fc2a64835cfc",
+  "docs/research/azure-lab-register.md": "24efc7866691b5d2c68bdd481f0ec227083e1b3388246c1a4de1468184b750b1"
+ },
+ "times": "none stored; no timestamps in the outputs (offsets from the cut-off apply only to post-export extraction)",
+ "tests": "403 pass; v3 matches expected_outputs.json on 60/60 rows through the same runner",
+ "relabel": "Q132 option A (2026-11-25): 'has an owner' (D2.2) and 'Active' (D2.3) changed from S0 to A; value 0 either way. Only card_cells.csv provenance labels differ (7 cells); every risk level, decision and evidence-gap flag is unchanged."
+}

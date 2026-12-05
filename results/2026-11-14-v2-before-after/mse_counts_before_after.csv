@@ -1,0 +1,49 @@
+model,arm,target,rule,eligible_before,eligible_after,trivial_before,trivial_after,notAchievable_before,notAchievable_after,solved_before,solved_after,medianSize_before,medianSize_after,meanSelectable_before,meanSelectable_after
+B1-privilege-only,arm1,exact-category,assumption-inclusive,22,20,0,0,0,0,22,20,3,3,16.2727,15.8
+B1-privilege-only,arm1,exact-category,evidence-only,22,20,0,0,18,16,4,4,1,1,4,3.75
+B1-privilege-only,arm1,priority-floor,assumption-inclusive,22,20,4,1,0,0,18,19,1,1,16.4444,15.8947
+B1-privilege-only,arm1,priority-floor,evidence-only,22,20,4,1,0,0,18,19,1,1,4.6111,4.3684
+B1-privilege-only,arm2,exact-category,assumption-inclusive,12,12,0,0,0,0,12,12,2.5,2.5,16.25,15.75
+B1-privilege-only,arm2,exact-category,evidence-only,12,12,0,0,8,8,4,4,1,1,4,3.75
+B1-privilege-only,arm2,priority-floor,assumption-inclusive,12,12,0,0,0,0,12,12,1,1,16.25,15.75
+B1-privilege-only,arm2,priority-floor,evidence-only,12,12,0,0,0,0,12,12,1,1,4.3333,4.0833
+B3-worst-case,arm1,exact-category,assumption-inclusive,30,30,13,19,0,0,17,11,13,13,16.3529,16.3636
+B3-worst-case,arm1,exact-category,evidence-only,30,30,13,19,13,7,4,4,2,2,5,5.25
+B3-worst-case,arm1,priority-floor,assumption-inclusive,30,30,30,30,0,0,0,0,,,,
+B3-worst-case,arm1,priority-floor,evidence-only,30,30,30,30,0,0,0,0,,,,
+B3-worst-case,arm2,exact-category,assumption-inclusive,30,30,16,19,0,0,14,11,13.5,14,16.1429,15.8182
+B3-worst-case,arm2,exact-category,evidence-only,30,30,16,19,9,7,5,4,2,2,4.8,5.25
+B3-worst-case,arm2,priority-floor,assumption-inclusive,30,30,30,30,0,0,0,0,,,,
+B3-worst-case,arm2,priority-floor,evidence-only,30,30,30,30,0,0,0,0,,,,
+nhimg-based,cards (first-pass),exact-category,assumption-inclusive,3,3,0,0,0,0,3,3,1,1,4.6667,4.6667
+nhimg-based,cards (first-pass),exact-category,evidence-only,3,3,0,0,0,0,3,3,1,1,4.6667,4.6667
+nhimg-based,cards (first-pass),priority-floor,assumption-inclusive,3,3,0,0,0,0,3,3,1,1,4.6667,4.6667
+nhimg-based,cards (first-pass),priority-floor,evidence-only,3,3,0,0,0,0,3,3,1,1,4.6667,4.6667
+nhimg-based N-S2 companion (unknown low 0),cards (first-pass),exact-category,assumption-inclusive,3,3,0,0,0,0,3,3,1,1,4.6667,4.6667
+nhimg-based N-S2 companion (unknown low 0),cards (first-pass),exact-category,evidence-only,3,3,0,0,0,0,3,3,1,1,4.6667,4.6667
+nhimg-based N-S2 companion (unknown low 0),cards (first-pass),priority-floor,assumption-inclusive,3,3,0,0,0,0,3,3,1,1,4.6667,4.6667
+nhimg-based N-S2 companion (unknown low 0),cards (first-pass),priority-floor,evidence-only,3,3,0,0,0,0,3,3,1,1,4.6667,4.6667
+v2,arm1,exact-category,assumption-inclusive,17,14,0,0,0,0,17,14,13,13,16.7059,16.0714
+v2,arm1,exact-category,evidence-only,17,14,0,0,17,14,0,0,,,,
+v2,arm1,priority-floor,assumption-inclusive,17,14,4,3,0,0,13,11,3,3,16.6923,15.8182
+v2,arm1,priority-floor,evidence-only,17,14,4,3,0,0,13,11,3,3,4.5385,4.3636
+v2,arm2,exact-category,assumption-inclusive,13,10,0,0,0,0,13,10,12,11.5,16.3846,15.9
+v2,arm2,exact-category,evidence-only,13,10,0,0,13,10,0,0,,,,
+v2,arm2,priority-floor,assumption-inclusive,13,10,1,2,0,0,12,8,3,3,16.4167,15.75
+v2,arm2,priority-floor,evidence-only,13,10,1,2,0,0,12,8,3,3,4.5,4.5
+v3,arm1,exact-category,assumption-inclusive,16,13,0,0,0,0,16,13,9.5,4,16.75,16.3846
+v3,arm1,exact-category,evidence-only,16,13,0,0,9,6,7,7,3,3,4.7143,4.8571
+v3,arm1,priority-floor,assumption-inclusive,16,13,0,0,0,0,16,13,2,2,16.75,16.3846
+v3,arm1,priority-floor,evidence-only,16,13,0,0,0,0,16,13,2,2,4.8125,5.3077
+v3,arm2,exact-category,assumption-inclusive,14,12,0,0,0,0,14,12,4.5,3.5,16.4286,16
+v3,arm2,exact-category,evidence-only,14,12,0,0,7,5,7,7,3,3,4.7143,4.8571
+v3,arm2,priority-floor,assumption-inclusive,14,12,0,0,0,0,14,12,2,2,16.4286,16
+v3,arm2,priority-floor,evidence-only,14,12,0,0,0,0,14,12,2,2,4.7143,5.1667
+weighted-average,arm1,exact-category,assumption-inclusive,17,16,0,0,0,0,17,16,13,13,16.5882,16.125
+weighted-average,arm1,exact-category,evidence-only,17,16,0,0,17,16,0,0,,,,
+weighted-average,arm1,priority-floor,assumption-inclusive,17,16,3,2,0,0,14,14,3,3,16.5,16
+weighted-average,arm1,priority-floor,evidence-only,17,16,3,2,0,0,14,14,3,3,4.7143,4.8571
+weighted-average,arm2,exact-category,assumption-inclusive,16,16,0,0,0,0,16,16,13,13,16.1875,15.75
+weighted-average,arm2,exact-category,evidence-only,16,16,0,0,16,16,0,0,,,,
+weighted-average,arm2,priority-floor,assumption-inclusive,16,16,2,2,0,0,14,14,3,3,16.1429,15.6429
+weighted-average,arm2,priority-floor,evidence-only,16,16,2,2,0,0,14,14,3,3,4.7143,4.8571

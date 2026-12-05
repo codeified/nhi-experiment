@@ -1,0 +1,9 @@
+v2 baseline rows checked: 180
+perturbation rows: java 21668, python 21668, only-java 0, only-python 0, differing 1 (levels, decision, gap, ranks, STATUS); flagRule notes differing 0
+summary groups checked: 872
+MSE card results checked: 1440; rate rows checked: 1016; bootstrap intervals checked: 449
+3 PROBLEMS (first shown):
+   v2 v2 crosswalk=X1 policy=SHARED(D-a) arm2 S01 out: java=('0', '0', 'LOW', 'false', '99') python=('0', '0', 'LOW', 'false', '93.75')
+   row differs ('B1-privilege-only', 'arm2', 'F1', 'D1', 'S01', 'D1.1', ''): java=('1', '4', 'INVESTIGATE', 'true', '10', '10', 'T') python=('1', '4', 'INVESTIGATE', 'true', '10', '10', 'NO')
+   MSE v2 arm2 exact-category assumption-inclusive S01: java=('SOLVED', '14', '1', 'D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D5.1 D5.2 D5.3 D6.1 D6.2', 'D1.1 D1.2 D1.3 D3.1 D3.2 D3.3 D4.1 D4.2 D5.1 D5.2 D5.3 D6.1 D6.2', 'D1.1 D1.2 D1.3 D3.1 D3.2 D3.3 D4.1 D4.2 D5.1 D5.2 D5.3 D6.1 D6.2', 'D1 D3 D4 D5 D6', 'D1 D3 D4 D5 D6') python=('SOLVED', '13', '1', 'D1.1 D1.2 D1.3 D2.1 D2.2 D2.3 D3.1 D3.2 D3.3 D4.1 D4.2 D5.1 D5.2 D5.3 D6.1 D6.2', 'D1.1 D1.2 D1.3 D3.1 D3.2 D3.3 D4.1 D4.2 D5.1 D5.2 D5.3 D6.1 D6.2', 'D1.1 D1.2 D1.3 D3.1 D3.2 D3.3 D4.1 D4.2 D5.1 D5.2 D5.3 D6.1 D6.2', 'D1 D3 D4 D5 D6', 'D1 D3 D4 D5 D6')
+exit 1

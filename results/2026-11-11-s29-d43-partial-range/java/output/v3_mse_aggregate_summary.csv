@@ -1,0 +1,5 @@
+mseType,scenarios,achievable,notAchievable,averageMinimumSignals,medianMinimumSignals,minMinimumSignals,maxMinimumSignals
+PRIORITY_FLOOR_EVIDENCE_ONLY,16,16,0,2.31,2.0,2,3
+PRIORITY_FLOOR_ASSUMPTION_INCLUSIVE,16,16,0,2.31,2.0,2,3
+EXACT_CATEGORY_EVIDENCE_ONLY,16,7,9,3.14,3.0,3,4
+EXACT_CATEGORY_ASSUMPTION_INCLUSIVE,16,16,0,9.13,9.5,3,15

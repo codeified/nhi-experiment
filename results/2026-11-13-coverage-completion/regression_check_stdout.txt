@@ -1,0 +1,14 @@
+== three-model default vs first pass
+IDENTICAL
+== run 1 (--v3-unknown-floor=medium)
+IDENTICAL
+== run 2 (--nhimg-unknown-factor-low=0)
+IDENTICAL
+== run 3 (--v3-unknown-floor=medium --nhimg-variant=N-S3)
+IDENTICAL
+== run-v3-java.sh vs contract reissue
+IDENTICAL
+== coverage before-relabelling summary vs first-pass summary
+IDENTICAL
+== coverage run is deterministic (second run)
+IDENTICAL

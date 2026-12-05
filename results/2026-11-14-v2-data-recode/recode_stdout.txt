@@ -1,0 +1,16 @@
+old file docs/nhi-v3-reference/data/scenarios_v3_signals.json sha256 9bba3e7e4c154cac08d60979b78841ab2bbd824c7fb6be0d1ee0c5328a5632fd (matches the hash recorded in arm-coding-rule-v2.md)
+old counts A/S/S0/M/R/NA arm1 [362, 100, 14, 28, 3, 3] arm2 [345, 100, 14, 45, 3, 3] (section 3.1 'now'): OK
+old complete cards arm1 14, arm2 9 (section 3.3 'now'): OK
+old codes of all 38 listed cells asserted in both arms (76 cell checks): OK
+kept cells of section 2.2a asserted in both arms (20 cell checks): OK
+arms differ only in D4.3 on the 17 'Not stated' cards (A in arm1, M in arm2): OK (before)
+new arm1 counts A/S/S0/M/R/NA [348, 100, 12, 43, 4, 3]; evidenced (S+S0) 112; complete S01 S03 S06 S10 S18 S24 S29 (7), gap 23: OK
+new arm2 counts A/S/S0/M/R/NA [331, 100, 12, 60, 4, 3]; evidenced (S+S0) 112; complete S06 S10 S29 (3), gap 27: OK
+R cells (both arms): S05 D6.1, S09 D1.2, S13 D4.1, S13 D4.3; S23 D4.1 = S:50: OK
+capability-rule precondition (D4.1 and D4.2 both A or NA): S04 only, both arms: OK
+arms differ only in D4.3 on the 17 'Not stated' cards: OK (after)
+diff old vs new: exactly the 38 listed cells per arm (76 cells) and the A legend; nothing else: OK
+wrote docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json sha256 cdf2f0087368e4b7bb7294a69007f3ec65738b4456a2830a325097a7802c1e33
+guide-based: src/main/resources/threemodel/nhimg_card_codes_first_pass.json sha256 c3d08f2d5a44372009e7f92c273a919a635f83908c6be5728533d735dccec16e (unchanged)
+guide-based: wrote src/main/resources/threemodel/nhimg_card_codes_first_pass_v2.json sha256 7ab683d189aa4cf739da7f435316b20f10ceec8ef8192b52572ea3c8e2cbdec7; differs only in S04 exposure 7 -> 7p and the version line: OK
+old scenario file unchanged: sha256 9bba3e7e4c154cac08d60979b78841ab2bbd824c7fb6be0d1ee0c5328a5632fd

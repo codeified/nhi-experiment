@@ -1,0 +1,25 @@
+NHI model v3 run (SPEC_v3.md)
+Configuration: matrix=tailored cap=75 floor=on bound=on
+Scenarios: 30
+Step 1 validation against expected_outputs.json: 60/60 match
+arm1 decisions: {LOW=0, MONITOR_REMEDIATE=1, INVESTIGATE=13, HIGH=12, CRITICAL=4}; evidence gaps: 20
+arm2 decisions: {LOW=0, MONITOR_REMEDIATE=0, INVESTIGATE=14, HIGH=12, CRITICAL=4}; evidence gaps: 21
+Step 2 leave one dimension out (Arm 1, 10 scenarios):
+  D1 range opened 2 of 3, decision changed 1, down 0, up 2
+  D2 range opened 3 of 3, decision changed 3, down 2, up 1
+  D3 range opened 2 of 2, decision changed 2, down 2, up 1
+  D4 range opened 6 of 9, decision changed 6, down 6, up 0
+  D5 range opened 2 of 2, decision changed 2, down 2, up 1
+  D6 range opened 10 of 10, decision changed 10, down 10, up 5
+Step 3 perturbation (Arm 1, eligible scenarios 10): S01,S06,S10,S12,S13,S14,S17,S18,S26,S30
+  missing   affected 34 of 49 (69.4%), down 20, up 17, decision changed 24, widths {0=15, 1=22, 2=10, 3=2}
+  degraded  affected 22 of 49 (44.9%), down 17, up 5, decision changed 17, widths {0=27, 1=19, 2=3}
+  incorrect affected 19 of 85 (22.4%), down 17, up 2, decision changed 19, widths {}
+Step 4 minimum sufficient evidence:
+  Priority floor, evidence only          achievable 10 of 10, average 2.50, median 2.5, range 2-3
+  Priority floor, assumption inclusive   achievable 10 of 10, average 2.50, median 2.5, range 2-3
+  Exact category, evidence only          achievable 7 of 10, average 3.14, median 3.0, range 3-4
+  Exact category, assumption inclusive   achievable 10 of 10, average 6.60, median 3.0, range 3-15
+Most influential signals: D6.1 (17), D4.1 (12), D4.3 (7), D6.2 (7), D3.2 (3)
+Outputs: /Users/vinit.khera/nhi-experiment/results/2026-12-05-behavior-recode-11cards/s29-gap-sensitivity/v3-detail/java/output
+Report:  /Users/vinit.khera/nhi-experiment/results/2026-12-05-behavior-recode-11cards/s29-gap-sensitivity/v3-detail/java/output/v3_report.md
