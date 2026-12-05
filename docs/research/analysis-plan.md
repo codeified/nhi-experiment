@@ -38,6 +38,12 @@ Tags: **[evidence-backed]** = rests on repository data or a cited source; **[opi
   and outside the study's claims. Card wording about whether misuse happened is neither scored nor coded
   as unknown, in v3 or in the NHIMG-based coding. A check of the current coding found no cell that rests
   on such wording; S02 D5.2 stays Missing because it rests on an exposure fact (`SPEC_v3.md` section 2).
+  _Superseded in part (researcher rulings 2026-12-05, post hoc; recorded here, plan text above unchanged): in v3,
+  D3.1-D3.3 are now missing on 11 cards (S02, S03, S05, S08, S17, S19, S21, S22, S23, S24, S30) whose text says
+  the identity's use (including access to or retrieval of the credential by others), or the record that would
+  show its use, is unknown or not supplied. Other wording about whether misuse or another event happened is still
+  neither scored nor treated as unknown. NHIMG-based codes are unchanged. See `arm-coding-rule-v2.md` (header
+  note)._
 - Wording (C1, P-006): "verification" = Java reproduces the reference pack (60/60). "Validation" = agreement
   with independent blinded expert ratings (or outcome data). Neither is claimed from Report 5 labels.
 - Sources used: STD or PR only for methods (see `SOURCES.md`; unconfirmed ones are marked and must be

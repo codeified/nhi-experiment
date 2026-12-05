@@ -418,6 +418,12 @@ made after results existed; this section is a disclosure, not a robustness resul
 | Guide-based | 6/14 (unchanged) | 2/13 (unchanged) | 2/21 (unchanged) | 98/106 (unchanged) |
 | Worst case, incorrect all | | | 44/199 to 29/197 | |
 
+_2026-12-05: the v3 row is superseded by the 2026-12-05 behavior recode (post hoc; D3.1-D3.3 missing on 11 cards;
+Q160 accepted). Old totals kept above. Now: old-file contract 14 eligible, 37/65, 24/65, 24/113 (decisions changed
+32, 21, 24); coding-rule v2 file 11 eligible, 37/53, 23/53, 20/93 (decisions changed 27, 18, 20;
+`results/2026-12-05-behavior-recode-11cards/v3-detail/`). The other rows and the "Missing all" column were not
+rechecked here._
+
 - The rise in v3's all-card missing figure (84/114 to 93/112) comes from the card set: by-construction rows rose from
   37 to 45. On point-baseline rows the rate moved from 0.61 to 0.72 over a smaller set (16 to 13 cards).
 

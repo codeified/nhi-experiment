@@ -105,6 +105,9 @@ amendment._
 8. **Reproduction targets.** The v3 targets in section 6 (own resolved Arm 1: 47/77, 29/77, 30/134; decisions 34,
    23, 30) are **old-data targets**. They verify the implementation on the current file only. New v3 targets come
    from the reference pack regenerated on the recoded file. The Report 5 column is unchanged (its own data).
+   _2026-12-05: these old-data targets are superseded by the 2026-12-05 behavior recode (post hoc; D3.1-D3.3 missing on 11 cards; Q160 accepted). The pack contract on the old file is now 14 eligible;
+   37/65, 24/65, 24/113; decisions changed 32, 21, 24. On the coding-rule v2 file (Arm 1): 11 eligible; 37/53,
+   23/53, 20/93; decisions changed 27, 18, 20 (`results/2026-12-05-behavior-recode-11cards/v3-detail/`)._
 9. **Predictions.** The section 6 predictions were written for the 14-card set and are **not carried over**. No new
    predictions are made for all 30 cards: common-protocol summaries on all 30 cards (current coding) have already
    been seen, so predictions there would not be informative. The recoded-data run is labelled "exploratory; inputs
@@ -320,6 +323,8 @@ Numbers already fixed by existing outputs are **reproduction targets**. Nothing 
 **Reproduction targets [evidence-backed]:**
 - The Report 5 column equals `nhi5_run_summary.txt`.
 - v3 own resolved Arm 1: 47/77, 29/77, 30/134; decisions changed 34, 23, 30; v3 MSE equals the existing output.
+  _2026-12-05: superseded by the 2026-12-05 behavior recode (post hoc; D3.1-D3.3 missing on 11 cards; Q160 accepted); now 14 eligible, 37/65, 24/65, 24/113, decisions changed 32, 21, 24 (old file);
+  11 eligible, 37/53, 23/53, 20/93, decisions changed 27, 18, 20 (v2 file)._
 - Worst-case incorrect rows equal v3's on the primary set, row by row.
 - Guide-based MSE equals the saved generalised MSE.
 

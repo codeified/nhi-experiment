@@ -281,6 +281,21 @@ its own sections._
   2026-11-28 rulings (item 2: no consent sentence; items 8, 10-12 unchanged). Numbers checked against
   `expert_reference_and_gate.csv`, `exploratory_v3_groups.csv` and `card_by_card_consensus_and_models.csv`. Rulings
   recorded in DECISIONS (no status changes). Pre-edit copy in the session scratchpad. Nothing committed.
+- **Update 2026-12-05 (research docs synced to the behavior-recode rulings; writing only, post hoc):**
+  `docs/research/arm-coding-rule-v2.md` amended per critique items 88-94 and the 11-card addendum section E (header
+  note; rule (5) exception; T1 and T2 exceptions; label departures (a) and (f); 2.2a S08 D2.3; 2.3 E9; 2.4 entries
+  for the 11 cards, S12 and S14; current counts in 3.1 and 3.3; 7.1 writing rule 5; section 8). Superseded notes
+  added in `analysis-plan.md` (scope bullet), `assumptions-register.md` (1.3, 1.24), `paper-draft.md` and
+  `paper-methods-draft.md` (scope and rule (5); C5 row) and `second-coder-pack.md` (rule 5; replacement text in
+  P-089). `unknown-rule-swap-spec.md` contract and 2.6 item 3 trigger counts updated (Arm 1 12 cards, Arm 2 22).
+  Proposed P-088 (SPEC section 2 scope wording) and P-089 (second-coder pack text). Paper (`ieee/`) not edited;
+  nothing committed. Handoff: `handoffs/2026-12-05-research-modeler-behavior-recode-docs.md`.
+- **Update 2026-12-05 (later; P-089 and Q160 applied after the researcher accepted them):** P-089 wording applied
+  to `second-coder-pack.md` (rule 5, Step 1 exception, Step 2 event and record bullets, new invented examples; the
+  2026-12-05 research note removed) and the 13 boundary cards' D3 cells added to `arm-coding-rule-v2.md` 7.2.
+  Q160 (annotate): dated superseded notes with the new totals in `assumptions-register.md` 4.3.3,
+  `report5-protocol-all-models.md` (target 8 and reproduction targets) and `paper-results-discussion-draft.md`
+  (under the Report 5 table); the old totals are kept. Nothing committed.
 
 ## Model (owner: research-modeler)
 - **Version:** v3, card-aligned (Report 6). Contract: `docs/nhi-v3-reference/SPEC_v3.md`.
@@ -388,6 +403,16 @@ its own sections._
   S01-S30 input since 2026-11-25. The 2026-11-27 lab changes (lab-rules-1.1: the Q130 credential-validity rule for
   NHI01, D1.2 = 50, extended to NHI02 after the export) are lab extraction rules on the lab cards only, not model
   rules. The researcher accepted 24 lab rows on 2026-11-28 (F1-F22, F42, F43; paper Appendix A.6).
+- **Update 2026-12-05 (inputs recoded post hoc; v3 unchanged):** by the researcher's 2026-12-05 rulings, D3.1-D3.3
+  are missing on S02, S03, S05, S08, S17, S19, S21, S22, S23, S24, S30 in both input files (S14 excluded; NHIMG codes
+  unchanged). No rule, parameter or reference code changed. `SPEC_v3.md` section 8 now quotes the regenerated
+  contract (14 eligible; missing 37/65, degraded 24/65, incorrect 24/113; decisions changed 32, 21, 24), with a
+  dated note; README changelog entry added. Python `--check` on both reference scripts: all match. Open: P-088
+  (spec section 2 scope paragraph still says misuse wording never codes D3 Missing, contradicted by S02).
+- **Update 2026-12-05 (later): P-088 applied** after the researcher accepted it: the `SPEC_v3.md` section 2 "Scope"
+  paragraph now states the behavior exception, with the S02 example and a dated "no change in behaviour" note.
+  Wording only. Both reference checks were rerun afterwards: all match / matches expected (14 eligible; 37/65,
+  24/65, 24/113).
 
 ## Implementation (owner: java-implementer)
 - Java v3 implemented in `com.nhi.experiment.model3`; 149 tests passing; 60/60 expected

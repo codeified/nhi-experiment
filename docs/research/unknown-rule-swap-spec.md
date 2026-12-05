@@ -84,8 +84,9 @@ Unchanged:
 - The dimension-level families of plan 11.2 run with the switch on for both the baseline and the
   perturbed vectors.
 - A perturbation that sets a likelihood-side cell to M (F1, F2, F3) therefore also triggers the floor.
-- The v3 perturbation contract in SPEC_v3 section 8 (16 eligible scenarios; 47/77, 29/77, 30/134) is
-  a switch-off result and must still be reproduced with the switch off.
+- The v3 perturbation contract in SPEC_v3 section 8 (14 eligible scenarios; 37/65, 24/65, 24/113, after the
+  2026-12-05 post-hoc behavior recode; was 16 scenarios, 47/77, 29/77, 30/134) is a switch-off result and must
+  still be reproduced with the switch off.
 
 ### 2.6 Expected effects (structural, to be checked by the run; derived from the spec, not computed on data)
 
@@ -95,11 +96,18 @@ Unchanged:
    [evidence-backed: every step is monotone].
 3. **Inputs that trigger the swap in S01-S30 (fact from `scenarios_v3_signals.json`, input counts
    only):**
-   - Arm 1: S02 (D5.2 = M) and S29 (D4.3 = R [25, 100]), so 2 cards. Under reading A1-b, only S02
-     triggers.
-   - Arm 2: 17 cards have D4.3 = M, and S02 is one of them; S29 has D4.3 = R. That makes 18 cards
-     (17 under A1-b).
-   - So the swap mainly tests D4.3 in Arm 2.
+   - _Updated 2026-12-05 for the post-hoc behavior recode (D3.1-D3.3 = M on S02, S03, S05, S08, S17,
+     S19, S21, S22, S23, S24, S30); recount by a `python3 -I` script that reproduces the earlier counts
+     (2 and 18) on the pre-recode file._
+   - Arm 1: S02 (D5.2 = M and D3.1-D3.3 = M), ten more cards with D3.1-D3.3 = M (S03, S05, S08, S17, S19,
+     S21, S22, S23, S24, S30) and S29 (D4.3 = R [25, 100]), so 12 cards. Under reading A1-b, the 11 cards
+     with an M trigger. (Before the recode: S02 and S29, 2 cards; S02 only under A1-b.)
+   - Arm 2: 17 cards have D4.3 = M; four of the 11 D3 cards are not among them (S08, S17, S19, S30);
+     S29 has D4.3 = R. That makes 22 cards (21 under A1-b).
+     (Before the recode: 18 cards, 17 under A1-b.)
+   - So the swap tests D4.3 in Arm 2 and, since the recode, D3 on 11 cards in both arms.
+   - For reference, on `scenarios_v3_signals_v2.json` (the coding-rule v2 file the reported runs read): 22
+     cards in Arm 1 and 26 in Arm 2 (R cells S09, S13), same script.
 4. **When the high likelihood is Very high** (any M other than D4.3, or another high cell at 100):
    - Under the tailored matrix with defaults, no decision changes and no evidence-gap flag changes.
      Only the low risk level can rise.

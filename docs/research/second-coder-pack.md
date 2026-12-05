@@ -252,9 +252,10 @@ The full rule, in order:
 3. If the card does not mention the fact, code **A**.
 4. The one exception: for D4.3, if the "Access needed" field reads "Not stated", code **NS**, whatever else the card
    says.
-5. Wording about whether misuse, an attack or any other event happened is neither coded as a fact nor as unknown.
-   This includes "no evidence of [a harmful event] is supplied" and statements that a record of activity (such as an
-   access log) is not supplied: both mean that no such event is reported.
+5. Wording about whether misuse, an attack or any other event happened is neither coded as a fact nor as unknown,
+   with one exception: code D3.1, D3.2 and D3.3 as **M** when the card says that the identity's use, or the record
+   that would show its use, is unknown or not supplied. "Use" includes access to or retrieval of the credential by
+   someone else. Wording that no unusual activity or misuse is described, reported or evidenced leaves them **A**.
 6. A statement that no current owner is specified or identified is read as **stating** that the identity has no
    owner. That is a fact (code S for D2.2), not an unknown.
 7. Not applicable (NA) is used only as the definitions sheet allows.
@@ -279,6 +280,9 @@ These forms **do not count**. They are observations or stated facts; go to step 
 - "does not establish that [an event happened]" and "[an event] has not been verified";
 - "has no X", "there is no X", "X does not apply", "not X".
 
+Exception: "does not establish that [the identity was used, or its credential was accessed or retrieved by someone
+else]" counts, for D3.1-D3.3 only (step 2).
+
 _Examples._ "The token's expiry period is not stated." counts (step 2 decides what it is about). "No unusual sign-in
 times are reported." does not count: it is an observation of normal behaviour. "The kiosk account has no shell
 access." does not count: it is a stated fact.
@@ -286,19 +290,23 @@ access." does not count: it is a stated fact.
 ### Step 2. Is the unknown about something an item scores?
 Decide what X is. If one sentence lists several things, decide each one separately.
 - **An event** (misuse, use by someone else, use of a permission, retrieval, download, publication, execution, export,
-  change, the outcome of an attack, an incident): **not an unknown.** It codes nothing.
-- **A record whose purpose is to show events** (access logs, transaction logs, access history, records of sign-ins):
-  no event is reported. The record itself is not the subject of any item, so it opens nothing. In particular, D2.3
-  (dormancy) is coded from what the card says about activity, not from whether a log is supplied.
+  change, the outcome of an attack, an incident): **not an unknown.** It codes nothing, except: if the unknown event
+  is the identity's use, or access to or retrieval of its credential by someone else, code D3.1-D3.3 as M.
+- **A record whose purpose is to show the identity's activity** (access logs, transaction logs, access history,
+  records of sign-ins): if the card says it is unknown or not supplied, code D3.1-D3.3 as M. It opens no other item;
+  D2.3 (dormancy) is coded from what the card says about activity, not from whether a log is supplied.
 - **A fact that no item scores** (for example penetration tests, safeguards and controls, change approvals, recovery
   plans): codes nothing.
 - **The owner:** rule 6. "No current owner is specified / identified" states that the identity has no owner, so D2.2
   is S. This applies to the owner only, not to other things listed in the same sentence.
 - **A condition an item scores:** go to step 3.
 
-_Example._ "The password rotation schedule, the hosting team's change approvals and any later misuse are not
-specified." Three things: rotation is a condition (step 3, D1.2); change approvals are a fact no item scores; misuse
-is an event. Only D1.2 is opened.
+_Example._ "The password rotation schedule, the hosting team's change approvals and whether a later clean-up job
+ran are not specified." Three things: rotation is a condition (step 3, D1.2); change approvals are a fact no item
+scores; whether the clean-up job ran is an event. Only D1.2 is opened.
+
+_Example._ "The print-server account's sign-in history is not supplied." codes D3.1-D3.3 as M. "No unusual sign-in
+times are reported." stays A.
 
 ### Step 3. Which item's subject does it name? Open that item only.
 Match X to the item whose definition names it. Never open a neighbouring item because the two are related. Mappings

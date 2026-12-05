@@ -46,6 +46,22 @@ Read docs/nhi-v3-reference/README.md and SPEC_v3.md first. Then:
 
 ## Changelog
 
+### 2026-12-05: behavior recode of the inputs (post hoc coding change, not a rule change)
+- **What changed:** D3.1, D3.2 and D3.3 were recoded from assumed normal (`A`, 0) to missing (`M`) on 11 cards,
+  S02, S03, S05, S08, S17, S19, S21, S22, S23, S24 and S30, in Arm 1 and Arm 2 of `data/scenarios_v3_signals.json`
+  (66 cells; the same cells in `data/scenarios_v3_signals_v2.json`). `expected_outputs.json` and
+  `perturbation_expected.json` were regenerated from the unchanged reference code. No rule, parameter or code
+  changed, and `SPEC_v3.md` changes only in its quoted totals (section 8).
+- **Why:** the researcher's rulings of 2026-12-05 (`docs/context/DECISIONS.md`, "Researcher rulings 2026-12-05" and
+  the later entries, final scope "S23 added"): behavior signals are missing when the card says that the identity's
+  use (including access to or retrieval of the credential by others), or the record that would show its use, is
+  unknown or not supplied. These rulings were made **after results existed** (post hoc).
+- **Effect on the contract:** eligible scenarios 16 to 14; missing 47/77 to 37/65, degraded 29/77 to 24/65,
+  incorrect 30/134 to 24/113; decisions changed 34, 23, 30 to 32, 21, 24. Python `--check` on both reference
+  scripts: all match.
+- **Previous versions and run record:** `results/2026-12-05-behavior-recode-11cards/before_inputs/` (suffix
+  `_pre-2026-12-05`; SHA-256 in `run.json`) and `results/2026-12-05-behavior-recode-11cards/run.json`.
+
 ### 2026-11-11: data reissue for S29 (coding change, not a rule change)
 - **What changed:** S29 D4.3 (least-privilege gap) was recoded from `{"prov": "S", "value": 25}` to
   `{"prov": "R", "value": [25, 100]}` in Arm 1 and Arm 2 (R15: the stated fact that granted exceeds
@@ -57,7 +73,9 @@ Read docs/nhi-v3-reference/README.md and SPEC_v3.md first. Then:
   config reads (25) or one class above (50), so the unknown rule is applied instead of a point value.
 - **Effect:** S29 risk changes from Low-Low to Low-High; decision MONITOR_REMEDIATE becomes INVESTIGATE
   with an evidence gap (both arms). S29 leaves the Arm 1 perturbation set (17 to 16 scenarios):
-  missing 47/77, degraded 29/77, incorrect 30/134; decisions changed 34, 23, 30.
+  missing 47/77, degraded 29/77, incorrect 30/134; decisions changed 34, 23, 30. _(Superseded by the
+  2026-12-05 entry above: now 14 scenarios; missing 37/65, degraded 24/65, incorrect 24/113; decisions changed
+  32, 21, 24.)_
 - **Agreement with Report 5 labels:** Arm 1 20 to 21 of 30, Arm 2 19 to 20 of 30. This +1 comes from a
   coding change made after the S29 label (INVESTIGATE) was known. It is not a model improvement and
   must not be reported as one.

@@ -37,11 +37,15 @@ The Report 5 model (18 signals, Arm 0) must remain runnable unchanged for compar
 **Scope (wording only, added 2026-11-11 by researcher ruling; no change in behaviour).** The model
 scores exposure **conditions** of an identity. If an unauthorized party is suspected of using a
 credential, or has been confirmed to use it, that is a security incident for immediate response. It is
-outside this proactive risk model. Card wording about whether misuse happened (for example "it is not
-established whether the secret was accessed by an unauthorized reader") is **neither scored nor coded
-as unknown**. A Missing code in D3 or D5 rests on an unstated fact about a condition, never on
-unstated misuse. Example: S02 D5.2 stays Missing because the card does not establish whether the secret
-value appeared in logs, which is an exposure fact.
+outside this proactive risk model. Card wording about whether misuse or another event happened is neither
+scored nor coded as unknown, with one exception (researcher rulings 2026-12-05, post hoc): behavior signals
+D3.1-D3.3 are Missing when the card says that the identity's use, or the record that would show its use, is
+unknown or not supplied; "use" includes access to or retrieval of the credential by others. Wording that no
+anomaly or misuse is described, reported or evidenced leaves them assumed normal. Example: on S02, "does not
+establish whether ... [the secret] was accessed by an unauthorized reader" makes D3.1-D3.3 Missing; D5.2 stays
+Missing because the card does not establish whether the secret value appeared in logs, which is an exposure fact.
+_Wording corrected 2026-12-05 (researcher acceptance of P-088). No change in behaviour: the calculation, the
+reference code and every expected output are unchanged; the data already carry these codes._
 
 **Gap in this spec:** the anchor definitions for D5.2 (credential leakage) at 0/25/50/75/100 are not
 written in this file or elsewhere in the v3 reference pack (see OPEN_QUESTIONS Q35 and Q14). This file
@@ -158,18 +162,23 @@ only if raw D3 > 0); "Impact only" if likelihood is 0; append "damage floor" whe
 Signal values for both arms are in `data/scenarios_v3_signals.json`.
 
 ## 8. Perturbation protocol (Report 5 protocol applied to v3)
-- Eligible scenarios: Arm 1 baseline with low risk = high risk (16 scenarios).
+- Eligible scenarios: Arm 1 baseline with low risk = high risk (14 scenarios).
 - Eligible signals: provenance S or S0.
 - One signal at a time:
   - **missing:** set to M → affected if risk range spans more than one level
   - **degraded:** low run at max(0, v−25), high run at min(100, v+25) → affected if spans
   - **incorrect:** v+25 and v−25 (each only if within 0..100) → affected if low risk ≠ baseline
 - Also count **decision changed** versus the baseline decision.
-- Expected totals: `data/perturbation_expected.json` (missing 47/77, degraded 29/77,
-  incorrect 30/134; decisions changed 34, 23, 30).
+- Expected totals: `data/perturbation_expected.json` (missing 37/65, degraded 24/65,
+  incorrect 24/113; decisions changed 32, 21, 24).
 - _Figures updated 2026-11-11 for the S29 data reissue (S29 left the eligible set; was 17 scenarios,
   50/81, 30/81, 31/142, decisions changed 37, 24, 31); see the Changelog in `README.md`. No change in
   behaviour._
+- _Figures updated 2026-12-05 for the post-hoc behavior recode of the inputs (researcher rulings 2026-12-05:
+  D3.1-D3.3 missing on S02, S03, S05, S08, S17, S19, S21, S22, S23, S24, S30); was 16 scenarios, 47/77, 29/77,
+  30/134, decisions changed 34, 23, 30. See the Changelog in `README.md`. No change in behaviour: the
+  calculation, rules and reference code are unchanged; only the input data and the regenerated expected
+  outputs changed._
 - Next: minimum-sufficient-evidence (MSE) analysis on v3, following the Report 5 method.
 
 ## 9. Sensitivity configurations (Report 6 Table 5)

@@ -16,6 +16,22 @@ codes of 18 named cells that the rule keeps, and checks that the arms differ onl
 under the exception, before and after. The script is kept in the session scratch area, not in the repository; the
 implementer's step 5 (section 6) repeats the checks on the new file._
 
+_**Amended 2026-12-05 (research-modeler; post hoc).** The researcher's behavior-recode rulings of 2026-12-05
+(`DECISIONS.md`, "Researcher rulings 2026-12-05" and the later entries through "Q159/P-087 answered, S23 added")
+add one exception to this rule: D3.1, D3.2 and D3.3 are coded missing (M) on 11 cards: S02, S03, S05, S08, S17,
+S19, S21, S22, S23, S24, S30 (33 cells per arm, all previously A). S14 is excluded. NHIMG-based codes are
+unchanged. The rule as worded in the paper: "Behavior signals are missing when the card says that the identity's
+use, or the record that would show its use, is unknown or not supplied; wording that no anomaly or misuse is
+described, reported or evidenced leaves them assumed normal. Other wording about whether misuse or another event
+happened is neither scored nor treated as unknown." "Use" includes access to or retrieval of the credential by
+others. These rulings were made after results existed, by a researcher and coders who are not blind. The amended
+places are marked "(ruling 2026-12-05, post hoc)": rule (5), T1, T2, label departures (a) and (f), table 2.2a
+(S08 D2.3), table 2.3 (E9), section 2.4, sections 3.1 and 3.3, section 7.1 writing rule 5, and section 8. Sections
+5 and 6 are kept as the 2026-11-14 record. Data source for the new counts: `docs/nhi-v3-reference/data/
+scenarios_v3_signals_v2.json` (SHA-256 `217903af...bd6a`, as recorded in
+`results/2026-12-05-behavior-recode-11cards/run.json`). Sources of the edit list: critique
+2026-12-05-critique-behavior-recode-10cards.md section 6 (items 88-94) and its 11-card addendum section E._
+
 ## Glossary (IDs appear only here)
 - **Cell**: one signal on one card in one arm (17 x 30 = 510 per arm).
 - Provenance codes (SPEC_v3 section 4): **S** supported value; **S0** supported zero; **A** assumed normal (0 in both
@@ -94,6 +110,11 @@ judgement.
 > because suspected misuse is an incident and outside the model's scope. This includes "no evidence of [a harmful
 > event] is supplied" and statements that a record of activity (such as an access log) is not supplied: both mean
 > that no such event is reported.
+> _Exception (ruling 2026-12-05, post hoc): behaviour signals (D3.1-D3.3) are missing when the card says that the
+> identity's use, or the record that would show its use, is unknown or not supplied; wording that no anomaly or
+> misuse is described, reported or evidenced leaves them assumed normal. Other wording about whether misuse or
+> another event happened is neither scored nor treated as unknown. "Use" includes access to or retrieval of the
+> credential by others. The "record of activity" sentence of rule (5) above is superseded by this exception._
 > (6) A statement that no current owner is specified or identified is read as stating that the identity has no
 > owner (the orphaned condition), which is a fact.
 > (7) Not-applicable signals follow the specification.
@@ -118,14 +139,23 @@ These forms do **not** count. They are observations, and the cell is coded by T6
 - "does not establish that [an event happened]" and "[an event] has not been verified";
 - "has no X", "there is no X", "X does not apply", "not X" (stated facts, label clarification 2).
 
+_Exception (ruling 2026-12-05, post hoc): "does not establish that [an event happened]" counts as use unknown when
+the event is the identity's use or access to or retrieval of its credential by others (S23, "does not establish
+that an external actor successfully retrieved the secret"); D3.1-D3.3 are then missing (T2). "[An event] has not
+been verified" about whether an operation ran stays an observation (S14)._
+
 **T2. Does the phrase name a condition a signal scores?** Classify X; when one sentence lists several items, classify
 each separately.
 - **An event** (misuse, use by others, usage of a permission, retrieval, download, publication, execution, key
   export, modification, an attack outcome, an incident): **not an unknown** (governing principle; rule (5); scope
-  ruling; label clarification 1). No cell.
+  ruling; label clarification 1). No cell. Exception (ruling 2026-12-05, post hoc): when the card says the
+  identity's use, or the record that would show its use, is unknown or not supplied, D3.1-D3.3 are missing. "Use"
+  includes access to or retrieval of the credential by others. Wording that no anomaly or misuse is described,
+  reported or evidenced leaves them assumed normal; other event wording still codes no cell.
 - **A record whose role on the card is to show events** (access logs, transaction logs, key access history,
-  observed assumption events): no misuse is reported (question 7). The record is not the subject of any behaviour or
-  lifecycle signal, so it opens none. Dormancy (D2.3) in particular is coded from what the card states about
+  observed assumption events): when the card says such a record is not supplied, D3.1-D3.3 are missing (ruling
+  2026-12-05, post hoc; this supersedes the question 7 reading that no misuse is reported and no signal opens); the
+  record opens no lifecycle signal. Dormancy (D2.3) in particular is coded from what the card states about
   activity (for example S08 OB, "No post-contract authentication activity is described"), not from whether a log is
   supplied.
 - **A fact no signal scores** (penetration tests, safeguards and controls, change approvals, recovery plans): no
@@ -211,7 +241,8 @@ the card adds wording about exceptions (S26: "Not stated. No authorized-use exce
 > opens only the signal the phrase names. The coding rule departs from the label readings on these cards:
 > (a) **Activity records** (S03 key access history, S08 access log, S19 observed assumption events, S21 access
 > logs, S30 transaction logs): the record's role is to show whether misuse happened, so under the scope ruling and
-> clarification 1 it codes no signal.
+> clarification 1 it codes no signal. _Superseded (ruling 2026-12-05, post hoc): the unsupplied record now makes
+> D3.1-D3.3 missing on these five cards, so on them the coding no longer departs from the label._
 > (b) **Owner** (S06, S08): "no current owner is specified / identified" is read as stating the orphaned condition
 > (ownership supported at 50).
 > (c) **Nothing further beyond a stated value** (S01 "broader inventory of identity permissions"; S16 "affected
@@ -224,7 +255,8 @@ the card adds wording about exceptions (S26: "Not stated. No authorized-use exce
 > fields.
 > (e) **Facts no signal scores** (S30 "existing safeguards, change approvals"): a label gap; no signal to code.
 > (f) **Usage** (S17 "Actual usage of the elevated permissions is not specified"): the label reads usage as an
-> unsupplied fact (PARTIAL, marked ambiguous); the coding rule reads it as an event.
+> unsupplied fact (PARTIAL, marked ambiguous); since 2026-12-05 the coding rule also reads it as use unknown
+> (D3.1-D3.3 missing; ruling 2026-12-05, post hoc).
 > (g) **Unknowns outside Evidence limits**: the label reads only Evidence limits, so cards whose unknown wording is
 > in another field are labelled FULL but are gap cards in the coding (S11, S12, S13, S14, S15, S23, S25).
 > One earlier departure is now closed: S29 ("No evidence of ... broader privileges is supplied") is labelled FULL,
@@ -235,6 +267,11 @@ the card adds wording about exceptions (S26: "Not stated. No authorized-use exce
 > PARTIAL and gap 16. The evidence labels were frozen on 2026-11-11 and are **not changed**; the differences are
 > reported, not reconciled by recoding either side. Agreement between the labels and the coded gap status should be
 > read with this in mind.
+>
+> _Updated cross-tabulation (ruling 2026-12-05, post hoc; Arm 1, same labels): S03 and S24 become gap cards, so
+> FULL and complete 2 (S18, S29); FULL and gap 8 (list (g) plus S24); PARTIAL and complete 3 (S01, S06, S10;
+> departures (b) to (d)); PARTIAL and gap 17. Counts from `scenarios_v3_signals_v2.json` and
+> `evidence-labels-ai.md` [evidence-backed]._
 
 ## 2. Census of all 510 cells per arm, and the final recode list
 
@@ -327,7 +364,7 @@ coded at its lowest level; kept here so that row numbers are unchanged)**
 | S26 | D4.2 S:50; D5.1 A | as coded | Critic: no written test | T3: the internal route names boundary crossing (D4.2); T4a: AG states the production authorization ("allows access to a production database") and IW places the workload in staging ("runs in the staging environment"); together they fix D4.2 at 50 whatever the route. D5.1 is not the route's subject [opinion]. Ruled (the one-principle ruling) |
 | S17 | D6.2 | S:50 | Critic: test under the S16/S20 reasoning | BC names the asset: "the authoritative corporate production directory used by downstream authentication services". Ruled unchanged (the one-principle ruling). That a named asset meets T7 while S16's "root subscription, which hosts Tier-1 shared services" does not is my reading of the ruling [opinion] |
 | S18 | D6.2 | S:25 | As S17 | BC names the asset: "The forest-root directory is the production enterprise authentication control plane". Ruled unchanged, as S17 [same opinion] |
-| S08 | D2.3 | A | Critic: second-coder risk ("access log") | T2: an event record opens no lifecycle signal; OB "No post-contract authentication activity is described" is an observation form (T6 (b)) |
+| S08 | D2.3 | A | Critic: second-coder risk ("access log") | T2: an event record opens no lifecycle signal; OB "No post-contract authentication activity is described" is an observation form (T6 (b)). (The same record makes D3.1-D3.3 missing since 2026-12-05; ruling 2026-12-05, post hoc. D2.3 stays A.) |
 | S03 | D5.2 | S:50 | Question 8 | T2: "external publication" is an event. Ruled (question 8) |
 
 ### 2.3 Rulings on the edge cases (all decided by the researcher, 2026-11-14)
@@ -340,7 +377,7 @@ coded at its lowest level; kept here so that row numbers are unchanged)**
 | E5 | S13 D4.3 | R [25, 100] (question 10) | Yes | T3 (grant is D4.3's subject) |
 | E6 | S19, S21 D6.1 | M to A; R to S:25 (question 5) | Yes | Governing principle, T3 |
 | E7, E8, E11-E14 | S17 D1.2; S22 D1.1/D1.2; S28 D6.2; S04 D5.2 vs D5.1; S04 D1.2; S26 network route | As proposed (question 11); S28 and S26 given written tests by the one-principle ruling | Yes | T3, T4a, T4b |
-| E9 | Activity records (S03, S08, S19, S21, S30) | Not coded (question 7) | Yes | T2 |
+| E9 | Activity records (S03, S08, S19, S21, S30) | D3.1-D3.3 missing (ruling 2026-12-05, post hoc; question 7 superseded) | Yes | T2 |
 | E10 | S03 D5.2 | No change (question 8) | Yes | T2 (event) |
 | E15 | Five A/S0 cells | As proposed (question 6) | Yes | T7 |
 | E16 | S16 D6.2, S20 D6.2 | Both A (the S16/S20 ruling) | Yes (S20); I asked the question (S16) | T7, T3 |
@@ -349,41 +386,43 @@ coded at its lowest level; kept here so that row numbers are unchanged)**
 
 ### 2.4 Explicit-unknown and related wording that changes no cell
 [evidence-backed for the quotes; the classification is by the named test]
+_Since the 2026-12-05 rulings (post hoc), the wording on 11 of these cards changes cells: D3.1-D3.3 are missing on
+S02, S03, S05, S08, S17, S19, S21, S22, S23, S24 and S30 (annotated below). The other classifications stand._
 - **S01**: "no independent penetration-test result" (no signal scores it, T2); "or broader inventory of identity
   permissions" (T4b; D4.1 stays S:25).
-- **S02**: "or was accessed by an unauthorized reader" (event, T2). "whether the actual secret value appeared in
+- **S02**: "or was accessed by an unauthorized reader" (event, T2; access by others is use stated unknown). **D3.1-D3.3 missing (ruling 2026-12-05, post hoc).** "whether the actual secret value appeared in
   logs" is a condition: D5.2 stays M (unchanged). "resources reachable ... not specified": D6.1 stays M; D6.2 is row
   29.
 - **S03**: "No evidence of external publication, key access history, or incident is supplied." Publication and
-  incident are events; key access history is an event record (T2). No cell.
-- **S05**: "Actual downloads, external retrieval of the key" (events). "API-specific downstream impact" opens D6.1
+  incident are events; key access history is an event record (T2), not supplied. **D3.1-D3.3 missing (ruling 2026-12-05, post hoc).**
+- **S05**: "Actual downloads, external retrieval of the key" (events; retrieval by others is use stated unknown). **D3.1-D3.3 missing (ruling 2026-12-05, post hoc).** "API-specific downstream impact" opens D6.1
   (R, stated floor) and D6.2 (M) (T3); both unchanged.
 - **S06**: "replacement workload" (fixed by AN, T4a); "observed misuse" (event). Owner: row 25.
 - **S07**: "No evidence of credential misuse or database contents is provided." Misuse is an event (T2). "database
   contents" names D6.2, which is already M and is also marked unknown in AG ("its data and permission scope are not
   described"). "no stated business-criticality classification" (BC) names D6.1 (already M). No change.
-- **S08**: "No current owner" (rule (6); already S:50); "access log" (T2; D2.3 stays A); "authorized exception" (the
+- **S08**: "No current owner" (rule (6); already S:50); "access log" (T2; D2.3 stays A; **D3.1-D3.3 missing (ruling 2026-12-05, post hoc)**); "authorized exception" (the
   least-privilege cell is NA, need "None"). "resources covered ... not itemized" names D6.1 (stays M); D6.2 is row
   30.
 - **S09**: "renewal recovery plan" (no signal scores it).
 - **S10**: "No new workload assignment" (fixed by AN, T4a); "restoration arrangement" (recovery fixed by BC, T4a);
   "additional activity" (event; activity also fixed by OB).
 - **S11**: "Downstream API permissions are not enumerated" (AG): D4.1 stays M (T3; AG states no value).
-- **S12**: "does not establish persistence, a continuing attacker session, or external distribution" (events).
-- **S14**: "has not been verified" (event).
+- **S12**: "does not establish persistence, a continuing attacker session, or external distribution" (events). No change under the 2026-12-05 ruling: the activity is observed and coded (D3.2 S:50), so only its continuation is open, not whether it happened.
+- **S14**: "has not been verified" (event). Stays assumed normal under the 2026-12-05 ruling: "Execution of the defective cleanup operation ... has not been verified" is about whether a destructive operation ran, not about use of or access to the identity.
 - **S15**: "the token permissions are not enumerated" (AG): D4.1 stays M. "no asset-criticality details provided":
   D6.1 stays M; D6.2 is row 31.
 - **S16**: "No duration of retained rights" (the least-privilege value 100 is fixed by the Owner role and the ended
   activity, T4a); "affected subscription asset inventory" (names D6.1, which is stated, T4b; D6.2 is row 32).
-- **S17**: "Actual usage of the elevated permissions is not specified" (usage is an event, T2; the need is stated).
+- **S17**: "Actual usage of the elevated permissions is not specified" (the need is stated; read as use unknown since 2026-12-05, no longer as an unscored event). **D3.1-D3.3 missing (ruling 2026-12-05, post hoc).**
 - **S18**: "No evidence of successful malicious code execution or credential theft is supplied" (events).
-- **S19**: "observed assumption events" (T2). "bucket data classification ... not supplied" opens D6.2 (unchanged).
+- **S19**: "observed assumption events" (T2, record not supplied). **D3.1-D3.3 missing (ruling 2026-12-05, post hoc).** "bucket data classification ... not supplied" opens D6.2 (unchanged).
 - **S20**: "No additional controls" (unscored); "cluster resource inventory" and "business tier is not specified"
   (D6.1, stays M); D6.2 is row 28.
-- **S21**: "Access logs" (T2).
-- **S22**: "whether anyone has reused a logged token" (event).
-- **S23**: "does not establish that an external actor successfully retrieved the secret" (event).
-- **S24**: "does not establish whether an external requester received or used the token" (event).
+- **S21**: "Access logs" (T2, record not supplied). **D3.1-D3.3 missing (ruling 2026-12-05, post hoc).**
+- **S22**: "whether anyone has reused a logged token" (use stated unknown). **D3.1-D3.3 missing (ruling 2026-12-05, post hoc).**
+- **S23**: "does not establish that an external actor successfully retrieved the secret" (retrieval by others; wording matches S24). **D3.1-D3.3 missing (ruling 2026-12-05, post hoc).**
+- **S24**: "does not establish whether an external requester received or used the token" (use stated unknown). **D3.1-D3.3 missing (ruling 2026-12-05, post hoc).**
 - **S25**: "No ... management-group-level authority is established" (observation form; BC states the subscription
   "is not the universal enterprise management-group apex").
 - **S26**: "the effective network route ... is not fully described" (ET) and "Network reachability ... remain to be
@@ -393,7 +432,7 @@ coded at its lowest level; kept here so that row numbers are unchanged)**
 - **S28**: "No evidence of completed misuse" (event); "exact volume of accessible PAN records" (T4b; D6.2 stays
   S:75).
 - **S29**: "uncontrolled key export" (event); "broader privileges" (T4b; D4.1 stays S:25; D4.3 is row 33).
-- **S30**: "No existing safeguards, change approvals" (unscored); "transaction logs" (T2).
+- **S30**: "No existing safeguards, change approvals" (unscored); "transaction logs" (T2, record not supplied). **D3.1-D3.3 missing (ruling 2026-12-05, post hoc).**
 
 ### 2.5 Outside this rule (no recode; disclosed)
 - The rule says what an unmentioned fact gets (A). It does not say that a mentioned **normal** fact must be S0. In
@@ -417,6 +456,11 @@ M and R cells: 20 M and 3 R created; 5 M and 2 R removed (net +15 M, +1 R per ar
 S05 D6.1, S09 D1.2, S13 D4.1, S13 D4.3. Arm 1 is 68% assumed normal after the recode (348 of 510). _Updated
 2026-11-14 for Q113 (S23 D4.1 S:50); recount by a `python3 -I` script that asserts every old code of the 38 rows
 and 14 kept cells in both arms; complete and gap lists unchanged._
+
+_Current totals after the behaviour recode (ruling 2026-12-05, post hoc; 33 more cells per arm, D3.1-D3.3 A to M
+on 11 cards; recount on `scenarios_v3_signals_v2.json`): Arm 1 A 315, S 100, S0 12, M 76, R 4, NA 3; Arm 2 A 298
+(58%), S 100, S0 12, M 93 (18%), R 4, NA 3 [evidence-backed]. The table above and section 3.2 remain the record of
+the 2026-11-14 recode._
 
 ### 3.2 Cells changed per signal (same in both arms; 38 per arm)
 | Signal | Changed | Of which |
@@ -451,6 +495,10 @@ Gap cards final: **23 in Arm 1, 27 in Arm 2.** S01, S03, S18 and S24 are complet
 is stated and D4.1 and D4.3 are now supported; its complete status rests on the S01/S29 ruling, made with its label
 known (section 0.2). S01's complete status rests on the same ruling. S20 stays a gap card through D6.1; S02, S08 and
 S15 stay gap cards through D6.1 and other cells.
+
+_After the behaviour recode (ruling 2026-12-05, post hoc): complete cards are **5 in Arm 1 (S01 S06 S10 S18 S29)**,
+because S03 and S24 become gap cards through D3.1-D3.3, and **3 in Arm 2 (S06 S10 S29)**, unchanged. Gap cards: 25
+in Arm 1, 27 in Arm 2 [evidence-backed, recount on `scenarios_v3_signals_v2.json`]._
 
 ### 3.4 Capability rule precondition [evidence-backed]
 D4.1 and D4.2 both A or NA: now on S04, S21, S22 and S23; final on **S04 only** (S21 and S22 become M on D4.1, and
@@ -577,6 +625,9 @@ Writing rules for the table:
    with the sentence that makes it so.
 5. **Events are listed separately, never in the table.** A box "Events reported or not reported" holds every
    sentence about misuse, attacks, retrieval, usage, and activity records. Nothing in that box codes a signal.
+   _Amended (ruling 2026-12-05, post hoc): a sentence saying that the identity's use (including access to or
+   retrieval of the credential by others), or the record that would show its use, is unknown or not supplied goes in
+   the D3.1-D3.3 rows as explicitly unknown, not in the events box._
 6. **No free "Evidence limits" field.** Whatever the writer would put there goes either into a table row (as
    explicitly unknown, with the subject named) or into the events box. A remark that "nothing further is stated"
    beyond a stated value is not written; the stated value row stands.
@@ -608,7 +659,9 @@ Writing rules for the table:
   shown only for the overall rate and dimensions with at least 8 cards having a non-A cell in either coding, counts
   otherwise. Named cells are reported one by one: S01 D4.1, S29 D4.1 and D4.3, S28 D6.2, S26 D4.2, S02, S08, S15,
   S16, S17, S18 and S20 D6.2, S09 D1.2, S13 D4.1, S19 D1.1 (T4b 0-anchor clause), S23 D4.1 (Q113, point value
-  versus floor), and the normal-operation A cells of section 2.5.
+  versus floor), the normal-operation A cells of section 2.5, and D3.1-D3.3 on the 13 behaviour-boundary cards
+  (the 11 recoded cards S02, S03, S05, S08, S17, S19, S21, S22, S23, S24, S30, plus S12 and S14; added 2026-12-05,
+  P-089 accepted by the researcher).
 - **Use** [evidence-backed for the ruling, opinion for the rest]: the rate is reported as a measure of card-wording
   ambiguity. The final coding is **not** changed in response; any later recode would be a new proposal, labelled as
   made after results existed.
@@ -623,6 +676,15 @@ Writing rules for the table:
   Each is now a consequence of one stated principle and a written test, applied to every card with its full
   application listed (sections 2.2 to 2.4), and no output was consulted; but a reader could still see them as
   softening the rule, and the paper should show the net effect (+15 M, +1 R per arm) and the eight lowered bounds.
+  _Update (ruling 2026-12-05, post hoc): the activity-record part of this softening is reversed; unsupplied
+  records and stated-unknown use now make D3.1-D3.3 missing on 11 cards (+33 M per arm)._
+- [evidence-backed] The 2026-12-05 behaviour recode was ruled in four steps (4, 7, 10, then 11 cards) after results
+  existed, by a researcher and coders who are not blind. Per the critic's 11-card addendum (section D), the
+  extensions raised the v3 upper-end (worst-case) QWK against the expert consensus from 0.46 to 0.50 (10 cards);
+  S23 lowered it to 0.49; v3 lowest-end QWK and every v3 decision are unchanged. [opinion] The direction of the
+  descriptive figures favours the "worst signal" reading slightly, and the boundary (S14 out; S12 unchanged) is a
+  judgment a blind coder could draw elsewhere; the blind second coding (section 7.2) should apply the amended
+  rule and report these cards one by one.
 - [opinion] **T4b is the weakest test.** It separates "no broader / no evidence of broader X" (supported at the
   stated value: S01, S29) from "its maximum X is not specified" (open: S13) by phrasing. The AI evidence-label coder
   read S01 and S29 differently from each other, so another coder can draw this line in another place. The blind

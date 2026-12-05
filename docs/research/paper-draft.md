@@ -120,6 +120,9 @@ can be shown to rank better than a quantitative model.
 - **Model scope** [evidence-backed, SPEC_v3 section 2]. The models score the exposure *conditions* of an identity.
   Suspected or confirmed misuse of a credential is a security incident for immediate response and outside the
   models. Card wording about whether misuse happened is neither scored nor coded as unknown.
+  _Superseded in part (researcher rulings 2026-12-05, post hoc; this draft is superseded by `ieee/main.docx`):
+  behaviour signals D3.1-D3.3 are now missing on 11 cards whose text says the identity's use, or the record that
+  would show its use, is unknown or not supplied._
 
 ### 2.2 Scenario cards and evidence coding
 
@@ -172,6 +175,11 @@ subject it names; wording about an event is not an unknown*. In short:
 5. wording about whether misuse or another event happened is neither scored nor coded as unknown;
 6. "no current owner is specified" states the orphaned condition, a fact;
 7. not-applicable signals follow the specification.
+
+_Superseded in part (researcher rulings 2026-12-05, post hoc): item 5 now has an exception: behaviour signals are
+missing when the card says the identity's use (including access to or retrieval of the credential by others), or the
+record that would show its use, is unknown or not supplied (11 cards). The figures in this draft predate that
+recode; the master is `ieee/main.docx`._
 
 Eight written decision tests turn the principle into steps a second coder can apply [opinion for the tests].
 
@@ -1176,7 +1184,7 @@ to be marked by the researcher". No status was changed or upgraded.
 | C2 | Coding rule v2 text, decision tests T1 to T8 and the recode list | Proposed (P-067) | DECISIONS; `arm-coding-rule-v2.md` |
 | C3 | Governing principle: an explicit-unknown phrase opens only the signal whose subject it names; event wording is not an unknown (applied to S02, S08, S15 asset consequence) | Proposed (Q110 to Q112 ruling, recorded) | DECISIONS |
 | C4 | "No current owner is specified/identified" states the orphaned condition (S06, S08 ownership supported 50) | Proposed (Q97 ruling, recorded) | DECISIONS |
-| C5 | Activity records "not supplied" are not coded missing | Proposed (Q100 ruling, recorded) | DECISIONS |
+| C5 | Activity records "not supplied" are not coded missing | Proposed (Q100 ruling, recorded); **superseded 2026-12-05** (post hoc ruling: D3.1-D3.3 missing on S03, S08, S19, S21, S30 and six use-unknown cards) | DECISIONS |
 | C6 | "No evidence of external publication is supplied" is no reported event (S03 leakage unchanged) | Proposed (Q101 ruling, recorded) | DECISIONS |
 | C7 | S01 and S29 permission depth supported 25 ("nothing further beyond the stated grant") | Proposed (Q96 and Q109 rulings, recorded; Q109 reverses Q95) | DECISIONS |
 | C8 | S29 least-privilege gap supported 25 ("lowest level the stated words certainly meet"); third coding of S29, label known | Proposed (Q109 follow-on ruling, recorded) | DECISIONS |

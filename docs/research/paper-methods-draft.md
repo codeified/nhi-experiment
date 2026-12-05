@@ -85,6 +85,9 @@ Every expert-agreement figure is therefore reported as an exploratory estimate w
 The models score the **exposure conditions** of an identity (status pending). Suspected or confirmed use of a
 credential by an unauthorised party is a security incident for immediate response. It is outside the models and
 outside the study's claims. Card wording about whether misuse happened is neither scored nor coded as unknown.
+_Superseded in part (researcher rulings 2026-12-05, post hoc; this draft is superseded by `ieee/main.docx`): behaviour
+signals D3.1-D3.3 are now missing on 11 cards whose text says the identity's use, or the record that would show its
+use, is unknown or not supplied._
 
 ---
 
@@ -192,6 +195,11 @@ the researcher; status pending). Rule text:
 > event is reported.
 > (6) "No current owner is specified or identified" states the orphaned condition, which is a fact.
 > (7) Not-applicable signals follow the specification.
+
+_Superseded in part (researcher rulings 2026-12-05, post hoc): rule (5) now has an exception: behaviour signals are
+missing when the card says the identity's use (including access to or retrieval of the credential by others), or the
+record that would show its use, is unknown or not supplied; unsupplied activity records no longer mean "no such event
+is reported". See `arm-coding-rule-v2.md` (header note)._
 
 **Decision tests.** Eight written tests turn the principle into steps a second coder can apply from card text alone
 [opinion for the tests themselves]:
