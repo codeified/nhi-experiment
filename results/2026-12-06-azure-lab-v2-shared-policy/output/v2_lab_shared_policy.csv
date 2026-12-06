@@ -1,0 +1,34 @@
+identity,arm,view,lowest,highest,decision_shared,gap_flag,decision_own_reference,lo_idx,hi_idx
+L01,arm1,telemetry_plus_declared (primary),HIGH,CRITICAL,HIGH,true,INVESTIGATE — EVIDENCE_GAP,3,4
+L01,arm2,telemetry_plus_declared (primary),HIGH,CRITICAL,HIGH,true,INVESTIGATE — EVIDENCE_GAP,3,4
+L02,arm1,telemetry_plus_declared (primary),HIGH,CRITICAL,HIGH,true,INVESTIGATE — EVIDENCE_GAP,3,4
+L02,arm2,telemetry_plus_declared (primary),HIGH,CRITICAL,HIGH,true,INVESTIGATE — EVIDENCE_GAP,3,4
+L06,arm1,telemetry_plus_declared (primary),HIGH,CRITICAL,HIGH,true,INVESTIGATE — EVIDENCE_GAP,3,4
+L06,arm2,telemetry_plus_declared (primary),HIGH,CRITICAL,HIGH,true,INVESTIGATE — EVIDENCE_GAP,3,4
+L07,arm1,telemetry_plus_declared (primary),HIGH,CRITICAL,HIGH,true,INVESTIGATE — EVIDENCE_GAP,3,4
+L07,arm2,telemetry_plus_declared (primary),HIGH,CRITICAL,HIGH,true,INVESTIGATE — EVIDENCE_GAP,3,4
+L10,arm1,telemetry_plus_declared (primary),HIGH,CRITICAL,HIGH,true,INVESTIGATE — EVIDENCE_GAP,3,4
+L10,arm2,telemetry_plus_declared (primary),HIGH,CRITICAL,HIGH,true,INVESTIGATE — EVIDENCE_GAP,3,4
+L01,arm1,telemetry_only (DG9),MONITOR_REMEDIATE,CRITICAL,INVESTIGATE,true,INVESTIGATE — EVIDENCE_GAP,1,4
+L01,arm2,telemetry_only (DG9),MONITOR_REMEDIATE,CRITICAL,INVESTIGATE,true,INVESTIGATE — EVIDENCE_GAP,1,4
+L02,arm1,telemetry_only (DG9),MONITOR_REMEDIATE,CRITICAL,INVESTIGATE,true,INVESTIGATE — EVIDENCE_GAP,1,4
+L02,arm2,telemetry_only (DG9),MONITOR_REMEDIATE,CRITICAL,INVESTIGATE,true,INVESTIGATE — EVIDENCE_GAP,1,4
+L06,arm1,telemetry_only (DG9),MONITOR_REMEDIATE,CRITICAL,INVESTIGATE,true,INVESTIGATE — EVIDENCE_GAP,1,4
+L06,arm2,telemetry_only (DG9),MONITOR_REMEDIATE,CRITICAL,INVESTIGATE,true,INVESTIGATE — EVIDENCE_GAP,1,4
+L07,arm1,telemetry_only (DG9),LOW,CRITICAL,INVESTIGATE,true,INVESTIGATE — EVIDENCE_GAP,0,4
+L07,arm2,telemetry_only (DG9),LOW,CRITICAL,INVESTIGATE,true,INVESTIGATE — EVIDENCE_GAP,0,4
+L10,arm1,telemetry_only (DG9),MONITOR_REMEDIATE,CRITICAL,INVESTIGATE,true,INVESTIGATE — EVIDENCE_GAP,1,4
+L10,arm2,telemetry_only (DG9),MONITOR_REMEDIATE,CRITICAL,INVESTIGATE,true,INVESTIGATE — EVIDENCE_GAP,1,4
+L01,arm1,intent_cards,HIGH,HIGH,HIGH,false,HIGH,3,3
+L01,arm2,intent_cards,HIGH,HIGH,HIGH,false,HIGH,3,3
+L02,arm1,intent_cards,HIGH,HIGH,HIGH,false,HIGH,3,3
+L02,arm2,intent_cards,HIGH,HIGH,HIGH,false,HIGH,3,3
+L06,arm1,intent_cards,HIGH,HIGH,HIGH,false,HIGH,3,3
+L06,arm2,intent_cards,HIGH,HIGH,HIGH,false,HIGH,3,3
+L07,arm1,intent_cards,HIGH,HIGH,HIGH,false,HIGH,3,3
+L07,arm2,intent_cards,HIGH,HIGH,HIGH,false,HIGH,3,3
+L10,arm1,intent_cards,HIGH,HIGH,HIGH,false,HIGH,3,3
+L10,arm2,intent_cards,HIGH,HIGH,HIGH,false,HIGH,3,3
+L06,,"replay_DG8 (Arm 2, plus-declared base)",INVESTIGATE,CRITICAL,INVESTIGATE,true,INVESTIGATE — EVIDENCE_GAP,2,4
+L07,,"replay_DG8 (Arm 2, plus-declared base)",INVESTIGATE,CRITICAL,INVESTIGATE,true,INVESTIGATE — EVIDENCE_GAP,2,4
+L10,,"replay_DG8 (Arm 2, plus-declared base)",INVESTIGATE,CRITICAL,INVESTIGATE,true,INVESTIGATE — EVIDENCE_GAP,2,4

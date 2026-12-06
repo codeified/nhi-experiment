@@ -916,14 +916,17 @@ worst case.
   Low–Moderate on the others), with the same decision on all five. This rests on provisional codes and does not survive two of three exploratory changes to the
   coder's hardest calls (read reach unknown, or data sensitivity one step lower: L01 and L02 fall to INVESTIGATE).
   Under the third (target criticality coded from the declared tier), L06 joins L01 and L02 at HIGH.
-- **v2 (reference) is unresolved on all five.**
-- **Telemetry only**: every model gives INVESTIGATE on all five cards (v2 unresolved), except worst case (CRITICAL).
+- **v2 gives HIGH with a gap flag on all five** (range High to Very high; shared policy,
+  results/2026-12-06-azure-lab-v2-shared-policy/).
+- **Telemetry only**: every model gives INVESTIGATE on all five cards (v2 with a gap flag), except worst case (CRITICAL).
 
 **Replays.** Removing any log source, shortening the window to 7 days or delaying the snapshot by 20 minutes (DG1 to
 DG6) changes no output of any replayed model. Removing directory configuration (DG7) raises upper ends (v1 on 3
 cards, equal-weight and privilege only on 5) and changes no decision. Removing resource configuration (DG8) changes
-v3's decision on all five, HIGH to INVESTIGATE; v1 and privilege only widen on all five and equal-weight on three
-(L06, L07, L10), v2's range widens on three, and no other decision changes. Worst case changes in no replay. The NHIMG-based model was not
+v3's decision on all five, HIGH to INVESTIGATE; v1, equal-weight and privilege only widen on all five; v2's range
+widens on three (L06, L07, L10), which under the shared policy moves those three from HIGH to INVESTIGATE
+(results/2026-12-06-azure-lab-v2-replays/); no other decision changes. (Corrected 2026-12-06: equal-weight widens on
+all five in results/2026-11-27-azure-lab-scoring/replay_level_changes.csv, where the column labelled "v2" is v1.) Worst case changes in no replay. The NHIMG-based model was not
 replayed. The "no output changes" result for DG1 to DG6 is close to automatic [opinion]: the sign-in, audit and
 activity records began 0 to 2 days before the cut-off (Key Vault 27 days), and behaviour was already missing. DG2,
 DG3b, DG3c, DG4, DG5-7, DG5-30 and DG6 leave every cell code as in the base view; of DG1 to DG6, only DG1 and DG3a

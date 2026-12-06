@@ -1,0 +1,81 @@
+LABEL: POST HOC comparison set (researcher decision 2026-12-06); agreement with two experts; development cards; exploratory; not validation
+primary raw p v3 minus Guide-based | new 0.0228 | existing 0.0228 | ok
+primary estimate v3 minus Guide-based | new 0.17 [0.02 to 0.34] | existing 0.17 [0.02 to 0.34] | ok
+primary raw p v3 minus Equal-weight average | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+primary estimate v3 minus Equal-weight average | new 0.39 [0.22 to 0.57] | existing 0.39 [0.22 to 0.57] | ok
+primary raw p v3 minus Privilege only | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+primary estimate v3 minus Privilege only | new 0.25 [0.11 to 0.41] | existing 0.25 [0.11 to 0.41] | ok
+primary raw p v3 minus Worst case | new 0.7392 | existing 0.7392 | ok
+primary estimate v3 minus Worst case | new -0.06 [-0.26 to 0.29] | existing -0.06 [-0.26 to 0.29] | ok
+primary raw p v3 minus v1 | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+primary estimate v3 minus v1 | new 0.38 [0.22 to 0.55] | existing 0.38 [0.22 to 0.55] | ok
+v1 QWK | new 0.05 [0.01 to 0.09] | existing 0.05 [0.01 to 0.09] | ok
+v1 tau-b | new 0.40 [0.09 to 0.63] | existing 0.40 [0.09 to 0.63] | ok
+v1 AC2 | new -0.68 [-0.95 to -0.28] | existing -0.68 [-0.95 to -0.28] | ok
+v2 (reference) QWK lowest end | new 0.46 [0.20 to 0.69] | existing 0.46 [0.20 to 0.69] | ok
+v2 minus v3 paired (sign reversed here: v3 minus v2 = -(v2 minus v3)) | new 0.03 [-0.12 to 0.15] | existing 0.03 [-0.12 to 0.15] | ok
+ties_lower raw p v3 minus Guide-based | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+ties_lower estimate v3 minus Guide-based | new 0.33 [0.17 to 0.49] | existing 0.33 [0.17 to 0.49] | ok
+ties_lower raw p v3 minus Equal-weight average | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+ties_lower estimate v3 minus Equal-weight average | new 0.55 [0.36 to 0.69] | existing 0.55 [0.36 to 0.69] | ok
+ties_lower raw p v3 minus Privilege only | new 0.0006 | existing 0.0006 | ok
+ties_lower estimate v3 minus Privilege only | new 0.31 [0.15 to 0.47] | existing 0.31 [0.15 to 0.47] | ok
+ties_lower raw p v3 minus Worst case | new 0.1050 | existing 0.1050 | ok
+ties_lower estimate v3 minus Worst case | new 0.21 [-0.04 to 0.55] | existing 0.21 [-0.04 to 0.55] | ok
+ties_lower raw p v3 minus v1 | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+ties_lower estimate v3 minus v1 | new 0.53 [0.36 to 0.67] | existing 0.53 [0.36 to 0.67] | ok
+ties_lower QWK v3 | new 0.60 [0.39 to 0.76] | existing 0.60 [0.39 to 0.76] | ok
+ties_lower QWK Guide-based | new 0.27 [0.10 to 0.44] | existing 0.27 [0.10 to 0.44] | ok
+ties_lower QWK Equal-weight average | new 0.05 [0.01 to 0.10] | existing 0.05 [0.01 to 0.10] | ok
+ties_lower QWK Privilege only | new 0.29 [0.14 to 0.43] | existing 0.29 [0.14 to 0.43] | ok
+ties_lower QWK Worst case | new 0.39 [0.00 to 0.65] | existing 0.39 [0.00 to 0.65] | ok
+ties_lower QWK v1 | new 0.07 [0.02 to 0.12] | existing 0.07 [0.02 to 0.12] | ok
+s29gap raw p v3 minus Guide-based | new 0.0228 | existing 0.0228 | ok
+s29gap estimate v3 minus Guide-based | new 0.17 [0.02 to 0.34] | existing 0.17 [0.02 to 0.34] | ok
+s29gap raw p v3 minus Equal-weight average | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+s29gap estimate v3 minus Equal-weight average | new 0.39 [0.22 to 0.57] | existing 0.39 [0.22 to 0.57] | ok
+s29gap raw p v3 minus Privilege only | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+s29gap estimate v3 minus Privilege only | new 0.25 [0.11 to 0.41] | existing 0.25 [0.11 to 0.41] | ok
+s29gap raw p v3 minus Worst case | new 0.8098 | existing 0.8098 | ok
+s29gap estimate v3 minus Worst case | new 0.02 [-0.20 to 0.33] | existing 0.02 [-0.20 to 0.33] | ok
+s29gap raw p v3 minus v1 | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+s29gap estimate v3 minus v1 | new 0.38 [0.22 to 0.55] | existing 0.38 [0.22 to 0.55] | ok
+s29gap QWK v3 | new 0.43 [0.25 to 0.62] | existing 0.43 [0.25 to 0.62] | ok
+s29gap QWK Guide-based | new 0.26 [0.11 to 0.42] | existing 0.26 [0.11 to 0.42] | ok
+s29gap QWK Equal-weight average | new 0.04 [0.01 to 0.07] | existing 0.04 [0.01 to 0.07] | ok
+s29gap QWK Privilege only | new 0.18 [0.06 to 0.32] | existing 0.18 [0.06 to 0.32] | ok
+s29gap QWK Worst case | new 0.41 [0.06 to 0.64] | existing 0.41 [0.06 to 0.64] | ok
+s29gap QWK v1 | new 0.05 [0.01 to 0.09] | existing 0.05 [0.01 to 0.09] | ok
+drop2plus raw p v3 minus Guide-based | new 0.0278 | existing 0.0278 | ok
+drop2plus estimate v3 minus Guide-based | new 0.17 [0.02 to 0.34] | existing 0.17 [0.02 to 0.34] | ok
+drop2plus raw p v3 minus Equal-weight average | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+drop2plus estimate v3 minus Equal-weight average | new 0.39 [0.23 to 0.58] | existing 0.39 [0.23 to 0.58] | ok
+drop2plus raw p v3 minus Privilege only | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+drop2plus estimate v3 minus Privilege only | new 0.25 [0.10 to 0.41] | existing 0.25 [0.10 to 0.41] | ok
+drop2plus raw p v3 minus Worst case | new 0.8148 | existing 0.8148 | ok
+drop2plus estimate v3 minus Worst case | new -0.05 [-0.25 to 0.31] | existing -0.05 [-0.25 to 0.31] | ok
+drop2plus raw p v3 minus v1 | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+drop2plus estimate v3 minus v1 | new 0.39 [0.23 to 0.56] | existing 0.39 [0.23 to 0.56] | ok
+drop2plus QWK v3 | new 0.43 [0.25 to 0.63] | existing 0.43 [0.25 to 0.63] | ok
+drop2plus QWK Guide-based | new 0.26 [0.12 to 0.43] | existing 0.26 [0.12 to 0.43] | ok
+drop2plus QWK Equal-weight average | new 0.04 [0.01 to 0.07] | existing 0.04 [0.01 to 0.07] | ok
+drop2plus QWK Privilege only | new 0.18 [0.06 to 0.33] | existing 0.18 [0.06 to 0.33] | ok
+drop2plus QWK Worst case | new 0.48 [0.06 to 0.70] | existing 0.48 [0.06 to 0.70] | ok
+drop2plus QWK v1 | new 0.05 [0.01 to 0.09] | existing 0.05 [0.01 to 0.09] | ok
+flag raw p v3 minus Guide-based | new 0.0380 | existing 0.0380 | ok
+flag estimate v3 minus Guide-based | new 0.19 [0.01 to 0.40] | existing 0.19 [0.01 to 0.40] | ok
+flag raw p v3 minus Equal-weight average | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+flag estimate v3 minus Equal-weight average | new 0.45 [0.24 to 0.66] | existing 0.45 [0.24 to 0.66] | ok
+flag raw p v3 minus Privilege only | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+flag estimate v3 minus Privilege only | new 0.28 [0.10 to 0.48] | existing 0.28 [0.10 to 0.48] | ok
+flag raw p v3 minus Worst case | new 0.2098 | existing 0.2098 | ok
+flag estimate v3 minus Worst case | new -0.18 [-0.35 to 0.12] | existing -0.18 [-0.35 to 0.12] | ok
+flag raw p v3 minus v1 | new <0.0001 (no resample at or beyond 0) | existing <0.0001 (no resample at or beyond 0) | ok
+flag estimate v3 minus v1 | new 0.44 [0.24 to 0.64] | existing 0.44 [0.24 to 0.64] | ok
+flag QWK v3 | new 0.49 [0.26 to 0.72] | existing 0.49 [0.26 to 0.72] | ok
+flag QWK Guide-based | new 0.29 [0.13 to 0.48] | existing 0.29 [0.13 to 0.48] | ok
+flag QWK Equal-weight average | new 0.04 [0.00 to 0.08] | existing 0.04 [0.00 to 0.08] | ok
+flag QWK Privilege only | new 0.20 [0.05 to 0.39] | existing 0.20 [0.05 to 0.39] | ok
+flag QWK Worst case | new 0.66 [0.24 to 0.80] | existing 0.66 [0.24 to 0.80] | ok
+flag QWK v1 | new 0.05 [0.00 to 0.10] | existing 0.05 [0.00 to 0.10] | ok
+TOTAL mismatches vs existing outputs: 0

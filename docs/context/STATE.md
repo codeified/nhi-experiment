@@ -297,6 +297,15 @@ its own sections._
   `report5-protocol-all-models.md` (target 8 and reproduction targets) and `paper-results-discussion-draft.md`
   (under the Report 5 table); the old totals are kept. Nothing committed.
 
+- **Update 2026-12-05 (related-work draft; writing only):** drafted `docs/research/related-work-draft-2026-12-06.md`
+  (one subsection, 443 words: identity and access risk incl. risk-based access control; one-at-a-time sensitivity
+  analysis; bounds and sufficient-evidence explanations; what the paper adds) with 14 new IEEE references [23]-[36]
+  plus existing [8], each verified by Crossref/OpenAlex/Open Library or the issuer page, and an optional Limitations
+  sentence. 18 rows added to SOURCES.md (incl. 3 verified-not-used and 1 dropped as unconfirmed). `main.docx` not
+  edited; no decision proposed; nothing committed. Handoff: `handoffs/2026-12-05-research-modeler-related-work.md`.
+
+- **Update 2026-12-06 (NHIMG intent-card codes; AI first pass, coded after the export):** per the researcher's 2026-12-06 decision, coded the five lab intent cards (L01, L02, L06, L07, L10) for the NHIMG-based model from `results/2026-11-25-azure-lab-intent-predictions/lab-intent-cards.json` only, under the frozen rubric (SHA-256 1b22fd17... rechecked). Not a pre-export prediction; no model run; no output seen. Partial exposure disclosed: `LabNhimgRunner.java` comments show some export-view codes (C U on Tier-1 cards; R 7 on L01, L02, L10). Files: `results/2026-12-06-azure-lab-nhimg-intent/` (README, `codes/lab_nhimg_intent_codes.csv`, view label `intent`). Eight hardest calls listed for the researcher; Q163. Nothing committed.
+
 ## Model (owner: research-modeler)
 - **Version:** v3, card-aligned (Report 6). Contract: `docs/nhi-v3-reference/SPEC_v3.md`.
 - 17 signals in six dimensions (D1 credentials, D2 lifecycle, D3 behavior, D4 capability
@@ -414,7 +423,13 @@ its own sections._
   Wording only. Both reference checks were rerun afterwards: all match / matches expected (14 eligible; 37/65,
   24/65, 24/113).
 
+- **Update 2026-12-05 (related-work draft):** no model change. The draft describes v3's bounds as two passes over
+  ordinal levels (SPEC_v3 section 4) and the one-fact tests as one-at-a-time (section 8).
+
+- **Update 2026-12-06 (NHIMG intent-card codes):** no model, rubric, spec or default changed. Intent-card cells coded A ("not designed") are read as no evidence (rubric C3; nhimg-model N9), so they give U or a p floor, not Low.
+
 ## Implementation (owner: java-implementer)
+- **2026-12-06 (v2 lab under shared policy):** `results/2026-12-06-azure-lab-v2-shared-policy/`; saved v2 ranges re-expressed under RangeDecision (primary HIGH+gap, telemetry-only INVESTIGATE+gap, intent HIGH no gap, DG8 INVESTIGATE+gap; DG7 not run); 33/33 rows cross-checked with Java; no code change, no test change, not committed. Handoff: `handoffs/2026-12-06-java-implementer-lab-v2-shared-policy.md`.
 - Java v3 implemented in `com.nhi.experiment.model3`; 149 tests passing; 60/60 expected
   outputs; perturbation totals match the reissued contract (2026-11-11): 16 eligible; missing 47/77
   (decisions changed 34), degraded 29/77 (23), incorrect 30/134 (30).
@@ -598,8 +613,41 @@ its own sections._
 - **Update 2026-12-05 (7-card scope; supersedes the 4-card entry above; POST HOC; researcher rulings Q154, Q155; nothing committed):** behavior signals D3.1-D3.3 missing on S02, S05, S08, S17, S21, S22, S24 in both scenario files (the old contract file `scenarios_v3_signals.json` is now synced too); NHIMG usage unknown on S02, S05, S17, S21, S22 (S24 already; **S08 left at 7, it rests on the stated ended contract; researcher to decide**). Reference pack regenerated from the unchanged reference code (Python `--check` all match; eligible 15; 41/70, 26/70, 26/123). **442 tests pass.** Wrappers `run-three-model-java.sh`, `run-coverage-completion-java.sh`, `run-report5-all-models-java.sh` fixed (azure-dependent sources skipped) and used for all Java steps; v2-on-v3 script assertions restored; before/after diff row-keyed. Results `results/2026-12-05-behavior-recode-7cards/` (4-card folder kept, marked SUPERSEDED). v3 changes only on S24 (Moderate to Moderate-High, gap on); v3 resolves 11, flagged 19. Two-extremes coding sensitivity (post hoc): `results/2026-12-05-two-extremes-coding/`. Base HEAD f1ce20c, tree dirty. Handoff addendum 2 in `2026-12-05-java-implementer-behavior-recode.md`.
 - **Update 2026-12-05 (FINAL: 10-card scope, NHIMG usage codes restored; supersedes the 4-card and 7-card entries above; POST HOC; nothing committed):** D3.1-D3.3 missing (A to M) on S02, S03, S05, S08, S17, S19, S21, S22, S24, S30 in both scenario files; NHIMG usage codes at their original values in both files (P-085; status notes only: reviewed by the researcher, no codes changed; known difference S04 exposure 7 vs 7p). Reference pack regenerated from the unchanged reference code (Python `--check` all match; eligible 14; 37/65, 24/65, 24/113). **442 tests pass.** Wrappers fixed and used; v2-on-v3 assertions restored; row-keyed before/after diff. Results `results/2026-12-05-behavior-recode-10cards/` (4-card and 7-card folders kept, SUPERSEDED); `nhimg_equality_check.txt`: every NHIMG-only figure equals the original (only the Report 5 Arm 1 complete/gap split and v3-involving pairings differ). v3 changes on S03 and S24 only (gap on); resolved 10, flagged 20. Two-extremes coding rebuilt: `results/2026-12-05-two-extremes-coding/` (NHIMG counts 9/15/15/0). Base HEAD f1ce20c, tree dirty. Handoff addendum 3.
 - **Update 2026-12-05 (FINAL: 11-card scope, S23 added; supersedes the 10-card entry above; POST HOC; nothing committed):** D3.1-D3.3 missing on S02, S03, S05, S08, S17, S19, S21, S22, S23, S24, S30 in both scenario files (66 cells per file against the original); NHIMG files at their original usage codes. Contract regenerated (`--check` all match; eligible 14). **442 tests pass.** Results `results/2026-12-05-behavior-recode-11cards/` (earlier folders SUPERSEDED); `paper_figures_changed.md` and `figures_11_vs_10.md` are generated from saved outputs by script. NHIMG-only figures equal the original. Two-extremes rebuilt. Base HEAD f1ce20c, tree dirty. Handoff addendum 4.
+- **Update 2026-12-06 (new Holm set; POST HOC by researcher decision, P-092; nothing committed):** `results/2026-12-06-holm-set-v2/`: Holm over NHIMG-based, equal-weight, privilege only, worst case, v2 (reference) on v3 inputs (v1 out, unadjusted for appendix), primary and four sensitivity rows, unanchored-run method unchanged. Raw p of the four unchanged comparisons reproduce (79 checks, 0 mismatches); NHIMG-based Holm p 0.0456 to 0.0684 (no longer rejects). No Java changed; no test run (tests unchanged, 442 from the last run). Handoff `2026-12-06-java-implementer-holm-set-v2.md`.
+- **Update 2026-12-06 (NHIMG-based model on the five Azure intent cards; POST HOC, P-092 item 3; nothing committed):** `LabNhimgRunner` accepts view `intent` (input path only; export outputs byte-identical); test `intentViewIsRead` added; 443 tests pass. Scoring in `results/2026-12-06-azure-lab-nhimg-intent/scoring/`, labelled "coded after the export, AI first pass; not a pre-export prediction; codes pending researcher review (Q163)". Handoff `2026-12-06-java-implementer-holm-set-v2.md` (section added).
 
 ## Latest critique (owner: independent-critic)
+- **2026-12-06: final readiness review of `main.docx`** (`docs/critique/2026-12-06-critique-final-readiness.md`).
+  - **Readiness:** 58% now (science 68, presentation 64, compliance and integrity 30; weights 50/25/25); about 77% after the blocking fixes.
+  - **Blocking:**
+    - (B1) the shared-employer disclosure and the "Coding after results" limitation are in HEAD `ba13fe8` but gone from the working copy (untracked removal, no ruling);
+    - (B2) 174/167 tracked changes and 108 comments (62 open); a corporate account ID in `people.xml`; stale "Seven Risk Models" title;
+    - (B3) P-092 Proposed, Q163 open, and Table XV "Predicted" not marked post-export for NHIMG and v2;
+    - (B4) 11 references lack access dates, [28]/[29] order, missing years;
+    - (B5) Holm and lab runs untracked, `run.json` "NOT committed", A-A ends in a dangling colon;
+    - (B6) abstract 345 words, body at the 12-page limit (check in PDF).
+  - **Numbers:** all recomputed with independent code and matching, except the abstract: blur range 9–31% vs Table IX 8–31%; "softened into investigate" (9 of 29 are CRIT→HIGH); "for every model" true only on resolved cards; 70% = 7/10, which was 7/12 before the post hoc recode.
+  - **Resolved:** table-checks items 1, 2, 3 and 7.
+  - **Partly resolved:** professor-review items 1, 2, 5 and 9.
+  - **Regressed:** professor-review item 3.
+  - **Still open:** professor-review items 4, 6, 7, 8 and 10.
+  - **Added:** P-093, P-094 and Q164.
+- **2026-12-06: figure checks for Tables IX–XV and V-C** (`docs/critique/2026-12-06-critique-table-checks.md`). Every checked cell in Tables IX (except v2 own data), X, XI, XII and XIII matches the final outputs.
+  - Supplied: the worst-case blurred cell, 8% (9, 0); a v2 (same inputs, shared) Table X row (missing 7, 23; HIGH→INV 16, MON→INV 7, CRIT→INV 5, CRIT→HIGH 2; wrong 21, 17); tau-b and AC2 for all six models (v2: 0.55 [0.30, 0.73] and 0.85 [0.75, 0.93]); floor and exact-category sizes per model; per-category change counts for every model.
+  - v2's lab decisions under the shared policy are HIGH on all five identities (gap flag in the telemetry-plus-declared view; none on the intent cards). This is derived, not a saved run.
+  - Wording: on S29 the floor set raises the decision to INVESTIGATE, and 5 of the 9 kept decisions carry a gap flag. The caption's n differs from the blurred and wrong-value n.
+  - The v2 figures in Table XII and P503 are under the shared policy, as labelled.
+- **2026-12-06: professor-style review of `main.docx` (all tracked changes accepted)** (`docs/critique/2026-12-06-critique-professor-review.md`). Verdict: careful, honest, reproducible; held back because the two headline results are largely consequences of the design. Top items:
+  - (1) the RQ1 "direction, not rate" result is deductive: 103/103 missing-fact decision changes (v3, v1, EW, privilege only) follow the start-position rule under the shared policy;
+  - (2) the RQ3 wins are against comparators that cannot reach High (EW lowest level never above Low; consensus High/VH on 26/30); there is no difference against worst case, v2 or (robustly) NHIMG;
+  - (3) the paper does not state the direction of the post hoc recode: the abstract's 70% was 58% (7/12) before it;
+  - (4) v3's design rules are untested (comment 45 unapplied), yet V-G points at the matrix;
+  - (5) RQ2 rests only on the 10 resolved cards;
+  - (6) V-E and VII rest on a shift test that departed from its plan.
+  - Also: ethics statement and "personal" tenant (opinion), missing-data literature, abstract 338 words, body near or over 12 pages, stale `run.json` commit field.
+  - All spot-checked numbers match the saved outputs.
+  - Resolved: the related work, the comment fixes listed in section 3 of the critique, 2026-12-05 R2b (AI-use dates) and B1.
+  - Added: P-090 and P-091; Q161 and Q162.
 - First critique (pre-agent) ranked C1–C13 and D1–D8. Top items: verification vs
   validation; circularity of scenarios, drafts, labels and model; downgrade-only
   disagreements; INVESTIGATE minimum absorbing uncertainty; 71% assumed-normal inputs;

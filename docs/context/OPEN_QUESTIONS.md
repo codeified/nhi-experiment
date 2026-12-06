@@ -435,3 +435,19 @@ Recommended option first in each row. Written before any new rating was read by 
 | ID | Question | Raised by | Blocking? | Status |
 |---|---|---|---|---|
 | Q160 | **Historical records of the old contract totals: overwrite or mark superseded?** The task asked to replace the old totals in `docs/nhi-v3-reference/README.md` changelog lines 59-60. Those lines record the effect of the 2026-11-11 S29 reissue, which was true at that time, so I kept them and added "(Superseded by the 2026-12-05 entry above: ...)" with the new totals, plus a new dated 2026-12-05 entry. The same old totals (16 scenarios, 47/77, 29/77, 30/134) remain, unedited, in `assumptions-register.md` row 4.3.3, `report5-protocol-all-models.md` lines 105 and 322 (reproduction targets of an earlier run) and `paper-results-discussion-draft.md` line 414 (a before/after table). Should any of these be overwritten or annotated? | research-modeler | No (no figure in the paper depends on them) | ANSWERED 2026-12-05: annotate, do not overwrite (DECISIONS.md) |
+
+## Professor-style review (independent-critic, 2026-12-06)
+| ID | Question | Raised by | Blocking? | Status |
+|---|---|---|---|---|
+| Q161 | Should the paper carry a one-sentence consent/ethics statement for the two raters, despite the 2026-11-28 "say nothing" ruling? A grader will expect it; Q4 and Q51 are still listed OPEN in this file although the researcher stated on 2026-11-25 that consent and ethics are settled (update their status if so) | independent-critic (critique 2026-12-06 item 7) | No (before submission) | OPEN |
+| Q162 | IV-D calls the lab a "personal Azure lab tenant"; DECISIONS 2026-11-14 records an employer-paid subscription and 2026-11-27 rules no funding statement. Is "personal" accurate enough, or should it read "the author's own lab tenant"? | independent-critic (critique 2026-12-06 item 7) | No (before submission) | OPEN |
+
+## NHIMG intent-card codes (research-modeler, 2026-12-06)
+| ID | Question | Raised by | Blocking? | Status |
+|---|---|---|---|---|
+| Q163 | **Review the eight hardest calls in the NHIMG intent-card codes** (`results/2026-12-06-azure-lab-nhimg-intent/README.md`). The four with the largest effect: (1) C = U on all five cards, because "Tier 1" is stated but no environment is; the alternative C 8 (S13 precedent) moves only L06, from 5-7 to 7. (2) L02 W 5 and R 5, reading the grant as one table; database-wide gives 7. (3) L10 R 7 and S 7 come from different targets; pairing them per target gives 5. (4) Ownership 1p for "has an owner" (L01, L02, L06); the strict alternative is U. Also: should the scored view be labelled `intent`, which needs a run-path change in `LabNhimgRunner.VIEWS`? | research-modeler | Yes, for the Table XV NHIMG Predicted cell | OPEN |
+
+## Final readiness review (independent-critic, 2026-12-06)
+| ID | Question | Raised by | Blocking? | Status |
+|---|---|---|---|---|
+| Q164 | **Were the shared-employer disclosure (IV-C, VIII) and the "Coding after results" limitation (VIII) removed from `main.docx` deliberately?** Both are in the committed file (HEAD `ba13fe8`) and absent from the working copy, and neither removal is a tracked deletion. No ruling in DECISIONS.md covers them (P-035 (cont.) requires the employer limitation). Restore them (P-093), or record the ruling and its reason | independent-critic (critique 2026-12-06 final-readiness B1) | Yes, before submission | OPEN |

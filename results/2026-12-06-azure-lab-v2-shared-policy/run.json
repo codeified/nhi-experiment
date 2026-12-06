@@ -1,0 +1,19 @@
+{
+  "run": "2026-12-06-azure-lab-v2-shared-policy",
+  "date": "2026-12-06",
+  "model": "v2 (Report 5 model), saved lab ranges from results/2026-11-27-azure-lab-scoring/v2-report5/; no model re-run, no behavior change",
+  "policy": "shared decision policy (RangeDecision.java): lo==hi -> level decision; else max(lo, INVESTIGATE), gap flag set",
+  "commands": [
+    "python3 -I results/2026-12-06-azure-lab-v2-shared-policy/scripts/v2_shared_policy.py results/2026-11-27-azure-lab-scoring/v2-report5 results/2026-12-06-azure-lab-v2-shared-policy/output/v2_lab_shared_policy.csv",
+    "javac -sourcepath src/main/java -d <tmp> results/2026-12-06-azure-lab-v2-shared-policy/scripts/CrossCheck.java; java -cp <tmp> CrossCheck output/v2_lab_shared_policy.csv  (cross-check against RangeDecision.java: 33/33 rows agree)"
+  ],
+  "git_commit_at_run": "ba13fe85d0877a5003237cc142134919c01294ed",
+  "working_tree_dirty": true,
+  "note": "Working tree dirty (unrelated uncommitted files); this run's scripts and outputs are uncommitted by instruction.",
+  "inputs_sha256": {
+    "v2_report5_predictions_telemetry_plus_declared.csv": "ac1cca2ef6b187e9c8718106620510446c9f822d3348e841ca52ebb4931d6539",
+    "v2_report5_predictions_telemetry_only.csv": "1cc694a5b114d5da0704165aa6df1f3d34695dfd516aaca36d609b1c11b77b24",
+    "v2_report5_intent_cards_added_after_export.csv": "60149d8740c7650bdc85cd16ef66f5c11a54baa51391ec7c838d6c1d46a340da",
+    "v2_report5_replay_level_changes.csv": "614322a02897dffc9e72d006a89243a878d0932842d469e4697d7f1cebe6c1a2"
+  }
+}

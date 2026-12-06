@@ -1,0 +1,2 @@
+model,level_used,n_cards,qwk_with_consensus_[95%_CI],kendall_tau_b_[95%_CI],gwet_ac2_[95%_CI],v3_minus_v1_qwk_[95%_CI],paired_bootstrap_p_raw_unadjusted_(not_in_the_Holm_set),label
+"v1 (not in the Holm set)","lowest end, Arm 2",30,"0.05 [0.01 to 0.09]","0.40 [0.09 to 0.63]","-0.68 [-0.95 to -0.28]","0.38 [0.22 to 0.55]","<0.0001 (no resample at or beyond 0)","POST HOC comparison set (researcher decision 2026-12-06); agreement with two experts; development cards; exploratory; not validation"
