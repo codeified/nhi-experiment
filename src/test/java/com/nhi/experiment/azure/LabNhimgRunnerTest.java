@@ -42,4 +42,28 @@ class LabNhimgRunnerTest {
         // sensitivity (2): read reach U on L01 gives impact 1-7
         assertTrue(LabNhimgRunner.sensitivityCsv(v1).contains("2 read reach U,L01,R 7 -> U,Low,Critical,INVESTIGATE,true,1,7"));
     }
+
+    private static final Path INTENT = Path.of("results", "2026-12-06-azure-lab-nhimg-intent", "codes", "lab_nhimg_intent_codes.csv");
+
+    /** The "intent" view (codes added after the export) is read; the model is unchanged and the export views are not touched. */
+    @Test void intentViewIsRead() throws IOException {
+        List<LabNhimgRunner.Row> rows = LabNhimgRunner.readRows(INTENT);
+        assertEquals(70, rows.size());
+        assertTrue(rows.stream().allMatch(r -> r.view().equals(LabNhimgRunner.INTENT_VIEW)));
+        SortedMap<String, Card> c = LabNhimgRunner.cards(rows, LabNhimgRunner.INTENT_VIEW);
+        assertEquals(List.of("L01", "L02", "L06", "L07", "L10"), List.copyOf(c.keySet()));
+        assertTrue(LabNhimgRunner.cards(rows, "telemetry_only").isEmpty());
+        // L07 by hand: W 0, R 7, S 5 -> impact MIN(7,5) = 5; exposure 1 + age 1 + ownership 7 + usage 7 = 16 (mean 4.0, no unknown, no range).
+        NhimgModel.Assessment a = LabNhimgRunner.model().assess(c.get("L07"));
+        assertEquals(16, a.low().likelihoodSum());
+        assertEquals(16, a.high().likelihoodSum());
+        assertEquals(5, a.low().impact());
+        assertEquals("Medium", LabNhimgRunner.range(a));
+        assertEquals("INVESTIGATE", a.decision().name());
+        assertFalse(a.evidenceGap());
+        // L01: impact 7 (R 7, S 7); exposure 4p, age 7p, ownership 1p, usage 2 give a range, High-Critical, HIGH
+        NhimgModel.Assessment l1 = LabNhimgRunner.model().assess(c.get("L01"));
+        assertEquals("High-Critical", LabNhimgRunner.range(l1));
+        assertEquals("HIGH", l1.decision().name());
+    }
 }

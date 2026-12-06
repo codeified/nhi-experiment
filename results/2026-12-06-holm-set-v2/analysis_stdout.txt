@@ -1,0 +1,2 @@
+label: POST HOC comparison set (researcher decision 2026-12-06); agreement with two experts; development cards; exploratory; not validation
+reproduction mismatches vs existing outputs: 0

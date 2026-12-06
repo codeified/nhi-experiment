@@ -1,0 +1,6 @@
+view,card,model,level_low,level_high,decision,evidence_gap,impact_low,impact_high,likelihood_mean_low,likelihood_mean_high,unknown_factors,partial_factors,overrides_in_effect,first_pass_codes,label
+intent,L01,nhimg-primary,High,Critical,HIGH,true,7,7,3.5,7.25,0,3,,provisional,"coded after the export, AI first pass; not a pre-export prediction; codes pending researcher review (Q163)"
+intent,L02,nhimg-primary,Low,High,INVESTIGATE,true,5,5,2.5,7.25,1,2,,provisional,"coded after the export, AI first pass; not a pre-export prediction; codes pending researcher review (Q163)"
+intent,L06,nhimg-primary,Low,High,INVESTIGATE,true,5,7,1.75,3.75,0,1,,provisional,"coded after the export, AI first pass; not a pre-export prediction; codes pending researcher review (Q163)"
+intent,L07,nhimg-primary,Medium,Medium,INVESTIGATE,false,5,5,4.0,4.0,0,0,,provisional,"coded after the export, AI first pass; not a pre-export prediction; codes pending researcher review (Q163)"
+intent,L10,nhimg-primary,Medium,Medium,INVESTIGATE,false,7,7,2.75,2.75,0,0,,provisional,"coded after the export, AI first pass; not a pre-export prediction; codes pending researcher review (Q163)"

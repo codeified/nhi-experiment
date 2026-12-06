@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-06",
+ "run": "2026-12-06-azure-lab-nhimg-intent/scoring",
+ "label": "coded after the export, AI first pass; not a pre-export prediction; codes pending researcher review (Q163)",
+ "status": "POST HOC; verification of the pipeline; exploratory; not validation. Decision P-092 item 3 (Proposed in DECISIONS.md; treated as Accepted at the coordinator's instruction).",
+ "model": "NHIMG-based model, NhimgConfig.primary(); unchanged",
+ "view": "intent",
+ "code_change": "LabNhimgRunner: added INTENT_VIEW 'intent' (input path only; intent output carries a label column). Export-view outputs re-run and byte-identical to results/2026-11-27-azure-lab-scoring/nhimg/. New test LabNhimgRunnerTest.intentViewIsRead.",
+ "parent_commit": "ba13fe85d0877a5003237cc142134919c01294ed",
+ "code_commit": "none (uncommitted by instruction); working tree DIRTY",
+ "tests": "mvn -o clean test: 443 tests, 0 failures, 0 errors, 0 skipped",
+ "commands": [
+  "java -cp target/classes:<jackson jars> com.nhi.experiment.azure.LabNhimgRunner results/2026-12-06-azure-lab-nhimg-intent/codes/lab_nhimg_intent_codes.csv results/2026-12-06-azure-lab-nhimg-intent/scoring"
+ ],
+ "inputs_sha256": {
+  "results/2026-12-06-azure-lab-nhimg-intent/codes/lab_nhimg_intent_codes.csv": "ea5aa7c20c9b516434a2633b0a67c016ad3d441ebfbc6a5c57375a9700fdf71e",
+  "results/2026-12-06-azure-lab-nhimg-intent/README.md": "35245d0361b949ebfb866da1d222aa77a19a284fc260bd7eca3c187ee82c0443",
+  "results/2026-11-27-azure-lab-scoring/v2-report5/v2_report5_intent_cards_added_after_export.csv": "60149d8740c7650bdc85cd16ef66f5c11a54baa51391ec7c838d6c1d46a340da",
+  "results/2026-11-27-azure-lab-nhimg/codes/lab_nhimg_codes.csv": "7d0098f67e050879d07063360edfc5029daab804baaf9d9f1a0bf24248e32a32"
+ }
+}

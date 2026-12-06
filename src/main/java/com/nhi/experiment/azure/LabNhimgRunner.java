@@ -23,6 +23,9 @@ import java.util.regex.Pattern;
 public final class LabNhimgRunner {
 
     public static final String[] VIEWS = {"telemetry_plus_declared", "telemetry_only"};
+    /** Declared-design view of the five pre-export intent cards; codes added after the export (2026-12-06, P-092 item 3). Input path only; no model change. */
+    public static final String INTENT_VIEW = "intent";
+    public static final String INTENT_LABEL = "coded after the export, AI first pass; not a pre-export prediction; codes pending researcher review (Q163)";
     private static final Pattern LEAD = Pattern.compile("^(\\d+p?|U)(?: \\[([^\\]]*)\\])?:?.*", Pattern.DOTALL);
 
     private LabNhimgRunner() { }
@@ -167,7 +170,15 @@ public final class LabNhimgRunner {
         Path out = Path.of(args[1]);
         Files.createDirectories(out);
         for (String view : VIEWS)
-            Files.writeString(out.resolve("nhimg_predictions_" + view + ".csv"), predictionsCsv(cards(rows, view), view), StandardCharsets.UTF_8);
-        Files.writeString(out.resolve("nhimg_sensitivity_exploratory.csv"), sensitivityCsv(cards(rows, VIEWS[0])), StandardCharsets.UTF_8);
+            if (rows.stream().anyMatch(r -> r.view().equals(view)))
+                Files.writeString(out.resolve("nhimg_predictions_" + view + ".csv"), predictionsCsv(cards(rows, view), view), StandardCharsets.UTF_8);
+        if (rows.stream().anyMatch(r -> r.view().equals(INTENT_VIEW))) {
+            String[] lines = predictionsCsv(cards(rows, INTENT_VIEW), INTENT_VIEW).split("\n");
+            StringBuilder sb = new StringBuilder(lines[0] + ",label\n");
+            for (int i = 1; i < lines.length; i++) sb.append(lines[i]).append(",\"").append(INTENT_LABEL).append("\"\n");
+            Files.writeString(out.resolve("nhimg_predictions_" + INTENT_VIEW + ".csv"), sb.toString(), StandardCharsets.UTF_8);
+        }
+        if (rows.stream().anyMatch(r -> r.view().equals(VIEWS[0])))
+            Files.writeString(out.resolve("nhimg_sensitivity_exploratory.csv"), sensitivityCsv(cards(rows, VIEWS[0])), StandardCharsets.UTF_8);
     }
 }

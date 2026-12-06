@@ -1,0 +1,78 @@
+{
+ "date": "2026-12-06",
+ "run": "2026-12-06-holm-set-v2",
+ "model_version": "v3 (Arm 2) with v2 (reference) on v3 inputs; no model changed",
+ "status": "POST HOC change of the Holm comparison set by researcher decision of 2026-12-06 (P-092 in DECISIONS.md, treated as Accepted at the launching agent's instruction; the entry itself still read Proposed when checked). Exploratory; agreement with two experts on development cards; not validation.",
+ "parent_commit": "ba13fe85d0877a5003237cc142134919c01294ed",
+ "code_commit": "none: new scripts are uncommitted (instruction: do not commit); working tree DIRTY (unrelated docs changes)",
+ "configuration": {
+  "arm": "Arm 2",
+  "level": "lowest end of risk range",
+  "consensus": "median of two experts, ties to the higher level (sensitivity: lower)",
+  "holm_set": [
+   "Guide-based (NHIMG-based)",
+   "Equal-weight average (weighted-average, equal-dimension)",
+   "Privilege only (B1)",
+   "Worst case (B3)",
+   "v2 (reference) on v3 inputs"
+  ],
+  "not_in_set": "v1 (v2 X1/D-a); raw p unadjusted, appendix only",
+  "test": "two-sided percentile-bootstrap p of the paired QWK difference (v3 minus model), card-level resampling, B 10000, seed 20261125, stream SeedSequence([seed, crc32('set:'+card ids)]), as in analysis_unanchored_v1.py",
+  "sensitivity_rows": [
+   "ties to the lower level",
+   "S29 as gap card (s29-gap-sensitivity inputs; v2 (reference) rerun on them)",
+   "1 card with experts 2+ apart left out (local-review only)",
+   "7 flagged cards left out (local-review only)"
+  ]
+ },
+ "environment": {
+  "java": "openjdk 27 (target/classes, unchanged)",
+  "python": "Python 3.9.6, numpy 2.0.2"
+ },
+ "commands": [
+  "java -cp target/classes:<jackson jars> com.nhi.experiment.experiments.report5protocol.V2RefOnV3Inputs docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json results/2026-12-06-holm-set-v2/v2ref-java/primary   # byte-identical to the 2026-12-05 v2-on-v3-inputs baseline file",
+  "java ... V2RefOnV3Inputs results/2026-12-05-behavior-recode-11cards/s29-gap-sensitivity/inputs/scenarios_v3_signals_v2_s29gap.json results/2026-12-06-holm-set-v2/v2ref-java/s29gap",
+  "python3 -B results/2026-12-06-holm-set-v2/scripts/analysis_holm_set_v2.py \"$PWD\" scripts/expert-extract/out/unanchored_extract.csv \"$PWD/results/2026-12-06-holm-set-v2\"",
+  "python3 -B results/2026-12-06-holm-set-v2/scripts/crosscheck_holm_pure_python.py \"$PWD\" scripts/expert-extract/out/unanchored_extract.csv \"$PWD/results/2026-12-06-holm-set-v2\""
+ ],
+ "verification": {
+  "reproduction": "output/reproduction_check_vs_existing_outputs.txt: 79 checks (raw p, estimates and QWK of v3, the four unchanged models and v1 in all five rows; v1 QWK/tau-b/AC2; v2 QWK and paired difference), 0 mismatches",
+  "independent_holm": "output/crosscheck_pure_python_holm.txt (pure-Python QWK, p and Holm closed form, same index stream): agrees to 4 decimals except two raw p within 0.0004 (drop of undefined resamples)"
+ },
+ "notes": [
+  "Existing results folders unmodified.",
+  "local-review/ is gitignored; it holds the drop-2+ and flagged-card rows (existing ruling 2026-11-26). Note: the 2026-12-05 folder's local-review files are listed by git ls-files (tracked), contrary to that ruling; reported to the researcher, not changed.",
+  "numpy not importable under python3 -I here (user site); run without -I."
+ ],
+ "inputs_sha256": {
+  "scripts/expert-extract/out/unanchored_extract.csv": "266126e6440b99395b4505c5e21cb64764b7f8534a4eb12bd24344c4e082278f",
+  "results/2026-11-13-expert-agreement-analysis/inputs/nhi_calibration_answers_v5.csv": "22ce3f2a9d9b5e6aebdd999d4a45aa672e2492cde78262ae8b1cefff98b91621",
+  "results/2026-12-05-behavior-recode-11cards/baselines/java/output/v3_baseline.csv": "831cc6eb5daaa328afa4c0c436b55f3a205e85f7604b01358aabdd4ca500b14e",
+  "results/2026-12-05-behavior-recode-11cards/baselines/java/output/nhimg_baseline.csv": "459c8bb79b987ead7dd1dee4778567ac0c37b6a01b78e3c35469a3f7ce915139",
+  "results/2026-12-05-behavior-recode-11cards/baselines/java/output/weighted_average_baseline.csv": "4f775466a98b467616dfa4ff21eb953e95c6aaac3ffb3991373b11042daa6fa6",
+  "results/2026-12-05-behavior-recode-11cards/baselines/java/output/b1_privilege_only.csv": "7b0b531d19961d69a666c2ceb63428314c7dc9a6dd0acce6c577f0ac49b7d3c1",
+  "results/2026-12-05-behavior-recode-11cards/baselines/java/output/b3_worst_case.csv": "20c92e544a272f7fc9f6c7166df2fd737ea3597365d2bd61a4a721d6fe872e9f",
+  "results/2026-12-05-behavior-recode-11cards/coverage-completion/java/output/v2_baseline.csv": "030b88cf4484abe6d03109a0f441a285b007205528a35a894abbd42732a52b51",
+  "results/2026-12-05-behavior-recode-11cards/s29-gap-sensitivity/baselines/java/output/v3_baseline.csv": "9275136db3a171c82616a2578b20b267d6a34beb6f4c6cb5e5fc71f2ccad44e0",
+  "results/2026-12-05-behavior-recode-11cards/s29-gap-sensitivity/baselines/java/output/nhimg_baseline.csv": "459c8bb79b987ead7dd1dee4778567ac0c37b6a01b78e3c35469a3f7ce915139",
+  "results/2026-12-05-behavior-recode-11cards/s29-gap-sensitivity/baselines/java/output/weighted_average_baseline.csv": "6090aa1ab285cfe2e26d7d5ba03a0577f9610a65ca8a37011dd876c0e6848e94",
+  "results/2026-12-05-behavior-recode-11cards/s29-gap-sensitivity/baselines/java/output/b1_privilege_only.csv": "cbe914e12172b968af886f5482f5bd2fff1944bab756351d24e97120c2405621",
+  "results/2026-12-05-behavior-recode-11cards/s29-gap-sensitivity/baselines/java/output/b3_worst_case.csv": "2c74a0fcea3f502205156beb4135d5c68632595434a0aaf0a124c2a5b9041da5",
+  "results/2026-12-05-behavior-recode-11cards/s29-gap-sensitivity/coverage-completion/java/output/v2_baseline.csv": "8c663da2cd3e0d3e4baff2ddaabf67854eb0bd8c160f959f8c8702d3b83572af",
+  "results/2026-12-05-behavior-recode-11cards/s29-gap-sensitivity/inputs/scenarios_v3_signals_v2_s29gap.json": "1237100a92821bd3a6cfe6a7c80bae8a7f03ec6a949640cd10d24a6361ed905c",
+  "docs/nhi-v3-reference/data/scenarios_v3_signals_v2.json": "217903afb9b5cd21ce49d37448fec1feccfbe6e0488cfd6ce79df0ea498bcd6a",
+  "results/2026-12-05-behavior-recode-11cards/v2-on-v3-inputs/java/output/v2ref_baseline_both_arms.csv": "8b0af992c2dfa3f996c3c453b3f79c62f27941b63cce95f86da290adb71d2faf",
+  "results/2026-12-05-behavior-recode-11cards/v2-on-v3-inputs/output/agreement_with_consensus_v2ref_and_v3.csv": "327b1d883f1b5bccbab1943b5b6577d4521774acb56f859946fcea8d24a0c2e7",
+  "results/2026-12-05-behavior-recode-11cards/v2-on-v3-inputs/output/paired_difference_v2ref_minus_v3.csv": "5bb96ec65852d1d3a6ecfdfda96855c9878004cd34c04e0bbbec37746e8216c0",
+  "results/2026-12-05-behavior-recode-11cards/unanchored-expert-agreement/output/confirmatory_C2.csv": "113a550745f64049c207be6ba5755ba3b75f8427de3859a6dc1021364128e220",
+  "results/2026-12-05-behavior-recode-11cards/unanchored-expert-agreement/output/sensitivities.csv": "89ba6eb96db24d6f5971774567c4f62017ca5cf1a0b20a524ff6bc277dfe4725",
+  "results/2026-12-05-behavior-recode-11cards/unanchored-expert-agreement/output/primary_and_secondary_by_model.csv": "b8dc5ef0088268da556a3f1b040b78c8630a207361e12304587f7fe0e4d1013d",
+  "results/2026-12-05-behavior-recode-11cards/unanchored-expert-agreement/output/card_by_card_consensus_and_models.csv": "61e36af6603caca4e667e9909365db94dba3553f5f867063456bc940291f229d",
+  "results/2026-12-05-behavior-recode-11cards/unanchored-expert-agreement/local-review/sensitivity_drop_2plus_LOCAL_ONLY.csv": "f92216c76e5648bea0663c4bc70d6ff315f36fb8823d284fc1954628da4770c3",
+  "results/2026-12-05-behavior-recode-11cards/unanchored-expert-agreement/local-review/sensitivity_flag_LOCAL_ONLY.csv": "5b740b02784f0ec793dd6007a1e7b03d0354f02f6ae1d564cd560d08205016e8",
+  "results/2026-12-05-behavior-recode-11cards/unanchored-expert-agreement/scripts/analysis_unanchored_v1.py": "422c760caf5a13c0ead6e6f9f3e23e06cf85601e1ae1c159b5d86d4a77174228",
+  "results/2026-12-06-holm-set-v2/v2ref-java/primary/v2ref_baseline_both_arms.csv": "8b0af992c2dfa3f996c3c453b3f79c62f27941b63cce95f86da290adb71d2faf",
+  "results/2026-12-06-holm-set-v2/v2ref-java/s29gap/v2ref_baseline_both_arms.csv": "972f1c045e256b53f0f3219015b20be4e786e731db4d32f766d23ccdb637ed31",
+  "(extract and answers files are gitignored; read in place; hashes equal those in the 2026-12-05-behavior-recode-11cards run.json)": "ok"
+ }
+}

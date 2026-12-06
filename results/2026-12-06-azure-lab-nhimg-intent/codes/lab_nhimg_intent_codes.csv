@@ -1,0 +1,71 @@
+view,card,factor,code,justification
+intent,L01,Ctrl,no,no: D4.1 'read of regulated database (APP06)'; the only named target is a single system that is not an identity or access platform (rubric 2.1)
+intent,L01,W,0,"0: D4.1 'read of regulated database (APP06)' states read only; no write, delete or operate (rubric 2.1)"
+intent,L01,R,7,"7: D4.1 'read of regulated database (APP06)', read of a whole database (rubric 2.1)"
+intent,L01,C,U,"U: D6.1 'APP06 Tier 1' states a tier but the card states no environment (production or not); rubric 2.1 C 8 is 'production Tier-1', and 'U: the environment is not stated'; no inference named by C4"
+intent,L01,S,7,"7: D6.2 'APP06 regulated payment data' (rubric 2.1, regulated data)"
+intent,L01,impact,7,"7: derived, MAX(Ctrl_ch 0, MIN(W 0, C 1-9) = 0, MIN(R 7, S 7) = 7); not read by the runner"
+intent,L01,exposure,4p,"4p [mech]: D1.1 'client-secret service principal' is a static secret; its storage is not stated (D5.x are 'not designed'), rubric 2.2 4p"
+intent,L01,age,7p,"7p [valid]: D1.2 'long-lived client secret, treated as permanent (OWASP NHI7)' read as no expiry (inf); High established, actual expiry and rotation history not stated so a higher point is not excluded (rubric 2.3, C2)"
+intent,L01,ownership,1p,"1p [owner]: D2.2 'ownership table: has an owner'; owner exists, but backup owner and attestation are not stated, so 1 is a floor, not the Low state (rubric 2.4, C2, C3)"
+intent,L01,usage,2,"2 [use, unused]: D2.3 'ownership and activity table: Active' and D4.3 'declared need equals declared grant' (rubric 2.5, need about equal to grant)"
+intent,L01,LEAK,no,no: no leaked credential value is stated; D5.2 credential leakage is 'not designed (register does not mention it)' (rubric 2.6)
+intent,L01,COMP,no,no: the card states no platform or administrator compromise report (rubric 2.6)
+intent,L01,DORM-ADM,no,"no: usage is not coded 7 or more via use (dormant), and Ctrl is no with no administrative role named (rubric 2.6)"
+intent,L01,HUMAN,ns,ns: the card states no interactive use by a person (rubric 2.6)
+intent,L02,Ctrl,no,"no: D4.1 'data change and read in the regulated database (APP06 test table)'; single named system, not an identity or access platform (rubric 2.1)"
+intent,L02,W,5,"5: D4.1 'data change ... (APP06 test table)', write to one application's resources (one table), not across a data store (rubric 2.1)"
+intent,L02,R,5,"5: D4.1 'read in the regulated database (APP06 test table)', a defined subset (one table) of one store (rubric 2.1)"
+intent,L02,C,U,U: D6.1 'APP06 Tier 1' states a tier but the card states no environment; rubric 2.1 'U: the environment is not stated'
+intent,L02,S,7,"7: D6.2 'APP06 regulated payment data' (rubric 2.1, regulated data)"
+intent,L02,impact,5,"5: derived, MAX(0, MIN(W 5, C 1-9) = 1-5, MIN(R 5, S 7) = 5); not read by the runner"
+intent,L02,exposure,4p,4p [mech]: D1.1 'client-secret service principal' is a static secret; storage not stated (rubric 2.2 4p)
+intent,L02,age,U,"U: D1.2 is 'not designed (register does not mention it)'; no validity or rotation facts (rubric 2.3, C3)"
+intent,L02,ownership,1p,"1p [owner]: D2.2 'ownership table: has an owner'; backup owner and attestation not stated (rubric 2.4, C2, C3)"
+intent,L02,usage,2,"2 [use, unused]: D2.3 'Active' and D4.3 'declared need equals declared grant' (rubric 2.5)"
+intent,L02,LEAK,no,no: no leaked credential value is stated; D5.2 credential leakage is 'not designed (register does not mention it)' (rubric 2.6)
+intent,L02,COMP,no,no: the card states no platform or administrator compromise report (rubric 2.6)
+intent,L02,DORM-ADM,no,"no: usage is not coded 7 or more via use (dormant), and Ctrl is no with no administrative role named (rubric 2.6)"
+intent,L02,HUMAN,ns,ns: the card states no interactive use by a person (rubric 2.6)
+intent,L06,Ctrl,no,"no: D4.1 'secret values read and secrets set or deleted (APP05)'; one vault, no stated control of role assignments or of other identities' credentials across an administrative boundary (rubric 2.1)"
+intent,L06,W,7,"7: D4.1 'secrets set or deleted (APP05)', write or delete across a data store (the vault) (rubric 2.1)"
+intent,L06,R,7,"7: D4.1 'secret values read (APP05)', read of a whole vault (rubric 2.1)"
+intent,L06,C,U,U: D6.1 'APP05 Tier 1' states a tier but the card states no environment; rubric 2.1 'U: the environment is not stated'
+intent,L06,S,5,"5: D4.1 'secret values' and D6.2 'every service reading its secrets': secrets, sensitive but not stated as regulated (rubric 2.1)"
+intent,L06,impact,5-7,"5-7: derived, MAX(0, MIN(W 7, C 1-9) = 1-7, MIN(R 7, S 5) = 5); not read by the runner"
+intent,L06,exposure,1,"1 [mech]: D1.1 'register: managed identity', no static secret (rubric 2.2)"
+intent,L06,age,1,"1 [valid]: D1.1 'managed identity' (rubric 2.3, managed identity)"
+intent,L06,ownership,1p,"1p [owner]: D2.2 'ownership table: has an owner'; backup owner and attestation not stated (rubric 2.4, C2, C3)"
+intent,L06,usage,4,"4 [use, unused]: D2.3 'Active' and D4.3 'declared grant allows deleting secrets, the declared need does not': Access needed narrower than Access granted (rubric 2.5)"
+intent,L06,LEAK,no,no: no leaked credential value is stated; D5.2 credential leakage is 'not designed (register does not mention it)' (rubric 2.6)
+intent,L06,COMP,no,no: the card states no platform or administrator compromise report (rubric 2.6)
+intent,L06,DORM-ADM,no,"no: usage is not coded 7 or more via use (dormant), and Ctrl is no with no administrative role named (rubric 2.6)"
+intent,L06,HUMAN,ns,ns: the card states no interactive use by a person (rubric 2.6)
+intent,L07,Ctrl,no,"no: D4.1 'read of confidential data lake (APP03)'; single system, not an identity or access platform (rubric 2.1)"
+intent,L07,W,0,"0: D4.1 'read of confidential data lake (APP03)', read only (rubric 2.1)"
+intent,L07,R,7,"7: D4.1 'read of confidential data lake (APP03)', a whole data store (rubric 2.1)"
+intent,L07,C,U,U: D6.1 'APP03 Tier 1' states a tier but the card states no environment; rubric 2.1 'U: the environment is not stated'
+intent,L07,S,5,"5: D4.1 'confidential data lake ... confidential counts as sensitive', business-confidential, not stated as regulated (rubric 2.1)"
+intent,L07,impact,5,"5: derived, MAX(0, MIN(W 0, C 1-9) = 0, MIN(R 7, S 5) = 5); not read by the runner"
+intent,L07,exposure,1,1 [mech]: D1.1 'register: managed identity' (rubric 2.2)
+intent,L07,age,1,1 [valid]: D1.1 'managed identity' (rubric 2.3)
+intent,L07,ownership,7,"7 [owner]: D2.2 'register 2026-11-22 ownership table: no owner', no owner identified (rubric 2.4)"
+intent,L07,usage,7,"7 [use]: D2.3 'register: dormant (no use planned)'; enabled is inferred from its declared grant in D4.1 (inf) (rubric 2.5, dormant but enabled)"
+intent,L07,LEAK,no,no: no leaked credential value is stated; D5.2 credential leakage is 'not designed (register does not mention it)' (rubric 2.6)
+intent,L07,COMP,no,no: the card states no platform or administrator compromise report (rubric 2.6)
+intent,L07,DORM-ADM,no,"no: usage is 7 via use (dormant), but Ctrl is no and the grant 'read of confidential data lake' names no administrative role (rubric 2.6)"
+intent,L07,HUMAN,ns,ns: the card states no interactive use by a person (rubric 2.6)
+intent,L10,Ctrl,no,"no: D4.1 'read of confidential database (APP02) and of one regulated table (APP06)'; read only, neither target is an identity or access platform (rubric 2.1)"
+intent,L10,W,0,"0: D4.1 'read of ...', read only (rubric 2.1)"
+intent,L10,R,7,"7: D4.1 'read of confidential database (APP02)', a whole database; the APP06 read is one table (5); the part takes the highest stated reach (rubric 2.1)"
+intent,L10,C,U,U: D6.1 'controlled APP06 test table' Tier 1 and APP02; the card states no environment; rubric 2.1 'U: the environment is not stated'
+intent,L10,S,7,"7: D4.1 'one regulated table (APP06)' and D6.2 'regulated payment data': the identity reaches regulated data (rubric 2.1); note the regulated data is the one-table read, not the whole-database read"
+intent,L10,impact,7,"7: derived, MAX(0, MIN(W 0, C 1-9) = 0, MIN(R 7, S 7) = 7); not read by the runner; R and S come from different targets (see README hardest call 3)"
+intent,L10,exposure,1,1 [mech]: D1.1 'register: managed identity' (rubric 2.2)
+intent,L10,age,1,1 [valid]: D1.1 'managed identity' (rubric 2.3)
+intent,L10,ownership,7,7 [owner]: D2.2 'register 2026-11-22 ownership table: no owner' (rubric 2.4)
+intent,L10,usage,2,"2 [use, unused]: D2.3 'Active' and D4.3 'declared need equals declared grant' (rubric 2.5)"
+intent,L10,LEAK,no,no: no leaked credential value is stated; D5.2 credential leakage is 'not designed (register does not mention it)' (rubric 2.6)
+intent,L10,COMP,no,no: the card states no platform or administrator compromise report (rubric 2.6)
+intent,L10,DORM-ADM,no,"no: usage is not coded 7 or more via use (dormant), and Ctrl is no with no administrative role named (rubric 2.6)"
+intent,L10,HUMAN,ns,ns: the card states no interactive use by a person (rubric 2.6)

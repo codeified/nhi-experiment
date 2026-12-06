@@ -1,0 +1,20 @@
+{
+ "label": "POST HOC comparison set (researcher decision 2026-12-06); agreement with two experts; development cards; exploratory; not validation",
+ "holm_set": [
+  "Guide-based",
+  "Equal-weight average",
+  "Privilege only",
+  "Worst case",
+  "v2 (reference)"
+ ],
+ "not_in_set": [
+  "v1"
+ ],
+ "bootstrap": {
+  "B": 10000,
+  "seed": 20261125,
+  "unit": "card"
+ },
+ "reproduction_mismatches": 0,
+ "extract_sha256": "266126e6440b99395b4505c5e21cb64764b7f8534a4eb12bd24344c4e082278f"
+}

@@ -1,0 +1,33 @@
+{
+ "run": "2026-12-06-azure-lab-v2-replays",
+ "date": "2026-12-06",
+ "model": "v2 (Report 5 model, models.report5) via LabReport5Runner, reverse mapping F17, partial ranges (R) per F18 (DEGRADED, nominal = range low end, explicit interval); no code or model change",
+ "policy": "shared decision policy (RangeDecision.decide/gap)",
+ "commands": [
+  "mvn -o compile",
+  "java -cp target/classes com.nhi.experiment.azure.LabReport5Runner$ReplayMain results/2026-11-27-azure-lab-extraction/lab_cards_telemetry_plus_declared.json results/2026-11-27-azure-lab-extraction/replay results/2026-12-06-azure-lab-v2-replays/output/v2_report5_replay_level_changes_F18.csv",
+  "javac -cp target/classes -d <tmp> results/2026-12-06-azure-lab-v2-replays/scripts/V2Replays.java; java -cp target/classes:<tmp> V2Replays <plus_declared> <telemetry_only> results/2026-11-27-azure-lab-extraction/replay results/2026-12-06-azure-lab-v2-replays/output/v2_replays_shared_policy.csv"
+ ],
+ "git_commit_at_run": "ba13fe85d0877a5003237cc142134919c01294ed",
+ "working_tree_dirty": true,
+ "note": "Dirty tree (unrelated uncommitted files incl. LabNhimgRunner, which this run does not use). Nothing committed by instruction.",
+ "tests": "LabReport5RunnerTest run, see handoff",
+ "inputs_sha256": {
+  "results/2026-11-27-azure-lab-extraction/lab_cards_telemetry_plus_declared.json": "a9ad75143599863bc34cba3e1a8b61c86bded167016ab8599a19dee27677767d",
+  "results/2026-11-27-azure-lab-extraction/lab_cards_telemetry_only.json": "bba544a7e94258fcd82610089fed708ad20751c72347737082c0bf0f6f405d21",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG1.json": "b85cc93b29710d42c1edbad15e2af33b12aae2cdca418feaa6c5a5864acc8434",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG2.json": "bf786b267c4f23fe7aadbad7b418fa35ff76c69c4bace85d5aea92937c58f34c",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG3a.json": "fbed669286ae36eb193fc421efda9239e68bcdc33ce28530fe0630ef83c10f7f",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG3b.json": "8159bf8d7a2c312e3e89fd4d41e90b89fa03814fd71c47e59596b6899353dade",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG3c.json": "382bb52c0ced1b9de7edd75d28844909d1ceae12a0f3990ffb9b8361e2102b42",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG4.json": "04319db21a572499950f28ccb39839bb5a731148dab9744fdd4fbfe1efcadd9a",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG5-30.json": "100ad66756c7286f833c4af9f8ce212011f2626a3dbc02c21da868096b92f908",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG5-7.json": "643401c2df072b8c83a0074bc6f036f92a7f4c7fc66c85f3d69fa7d5155f9fd8",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG6.json": "e80f61c449acb9a484f4cdfca27012fc383a79e6e553882025d95e36ab297023",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG7.json": "8f3c78ecd4f23f5de0465520bf7200a3b5c60681858e77afff2e37d5f3c0c301",
+  "results/2026-11-27-azure-lab-extraction/replay/lab_cards_DG8.json": "751a5ea5ad751e13126058b5179002bfd3cbe45ed15a41f27d6fb804bd754f14",
+  "results/2026-11-27-azure-lab-scoring/replay_level_changes.csv": "5aa881df250e5c68a7fb78564e098f3b7c85f3825edc61770621ea9c67f7baef",
+  "results/2026-11-27-azure-lab-scoring/telemetry_plus_declared/lab_predictions.csv": "88684bf89eb5dbda47b80b36c300d907ac0bf337d862ba014f616d032e931ae0",
+  "results/2026-11-27-azure-lab-scoring/telemetry_only/lab_predictions.csv": "e7f09e1b3237b44e76a64a46e3c894d7fbdc48aa25c7e72ad9cbd10918e9cc59"
+ }
+}
